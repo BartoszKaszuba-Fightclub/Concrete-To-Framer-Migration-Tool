@@ -16,7 +16,8 @@ The placement check is step 4 of the assemble phase in `BUILDER.md`.
 
 ## Steps
 
-1. Place one instance of each flow organism component, in brief order, as a vertical stack on one page with gap 0. Set the stack's top padding to the Template start y in the prompt, so the first band starts at its Bounds y. Set the breakpoint width to `capture.viewport.width`. After placement, set the breakpoint height to the Template end y in the prompt.
+1. Place one instance of each flow organism component, in brief order, as a vertical stack on one page with gap 0. Set the stack's top padding to the Template start y in the prompt, so the first band starts at its Bounds y. Set the breakpoint width to `capture.viewport.width`. After placement, set the breakpoint height to the Template end y in the prompt as a fixed pixel height. Do not leave it on auto.
+   A band whose source colour is not on its component (the colour sits on an ancestor outside its digests, such as the `main` digest under Unlisted) gets that colour on the page. A component instance cannot take a fill, so wrap the instance in a frame of the same width with that fill. Take the colour from the ancestor's digest, not from the screenshot.
 2. Place an instance of an organism with Role: overlay absolute inside the breakpoint, at its viewport box. The box y for fixed and sticky is the viewport y.
 3. When that side of `consent.json` exists and `dialog` is null, place the button widget absolute on the breakpoint, at the stored box, with the stored logo.
 4. When that side of `consent.json` exists and `dialog` is not null, place that dialog absolute on the breakpoint, at its stored box. Paint its stored `backgroundColor` and set the panel's stored visible text from the consent record.

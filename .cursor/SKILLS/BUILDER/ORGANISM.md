@@ -10,7 +10,7 @@ Read only the brief, the build-root digests it names, `tokens.json`, and the scr
 
 ## Steps
 
-Write the current time on `Started` in the result file before step 1.
+Write the current time on `Started` in the result file before step 1. Read `framer-api.md`, named in the brief, before your first Framer call. Keep temporary files in the scratch folder the brief names; other workers run at the same time.
 
 1. Open the project on the branch in the brief. If the branch is missing, write status `failed` with that reason and stop.
 2. Create the component with the brief's name in the Assets folder Organisms. Its width is the Bounds width. If a component with that name exists from this run, continue in it instead of making a second one.
@@ -24,7 +24,7 @@ Do not place the component on a page. Assembly does that.
 
 ## Check
 
-Read back from Framer, do not trust what you sent.
+Read back from Framer, do not trust what you sent. `getRect` returns placeholder sizes inside a component that is not on a page, so measure heights and line counts from a screenshot of the component against the source crop.
 
 - Component height against the Bounds height. Record a difference above 4px.
 - Each text layer's height against its node's `geometry.height`. A taller layer wraps more lines than the source. Record the node id under Text wrapping.
@@ -36,7 +36,7 @@ Fix a difference once when the fix is inside your component. Then record what is
 
 ## When something fails
 
-A dropped connection: open the project again and repeat the call, once. A call that Framer rejects: do not send a substitute value. Write the field, the value, and the rejection under Missing, and go on with the next layer. One bad layer does not stop the organism.
+A dropped connection: open the project again and repeat the call, once. An active-session limit: wait 2 minutes and retry, up to 3 times. A write moved to a child branch: see the Framer section of `BUILDER.md`. A call that Framer rejects: do not send a substitute value. Write the field, the value, and the rejection under Missing, and go on with the next layer. One bad layer does not stop the organism.
 
 If you cannot continue, write the result file with status `failed`, the last step that finished, and the reason. Never end without a result file.
 

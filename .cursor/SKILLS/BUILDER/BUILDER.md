@@ -25,6 +25,10 @@ Framer work uses the Framer MCP server. In Cursor it is `framer` in `.cursor/mcp
 
 A dropped connection is not a stop. Open the project again on the same branch and repeat the call that failed, once. If it fails again, record it and go on.
 
+The account has an active-session limit. When opening the project is refused with "active session limit", wait 2 minutes and try again, up to 3 times. Only then write a failure.
+
+Framer can move a session's first write on the run branch to a new child branch, and report it as `branchChange` in the tool result. This is not an error. Keep working on the child branch until your phase or brief is done, then merge it into the run branch with `mergeBranch(<child id>)` and read back that you are on the run branch. Write the child branch id in your result file or in `run.md`. Never merge into main.
+
 ## Phase "setup"
 
 Start only after the parent confirms `sections-prompt.md` exists.
@@ -35,9 +39,10 @@ Start only after the parent confirms `sections-prompt.md` exists.
    - New branch: create it from main and switch to it explicitly, before any write. Do not rely on a branch that Framer creates on the first edit. Read back the current branch and confirm it is not main.
    - Named existing branch: use it only when it is clean, with no components, styles, or pages from an earlier run. If it is not clean, create a new branch from main and write why in `run.md`.
    Write the project name, branch name, and branch id in `run.md` before any write.
-4. Follow part A of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Write each style name you created in `run.md` under `Styles`.
+4. Follow part A of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Write each style name and its Framer id in `run.md` under `Styles`.
+   Then write `<build>/framer-api.md`: the tool names, the project id, the run branch id, the Assets folder ids, and the exact calls that worked for opening the branch, creating a folder reference, and applying a colour style and a text style. Workers read it before their first Framer call.
 5. Write one brief per organism. See "Briefs" below.
-6. Set `Setup done` and `Status: building` in `run.md`. Return to the parent the list of brief paths, in prompt order. Stop.
+6. Set `Setup done` and `Status: building` in `run.md`. Return to the parent the list of brief paths, in prompt order, and the number of workers that may run at once: 6. Stop.
 
 Do not build an organism in this phase.
 
@@ -60,7 +65,7 @@ Start when the parent says the workers are done.
 1. Read `run.md` and every `<build>/NN-*.result.md`. Open the project on the branch in `run.md`.
 2. A brief with no result file, or a result whose status is not `done`, is built once more now, by you, with `ORGANISM.md`. If it still fails, keep its status and go on. Do not stop the run for one organism.
 3. Follow `.cursor/SKILLS/BUILDER/LAYOUT.md`. Place every organism that has a component. A missing organism leaves its band empty and is a report line.
-4. Check the page. For each placed instance, read back its y and height from Framer and compare them with the brief's Bounds. A difference above 4px is fixed once, then recorded.
+4. Check the page. For each placed instance, read back its y and height from Framer (`getRect` works on placed instances) and compare them with the brief's Bounds. Then take one screenshot of the breakpoint and compare it with the source screenshot, band by band. A difference above 4px is fixed once, then recorded.
 5. Set `Finished` and `Status: assembled` in `run.md`. Write `<cap>/build-report.md`. See "Report".
 6. Return the report path to the parent. Do not publish.
 
@@ -154,6 +159,8 @@ Missing in the capture: <warnings from the build-root digests and the nested dig
 Result file: <build>/NN-<kebab name>.result.md
 Skill: .cursor/SKILLS/BUILDER/ORGANISM.md
 Constraints: the Constraints section of .cursor/SKILLS/BUILDER/BUILDER.md
+Framer notes: <build>/framer-api.md
+Scratch folder: <scratchpad>/wNN/
 ```
 
 ## Forbidden
