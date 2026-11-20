@@ -29,15 +29,15 @@ A dropped connection is not a stop. Open the project again on the same branch an
 
 Start only after the parent confirms `sections-prompt.md` exists.
 
-1. Write `<build>/run.md` from the template at the end of this file. Put the current time on `Started`. If `<cap>/placement-start.md` exists, copy its time to `Prompt` as well.
-2. Open the project. If the project the parent named is not reachable with the connected credential, write that in `run.md` under Notes, return it to the parent, and stop. Do not write to another project, even when it is the only one listed.
+1. Write `<build>/run.md` from the template at the end of this file. Put the current time on `Started`. If `<cap>/placement-start.md` exists, copy its time to `Prompt`. `Prompt` is when the user started the run; `Started` is when this phase started.
+2. Open the project. It is not reachable when opening it returns an access error, or when the project is not in the project list. Try the URL and the bare project id once each. If it is still not reachable, set `Status: stopped`, write the reason under Notes in `run.md`, return it to the parent, and stop. Do not write to another project, even when it is the only one listed.
 3. Make the branch. A branch here is always a Framer branch, never a git branch.
    - New branch: create it from main and switch to it explicitly, before any write. Do not rely on a branch that Framer creates on the first edit. Read back the current branch and confirm it is not main.
    - Named existing branch: use it only when it is clean, with no components, styles, or pages from an earlier run. If it is not clean, create a new branch from main and write why in `run.md`.
    Write the project name, branch name, and branch id in `run.md` before any write.
 4. Follow part A of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Write each style name you created in `run.md` under `Styles`.
 5. Write one brief per organism. See "Briefs" below.
-6. Set `Setup done` in `run.md`. Return to the parent the list of brief paths, in prompt order. Stop.
+6. Set `Setup done` and `Status: building` in `run.md`. Return to the parent the list of brief paths, in prompt order. Stop.
 
 Do not build an organism in this phase.
 
@@ -61,7 +61,7 @@ Start when the parent says the workers are done.
 2. A brief with no result file, or a result whose status is not `done`, is built once more now, by you, with `ORGANISM.md`. If it still fails, keep its status and go on. Do not stop the run for one organism.
 3. Follow `.cursor/SKILLS/BUILDER/LAYOUT.md`. Place every organism that has a component. A missing organism leaves its band empty and is a report line.
 4. Check the page. For each placed instance, read back its y and height from Framer and compare them with the brief's Bounds. A difference above 4px is fixed once, then recorded.
-5. Set `Finished` in `run.md`. Write `<cap>/build-report.md`. See "Report".
+5. Set `Finished` and `Status: assembled` in `run.md`. Write `<cap>/build-report.md`. See "Report".
 6. Return the report path to the parent. Do not publish.
 
 ## Constraints
@@ -118,6 +118,7 @@ Status is `met`, `not met`, or `not checked`. A row is `met` only when its evide
 
 ```markdown
 # Run
+Status: setup | building | assembled | stopped
 Prompt: <time or missing>
 Started: <time>
 Setup done: <time>
