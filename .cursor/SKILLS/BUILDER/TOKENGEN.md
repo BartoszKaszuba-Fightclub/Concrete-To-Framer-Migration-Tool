@@ -21,7 +21,7 @@ A typography token is one `textStyles[]` entry. The digest name is `tokens[style
 
 1. Create the Assets folders Templates, Organisms, and Design tokens. Reuse a folder that already has that name.
 
-2. From `tokens.json`, create one color style per `colours` entry (`framer.name`, `framer.light`) and one text style per `textStyles` entry. Read `tag`, `fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`, `transform`, and `colorStyle` from `framer`. When `letterSpacing` is `normal`, send `0em`. A stored `0em` is sent as that length. Create a heading tag only when `roles` includes it.
+2. From `tokens.json`, create one color style per `colours` entry (`framer.name`, `framer.light`) and one text style per `textStyles` entry. Read `tag`, `fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`, `transform`, and `colorStyle` from `framer`. When `letterSpacing` is `normal`, send `0em`. A stored `0em` is sent as that length. Create a heading tag only when `roles` includes it. Skip a text style whose `fontSize` is `0px`. It draws no glyphs. Write its name under Notes in `run.md`.
 
 3. A missing font is one line under Notes in `run.md`.
 

@@ -30,13 +30,14 @@ A dropped connection is not a stop. Open the project again on the same branch an
 Start only after the parent confirms `sections-prompt.md` exists.
 
 1. Write `<build>/run.md` from the template at the end of this file. Put the current time on `Started`. If `<cap>/placement-start.md` exists, copy its time to `Prompt` as well.
-2. Open the project. Make the branch:
-   - New branch: create it from main. Main stays unchanged.
+2. Open the project. If the project the parent named is not reachable with the connected credential, write that in `run.md` under Notes, return it to the parent, and stop. Do not write to another project, even when it is the only one listed.
+3. Make the branch. A branch here is always a Framer branch, never a git branch.
+   - New branch: create it from main and switch to it explicitly, before any write. Do not rely on a branch that Framer creates on the first edit. Read back the current branch and confirm it is not main.
    - Named existing branch: use it only when it is clean, with no components, styles, or pages from an earlier run. If it is not clean, create a new branch from main and write why in `run.md`.
    Write the project name, branch name, and branch id in `run.md` before any write.
-3. Follow part A of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Write each style name you created in `run.md` under `Styles`.
-4. Write one brief per organism. See "Briefs" below.
-5. Set `Setup done` in `run.md`. Return to the parent the list of brief paths, in prompt order. Stop.
+4. Follow part A of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Write each style name you created in `run.md` under `Styles`.
+5. Write one brief per organism. See "Briefs" below.
+6. Set `Setup done` in `run.md`. Return to the parent the list of brief paths, in prompt order. Stop.
 
 Do not build an organism in this phase.
 
@@ -148,7 +149,7 @@ Contains: <copied from the prompt>
 Tokens: Database/digest/tokens/<slug>/<width>/tokens.json
 Digests: <cap>/digests/
 Screenshot: <path>, crop y <start> to <end>
-Missing in the capture: <warnings from the root digests, or none>
+Missing in the capture: <warnings from the build-root digests and the nested digests, or none>
 Result file: <build>/NN-<kebab name>.result.md
 Skill: .cursor/SKILLS/BUILDER/ORGANISM.md
 Constraints: the Constraints section of .cursor/SKILLS/BUILDER/BUILDER.md
