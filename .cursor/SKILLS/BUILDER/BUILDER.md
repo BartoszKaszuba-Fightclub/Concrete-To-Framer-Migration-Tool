@@ -50,7 +50,7 @@ Do not build an organism in this phase.
 
 One brief per `###` block in `sections-prompt.md`, overlays included. File name `<build>/NN-<kebab name>.md`, where NN is the block order from 01. Use the template at the end of this file.
 
-Build roots. A block's `Digests:` line lists every digest inside that band, including digests that sit inside another listed digest. A listed digest is a build root when none of its `rootIds` is a node in another listed digest's `nodes`. Only build roots become layers. The other listed digests are already inside a root. List them under `Nested` so the worker can see the repeats, and tell it not to build them again.
+Build roots. A block's `Digests:` line lists every digest inside that band, including digests that sit inside another listed digest. A listed digest is a build root when none of its nodes is a node in another, larger listed digest. A digest can be folded into a parent digest without its root (the parent kept its children but skipped the wrapper); it is still nested. Only build roots become layers. The other listed digests are already inside a root. List them under `Nested` so the worker can see the repeats, and tell it not to build them again.
 
 When a block has more than one build root, order them by the y of their root node, then x.
 
@@ -75,15 +75,15 @@ These apply to every phase and to every worker.
 
 Use native Framer layers. A code component or override is allowed only for one named case. These are not that case: an uncertain or empty link, a tap between variants on a shared box, a fixed or sticky bar placed on the breakpoint, and the cookie dialog and the widget placed from `consent.json`. If none was used, the report includes the line "Custom code: none".
 
-Build one layer per digest node, nested by `parentId` and ordered by hierarchy order.
+Build one layer per layout-plan entry that is not `skip`, nested as in the digest and ordered as the plan's `order`. Spacers and text wrappers from the plan are extra layers; that is expected.
 
 A node whose `styles.fill.backgroundColor` has alpha above 0 is its own frame. Fill it with the colour style named by `tokens[styles.fill.ref].proposal.name` when that name is that colour, including alpha. A transparent fill leaves the frame fill unset. The visible colour is then the nearest ancestor in an open digest that has a non-transparent fill. A `backgroundImage` with status `value` sits on that colour. Paint a band with its own colour token.
 
 The 1×1 text node with overflow hidden is not a layer.
 
-`display: flex` with `layout.flexDirection` `column` is a vertical stack. `display: flex` with `layout.flexWrap` `nowrap` stays one line at the measured child widths. Leave those widths at the measured values. `display: flex` without those fields is a horizontal stack. A block parent stacks vertically. Set overflow from `effects.clipping`.
+Stack direction, padding, gap, alignment, and sizes come from the layout plan in `GEOMETRY.md`, which is computed from measured boxes. Do not derive them from `display`, `flexDirection`, margins, or CSS gap. Set overflow from `effects.clipping`.
 
-A text node whose effects are empty stays under its digest parent. Keep it out of a clipped image. Set the text layer's width from `geometry.width` on the node that holds the glyphs.
+A text node whose effects are empty stays under its digest parent. Keep it out of a clipped image.
 
 An inline link stays inside its text run. It is not its own layer. Box size does not decide this. A node that is `display: inline` and shares its parent text with other glyphs stays a text range. A `tel` or `mailto` control stays on the wrapping frame. A span that only carries the label stays the text run. A `li` that only wraps that anchor does not become a second frame.
 

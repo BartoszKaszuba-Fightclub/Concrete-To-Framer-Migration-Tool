@@ -30,6 +30,12 @@ Read the asset whose `nodeId` is this node and whose kind is `content::before` o
 
 7. Keep the parent overflow clip.
 
+   An inline `::before` or `::after` in front of text (an icon or a bullet before list text): when the plan gave the text a `wrapper`, the wrapper's leading padding already holds the icon's space, so place the icon inside the wrapper with `position: absolute` at its measured offset. Without a wrapper, put the icon and the text in a horizontal stack and take the gap from the screenshot. Framer text cannot flow around a box, so wrapped lines start under the text, not under the icon. Record that once per organism.
+
+   A pseudo whose `content` is a glyph from an icon font that Framer does not have is not drawn. Record it once.
+
+   Draw a pseudo at its measured box, but keep the image at its natural aspect ratio inside that box; a measured box taller than the image is line-height, not image.
+
 8. A link on an svg sets `link.href` on that svg.
 
 ## Constraints

@@ -10,11 +10,11 @@ Read only the brief, the build-root digests it names, `tokens.json`, and the scr
 
 ## Steps
 
-Write the current time on `Started` in the result file before step 1. Read `framer-api.md`, named in the brief, before your first Framer call. Keep temporary files in the scratch folder the brief names; other workers run at the same time.
+Write the result file with `Status: building` and the current time on `Started` before step 1. Read `framer-api.md`, named in the brief, before your first Framer call. Keep temporary files in the scratch folder the brief names; other workers run at the same time.
 
 1. Open the project on the branch in the brief. If the branch is missing, write status `failed` with that reason and stop.
 2. Create the component with the brief's name in the Assets folder Organisms. Its width is the Bounds width. If a component with that name exists from this run, continue in it instead of making a second one.
-3. Follow `.cursor/SKILLS/BUILDER/GEOMETRY.md` for each build root, in brief order. The layer list is every node in the root digests, minus the nodes the constraints in `BUILDER.md` say are not layers.
+3. Write the layout plan of each build root (command in `GEOMETRY.md`), then follow `.cursor/SKILLS/BUILDER/GEOMETRY.md` for each build root, in brief order. The layer list is every plan entry that is not `skip`.
 4. Follow `.cursor/SKILLS/BUILDER/CONTENT-STYLES.md`, then `.cursor/SKILLS/BUILDER/SVG.md`.
 5. Follow part B of `.cursor/SKILLS/BUILDER/TOKENGEN.md`.
 6. Check. See "Check" below.
@@ -27,9 +27,9 @@ Do not place the component on a page. Assembly does that.
 Read back from Framer, do not trust what you sent. `getRect` returns placeholder sizes inside a component that is not on a page, so measure heights and line counts from a screenshot of the component against the source crop.
 
 - Component height against the Bounds height. Record a difference above 4px.
-- Each text layer's height against its node's `geometry.height`. A taller layer wraps more lines than the source. Record the node id under Text wrapping.
+- Each text layer's line count against `lines` in the plan. Record each node id that differs under Text wrapping.
 - Each text layer's font, size, weight, line-height, letter-spacing, and colour against the run. Record each one that differs.
-- Each frame's padding, gap, fill, and border against the node. Record each one that differs.
+- Each frame's padding, gap, and alignment against the plan, and its fill and border against the node. Record each one that differs.
 - A child that leaves its parent's box, or is cut off by it, when the source node is not. Record it under Overflow or Clipping.
 
 Fix a difference once when the fix is inside your component. Then record what is left.
@@ -46,10 +46,11 @@ The path is in the brief.
 
 ```markdown
 # Result NN: <organism name>
-Status: done | failed
+Status: building | done | failed
 Started: <time>
 Finished: <time>
 Component: <name> (<Framer node id>)
+Primary variant: <Framer node id>
 Last step: <1 to 7>
 Layers: <native count> native, <code count> code
 Missing:

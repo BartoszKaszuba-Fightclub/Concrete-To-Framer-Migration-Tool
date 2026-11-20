@@ -29,13 +29,13 @@ A typography token is one `textStyles[]` entry. The digest name is `tokens[style
 
 Work only inside your own component. Each missing item is one line under Missing in your result file.
 
-4. Bind each text layer and each image to a built-in Framer variable. The default is the captured value.
+4. Bind each text layer and each image to a built-in Framer variable. The default is the captured value. Leave a text layer unbound when its text has a line break or an inline link run: a string variable drops both.
 
 5. When sibling layers in one organism share a box, exactly one of them has opacity 1, and the others do not, those layers become one variant per layer, in hierarchy order. Each variant shows only that layer. Shared controls that sit outside those siblings are overridden per variant. On each later variant, the control whose hidden label means previous targets the previous variant id. The control whose hidden label means next keeps `cycle`. The tap is the native variant interaction.
 
-6. Add one link variable per digest link, named from the label. `link.href` accepts only a link or file variable, never a string variable. When one organism repeats a label, the node id keeps the names apart. The variable default is the digest href, including a destination edited in the file. When the status is uncertain or missing, or the href is empty, put the digest reason in the variable name.
+6. Links do not get variables. `link.href` accepts only a link variable, and a Framer link variable cannot hold a default, so a variable would leave the link empty. Set the literal digest href on `link.href` (step 7) and record it in the result file. When the status is uncertain or missing, or the href is empty, write the digest reason in the result file instead.
 
-7. When the status is `value` and the anchor is not an inline run, `link.href` goes on the wrapping frame and the href comes from that variable. A link whose node is an svg or img sets `link.href` on that layer and adds one string variable. A node with role `control` and a link whose `destination.status` is `value` stays a visible frame, including when the band is a wrapped grid, and `link.href` is `destination.href`. A `tel` or `mailto` link stays on the wrapping frame. The href of an anchor wrapped only by a list item and a label span belongs on that wrapping frame.
+7. When the status is `value` and the anchor is not an inline run, `link.href` goes on the wrapping frame as the literal digest href. A link whose node is an svg or img sets `link.href` on that layer. A node with role `control` and a link whose `destination.status` is `value` stays a visible frame, including when the band is a wrapped grid, and `link.href` is `destination.href`. A `tel` or `mailto` link stays on the wrapping frame. The href of an anchor wrapped only by a list item and a label span belongs on that wrapping frame.
 
 8. An inline link stays inside its parent text, in source order, as its own text range. Each range `link.href` is the literal digest URL. fontName stays the run's family.
 
