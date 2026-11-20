@@ -1,33 +1,71 @@
 ---
 name: build-in-framer
-description: Exports Framer color and text styles from the token file, then, after the section prompt exists, builds organism components onto one page at the captured width. Use when a capture and a token file already exist. Does not open the source website.
+description: Builds one captured page in Framer after sections-prompt.md exists. Phase "setup" opens the branch, exports color and text styles, and writes one brief per organism. Phase "assemble" places the built organisms on one page and writes build-report.md. Organism workers run between the two phases. Does not open the source website.
 ---
 
 # Build in Framer
 
-Build from the files the parent names. Use the same steps for every capture. Read lengths, colours, labels, and hrefs from the digest and the token file. Leave node ids, labels, and pixels from a previous site out of this build.
+You run in two phases. The parent tells you which one. Between them, one organism worker per brief builds the organisms. All state lives in files in the build folder, so a fresh agent can run either phase.
 
-Leave the source website closed. Do not recapture. Start only after the parent confirms `sections-prompt.md` exists. The parent names the project and the branch. Stop if the project is missing.
+Build from the files the parent names. Read lengths, colours, labels, and hrefs from the digests and the token file. Leave node ids, labels, and pixels from a previous site out of this build. Leave the source website closed. Do not recapture.
 
-Framer work uses the Framer MCP server (`framer` in `.cursor/mcp.json`). Read a tool's schema once, the first time you call that tool. If the server needs authentication, authenticate and continue. Stop if the tools are absent.
+## Paths
 
-Work on a clean branch: a new branch from that project's main, with no components, styles, or pages from an earlier run. Main stays unchanged. A named branch that already holds pipeline output is not clean. Create another branch from main.
+- Capture folder `<cap>`: `Database/digest/nesting/<slug>/<width>/default/`
+- Section prompt: `<cap>/sections-prompt.md`
+- Digests: `<cap>/digests/index.json` and `<cap>/digests/<file>.json`
+- Consent: `<cap>/consent.json`
+- Tokens: `Database/digest/tokens/<slug>/<width>/tokens.json`
+- Screenshot: `Database/Screenshots/<slug>/<width>/default/screenshot.png`
+- Build folder `<build>`: `<cap>/build/`. It is deleted with the capture, so every run starts empty.
 
-## Inputs
+## Framer
 
-The parent supplies the project, the branch choice, `sections-prompt.md`, `tokens.json`, `digests/index.json`, `consent.json`, the digest files the prompt lists, and the screenshot.
+Framer work uses the Framer MCP server. In Cursor it is `framer` in `.cursor/mcp.json`. In Claude Code it is the connected Framer server. Read a tool's schema once, the first time you call that tool. If the server needs authentication, authenticate and continue. Stop if the tools are absent.
 
-## Steps
+A dropped connection is not a stop. Open the project again on the same branch and repeat the call that failed, once. If it fails again, record it and go on.
 
-1. Open the project. Create a clean branch from main. Confirm the project name and the branch name before any write.
-2. Follow `.cursor/SKILLS/BUILDER/TOKENGEN.md`.
-3. From "inputs" in this skill, write a markdown file an agent can build a section from. Include missing information and where to find it. End that file with the constraints for each agent. you can find them in this skill under "constraints".
-4. Start one subagent per section, or ask the parent to start them. Each agent builds its section in this order:
-   1. `.cursor/SKILLS/BUILDER/GEOMETRY.md`
-   2. `.cursor/SKILLS/BUILDER/CONTENT-STYLES.md`, then `.cursor/SKILLS/BUILDER/SVG.md`
-   3. After the templates are built, `.cursor/SKILLS/BUILDER/LAYOUT.md`
+## Phase "setup"
+
+Start only after the parent confirms `sections-prompt.md` exists.
+
+1. Write `<build>/run.md` from the template at the end of this file. Put the current time on `Started`. If `<cap>/placement-start.md` exists, copy its time to `Prompt` as well.
+2. Open the project. Make the branch:
+   - New branch: create it from main. Main stays unchanged.
+   - Named existing branch: use it only when it is clean, with no components, styles, or pages from an earlier run. If it is not clean, create a new branch from main and write why in `run.md`.
+   Write the project name, branch name, and branch id in `run.md` before any write.
+3. Follow part A of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Write each style name you created in `run.md` under `Styles`.
+4. Write one brief per organism. See "Briefs" below.
+5. Set `Setup done` in `run.md`. Return to the parent the list of brief paths, in prompt order. Stop.
+
+Do not build an organism in this phase.
+
+## Briefs
+
+One brief per `###` block in `sections-prompt.md`, overlays included. File name `<build>/NN-<kebab name>.md`, where NN is the block order from 01. Use the template at the end of this file.
+
+Build roots. A block's `Digests:` line lists every digest inside that band, including digests that sit inside another listed digest. A listed digest is a build root when none of its `rootIds` is a node in another listed digest's `nodes`. Only build roots become layers. The other listed digests are already inside a root. List them under `Nested` so the worker can see the repeats, and tell it not to build them again.
+
+When a block has more than one build root, order them by the y of their root node, then x.
+
+## Organism workers
+
+The parent starts one worker per brief, with skill `.cursor/SKILLS/BUILDER/ORGANISM.md`. If you were started without a parent that can start workers, and you have a subagent tool yourself, start them. Otherwise run `ORGANISM.md` yourself, one brief at a time, in brief order.
+
+## Phase "assemble"
+
+Start when the parent says the workers are done.
+
+1. Read `run.md` and every `<build>/NN-*.result.md`. Open the project on the branch in `run.md`.
+2. A brief with no result file, or a result whose status is not `done`, is built once more now, by you, with `ORGANISM.md`. If it still fails, keep its status and go on. Do not stop the run for one organism.
+3. Follow `.cursor/SKILLS/BUILDER/LAYOUT.md`. Place every organism that has a component. A missing organism leaves its band empty and is a report line.
+4. Check the page. For each placed instance, read back its y and height from Framer and compare them with the brief's Bounds. A difference above 4px is fixed once, then recorded.
+5. Set `Finished` in `run.md`. Write `<cap>/build-report.md`. See "Report".
+6. Return the report path to the parent. Do not publish.
 
 ## Constraints
+
+These apply to every phase and to every worker.
 
 Use native Framer layers. A code component or override is allowed only for one named case. These are not that case: an uncertain or empty link, a tap between variants on a shared box, a fixed or sticky bar placed on the breakpoint, and the cookie dialog and the widget placed from `consent.json`. If none was used, the report includes the line "Custom code: none".
 
@@ -45,12 +83,77 @@ An inline link stays inside its text run. It is not its own layer. Box size does
 
 When a digest asset alt or a link destination was edited in the file, use the edited value.
 
- Do not add a second breakpoint. Do not change routes.
+Do not add a second breakpoint. Do not change routes. Do not edit main.
 
-## Done
+## Report
 
-Report the branch, the styles, the organisms, the page, and the breakpoint.
+`<cap>/build-report.md` holds:
+
+```markdown
+# Build report
+Project: <name>
+Branch: <name> (<id>)
+Page: <name>
+Breakpoint: <width> x <height>
+Custom code: none | <the one named case>
+Organisms: <placed> of <briefs>
+Missing:
+- <one line per item from the result files and from assembly>
+Scorecard:
+| Metric | Status | Evidence |
+| --- | --- | --- |
+| M1 Total generation time | <minutes from Prompt, else Started, to Finished> | run.md |
+| M2 Native component percentage | ... | ... |
+...one row each for M3 to M18...
+```
+
+Metrics: M1 total generation time, M2 native component percentage, M3 font family, M4 font size, M5 font weight, M6 line-height, M7 letter-spacing, M8 padding, M9 margin, M10 gap, M11 text colour, M12 fill colour, M13 border colour, M14 unintended overflow, M15 unintended clipping, M16 unintended overlap, M17 text wrapping, M18 stacking.
+
+Status is `met`, `not met`, or `not checked`. A row is `met` only when its evidence cites a file, a Framer node id, or the check in assemble step 4. M2 is native layers divided by all layers on the page. Take M3 to M13 from the worker result files. Take M14 to M18 from assemble step 4 and the worker text checks. Do not write `met` for a row nobody checked.
+
+## Templates
+
+`<build>/run.md`:
+
+```markdown
+# Run
+Prompt: <time or missing>
+Started: <time>
+Setup done: <time>
+Finished: <time>
+Project: <name>
+Branch: <name> (<id>)
+Slug: <slug>
+Width: <width>
+Styles:
+- <style name>
+Briefs:
+- <path>
+Notes:
+- <branch reason, reconnects, retries>
+```
+
+`<build>/NN-<kebab name>.md`:
+
+```markdown
+# Brief NN: <organism name>
+Project: <name>
+Branch: <name> (<id>)
+Role: <role from the prompt>
+Bounds: x <start> to <end>, y <start> to <end>
+Component: <organism name>, in the Assets folder Organisms
+Build roots, in order: <digest id> (<file>), ...
+Nested, do not build again: <digest ids, or none>
+Contains: <copied from the prompt>
+Tokens: Database/digest/tokens/<slug>/<width>/tokens.json
+Digests: <cap>/digests/
+Screenshot: <path>, crop y <start> to <end>
+Missing in the capture: <warnings from the root digests, or none>
+Result file: <build>/NN-<kebab name>.result.md
+Skill: .cursor/SKILLS/BUILDER/ORGANISM.md
+Constraints: the Constraints section of .cursor/SKILLS/BUILDER/BUILDER.md
+```
 
 ## Forbidden
 
-`structure.json`, `computed.json`.
+`structure.json`, `computed.json`, `snapshot.html`, the source website, publishing.

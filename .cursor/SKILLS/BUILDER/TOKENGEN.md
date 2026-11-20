@@ -2,25 +2,32 @@
 
 ## Description
 
-The builder uses this skill to create color and text styles, the Assets folders Templates, Organisms, and Design tokens, built-in variables on text layers and images, variants, and link variables and hrefs from the token and organism digests.
+This file has two parts that run at different times.
+
+- Part A runs once, in the builder's setup phase, before any organism exists. It creates the Assets folders and the color and text styles.
+- Part B runs in each organism worker, after its layers exist. It binds variables, makes variants, and sets links on that organism only.
 
 ## Input files
 
 Read `Database/digest/tokens/<slug>/<width>/tokens.json`.
 
-The organism digest is the file the prompt names, `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. `digests/index.json` in that folder maps the organism id to the file.
+Part B reads the build-root digest files the brief names, `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. Part A reads no digest.
 
 A colour token is one `colours[]` entry: `framer.name` and `framer.light`. The digest points at it with `nodes.<id>.styles.fill.ref`, `styles.typography.colourRef`, and `styles.border.colourRefs`. The colour token id on a painted side is `nodes.<id>.styles.border.colourRefs` in that digest file.
 
 A typography token is one `textStyles[]` entry. The digest name is `tokens[styles.typography.ref].proposal.name` in the organism digest. Measurements on `framer` are `tag`, `fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`, `transform`, and `colorStyle`. Heading tags use `roles`.
 
-## Steps
+## Part A: styles, in setup
 
 1. Create the Assets folders Templates, Organisms, and Design tokens. Reuse a folder that already has that name.
 
 2. From `tokens.json`, create one color style per `colours` entry (`framer.name`, `framer.light`) and one text style per `textStyles` entry. Read `tag`, `fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`, `transform`, and `colorStyle` from `framer`. When `letterSpacing` is `normal`, send `0em`. A stored `0em` is sent as that length. Create a heading tag only when `roles` includes it.
 
-3. A missing font is one report line.
+3. A missing font is one line under Notes in `run.md`.
+
+## Part B: bindings, in the organism worker
+
+Work only inside your own component. Each missing item is one line under Missing in your result file.
 
 4. Bind each text layer and each image to a built-in Framer variable. The default is the captured value.
 
@@ -38,7 +45,7 @@ A typography token is one `textStyles[]` entry. The digest name is `tokens[style
 
 ### Styles
 
-`spacing`, `borders`, `radii`, and `shadows` are applied in phase 2. They are not color or text styles. Do not substitute a font.
+`spacing`, `borders`, `radii`, and `shadows` are applied by the organism workers. They are not color or text styles. Do not substitute a font.
 
 ### Variants
 
@@ -54,4 +61,6 @@ The hidden frames for anchors omitted because their parent was kept get no stack
 
 ## Goal
 
-Color and text styles, the Templates, Organisms, and Design tokens folders, text and image variables, variants for sibling layers that share a box, and link variables and hrefs are created from the digest. Omitted anchors are hidden frames, and a missing font is one report line.
+Part A: color and text styles and the Templates, Organisms, and Design tokens folders exist before any worker starts, and a missing font is one line in `run.md`.
+
+Part B: in each organism, text and image variables, variants for sibling layers that share a box, and link variables and hrefs are set from the digest. Omitted anchors are hidden frames.

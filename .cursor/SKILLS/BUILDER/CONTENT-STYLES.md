@@ -2,11 +2,11 @@
 
 ## Description
 
-The builder uses this when placing a digest node on a Framer layer: text, tags, images, borders, and colour from that node, and the preset whose name matches the run.
+The organism worker uses this when placing a digest node on a Framer layer: text, tags, images, borders, and colour from that node, and the preset whose name matches the run.
 
 ## Input files
 
-Read the digest file the prompt names: `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. `digests/index.json` in that folder maps the organism id to the file. A preset name that matches the run is in `Database/digest/tokens/<slug>/<width>/tokens.json`.
+Read the build-root digest files your brief names: `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. Skip the digests the brief lists under Nested. A preset name that matches the run is in `Database/digest/tokens/<slug>/<width>/tokens.json`.
 
 On each node (`nodes.<id>`), read:
 
@@ -23,7 +23,7 @@ On each node (`nodes.<id>`), read:
 ## Steps
 
 1. Set the layer colour to the Framer color style named by the run's `colorStyle`, including alpha.
-2. Border, radius, and shadow use the matching token entries. When every border width is `0px` and a corner is not `0px`, set the frame `radius`. A percentage corner is a pixel radius from that node's geometry. `50%` is half the shorter side. When every side, including a side of `0px`, shares one width, one style, and one colour, set `borderWidth`, `borderStyle`, and `borderColor` to those strings. When the painted sides differ, record each side under Missing.
+2. Border, radius, and shadow use the matching token entries. When every border width is `0px` and a corner is not `0px`, set the frame `radius`. A percentage corner is a pixel radius from that node's geometry. `50%` is half the shorter side. When every side, including a side of `0px`, shares one width, one style, and one colour, set `borderWidth`, `borderStyle`, and `borderColor` to those strings. When the painted sides differ, record each side under Missing in your result file.
 3. Set `htmlTag` on the frame to the digest node tag when that tag is `header`, `nav`, `main`, `footer`, `section`, `div`, or `button`.
 4. Upload each local `usablePath` with Framer `create_upload_url` and set that asset on a frame's image. When the digest asset kind is `mask`, upload that file and set the photo frame's `masks` to one entry: `mask` is the uploaded asset, `maskMode` is `alpha`, and `maskResize` is `cover`.
 5. Set `altText` from the digest asset `alt` on every image layer that belongs to one image. When several instances share one frame, the alt stays on that instance's image variable. Each photo keeps its image variable and the captured alt. On a variant photo, `altText` is the alt of the slide that variant shows. Copy each `alt-missing` warning into Missing.

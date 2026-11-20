@@ -2,11 +2,11 @@
 
 ## Description
 
-The builder uses this skill when `boundary.kind` is `svg`, or when a node has a painting `::before` or `::after`. It draws that inline SVG and those pseudos from the digest.
+The organism worker uses this skill when `boundary.kind` is `svg`, or when a node has a painting `::before` or `::after`. It draws that inline SVG and those pseudos from the digest.
 
 ## Input files
 
-Read the digest file the prompt names: `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. `digests/index.json` in that folder maps the organism id to the file.
+Read the build-root digest files your brief names: `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. Skip the digests the brief lists under Nested.
 
 On each node (`nodes.<id>`), read `boundary.markup` when `boundary.kind` is `svg`.
 

@@ -1,17 +1,12 @@
----
-name: place-geometry
-description: Place every organism on the layer list. Sizes, spacing, and type come from that node's digest fields. Use when the builder has a layer list and is placing organisms.
----
-
 # Place geometry
 
 ## Description
 
-Place every organism on the layer list. Sizes, spacing, and type come from that node's digest fields.
+The organism worker uses this to place its own organism's layers inside its component. Sizes, spacing, and type come from that node's digest fields.
 
 ## Input files
 
-Read each organism from the digest file the prompt names: `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. `digests/index.json` in that folder maps the organism id to the file.
+Read the build-root digest files your brief names: `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. Skip the digests the brief lists under Nested.
 
 On each node (`nodes.<id>`), read:
 
@@ -24,7 +19,7 @@ On each node (`nodes.<id>`), read:
 
 ## Steps
 
-1. Walk the layer list through every organism. The page is done only when the last organism is placed.
+1. Walk the layer list through every build root, in brief order. The organism is done only when the last node of the last root is placed. When the brief has more than one build root, stack them vertically in the component, and set the space between two roots from the difference of their root node y values. Set the component's top padding to the first root's y minus the Bounds start y, and its bottom padding to the Bounds end y minus the bottom of the last root. A root narrower than the Bounds keeps its x offset from the Bounds start x. The component height then equals the Bounds height.
 2. Place each layer with auto layout. Set padding and alignment from that node.
 3. Set the stack gap from that node's `rowGap` or `columnGap` when the status is `value`. Set the keyword `normal` and status `zero` to `0px`. When the status is `missing`, record it.
 4. Set each frame's width from `geometry.width`. Set a photo's height from `geometry.height`.
@@ -56,4 +51,4 @@ The horizontal inset is the content box x, set on the section itself. Keep each 
 
 ## Goal
 
-Every organism on the layer list sits in its band. Frame sizes, gaps, padding, spacers, and type match that node's digest fields.
+Every node on this organism's layer list is a layer in its component. Frame sizes, gaps, padding, spacers, and type match that node's digest fields.

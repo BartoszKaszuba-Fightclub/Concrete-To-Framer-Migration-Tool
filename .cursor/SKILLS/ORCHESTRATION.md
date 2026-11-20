@@ -1,6 +1,6 @@
 ---
 name: orchestrate-design-to-components
-description: Asks which website and which Framer project to use, asks whether to create a branch or use an existing one, then runs a collector, then a section agent, then a builder. The builder starts only after sections-prompt.md is on disk. Use when asked to capture a public page and build it in Framer.
+description: Asks which website and which Framer project to use, asks whether to create a branch or use an existing one, then runs a collector, then a section agent, then the builder setup, one organism worker per section, and the builder assembly. The builder starts only after sections-prompt.md is on disk. Use when asked to capture a public page and build it in Framer.
 ---
 
 # Orchestrate
@@ -19,13 +19,15 @@ Width is 1200 unless the user names one width. Do not ask about breakpoints.
 
 ## Spawn
 
-Use the Task tool. One subagent, one skill. Pass the paths below in the prompt so the next agent does not search the repo. Tell each subagent to follow its skill file and to stop at the end of that skill.
+Use your subagent tool: Task in Cursor, Agent in Claude Code. One subagent, one skill. Pass the paths below in the prompt so the next agent does not search the repo. Tell each subagent to follow its skill file and to stop at the end of that skill. Note the time of the user’s start prompt. Write it to `Database/digest/nesting/<slug>/<width>/default/placement-start.md` once the collector has made the capture folder.
 
 1. Start the collector. Skill `.cursor/SKILLS/COLLECTOR.md`. Give it the URL and the width. Before `npm run extract:generic`, it deletes the previous capture for that slug and width: `Database/digest/nesting/<slug>/<width>/default/`, `Database/digest/tokens/<slug>/<width>/`, and `Database/Screenshots/<slug>/<width>/default/`. The slug is the one that command will write. This run’s folder then holds only the files this capture writes. Wait until the collector finishes. It must return the slug, the capture folder, `tokens.json`, `digests/index.json`, and the screenshot path.
-2. Start the section agent. Skill `.cursor/SKILLS/SECTIONS.md`. Give it the slug, the width, the capture folder, `digests/index.json`, and the screenshot path. Wait until it finishes. It must return the path to `sections-prompt.md`. That file is on disk before the builder starts.
-3. Start the builder once. Skill `.cursor/SKILLS/BUILDER/BUILDER.md`. Give it the project, the branch choice, `sections-prompt.md`, `digests/index.json`, `tokens.json`, and the screenshot path. Wait until it finishes.
+2. Start the section agent. Skill `.cursor/SKILLS/SECTIONS.md`. Give it the slug, the width, the capture folder, `digests/index.json`, and the screenshot path. Wait until `sections-prompt.md` is on disk.
+3. Start the builder, phase "setup". Skill `.cursor/SKILLS/BUILDER/BUILDER.md`. Give it the project, the branch choice, the slug, the width, and the capture folder. It returns a list of brief paths.
+4. Start one organism worker per brief, all at once. Skill `.cursor/SKILLS/BUILDER/ORGANISM.md`. Give each one its brief path and nothing else. If your tool limits how many run at once, start the next one as each finishes. Wait until every worker has returned. A worker that fails does not stop the run.
+5. Start the builder, phase "assemble". Same skill. Give it the capture folder. It reads the build folder and returns the report path.
 
-Run the stages in that order. The orchestrator only asks and spawns.
+Do not build, place, or fix anything yourself. Do not ask the user anything after the three questions. The run is unattended until the report exists.
 
 ## Report
 
