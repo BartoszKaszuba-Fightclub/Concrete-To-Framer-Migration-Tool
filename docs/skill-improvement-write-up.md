@@ -24,7 +24,7 @@ This iteration focuses on visual migration; SEO and animations are excluded. The
 - Excluded: SEO, animations, other widths and other pages. The collector and section steps ran unchanged.
 - Framer output: project "Enchanting Whoever" (`B64kxxljgwceYGrBUPBt`), workspace Fightclub. Framer branches: `builder-flow-test-1` (pass 1, `c8xvbr65n`), `builder-flow-test-2` (pass 2, `j2rj11wx8`) and `plush-ridge` (23 November run, `yx12hw3c9`).
 
-**Success criteria:** The metrics are defined in `.cursor/SKILLS/pipeline-review/criteria.md` on `main`. M1 is generation time and M2 the share of native Framer layers. M3–M7 cover font family, size, weight, line height and letter spacing. M8–M10 cover padding, margin and gap. M11–M13 cover text, fill and border colour. M14–M16 cover unintended overflow, clipping and overlap. M17 is text wrapping and M18 stacking. A metric is met when the Framer page matches the source on that point. `criteria.md` gives no numeric thresholds. The only number is a 15-minute target for M1, set in the earlier test report. Two files define M1 differently: `criteria.md` says "time to first completed component", while `BUILDER.md` reports total generation time. All 18 metrics were reported for each full-page run. The baseline is the earlier test report. Other criteria: all organisms placed, native layers only, and no edits to `main`.
+**Success criteria:** The metrics are defined in `.cursor/SKILLS/pipeline-review/criteria.md` at tag `baseline-builder`. M1 is generation time and M2 the share of native Framer layers. M3–M7 cover font family, size, weight, line height and letter spacing. M8–M10 cover padding, margin and gap. M11–M13 cover text, fill and border colour. M14–M16 cover unintended overflow, clipping and overlap. M17 is text wrapping and M18 stacking. A metric is met when the Framer page matches the source on that point. `criteria.md` gives no numeric thresholds. The only number is a 15-minute target for M1, set in the earlier test report. Two files define M1 differently: `criteria.md` says "time to first completed component", while `BUILDER.md` reports total generation time. All 18 metrics were reported for each full-page run. The baseline is the earlier test report. Other criteria: all organisms placed, native layers only, and no edits to the Framer project's main branch.
 
 **Case-study question:** How was the agent-supported implementation carried out, what did this iteration show, and how could it be improved?
 
@@ -36,12 +36,12 @@ This iteration focuses on visual migration; SEO and animations are excluded. The
 
 ## 2. Implementation approach
 
-**Starting point.** The baseline is branch `main`, last commit 19 November 2026 ("merge after the unattended pipeline development"). On 20 November Bartosz also had uncommitted work: a new `.cursor/SKILLS/BUILDER/` folder and a path fix in `ORCHESTRATION.md`. The agent saved that work unchanged as the first commit of a new branch, `builder-flow`. All later changes are on `builder-flow`, last commit 20 November 2026 at 14:08.
+**Starting point.** The baseline is git tag `baseline-builder`: branch `main` as it was on 19 November 2026 ("merge after the unattended pipeline development"). On 20 November Bartosz also had uncommitted work: a new `.cursor/SKILLS/BUILDER/` folder and a path fix in `ORCHESTRATION.md`. The agent saved that work unchanged as the first commit of a new branch, `builder-flow`. All later changes are on `builder-flow`, last commit 20 November 2026 at 14:08. On 24 November `builder-flow` was merged into `main`, together with this case study.
 
 To see every change, including Bartosz's own folder (9 files, 890 added lines):
 
 ```bash
-git diff main builder-flow -- .cursor scripts
+git diff baseline-builder builder-flow -- .cursor scripts
 ```
 
 To see only the agent's five commits after Bartosz's own:
@@ -64,7 +64,7 @@ git diff builder-flow~5 builder-flow
 
 | Step | Input | Action and actor | Output and evidence |
 | --- | --- | --- | --- |
-| 1. Brief | Repo on `main` with Bartosz's uncommitted BUILDER folder | Bartosz set the goal, scope and metrics (11:44) and asked for a separate branch (11:46). | Session log 11:44–11:46 |
+| 1. Brief | Repo at `baseline-builder` with Bartosz's uncommitted BUILDER folder | Bartosz set the goal, scope and metrics (11:44) and asked for a separate branch (11:46). | Session log 11:44–11:46 |
 | 2. Flow rework | Baseline skills | The agent saved the baseline, then reworked the flow into setup, workers and assembly. | Branch `builder-flow`, first two commits (11:47, 11:48) |
 | 3. First setup attempts | Towmotive capture | The agent ran collector, section step and setup. Setup stopped: the Framer connector was signed in to an account without access to the project. The agent added stop rules for an unreachable project. | Session log 11:53–12:31; two commits on `builder-flow` (12:17, 12:18) |
 | 4. Access | Project link from Bartosz | Bartosz reconnected the Framer connector with the Fightclub account. | Session log 12:31–12:38 |
@@ -89,8 +89,8 @@ For each feedback-identified decision, use original evidence to record the alter
 ## 4. Results and limitations
 
 **Comparison setup:**
-- Baseline: branch `main` (last commit 19 November 2026) and the earlier test report. Those runs used other sites (mainly Yellow Hive), other skill versions and a longer checklist with "Other" rows. They are not directly comparable to these runs.
-- Reference for single sections: `main` has no numbers for the Towmotive sections. For R2, R4, R5 and R7 the Baseline column therefore holds pass 1 results.
+- Baseline: tag `baseline-builder` (`main` on 19 November 2026) and the earlier test report. Those runs used other sites (mainly Yellow Hive), other skill versions and a longer checklist with "Other" rows. They are not directly comparable to these runs.
+- Reference for single sections: the baseline has no numbers for the Towmotive sections. For R2, R4, R5 and R7 the Baseline column therefore holds pass 1 results.
 - Iteration: branch `builder-flow` (last commit 20 November 2026, 14:08). Pass 1 used the skills as they were before the last two commits. Pass 2 used the skills of the last commit, before its two plan-script fixes were added. The 23 November run used the last commit; the skill files on disk match it.
 - Input: Towmotive capture of 20 November, 1200 px. Control: one Xelion section.
 - Tools: Claude Code desktop app, model Opus 5.5, Framer MCP connector. The skills target Cursor but ran in Claude Code, so tool names and agent limits may differ from the intended setup. The tool used on 23 November is not recorded.
