@@ -89,7 +89,9 @@ An inline link stays inside its text run. It is not its own layer. Box size does
 
 When a digest asset alt or a link destination was edited in the file, use the edited value.
 
-Do not add a second breakpoint. Do not change routes. Do not edit main.
+Name every layer with its plan id (for example `n-000582 Intro wrap`; a spacer is `n-000582 spacer`) and write `<cap>/layers.json`, a map from plan id to Framer node id. A later breakpoint run finds layers through that map.
+
+Do not add a second breakpoint unless the task is a breakpoint run (see the task prompt); that run adds variants only on a branch it names. Do not change routes. Do not edit main.
 
 ## Report
 

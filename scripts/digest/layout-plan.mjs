@@ -23,6 +23,8 @@ const outFile = outIdx >= 0 ? args[outIdx + 1] : null;
 const d = JSON.parse(readFileSync(file, "utf8"));
 const nodes = d.nodes;
 const EPS = 1; // px tolerance for "equal"
+// The fill rule for one-line text only runs below the desktop width, so the 1200 plan stays as built.
+const narrowCapture = ((d.capture && d.capture.viewport && d.capture.viewport.width) || 1200) < 1200;
 
 const r2 = (v) => (Math.abs(v) < 0.5 ? 0 : Math.round(v * 100) / 100);
 const px = (v) => `${r2(v)}px`;
@@ -309,7 +311,12 @@ function planText(n, parent, parentPlan) {
   }
   const fills = parentInner != null && Math.abs(b.w - parentInner) <= EPS;
   const block = ["block", "list-item"].includes(n.layout && n.layout.display);
-  if (lines === 1 && !block) {
+  // A box as wide as its parent's inner width fills it, even on one line. At
+  // narrow widths a button or row spans the parent, and a hugging width loses that.
+  if (fills && lines === 1 && !block && !(parentPlan && parentPlan.width === "auto") && narrowCapture) {
+    plan.width = "1fr";
+    plan.widthNote = "fills the parent: the measured width equals the parent's inner width";
+  } else if (lines === 1 && !block) {
     plan.width = "auto";
     plan.widthNote = "hug: a fixed single-line width wraps when Framer's glyphs measure wider than the browser's";
   } else if (fills) {
