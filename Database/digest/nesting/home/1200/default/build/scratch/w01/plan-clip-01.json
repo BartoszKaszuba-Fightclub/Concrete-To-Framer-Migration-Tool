@@ -1,0 +1,323 @@
+{
+ "digest": "clip-01",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000003",
+   "tag": "nav",
+   "kind": "frame",
+   "width": "1200px",
+   "height": "auto",
+   "notes": [],
+   "padding": "20.31px 30px 20.31px 30px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000004"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000004",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1140px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 16px 0px 16px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000012"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000007",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000012",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000013"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000013",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000014",
+    "n-000016",
+    "n-000041"
+   ],
+   "distribution": "space-between",
+   "alignment": "center"
+  },
+  {
+   "id": "n-000014",
+   "tag": "a",
+   "kind": "frame",
+   "width": "187px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000015"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000015",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "187px",
+   "height": "44px"
+  },
+  {
+   "id": "n-000016",
+   "tag": "ul",
+   "kind": "frame",
+   "width": "508.23px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000017",
+    "n-000035",
+    "n-000037",
+    "n-000039"
+   ],
+   "distribution": "space-between",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000017",
+   "tag": "li",
+   "kind": "frame",
+   "width": "124px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000019"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000019",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "auto",
+   "widthNote": "hug: a fixed single-line width wraps when Framer's glyphs measure wider than the browser's",
+   "wrapper": {
+    "padding": "8px 8px 8px 8px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   }
+  },
+  {
+   "id": "n-000035",
+   "tag": "li",
+   "kind": "frame",
+   "width": "117.36px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000036"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000036",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "8px 8px 8px 8px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   }
+  },
+  {
+   "id": "n-000037",
+   "tag": "li",
+   "kind": "frame",
+   "width": "81.97px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000038"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000038",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "8px 8px 8px 8px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   }
+  },
+  {
+   "id": "n-000039",
+   "tag": "li",
+   "kind": "frame",
+   "width": "136.91px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000040"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000040",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "8px 8px 8px 8px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   }
+  },
+  {
+   "id": "n-000041",
+   "tag": "div",
+   "kind": "frame",
+   "width": "306px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000042",
+    "n-000044"
+   ],
+   "distribution": "space-between",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000042",
+   "tag": "a",
+   "kind": "frame",
+   "width": "64px",
+   "height": "auto",
+   "notes": [],
+   "padding": "13.5px 20px 13.5px 20px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000043"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000043",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "24px",
+   "height": "26px"
+  },
+  {
+   "id": "n-000044",
+   "tag": "div",
+   "kind": "frame",
+   "width": "234px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000045"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000045",
+   "tag": "a",
+   "kind": "frame",
+   "width": "234px",
+   "height": "auto",
+   "notes": [],
+   "padding": "13.19px 26px 13.19px 26px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000046"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000046",
+   "tag": "span",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  }
+ ]
+}

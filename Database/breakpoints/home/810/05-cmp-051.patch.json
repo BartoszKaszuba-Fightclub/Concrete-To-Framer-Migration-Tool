@@ -1,0 +1,71 @@
+{
+ "organism": "cmp-051",
+ "width": 810,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000277",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3)",
+   "tag": "div",
+   "set": {
+    "width": "720px",
+    "padding": "0px 12px 0px 12px"
+   },
+   "from": {
+    "width": "1140px",
+    "padding": "0px 4px 0px 4px"
+   }
+  },
+  {
+   "node": "n-000278",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3) > div",
+   "tag": "div",
+   "set": {
+    "width": "696px",
+    "padding": "0px 0px 0px 0px"
+   },
+   "from": {
+    "width": "1132px",
+    "padding": "0px 94.34px 0px 94.33px"
+   }
+  },
+  {
+   "node": "n-000279",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3) > div > div",
+   "tag": "div",
+   "set": {
+    "width": "696px",
+    "padding": "40px 12px 0px 12px"
+   },
+   "from": {
+    "width": "943.33px",
+    "padding": "48px 12px 0px 12px"
+   }
+  },
+  {
+   "node": "n-000280",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div",
+   "tag": "div",
+   "set": {
+    "width": "672px",
+    "padding": "0px 205.53px 0px 205.53px"
+   },
+   "from": {
+    "width": "919.33px",
+    "padding": "0px 329.2px 0px 329.19px"
+   }
+  },
+  {
+   "node": "n-000282",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > div > a",
+   "tag": "a",
+   "set": {
+    "padding": "13.19px 26px 13.19px 26px"
+   },
+   "from": {
+    "padding": "13.18px 26px 13.2px 26px"
+   }
+  }
+ ],
+ "blockers": []
+}

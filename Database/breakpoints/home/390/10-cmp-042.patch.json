@@ -1,0 +1,102 @@
+{
+ "organism": "cmp-042",
+ "width": 390,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000584",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4)",
+   "tag": "section",
+   "set": {
+    "width": "390px",
+    "padding": "64px 0px 64px 0px"
+   },
+   "from": {
+    "width": "1200px",
+    "padding": "112px 30px 112px 30px"
+   }
+  },
+  {
+   "node": "n-000585",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div",
+   "tag": "div",
+   "set": {
+    "width": "390px",
+    "padding": "0px 12px 0px 12px",
+    "gap": "40px",
+    "stackDirection": "vertical",
+    "stackAlignment": "start"
+   },
+   "from": {
+    "width": "1140px",
+    "padding": "0px 21.2px 0px 12px",
+    "gap": "0px",
+    "stackDirection": "horizontal",
+    "stackAlignment": "end"
+   }
+  },
+  {
+   "node": "n-000586",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "366px"
+   },
+   "from": {
+    "width": "651px"
+   }
+  },
+  {
+   "node": "n-000587",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div > div:nth-of-type(1) > h3",
+   "tag": "h3",
+   "set": {
+    "fontSize": "32px",
+    "lineHeight": "36.8px"
+   },
+   "from": {
+    "fontSize": "40px",
+    "lineHeight": "46px"
+   }
+  },
+  {
+   "node": "n-000589",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div > div:nth-of-type(2)",
+   "tag": "div",
+   "set": {
+    "width": "366px",
+    "gap": "15.99px",
+    "stackDirection": "vertical",
+    "stackDistribution": "start"
+   },
+   "from": {
+    "width": "455.8px",
+    "stackDirection": "horizontal",
+    "stackDistribution": "space-between"
+   }
+  },
+  {
+   "node": "n-000590",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div > div:nth-of-type(2) > a:nth-of-type(1)",
+   "tag": "a",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "auto"
+   }
+  },
+  {
+   "node": "n-000591",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div > div:nth-of-type(2) > a:nth-of-type(2)",
+   "tag": "a",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "auto"
+   }
+  }
+ ],
+ "blockers": []
+}

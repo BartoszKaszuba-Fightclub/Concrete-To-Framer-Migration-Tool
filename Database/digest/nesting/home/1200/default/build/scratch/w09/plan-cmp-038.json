@@ -1,0 +1,582 @@
+{
+ "digest": "cmp-038",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000542",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1200px",
+   "height": "auto",
+   "notes": [],
+   "padding": "96px 30px 96px 30px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000543"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000543",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1140px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 4px 0px 4px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000544",
+    "n-000550",
+    "n-000580"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "spacers": [
+    {
+     "before": "n-000580",
+     "size": "64px"
+    }
+   ],
+   "alignment": "center"
+  },
+  {
+   "id": "n-000544",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 94.34px 0px 94.33px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000545"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000545",
+   "tag": "div",
+   "kind": "frame",
+   "width": "943.33px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 64px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000546"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000546",
+   "tag": "div",
+   "kind": "frame",
+   "width": "919.33px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000547",
+    "n-000549"
+   ],
+   "gap": "40px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000547",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000549",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000550",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000551"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center"
+  },
+  {
+   "id": "n-000551",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000552",
+    "n-000559",
+    "n-000566",
+    "n-000573"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000552",
+   "tag": "div",
+   "kind": "frame",
+   "width": "283px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000553"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000553",
+   "tag": "div",
+   "kind": "frame",
+   "width": "259px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000554",
+    "n-000556"
+   ],
+   "distribution": "space-between",
+   "alignment": "center"
+  },
+  {
+   "id": "n-000554",
+   "tag": "div",
+   "kind": "frame",
+   "width": "34px",
+   "height": "auto",
+   "notes": [],
+   "padding": "7.25px 0px 9.75px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000555"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000555",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "34px",
+   "height": "34px"
+  },
+  {
+   "id": "n-000556",
+   "tag": "div",
+   "kind": "frame",
+   "width": "201px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000557",
+    "n-000558"
+   ],
+   "gap": "4px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000557",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000558",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000559",
+   "tag": "div",
+   "kind": "frame",
+   "width": "283px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 3.6px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000560"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000560",
+   "tag": "div",
+   "kind": "frame",
+   "width": "259px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000561",
+    "n-000563"
+   ],
+   "distribution": "space-between",
+   "alignment": "center"
+  },
+  {
+   "id": "n-000561",
+   "tag": "div",
+   "kind": "frame",
+   "width": "34px",
+   "height": "auto",
+   "notes": [],
+   "padding": "7.25px 0px 9.75px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000562"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000562",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "34px",
+   "height": "34px"
+  },
+  {
+   "id": "n-000563",
+   "tag": "div",
+   "kind": "frame",
+   "width": "201px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000564",
+    "n-000565"
+   ],
+   "gap": "4.01px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000564",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000565",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000566",
+   "tag": "div",
+   "kind": "frame",
+   "width": "283px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 27.6px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000567"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000567",
+   "tag": "div",
+   "kind": "frame",
+   "width": "259px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0.97px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000568",
+    "n-000570"
+   ],
+   "distribution": "space-between",
+   "alignment": "center"
+  },
+  {
+   "id": "n-000568",
+   "tag": "div",
+   "kind": "frame",
+   "width": "34px",
+   "height": "auto",
+   "notes": [],
+   "padding": "7.25px 0px 9.75px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000569"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000569",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "34px",
+   "height": "34px"
+  },
+  {
+   "id": "n-000570",
+   "tag": "div",
+   "kind": "frame",
+   "width": "200.03px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000571",
+    "n-000572"
+   ],
+   "gap": "4.01px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000571",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000572",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000573",
+   "tag": "div",
+   "kind": "frame",
+   "width": "283px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000574"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000574",
+   "tag": "div",
+   "kind": "frame",
+   "width": "259px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000575",
+    "n-000577"
+   ],
+   "distribution": "space-between",
+   "alignment": "center"
+  },
+  {
+   "id": "n-000575",
+   "tag": "div",
+   "kind": "frame",
+   "width": "42.5px",
+   "height": "auto",
+   "notes": [],
+   "padding": "7.25px 0px 9.75px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000576"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000576",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "42.5px",
+   "height": "34px"
+  },
+  {
+   "id": "n-000577",
+   "tag": "div",
+   "kind": "frame",
+   "width": "192.5px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000578",
+    "n-000579"
+   ],
+   "gap": "4px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000578",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000579",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000580",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000581"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000581",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000582"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000582",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 449.11px 0px 449.09px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000583"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000583",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "auto",
+   "widthNote": "hug: a fixed single-line width wraps when Framer's glyphs measure wider than the browser's",
+   "wrapper": {
+    "padding": "13.2px 26px 13.2px 26px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   }
+  }
+ ]
+}

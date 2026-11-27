@@ -1,0 +1,171 @@
+{
+ "organism": "cmp-036",
+ "width": 810,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000105",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "810px",
+    "padding": "80px 45px 80px 45px"
+   },
+   "from": {
+    "width": "1200px",
+    "padding": "120px 30px 120px 30px"
+   }
+  },
+  {
+   "node": "n-000106",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div",
+   "tag": "div",
+   "set": {
+    "width": "720px",
+    "padding": "0px 12px 0px 12px",
+    "stackAlignment": "start"
+   },
+   "from": {
+    "width": "1140px",
+    "padding": "0px 0px 0px 0px",
+    "stackAlignment": "center"
+   }
+  },
+  {
+   "node": "n-000107",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div",
+   "tag": "div",
+   "set": {
+    "width": "696px",
+    "gap": "40px",
+    "stackDirection": "vertical"
+   },
+   "from": {
+    "width": "1188px",
+    "gap": "0px",
+    "stackDirection": "horizontal"
+   }
+  },
+  {
+   "node": "n-000108",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "696px",
+    "padding": "0px 12px 0px 12px",
+    "gap": "40.01px"
+   },
+   "from": {
+    "width": "594px",
+    "padding": "51.21px 40px 51.2px 40px",
+    "gap": "48px"
+   }
+  },
+  {
+   "node": "n-000109",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "672px",
+    "gap": "32px"
+   },
+   "from": {
+    "width": "514px",
+    "gap": "40px"
+   }
+  },
+  {
+   "node": "n-000110",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(1) > h2",
+   "tag": "h2",
+   "set": {
+    "fontSize": "32px",
+    "lineHeight": "36.8px"
+   },
+   "from": {
+    "fontSize": "56px",
+    "lineHeight": "64.4px"
+   }
+  },
+  {
+   "node": "n-000112",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(1) > article > p",
+   "tag": "p",
+   "set": {
+    "fontSize": "15.008px",
+    "lineHeight": "26.0139px"
+   },
+   "from": {
+    "fontSize": "17.008px",
+    "lineHeight": "28.0132px"
+   }
+  },
+  {
+   "node": "n-000113",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "tag": "div",
+   "set": {
+    "width": "672px",
+    "padding": "0px 157.48px 0px 0px",
+    "stackDirection": "horizontal"
+   },
+   "from": {
+    "width": "514px",
+    "padding": "0px 213.98px 0px 0px",
+    "stackDirection": "vertical"
+   }
+  },
+  {
+   "node": "n-000116",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(2)",
+   "tag": "div",
+   "set": {
+    "width": "696px",
+    "padding": "0px 12px 120px 12px"
+   },
+   "from": {
+    "width": "594px",
+    "padding": "0px 40px 0px 40px"
+   }
+  },
+  {
+   "node": "n-000117",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div",
+   "tag": "div",
+   "set": {
+    "width": "672px"
+   },
+   "from": {
+    "width": "514px"
+   }
+  },
+  {
+   "node": "n-000118",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div > img",
+   "tag": "img",
+   "set": {
+    "width": "672px",
+    "height": "320px"
+   },
+   "from": {
+    "width": "514px",
+    "height": "550px"
+   }
+  },
+  {
+   "node": "n-000119",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div > div",
+   "tag": "div",
+   "set": {
+    "width": "583.89px",
+    "left": "98.11px",
+    "top": "294.39px",
+    "height": "136px"
+   },
+   "from": {
+    "width": "449px"
+   }
+  }
+ ],
+ "blockers": []
+}
