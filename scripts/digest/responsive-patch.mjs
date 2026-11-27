@@ -44,28 +44,56 @@ const type = (d, id) => {
 const px = (v) => (v == null ? null : /px$/.test(String(v)) ? String(v) : `${v}px`);
 const MAP = { width: "width", height: "height", padding: "padding", gap: "gap", direction: "stackDirection", alignment: "stackAlignment", distribution: "stackDistribution" };
 
-const patches = [], blockers = [], listed = new Set();
+// Parent of each target plan node, for the fill rule below.
+const tParent = {};
+for (const t of Object.values(tp)) for (const c of t.order || []) tParent[c] = t;
+const num = (v) => (/px$/.test(String(v)) ? parseFloat(v) : null);
+const pad = (v) => { const s = String(v || "0px").split(/\s+/).map((x) => parseFloat(x) || 0); return { top: s[0], right: s[1] ?? s[0], bottom: s[2] ?? s[0], left: s[3] ?? s[1] ?? s[0] }; };
+// A px width copied from the live page breaks when Framer's text metrics differ by a pixel.
+// When the live child fills its parent's inner width, write "1fr" (fill) instead.
+const fills = (t, tid) => {
+  const par = tParent[tid], w = num(t.width);
+  if (!par || par.layout !== "stack" || w == null || num(par.width) == null) return false;
+  const pp = pad(par.padding), inner = num(par.width) - pp.left - pp.right;
+  if (par.direction !== "horizontal") return Math.abs(w - inner) <= 1;
+  const sib = (par.order || []).map((c) => tp[c]).filter(Boolean), ws = sib.map((s) => num(s.width));
+  if (ws.some((x) => x == null) || Math.max(...ws) - Math.min(...ws) > 1) return false;
+  return Math.abs(ws.reduce((a, b) => a + b, 0) + (num(par.gap) || 0) * (ws.length - 1) - inner) <= 2;
+};
+
+const patches = [], blockers = [], listed = new Set(), live = {};
 for (const [id, p] of Object.entries(bp)) {
   const sel = bs[id] && bs[id].selector;
   const hits = sel ? bySelector[sel] || [] : [];
   if (hits.length !== 1 || !tp[hits[0]]) { blockers.push({ node: id, why: "no single match at target width" }); continue; }
   const tid = hits[0]; listed.add(tid);
   const t = tp[tid];
+  const g = td[tid] && td[tid].geometry;
+  if (g && g.status === "value") live[id] = [Math.round(g.width * 100) / 100, Math.round(g.height * 100) / 100];
   // A frame may switch between stack and grid: a replica can set "layout" on an existing layer
   // (tested on the Framer branch fix-test-sweep). Any other kind change still needs a worker.
   const layoutSwitch = p.kind === "frame" && t.kind === "frame" && p.layout !== t.layout
     && ["stack", "grid"].includes(p.layout) && ["stack", "grid"].includes(t.layout)
     && (p.order || []).length === (t.order || []).length;
-  if (!layoutSwitch && (p.kind !== t.kind || p.layout !== t.layout)) { blockers.push({ node: id, why: `kind or layout changes: ${p.kind}/${p.layout} -> ${t.kind}/${t.layout}` }); continue; }
-  if (JSON.stringify((p.rowFrames || []).length) !== JSON.stringify((t.rowFrames || []).length)) { blockers.push({ node: id, why: "wrapper row frames differ" }); continue; }
-  if (JSON.stringify(p.order || []) !== JSON.stringify(t.order || []) && (p.order || []).length !== (t.order || []).length) { blockers.push({ node: id, why: "child count differs" }); continue; }
+  // Structure differences a replica cannot follow are blockers. Sizes, padding and type still get
+  // patched for such a node, so the replica comes as close as it can; only the layout fields are skipped.
+  if (p.kind !== t.kind) { blockers.push({ node: id, why: `kind changes: ${p.kind} -> ${t.kind}` }); continue; }
+  let keepLayout = true;
+  if (!layoutSwitch && p.layout !== t.layout) { blockers.push({ node: id, why: `layout changes: ${p.layout} -> ${t.layout}` }); keepLayout = false; }
+  if ((p.rowFrames || []).length !== (t.rowFrames || []).length) { blockers.push({ node: id, why: "wrapper row frames differ" }); keepLayout = false; }
+  if ((p.order || []).length !== (t.order || []).length) { blockers.push({ node: id, why: "child count differs" }); keepLayout = false; }
   const set = {}, from = {};
-  if (layoutSwitch) {
+  if (layoutSwitch && keepLayout) {
     set.layout = t.layout; from.layout = p.layout;
     if (t.layout === "grid") { set.gridColumnCount = t.gridColumnCount; set.gap = t.gap; from.gap = p.gap; }
     else { set.stackDirection = t.direction; from.stackDirection = p.direction; }
   }
-  for (const [k, fk] of Object.entries(MAP)) if (p[k] !== t[k] && t[k] !== undefined) { set[fk] = t[k]; from[fk] = p[k]; }
+  const LAYOUT_FIELDS = ["direction", "alignment", "distribution", "gap"];
+  for (const [k, fk] of Object.entries(MAP)) if (p[k] !== t[k] && t[k] !== undefined && (keepLayout || !LAYOUT_FIELDS.includes(k))) { set[fk] = t[k]; from[fk] = p[k]; }
+  if (fills(t, tid) && p.width !== "1fr") { set.width = "1fr"; from.width = p.width; }
+  // A frame with its own glyphs (a link or button with text and an icon): the plan's padding leaves
+  // room for the text, but in Framer the text is a layer inside the padding. Keep the base padding.
+  if (t.ownText && set.padding) { delete set.padding; delete from.padding; }
   // Spacers are extra empty frames in the desktop build, one right before each `before` child.
   // A replica cannot add or remove one, so only a resize works. Same children and same axis required.
   const bsp = p.spacers || [], tsp = t.spacers || [];
@@ -77,8 +105,12 @@ for (const [id, p] of Object.entries(bp)) {
     if (tsp.length !== bsp.length) bad = `spacer count differs: ${bsp.length} -> ${tsp.length}`;
     else if (bsp.length && (t.layout !== "stack" || p.direction !== t.direction)) bad = "spacer axis or layout changes";
     else for (const s of bsp) { const tb = toTarget(s.before); if (!tb || !(tb in tmap)) { bad = "spacer before a child that has none at target width"; break; } }
-    if (bad) { blockers.push({ node: id, why: bad }); continue; }
-    for (const s of bsp) {
+    if (bad) {
+      blockers.push({ node: id, why: bad });
+      // No spacers at 1200 but spacers at this width: the gaps became uneven. Use the median spacer as the gap.
+      if (!bsp.length && keepLayout && t.layout === "stack") { const z = tsp.map((x) => num(x.size)).filter((x) => x != null).sort((a, b) => a - b); if (z.length) { set.gap = `${z[Math.floor(z.length / 2)]}px`; from.gap = p.gap; } }
+    }
+    else for (const s of bsp) {
       const size = tmap[toTarget(s.before)];
       if (size !== s.size) patches.push({ node: s.before, selector: bs[s.before.split("/")[0]] && bs[s.before.split("/")[0]].selector, tag: "spacer", kind: "spacer-before", parent: id, set: { [axis]: size }, from: { [axis]: s.size } });
     }
@@ -108,7 +140,7 @@ for (const pt of patches.filter((x) => x.kind !== "absolute-children")) {
 const out = {
   organism: arg("organism"), width: Number(arg("width")),
   status: blockers.length ? "needs-worker" : "patchable",
-  patches: Object.values(merged), blockers,
+  patches: Object.values(merged), blockers, live,
 };
 const text = JSON.stringify(out, null, 1);
 if (arg("out")) writeFileSync(arg("out"), text); else console.log(text);
