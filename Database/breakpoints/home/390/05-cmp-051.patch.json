@@ -21,7 +21,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3) > div",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 0px 0px 0px"
    },
    "from": {
@@ -34,7 +34,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3) > div > div",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "40px 12px 0px 12px"
    },
    "from": {
@@ -47,7 +47,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div",
    "tag": "div",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "padding": "0px 0px 0px 0px"
    },
    "from": {
@@ -60,7 +60,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > div",
    "tag": "div",
    "set": {
-    "width": "342px"
+    "width": "1fr"
    },
    "from": {
     "width": "260.94px"
@@ -71,7 +71,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(3) > div > div > div > div > a",
    "tag": "a",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "padding": "13.19px 66.53px 13.19px 66.53px"
    },
    "from": {
@@ -80,5 +80,35 @@
    }
   }
  ],
- "blockers": []
+ "blockers": [],
+ "live": {
+  "n-000277": [
+   390,
+   93.38
+  ],
+  "n-000278": [
+   366,
+   93.38
+  ],
+  "n-000279": [
+   366,
+   93.38
+  ],
+  "n-000280": [
+   342,
+   53.38
+  ],
+  "n-000281": [
+   342,
+   53.38
+  ],
+  "n-000282": [
+   342,
+   53.38
+  ],
+  "n-000283": [
+   208.94,
+   27
+  ]
+ }
 }

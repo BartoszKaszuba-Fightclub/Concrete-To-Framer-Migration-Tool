@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 // Breakpoint check: measures a replica from its Framer screenshots and compares it with the live page.
 //
-//   node scripts/digest/bp-check.mjs --slug home --width 810 --section 06 [--result <file>] [--out <dir>]
+//   node scripts/digest/bp-check.mjs --slug home --width 810 --section 06 [--result <file>] [--out <dir>] [--verify]
 //
 // <file> is the result of NN-<w>-run.js, saved as text (default <out>/<w>/NN-<w>-result.json).
+// --verify is the independent check in the close phase: default result file NN-<w>-verify.json,
+// outputs NN-<w>-verify-check.json and NN-<w>-verify-compare.png, and sets "verified" in state.json.
+// Without --verify the verdict goes to the row's "check" in state.json.
 // Framer screenshots are 1x, so an image's pixel height is the rendered height of that layer.
 // Prints one line per block: live size, Framer size, difference. Writes:
 //   <out>/<w>/NN-<w>-check.json   the numbers and the verdict
@@ -13,6 +16,7 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
+import { updateRow } from "./bp-state.mjs";
 
 const a = process.argv.slice(2);
 const arg = (k, d = null) => { const i = a.indexOf(`--${k}`); return i >= 0 ? a[i + 1] : d; };
@@ -22,17 +26,19 @@ const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const out = arg("out") || join(repo, "Database/breakpoints", slug);
 const wd = join(out, width);
 const TOL = Number(arg("tolerance", "4"));
+const verify = a.includes("--verify"), tag = verify ? "-verify" : "";
 
 const entryFile = join(wd, `${section}.json`);
 if (!existsSync(entryFile)) { console.error(`missing ${entryFile}. Run breakpoints.mjs first.`); process.exit(2); }
 const entry = JSON.parse(readFileSync(entryFile, "utf8"));
-const resultFile = arg("result") || join(wd, `${section}-${width}-result.json`);
+const resultFile = arg("result") || join(wd, `${section}-${width}${verify ? "-verify" : "-result"}.json`);
 if (!existsSync(resultFile)) { console.error(`missing ${resultFile}. Save the run program's result there.`); process.exit(2); }
 
 // Accept the result as JSON, as escaped JSON, or pasted inside other text.
 const raw = readFileSync(resultFile, "utf8").replace(/\\"/g, '"');
 const shots = {};
-for (const m of raw.matchAll(/"(root|n-\d+)"\s*:\s*"(https:\/\/[^"\s]+)"/g)) shots[m[1]] = m[2];
+// A shot is an https URL (Framer exec tool) or a local image path (a Node script that saved the image).
+for (const m of raw.matchAll(/"(root|n-\d+)"\s*:\s*"((?:https:\/\/|\/|\.{1,2}\/)[^"\s]+)"/g)) shots[m[1]] = m[2];
 if (!shots.root) { console.error(`no "root" screenshot URL in ${resultFile}. Run the program again (run 1 only creates the replica).`); process.exit(2); }
 
 const live = Object.assign({}, ...entry.roots.map((r) => r.liveBoxes || {}));
@@ -50,7 +56,7 @@ function size(b) {
   }
   return null;
 }
-const fetchImg = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} for ${url}`); return Buffer.from(await r.arrayBuffer()); };
+const fetchImg = async (url) => { if (!/^https:/.test(url)) return readFileSync(url); const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} for ${url}`); return Buffer.from(await r.arrayBuffer()); };
 
 const rows = [];
 let rootBuf = null;
@@ -89,7 +95,7 @@ for (const r of [root, ...rows.filter((x) => x !== root).sort((x, y) => Math.abs
 
 // Side-by-side image: live crop left, Framer right.
 const liveShot = join(repo, "Database/Screenshots", slug, width, "default/screenshot.png");
-const compare = join(wd, `${section}-${width}-compare.png`);
+const compare = join(wd, `${section}-${width}${tag}-compare.png`);
 let compareMade = false;
 if (rootBuf && existsSync(liveShot) && Number.isFinite(top)) {
   try {
@@ -97,8 +103,8 @@ if (rootBuf && existsSync(liveShot) && Number.isFinite(top)) {
     const w = Number(width), h = Math.ceil(Math.max(entry.liveHeight, root.framer[1]));
     const html = `<body style="margin:0;display:flex;gap:20px;background:#f0f;font:12px sans-serif">
 <div><div style="height:16px">live ${entry.liveHeight}</div><div style="width:${w}px;height:${entry.liveHeight}px;background:url('${pathToFileURL(liveShot)}') 0 -${top}px no-repeat"></div></div>
-<div><div style="height:16px">framer ${root.framer[1]}</div><img src="data:image/jpeg;base64,${rootBuf.toString("base64")}" style="display:block"></div></body>`;
-    const tmp = join(wd, `.${section}-${width}-compare.html`);
+<div><div style="height:16px">framer ${root.framer[1]}</div><img src="data:${rootBuf[0] === 0x89 ? "image/png" : "image/jpeg"};base64,${rootBuf.toString("base64")}" style="display:block"></div></body>`;
+    const tmp = join(wd, `.${section}-${width}${tag}-compare.html`);
     writeFileSync(tmp, html);
     const browser = await chromium.launch();
     const page = await browser.newPage({ viewport: { width: w * 2 + 20, height: h + 16 } });
@@ -109,7 +115,15 @@ if (rootBuf && existsSync(liveShot) && Number.isFinite(top)) {
   } catch (e) { console.error(`compare image not made: ${e.message}`); }
 }
 
-writeFileSync(join(wd, `${section}-${width}-check.json`), JSON.stringify({ section, width: Number(width), at: new Date().toISOString(), pass, tolerance: TOL, fixFirst: first, rows, compare: compareMade ? compare : null }, null, 1));
+writeFileSync(join(wd, `${section}-${width}${tag}-check.json`), JSON.stringify({ section, width: Number(width), at: new Date().toISOString(), pass, tolerance: TOL, fixFirst: first, rows, compare: compareMade ? compare : null }, null, 1));
 console.log(`\nHeight check: ${pass ? "PASS" : "FAIL"}${bad.length ? `. Blocks off by more than ${TOL}px: ${bad.map((r) => r.pid).join(", ")}` : ""}${wide.length ? `. Width off by more than ${TOL}px: ${wide.map((r) => r.pid).join(", ")}` : ""}`);
 if (compareMade) console.log(`Compare image: ${compare}`);
+// Record the verdict in <out>/state.json when the run has one.
+if (existsSync(join(out, "state.json"))) {
+  try {
+    const key = `${section}-${width}`;
+    if (verify) updateRow(out, key, { verified: pass ? "pass" : "fail", verifiedAt: new Date().toISOString() });
+    else updateRow(out, key, { check: { pass: !!pass, live: entry.liveHeight, framer: root && root.framer ? root.framer[1] : null, dh: root ? root.dh : null, fixFirst: first, at: new Date().toISOString() } });
+  } catch (e) { console.error(`state.json not updated: ${e.message}`); }
+}
 process.exit(pass ? 0 : 1);

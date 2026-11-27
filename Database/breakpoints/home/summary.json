@@ -7,7 +7,7 @@
   "primary": "xt56r0Tu7",
   "status": "needs-worker",
   "liveHeight": 94,
-  "patches": 11,
+  "patches": 15,
   "blockers": [
    {
     "root": "clip-01",
@@ -17,7 +17,7 @@
    {
     "root": "clip-01",
     "node": "n-000007",
-    "why": "kind or layout changes: skip/undefined -> frame/stack"
+    "why": "kind changes: skip -> frame"
    },
    {
     "root": "clip-01",
@@ -179,7 +179,7 @@
   "primary": "A_afHX7yv",
   "status": "needs-worker",
   "liveHeight": 1376.28,
-  "patches": 32,
+  "patches": 34,
   "blockers": [
    {
     "root": "clip-02",
@@ -200,6 +200,11 @@
     "root": "clip-02",
     "node": "n-000079",
     "why": "child count differs"
+   },
+   {
+    "root": "clip-02",
+    "node": "n-000079",
+    "why": "spacer count differs: 0 -> 1"
    },
    {
     "root": "clip-02",
@@ -252,7 +257,7 @@
   "primary": "ckLjD7T_0",
   "status": "patchable",
   "liveHeight": 2394.47,
-  "patches": 44,
+  "patches": 60,
   "blockers": []
  },
  {
@@ -263,12 +268,22 @@
   "primary": "snDgEdKPG",
   "status": "needs-worker",
   "liveHeight": 642.25,
-  "patches": 30,
+  "patches": 48,
   "blockers": [
    {
     "root": "cmp-050",
     "node": "n-000228",
-    "why": "kind or layout changes: frame/stack -> frame/grid"
+    "why": "layout changes: stack -> grid"
+   },
+   {
+    "root": "cmp-050",
+    "node": "n-000228",
+    "why": "wrapper row frames differ"
+   },
+   {
+    "root": "cmp-050",
+    "node": "n-000228",
+    "why": "child count differs"
    },
    {
     "root": "cmp-050",
@@ -290,7 +305,7 @@
   "primary": "sUfe4cRO7",
   "status": "needs-worker",
   "liveHeight": 731.03,
-  "patches": 66,
+  "patches": 78,
   "blockers": [
    {
     "root": "cmp-040",
@@ -317,12 +332,17 @@
   "primary": "WYjinsmtt",
   "status": "needs-worker",
   "liveHeight": 1610.63,
-  "patches": 56,
+  "patches": 59,
   "blockers": [
    {
     "root": "cmp-041",
     "node": "n-000446",
     "why": "wrapper row frames differ"
+   },
+   {
+    "root": "cmp-041",
+    "node": "n-000446",
+    "why": "child count differs"
    },
    {
     "root": "cmp-041",
@@ -360,7 +380,7 @@
   "primary": "bcLbcIjnB",
   "status": "patchable",
   "liveHeight": 581.39,
-  "patches": 26,
+  "patches": 30,
   "blockers": []
  },
  {
@@ -399,7 +419,7 @@
   "primary": "xt56r0Tu7",
   "status": "needs-worker",
   "liveHeight": 94,
-  "patches": 11,
+  "patches": 15,
   "blockers": [
    {
     "root": "clip-01",
@@ -409,7 +429,7 @@
    {
     "root": "clip-01",
     "node": "n-000007",
-    "why": "kind or layout changes: skip/undefined -> frame/stack"
+    "why": "kind changes: skip -> frame"
    },
    {
     "root": "clip-01",
@@ -571,7 +591,7 @@
   "primary": "A_afHX7yv",
   "status": "needs-worker",
   "liveHeight": 1579.88,
-  "patches": 30,
+  "patches": 34,
   "blockers": [
    {
     "root": "clip-02",
@@ -592,6 +612,11 @@
     "root": "clip-02",
     "node": "n-000079",
     "why": "child count differs"
+   },
+   {
+    "root": "clip-02",
+    "node": "n-000079",
+    "why": "spacer count differs: 0 -> 1"
    },
    {
     "root": "clip-02",
@@ -644,7 +669,7 @@
   "primary": "ckLjD7T_0",
   "status": "patchable",
   "liveHeight": 1849.73,
-  "patches": 44,
+  "patches": 60,
   "blockers": []
  },
  {
@@ -655,12 +680,22 @@
   "primary": "snDgEdKPG",
   "status": "needs-worker",
   "liveHeight": 1119.13,
-  "patches": 31,
+  "patches": 48,
   "blockers": [
    {
     "root": "cmp-050",
     "node": "n-000228",
-    "why": "kind or layout changes: frame/stack -> frame/grid"
+    "why": "layout changes: stack -> grid"
+   },
+   {
+    "root": "cmp-050",
+    "node": "n-000228",
+    "why": "wrapper row frames differ"
+   },
+   {
+    "root": "cmp-050",
+    "node": "n-000228",
+    "why": "child count differs"
    },
    {
     "root": "cmp-050",
@@ -682,7 +717,7 @@
   "primary": "sUfe4cRO7",
   "status": "needs-worker",
   "liveHeight": 934.7,
-  "patches": 70,
+  "patches": 82,
   "blockers": [
    {
     "root": "cmp-040",
@@ -714,12 +749,17 @@
   "primary": "WYjinsmtt",
   "status": "needs-worker",
   "liveHeight": 1733.86,
-  "patches": 58,
+  "patches": 59,
   "blockers": [
    {
     "root": "cmp-041",
     "node": "n-000446",
     "why": "wrapper row frames differ"
+   },
+   {
+    "root": "cmp-041",
+    "node": "n-000446",
+    "why": "child count differs"
    },
    {
     "root": "cmp-041",
@@ -757,7 +797,7 @@
   "primary": "bcLbcIjnB",
   "status": "needs-worker",
   "liveHeight": 861.41,
-  "patches": 25,
+  "patches": 29,
   "blockers": [
    {
     "root": "cmp-038",
@@ -785,7 +825,7 @@
   "primary": "CkpHg0y8u",
   "status": "needs-worker",
   "liveHeight": 1540.23,
-  "patches": 28,
+  "patches": 29,
   "blockers": [
    {
     "root": "clip-04",
@@ -801,6 +841,11 @@
     "root": "clip-04",
     "node": "n-000667",
     "why": "wrapper row frames differ"
+   },
+   {
+    "root": "clip-04",
+    "node": "n-000667",
+    "why": "child count differs"
    },
    {
     "root": "clip-04",

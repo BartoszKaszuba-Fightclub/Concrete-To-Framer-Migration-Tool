@@ -6,9 +6,9 @@
 // 1. --capture: for each width without a capture, run the collector, token and digest commands.
 // 2. Per section of the finished 1200 build (build/NN-*.md and NN-*.result.md) and width:
 //    run responsive-patch on each build root, write the patch list and the plan tree.
-// 3. Write one Framer program pair per section and width (<out>/<w>/NN-1-create.js, NN-2-patch.js).
-//    The agent runs them through the Framer exec tool. Program 2 needs the real replica id.
-// 4. Write <out>/summary.md and summary.json: status per section and width, live height.
+// 3. Write one Framer program per section and width (<out>/<w>/NN-<w>-run.js). The agent runs it
+//    through the Framer exec tool. A FIX object already in an existing run file is kept.
+// 4. Write <out>/summary.md, summary.json and state.json (bp-state.mjs): status per section and width.
 //
 // Nothing here talks to Framer. Default <out>: Database/breakpoints/<slug>.
 
@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative } from "node:path";
+import { initState } from "./bp-state.mjs";
 
 const a = process.argv.slice(2);
 const arg = (k, d = null) => { const i = a.indexOf(`--${k}`); return i >= 0 ? a[i + 1] : d; };
@@ -104,7 +105,10 @@ for (const w of widths) {
     summary.push(entry);
     writeFileSync(join(wd, `${s.num}.json`), JSON.stringify({ ...entry, roots: rows }, null, 1));
     if (s.primary) {
-      writeFileSync(join(wd, `${s.num}-${w}-run.js`), program(s, w, rows));
+      // Keep the FIX of an earlier run: a second driver run must not lose an agent's fixes.
+      const runFile = join(wd, `${s.num}-${w}-run.js`);
+      const old = existsSync(runFile) ? (readFileSync(runFile, "utf8").match(/\nconst FIX = \{\n([\s\S]*?)\n?\}\nconst DATA/) || [])[1] || "" : "";
+      writeFileSync(runFile, program(s, w, rows).replace("const FIX = {\n}", `const FIX = {\n${old ? old + "\n" : ""}}`));
     }
   }
 }
@@ -251,5 +255,7 @@ const md = ["# Breakpoint run summary", "", `Slug: ${slug}. Widths: ${widths.joi
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "summary.md"), md.join("\n"));
 writeFileSync(join(out, "summary.json"), JSON.stringify(summary, null, 1));
+initState(out, { slug, widths, rows: summary.filter((e) => sections.find((s) => s.num === e.section).primary)
+  .map((e) => ({ section: e.section, width: e.width, name: e.title, script: e.status, liveHeight: e.liveHeight })) });
 console.log(md.join("\n"));
 console.error(`written to ${out}`);

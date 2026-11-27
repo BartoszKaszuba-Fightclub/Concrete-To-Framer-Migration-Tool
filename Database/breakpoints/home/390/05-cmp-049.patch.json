@@ -21,7 +21,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(1) > div",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 0px 0px 0px"
    },
    "from": {
@@ -34,7 +34,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(1) > div > div",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 12px 40px 12px"
    },
    "from": {
@@ -47,7 +47,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(2) > div:nth-of-type(1) > div > div > div",
    "tag": "div",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "gap": "32.01px"
    },
    "from": {
@@ -82,5 +82,31 @@
    }
   }
  ],
- "blockers": []
+ "blockers": [],
+ "live": {
+  "n-000215": [
+   390,
+   405.75
+  ],
+  "n-000216": [
+   366,
+   405.75
+  ],
+  "n-000217": [
+   366,
+   405.75
+  ],
+  "n-000218": [
+   342,
+   365.75
+  ],
+  "n-000220": [
+   342,
+   73.59
+  ],
+  "n-000221": [
+   342,
+   260.16
+  ]
+ }
 }

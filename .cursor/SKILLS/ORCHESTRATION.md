@@ -1,6 +1,6 @@
 ---
 name: orchestrate-design-to-components
-description: Asks which website and which Framer project to use, asks whether to create a branch or use an existing one, then runs a collector, then a section agent, then the builder setup, one organism worker per section, and the builder assembly. The builder starts only after sections-prompt.md is on disk. Use when asked to capture a public page and build it in Framer.
+description: Asks which website and which Framer project to use, asks whether to create a branch or use an existing one, then runs a collector, then a section agent, then the builder setup, one organism worker per section, the builder assembly, and the breakpoint phase for 810 and 390. The builder starts only after sections-prompt.md is on disk. Use when asked to capture a public page and build it in Framer.
 ---
 
 # Orchestrate
@@ -15,7 +15,7 @@ Wait for answers before any tool that reads a site or opens Framer.
 2. Which Framer project? Ask for the project name or the project link.
 3. The pipeline runs on a clean Framer branch, as `.cursor/SKILLS/BUILDER/BUILDER.md` defines it. Create that branch. An existing branch is allowed only when it is clean. If they want an existing one, ask which branch.
 
-Width is 1200 unless the user names one width. Do not ask about breakpoints.
+The build width is 1200 unless the user names one width. The breakpoint phase then adds 810 and 390. Do not ask about breakpoints. Skip the breakpoint phase only when the user asks for one width only.
 
 ## Spawn
 
@@ -26,9 +26,12 @@ Use your subagent tool: Task in Cursor, Agent in Claude Code. One subagent, one 
 3. Start the builder, phase "setup". Skill `.cursor/SKILLS/BUILDER/BUILDER.md`. Give it the project, the branch choice, the slug, the width, and the capture folder. It returns a list of brief paths.
 4. Start one organism worker per brief, at most as many at once as setup returned (6). Skill `.cursor/SKILLS/BUILDER/ORGANISM.md`. Give each one its brief path and nothing else. Start the next one as each finishes. More at once hits the Framer account's active-session limit. Wait until every worker has returned. A worker that fails does not stop the run.
 5. Start the builder, phase "assemble". Same skill. Give it the capture folder. It reads the build folder and returns the report path.
+6. Start the breakpoint coordinator, phase "setup". Skill `.cursor/SKILLS/BREAKPOINTS.md`. Give it the slug, the URL, the project, the branch, and `<out>` = `Database/breakpoints/<slug>`. It returns the list of sections to build, each with its status (`patchable` or `needs-worker`).
+7. Start one breakpoint worker per section, at most 6 at once, as in step 4. Skill `.cursor/SKILLS/BREAKPOINT-WORKER.md`. Give each one the slug, the section number, the project, the branch, and `<out>`. A worker builds 810, then 390, of its section. In Claude Code, choose the model as `BREAKPOINTS.md` "Models" says. In Cursor, use the model of this run.
+8. Start the breakpoint coordinator, phase "close". Same skill and inputs. It verifies the built rows, writes `<out>/findings.md`, and marks `<out>/state.json` complete.
 
 Do not build, place, or fix anything yourself. Do not ask the user anything after the three questions. The run is unattended until the report exists.
 
 ## Report
 
-Tell the user the project, the branch, the section-prompt path, the token path, the page, the breakpoint width, and the path to `build-report.md`. Quote the scorecard. Do not publish.
+Tell the user the project, the branch, the section-prompt path, the token path, the page, the breakpoint width, the path to `build-report.md`, and the path to `<out>/findings.md`. Quote the scorecard and the breakpoint table (rows built and rows `needs-worker`). Do not publish.

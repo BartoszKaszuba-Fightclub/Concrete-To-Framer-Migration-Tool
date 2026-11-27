@@ -1,106 +1,74 @@
 ---
 name: build-breakpoints
-description: Adds the 810 and 390 breakpoints to a finished 1200 Framer build as replica variants, and proves each one against the live page with a measured height check and a side-by-side image. Use when asked for the other breakpoints of a finished build.
+description: Coordinates adding the 810 and 390 breakpoints to a finished 1200 Framer build. Phase "setup" prepares one Framer program per section and width and the run state. One breakpoint worker per section builds and checks both widths. Phase "close" verifies every built row independently, writes findings.md, and marks the run complete. Use when asked for the other breakpoints of a finished build.
 ---
 
 # Build breakpoints
 
-The 1200 build is done. You add 810 and 390 as replica variants of its components. A script writes one Framer program per section and width. You run it, measure it with a second script, look at one image, and fix what the measurement names. You do not build sections again.
+The 1200 build is done. Its sections get 810 and 390 as replica variants. You coordinate: you run scripts, start or hand out workers, verify, and report. You do not fix a row yourself. Workers follow `.cursor/SKILLS/BREAKPOINT-WORKER.md`.
+
+You run in two phases, "setup" and "close". The parent tells you which one. When nobody started you as a phase (a user asked you directly), run setup, then start the workers yourself (see "Workers"), then run close.
 
 ## Inputs
 
-- Slug (for example `home`), the page URL, and the Framer branch the task names. Open the project on that branch as `.cursor/SKILLS/BUILDER/BUILDER.md` "Framer" says. Never write to main or to the branch of another run.
+- Slug (for example `home`), the page URL, the Framer project, and the Framer branch the task names. Never write to main or to the branch of another run.
 - The finished 1200 build: `Database/digest/nesting/<slug>/1200/default/build/`.
-- `<out>`: the output folder the task names. Default `Database/breakpoints/<slug>`.
+- `<out>`: the output folder the task names. Default `Database/breakpoints/<slug>`. Every file of the run is in `<out>`: `summary.md`, `state.json`, `fix-patterns.md`, `findings.md`, and the folders `810/` and `390/`.
 
-## Tools
+## Phase "setup"
 
-| Tool | What it does |
+1. Run `node scripts/digest/breakpoints.mjs --slug <slug> --capture --url <url> --out <out>`. It captures each missing width and writes, per section NN and width W, `<out>/W/NN.json` and `<out>/W/NN-W-run.js`, then `<out>/summary.md` and `<out>/state.json`. A second run keeps the `FIX` in existing run files and the progress in `state.json`.
+2. Run `node scripts/digest/bp-state.mjs --out <out>`. It prints one line per row.
+3. Return to the parent one line per section: NN, name, script status at 810 and 390, and the model for its worker (see "Models"). Stop.
+
+## Workers
+
+One worker per section. It builds 810, then 390, and seeds 390 from its own 810 fix. Give it the slug, NN, the project, the branch, and `<out>`, and nothing else.
+
+- Run at most 6 workers at once. The Framer account allows 6 active sessions. Start the next one as each finishes. Workers touch different components, so they do not block each other.
+- A worker that fails or stops does not stop the run. Its rows stay `building` in `state.json`. Start a new worker for that section once. Run files keep their `FIX`, so it continues where the last one stopped.
+- When a worker returns a row as `needs-worker` after 3 failed trials (not for a structure reason), start one more worker for that section with the stronger model (see "Models"). Tell it which row to retry. It starts from the `FIX` already in the run file.
+- A worker that worked on a child branch merges it into the run branch before it returns. Check that each return names either no child branch or a merged one.
+
+When you have no subagent tool, run `BREAKPOINT-WORKER.md` yourself, one section at a time.
+
+## Models
+
+In Claude Code, choose the worker model per section:
+
+| Section | Model |
 | --- | --- |
-| `node scripts/digest/breakpoints.mjs --slug <slug> --capture --url <url> --out <out>` | Captures each missing width. Writes `<out>/summary.md` and, per section NN and width W, `<out>/W/NN.json` and `<out>/W/NN-W-run.js`. |
-| `NN-W-run.js` | The Framer program. Run it with the Framer exec tool: parameter `program` gets the whole file text, parameter `session` the handle from `open_project`. It finds or creates the W replica, resets it, applies the patch list and your `FIX`, and returns screenshot URLs. Safe to run any number of times. |
-| `node scripts/digest/bp-check.mjs --slug <slug> --width W --section NN --out <out>` | Downloads the screenshots, measures them, and compares each block with the live page. Prints PASS or FAIL and the block to fix first. Writes `NN-W-check.json` and `NN-W-compare.png` (live left, Framer right). |
+| Both rows `patchable` in `summary.md` | haiku |
+| Any row `needs-worker` in `summary.md` | sonnet |
+| A retry after 3 failed trials | the next stronger model: haiku to sonnet, sonnet to opus |
+| Coordinator phases | haiku |
 
-The exact commands for a row are in the first lines of its `NN-W-run.js`.
+In Cursor, every worker uses the model that built the site.
 
-## Steps
+## Phase "close"
 
-1. Run `breakpoints.mjs`. Read `<out>/summary.md`. Take the rows one by one, 810 before 390. A row is one section at one width.
-2. For each row:
-   1. Run `NN-W-run.js`. If the result says `created: true`, run the same file again. Framer gives the new replica its final id only after the first program ends.
-   2. Save the whole result text (the JSON the tool returned) to `<out>/W/NN-W-result.json`.
-   3. Run `bp-check.mjs`. Read its output.
-   4. Open `NN-W-compare.png` with your file reading tool. Answer the visual check below. The images in the exec result are small parts; the compare image is the one to judge.
-   5. The row passes when `bp-check` says PASS and every visual answer is yes. Go to the next row.
-   6. Otherwise, fix (see "Fix loop") and go back to step 2.1.
+Start only after every worker has returned.
+
+1. Run `bp-state.mjs --out <out>`. A row still `pending` or `building` gets one more worker. If it still does not finish, close it yourself as `needs-worker` with the note "worker did not finish".
+2. Verify each `built` row. This check is independent of the worker: run the row's `NN-W-run.js` without changing it, save the result to `<out>/W/NN-W-verify.json`, then run `bp-check.mjs --slug <slug> --width W --section NN --out <out> --verify`. It writes `NN-W-verify-check.json` and `NN-W-verify-compare.png` and sets `verified` in `state.json`. Open the verify compare image and answer the visual check in `BREAKPOINT-WORKER.md`. A row that fails verification goes back to a worker once. If it fails again, close it as `needs-worker`.
 3. Write `<out>/findings.md` (see "Report").
-
-The script status in `summary.md` (`patchable` or `needs-worker`) is a hint. Try every row. The measurement decides.
-
-## Visual check
-
-Answer yes or no for the Framer side of the compare image, against the live side:
-
-1. Is every word on one line without being broken inside the word?
-2. Is all text fully visible, nothing cut off at an edge?
-3. Is every block in the same order as on the live side?
-4. Is there no empty band or dark band that the live side does not have?
-5. Do blocks with the same role (cards, list items) have the same size as each other?
-6. Does no text or block lie over another one, unless the live side has the same overlap?
-
-Images that are empty on the live side are a capture gap, not a fault. Ignore them.
-
-## Fix loop
-
-All changes go in the `FIX` object at the top of `NN-W-run.js`. Edit only `FIX`. Then run the file again. Each run resets the replica, so the replica is always the patch list plus `FIX`. A change made any other way is lost on the next run and is not recorded.
-
-`FIX` keys:
-
-| Key | Targets |
-| --- | --- |
-| `"n-000123"` | The layer with that plan id. The id is the start of the layer name, and it is the name `bp-check` prints. |
-| `"n-000123:text"` | The text label inside a button or link frame. |
-| `"name:Background"` | A layer without a plan id, by its exact layer name in the primary. |
-
-Values are Framer attributes, for example `width: "1fr"`, `width: "320px"`, `height: "auto"`, `padding: "24px 24px 24px 24px"`, `gap: "16px"`, `stackDirection: "vertical"`, `layout: "stack"`, `gridColumnCount: 1`, `fontSize: "32px"`, `lineHeight: "36.8px"`, `visible: false`, and `$order: ["n-000071", "n-000077"]` to reorder the children of that layer.
-
-Start with the block that `bp-check` marks `FIX FIRST`. Read its hint, then this table:
-
-| bp-check says | Likely cause | FIX to try |
-| --- | --- | --- |
-| narrower than live | A fixed width from 1200, or the parent still has the 1200 layout (two columns, horizontal). | `width: "1fr"` on the block, or on its parent: `layout: "stack", stackDirection: "vertical"` or `gridColumnCount: 1`. |
-| wider than live | A fixed width larger than the parent. | `width: "1fr"`. |
-| taller, width correct | Text wraps more: font size too big or text width too small. Or padding, gap or a fixed height too big. | Compare the text in the image. Set `fontSize` and `lineHeight` on the text layer, or `width: "1fr"` on it. Lower `padding` or `gap`. |
-| shorter, width correct | Padding, gap or a spacer too small, a fixed height too small, or a layer hidden. | Raise `gap` or `padding` by the difference, or set `height`. |
-| total passes, blocks fail | Errors cancel out. | Fix the blocks. A total pass alone is not a pass. |
-| words broken into letters | A fill width inside a parent that hugs its content. | `width: "auto"` on that text, or `width: "1fr"` on its parent. |
-| a background band stops early or a dark band appears | An absolute background layer kept its 1200 size. | `"name:<layer>": { left: "0px", top: "0px", width: "100%", height: "100%" }`. |
-| blocks in the wrong order | The 1200 order differs from this width. | `$order` on the parent, with the plan ids in live order. |
-| `missing` in the run result | A key names no layer in this replica. | Check the id against the layer names. Use `name:` for a layer without a plan id. |
-| `refused` in the run result | Framer did not accept the value. | Read the error. Use another value for the same goal, for example `"100%"` instead of `"1fr"` outside a stack. |
-
-Change one or two things per cycle. Write down what you changed and the new numbers.
-
-## Stop rule
-
-- One cycle: edit `FIX`, run, save the result, run `bp-check`, look at the compare image.
-- A trial is up to 2 cycles with one approach. If the row passes, stop: it is built.
-- After 2 failed cycles, start a new trial with a different approach.
-- At most 3 trials per row (6 cycles). Then stop, mark the row `needs-worker`, and go on.
-- Mark the row `needs-worker` at once when the fix needs a new layer, a removed layer, or a layer in another parent. A replica cannot do that (Framer replica rules). Name the layer and what it needs in `findings.md`.
-
-## Layers that differ per width
-
-A replica cannot insert, remove or re-parent a layer. It can hide one (`visible: false`), show one (`visible: true`), and reorder children (`$order`). A layer needed at one width only must exist in the 1200 primary with `visible: false`. When it is not there, the row is `needs-worker`.
+4. Run `node scripts/digest/bp-state.mjs --out <out> --close`. It marks `state.json` complete. It refuses while a row is open or a built row has no passing check and verification. Fix what it names, then run it again. The run is done only when it prints "state.json marked complete".
+5. Return the path of `findings.md` and the counts: built, `needs-worker`.
 
 ## Report
 
-`<out>/findings.md` has one table row per section and width: section, width, replica id, cycles, the final `FIX`, the `bp-check` summary line (live height, Framer height, difference, PASS or FAIL), the six visual answers, result (`built` or `needs-worker`), and start and end clock time. Below the table: per `needs-worker` row, what is wrong and what would fix it; any script bug with a repro.
+`<out>/findings.md` has one table row per section and width: section, width, replica id, model, cycles, the final `FIX`, the last `bp-check` line (live height, Framer height, difference), the verify result, the seven visual answers, result (`built` or `needs-worker`), and start and end time from `state.json`. Below the table:
 
-A row is `built` only when its last `bp-check` run printed PASS after the last program run, and you answered the visual check on that compare image. `NN-W-check.json` and `NN-W-compare.png` are the evidence. Anyone can repeat the check with the same `bp-check` command.
+- Per `needs-worker` row: what is wrong and what would fix it in the 1200 build (which layer must be added hidden, or which wrapper must go).
+- The lines of `fix-patterns.md`, marked as candidates for the scripts. A person decides which ones become script rules.
+- Any script bug a worker returned, with its repro.
+- Child branches that were merged.
+
+A row is `built` only when its last `bp-check` and its verify check printed PASS, and the visual check on both compare images is all yes. The check and compare files are the evidence. Anyone can repeat the check with the same `bp-check` command.
 
 ## Rules
 
-- Do not edit `scripts/` or `.cursor/SKILLS/`. When a program is wrong, log the bug with a repro in `findings.md`.
-- Do not call `tree.patch` outside the run program. Do not recapture 1200. Do not change the 1200 primary or another width.
+- Do not edit `scripts/`, `.cursor/SKILLS/`, or a worker's `FIX`. Do not fix a row yourself.
+- Do not call `tree.patch` outside a run program. Do not recapture 1200. Do not change the 1200 primary.
+- Do not edit `state.json` or `fix-patterns.md` by hand. Use `bp-state.mjs`.
 - Read a Framer tool's schema before its first call.

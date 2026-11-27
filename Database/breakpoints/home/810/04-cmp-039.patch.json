@@ -21,7 +21,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div",
    "tag": "div",
    "set": {
-    "width": "720px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px"
    },
    "from": {
@@ -34,7 +34,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div",
    "tag": "div",
    "set": {
-    "width": "696px"
+    "width": "1fr"
    },
    "from": {
     "width": "1124px"
@@ -45,7 +45,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(1)",
    "tag": "div",
    "set": {
-    "width": "696px",
+    "width": "1fr",
     "stackAlignment": "start"
    },
    "from": {
@@ -58,7 +58,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(1) > div",
    "tag": "div",
    "set": {
-    "width": "696px",
+    "width": "1fr",
     "padding": "0px 0px 16.01px 0px",
     "gap": "31.99px",
     "stackDirection": "vertical",
@@ -107,7 +107,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2)",
    "tag": "div",
    "set": {
-    "width": "696px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px"
    },
    "from": {
@@ -120,7 +120,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "1108px"
@@ -149,7 +149,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(1)",
    "tag": "div",
    "set": {
-    "width": "696px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px"
    },
    "from": {
@@ -162,7 +162,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(1) > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -187,7 +187,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(1) > div > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -198,10 +198,43 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(1) > div > div > div",
    "tag": "div",
    "set": {
-    "width": "624px"
+    "width": "1fr"
    },
    "from": {
     "width": "310.66px"
+   }
+  },
+  {
+   "node": "n-000142",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "154.41px"
+   }
+  },
+  {
+   "node": "n-000147",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(2) > a",
+   "tag": "a",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
+   }
+  },
+  {
+   "node": "n-000148",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(2) > a > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
    }
   },
   {
@@ -209,7 +242,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(2)",
    "tag": "div",
    "set": {
-    "width": "696px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px"
    },
    "from": {
@@ -222,7 +255,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(2) > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -247,7 +280,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(2) > div > div",
    "tag": "div",
    "set": {
-    "width": "672px",
+    "width": "1fr",
     "padding": "236px 24px 24px 24px"
    },
    "from": {
@@ -260,7 +293,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(2) > div > div > div",
    "tag": "div",
    "set": {
-    "width": "624px",
+    "width": "1fr",
     "padding": "20px 0px 0px 0px",
     "stackAlignment": "start"
    },
@@ -286,10 +319,32 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div",
    "tag": "div",
    "set": {
-    "width": "142.92px"
+    "width": "1fr"
    },
    "from": {
     "width": "254.66px"
+   }
+  },
+  {
+   "node": "n-000160",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(2) > div > div > div > div:nth-of-type(2) > a",
+   "tag": "a",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
+   }
+  },
+  {
+   "node": "n-000161",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(2) > div > div > div > div:nth-of-type(2) > a > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
    }
   },
   {
@@ -297,7 +352,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(3)",
    "tag": "div",
    "set": {
-    "width": "696px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px"
    },
    "from": {
@@ -310,7 +365,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(3) > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -335,7 +390,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(3) > div > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -346,7 +401,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(3) > div > div > div",
    "tag": "div",
    "set": {
-    "width": "624px"
+    "width": "1fr"
    },
    "from": {
     "width": "310.66px"
@@ -368,10 +423,32 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(3) > div > div > div > div:nth-of-type(1) > div",
    "tag": "div",
    "set": {
-    "width": "507.14px"
+    "width": "1fr"
    },
    "from": {
     "width": "142.92px"
+   }
+  },
+  {
+   "node": "n-000173",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(3) > div > div > div > div:nth-of-type(2) > a",
+   "tag": "a",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
+   }
+  },
+  {
+   "node": "n-000174",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(3) > div > div > div > div:nth-of-type(2) > a > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
    }
   },
   {
@@ -379,7 +456,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(4)",
    "tag": "div",
    "set": {
-    "width": "696px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px"
    },
    "from": {
@@ -392,7 +469,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(4) > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -417,7 +494,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(4) > div > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -428,10 +505,43 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(4) > div > div > div",
    "tag": "div",
    "set": {
-    "width": "624px"
+    "width": "1fr"
    },
    "from": {
     "width": "310.66px"
+   }
+  },
+  {
+   "node": "n-000181",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(4) > div > div > div > div:nth-of-type(1) > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "217.81px"
+   }
+  },
+  {
+   "node": "n-000186",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(4) > div > div > div > div:nth-of-type(2) > a",
+   "tag": "a",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
+   }
+  },
+  {
+   "node": "n-000187",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(4) > div > div > div > div:nth-of-type(2) > a > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
    }
   },
   {
@@ -439,7 +549,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(5)",
    "tag": "div",
    "set": {
-    "width": "696px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px"
    },
    "from": {
@@ -452,7 +562,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(5) > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -477,7 +587,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(5) > div > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -488,10 +598,43 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(5) > div > div > div",
    "tag": "div",
    "set": {
-    "width": "624px"
+    "width": "1fr"
    },
    "from": {
     "width": "310.66px"
+   }
+  },
+  {
+   "node": "n-000194",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "170.56px"
+   }
+  },
+  {
+   "node": "n-000199",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(5) > div > div > div > div:nth-of-type(2) > a",
+   "tag": "a",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
+   }
+  },
+  {
+   "node": "n-000200",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(5) > div > div > div > div:nth-of-type(2) > a > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
    }
   },
   {
@@ -499,7 +642,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(6)",
    "tag": "div",
    "set": {
-    "width": "696px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px"
    },
    "from": {
@@ -512,7 +655,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(6) > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -537,7 +680,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(6) > div > div",
    "tag": "div",
    "set": {
-    "width": "672px"
+    "width": "1fr"
    },
    "from": {
     "width": "358.66px"
@@ -548,12 +691,375 @@
    "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(6) > div > div > div",
    "tag": "div",
    "set": {
-    "width": "624px"
+    "width": "1fr"
    },
    "from": {
     "width": "310.66px"
    }
+  },
+  {
+   "node": "n-000207",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(6) > div > div > div > div:nth-of-type(1) > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "201.19px"
+   }
+  },
+  {
+   "node": "n-000212",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(6) > div > div > div > div:nth-of-type(2) > a",
+   "tag": "a",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
+   }
+  },
+  {
+   "node": "n-000213",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div:nth-of-type(2) > section > div > div > div:nth-of-type(6) > div > div > div > div:nth-of-type(2) > a > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
+   }
   }
  ],
- "blockers": []
+ "blockers": [],
+ "live": {
+  "n-000124": [
+   810,
+   2394.47
+  ],
+  "n-000125": [
+   720,
+   2234.88
+  ],
+  "n-000126": [
+   696,
+   2234.88
+  ],
+  "n-000127": [
+   696,
+   214.88
+  ],
+  "n-000128": [
+   696,
+   214.88
+  ],
+  "n-000129": [
+   696,
+   36.8
+  ],
+  "n-000130": [
+   696,
+   130.08
+  ],
+  "n-000131": [
+   696,
+   2020
+  ],
+  "n-000134": [
+   672,
+   2020
+  ],
+  "n-000135": [
+   696,
+   2020
+  ],
+  "n-000136": [
+   696,
+   320
+  ],
+  "n-000137": [
+   672,
+   320
+  ],
+  "n-000138": [
+   672,
+   320
+  ],
+  "n-000139": [
+   672,
+   320
+  ],
+  "n-000140": [
+   624,
+   60
+  ],
+  "n-000141": [
+   154.41,
+   40
+  ],
+  "n-000142": [
+   154.41,
+   32
+  ],
+  "n-000143": [
+   154.41,
+   32
+  ],
+  "n-000145": [
+   154.41,
+   0
+  ],
+  "n-000146": [
+   40,
+   40
+  ],
+  "n-000147": [
+   40,
+   23
+  ],
+  "n-000148": [
+   40,
+   40
+  ],
+  "n-000149": [
+   696,
+   320
+  ],
+  "n-000150": [
+   672,
+   320
+  ],
+  "n-000151": [
+   672,
+   320
+  ],
+  "n-000152": [
+   672,
+   320
+  ],
+  "n-000153": [
+   624,
+   60
+  ],
+  "n-000154": [
+   142.92,
+   40
+  ],
+  "n-000155": [
+   142.92,
+   32
+  ],
+  "n-000156": [
+   142.92,
+   32
+  ],
+  "n-000158": [
+   142.92,
+   0
+  ],
+  "n-000159": [
+   40,
+   40
+  ],
+  "n-000160": [
+   40,
+   23
+  ],
+  "n-000161": [
+   40,
+   40
+  ],
+  "n-000162": [
+   696,
+   320
+  ],
+  "n-000163": [
+   672,
+   320
+  ],
+  "n-000164": [
+   672,
+   320
+  ],
+  "n-000165": [
+   672,
+   320
+  ],
+  "n-000166": [
+   624,
+   60
+  ],
+  "n-000167": [
+   507.14,
+   40
+  ],
+  "n-000168": [
+   507.14,
+   32
+  ],
+  "n-000169": [
+   507.14,
+   32
+  ],
+  "n-000171": [
+   507.14,
+   0
+  ],
+  "n-000172": [
+   40,
+   40
+  ],
+  "n-000173": [
+   40,
+   23
+  ],
+  "n-000174": [
+   40,
+   40
+  ],
+  "n-000175": [
+   696,
+   320
+  ],
+  "n-000176": [
+   672,
+   320
+  ],
+  "n-000177": [
+   672,
+   320
+  ],
+  "n-000178": [
+   672,
+   320
+  ],
+  "n-000179": [
+   624,
+   60
+  ],
+  "n-000180": [
+   217.81,
+   40
+  ],
+  "n-000181": [
+   217.81,
+   32
+  ],
+  "n-000182": [
+   217.81,
+   32
+  ],
+  "n-000184": [
+   217.81,
+   0
+  ],
+  "n-000185": [
+   40,
+   40
+  ],
+  "n-000186": [
+   40,
+   23
+  ],
+  "n-000187": [
+   40,
+   40
+  ],
+  "n-000188": [
+   696,
+   320
+  ],
+  "n-000189": [
+   672,
+   320
+  ],
+  "n-000190": [
+   672,
+   320
+  ],
+  "n-000191": [
+   672,
+   320
+  ],
+  "n-000192": [
+   624,
+   60
+  ],
+  "n-000193": [
+   170.56,
+   40
+  ],
+  "n-000194": [
+   170.56,
+   32
+  ],
+  "n-000195": [
+   170.56,
+   32
+  ],
+  "n-000197": [
+   170.56,
+   0
+  ],
+  "n-000198": [
+   40,
+   40
+  ],
+  "n-000199": [
+   40,
+   23
+  ],
+  "n-000200": [
+   40,
+   40
+  ],
+  "n-000201": [
+   696,
+   320
+  ],
+  "n-000202": [
+   672,
+   320
+  ],
+  "n-000203": [
+   672,
+   320
+  ],
+  "n-000204": [
+   672,
+   320
+  ],
+  "n-000205": [
+   624,
+   60
+  ],
+  "n-000206": [
+   201.19,
+   40
+  ],
+  "n-000207": [
+   201.19,
+   32
+  ],
+  "n-000208": [
+   201.19,
+   32
+  ],
+  "n-000210": [
+   201.19,
+   0
+  ],
+  "n-000211": [
+   40,
+   40
+  ],
+  "n-000212": [
+   40,
+   23
+  ],
+  "n-000213": [
+   40,
+   40
+  ]
+ }
 }

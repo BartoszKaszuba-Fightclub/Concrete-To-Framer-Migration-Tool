@@ -21,7 +21,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div",
    "tag": "div",
    "set": {
-    "width": "390px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px",
     "stackAlignment": "start"
    },
@@ -36,7 +36,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "gap": "40px",
     "stackDirection": "vertical"
    },
@@ -51,7 +51,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(1)",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px",
     "gap": "40px"
    },
@@ -66,7 +66,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
    "tag": "div",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "gap": "32px"
    },
    "from": {
@@ -105,7 +105,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
    "tag": "div",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "padding": "0px 0px 0px 0px",
     "gap": "11.99px"
    },
@@ -142,7 +142,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(2)",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 12px 120px 12px"
    },
    "from": {
@@ -155,7 +155,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div",
    "tag": "div",
    "set": {
-    "width": "342px"
+    "width": "1fr"
    },
    "from": {
     "width": "514px"
@@ -166,7 +166,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(1) > div > div > div:nth-of-type(2) > div > img",
    "tag": "img",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "height": "320px"
    },
    "from": {
@@ -189,5 +189,75 @@
    }
   }
  ],
- "blockers": []
+ "blockers": [],
+ "live": {
+  "n-000105": [
+   390,
+   1034.42
+  ],
+  "n-000106": [
+   390,
+   874.42
+  ],
+  "n-000107": [
+   366,
+   874.42
+  ],
+  "n-000108": [
+   366,
+   394.42
+  ],
+  "n-000109": [
+   342,
+   235.67
+  ],
+  "n-000110": [
+   342,
+   73.59
+  ],
+  "n-000112": [
+   342,
+   130.08
+  ],
+  "n-000113": [
+   342,
+   118.75
+  ],
+  "n-000114": [
+   342,
+   53.38
+  ],
+  "n-000115": [
+   342,
+   53.38
+  ],
+  "n-000116": [
+   366,
+   440
+  ],
+  "n-000117": [
+   342,
+   320
+  ],
+  "n-000118": [
+   342,
+   320
+  ],
+  "n-000119": [
+   352,
+   208
+  ],
+  "n-000121": [
+   304,
+   48
+  ],
+  "n-000122": [
+   304,
+   48
+  ],
+  "n-000123": [
+   304,
+   48
+  ]
+ }
 }

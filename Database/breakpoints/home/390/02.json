@@ -6,7 +6,7 @@
  "primary": "A_afHX7yv",
  "status": "needs-worker",
  "liveHeight": 1579.88,
- "patches": 30,
+ "patches": 34,
  "blockers": [
   {
    "root": "clip-02",
@@ -27,6 +27,11 @@
    "root": "clip-02",
    "node": "n-000079",
    "why": "child count differs"
+  },
+  {
+   "root": "clip-02",
+   "node": "n-000079",
+   "why": "spacer count differs: 0 -> 1"
   },
   {
    "root": "clip-02",
@@ -83,7 +88,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div",
      "tag": "div",
      "set": {
-      "width": "390px",
+      "width": "1fr",
       "padding": "0px 12px 0px 12px"
      },
      "from": {
@@ -96,7 +101,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(1)",
      "tag": "div",
      "set": {
-      "width": "366px"
+      "width": "1fr"
      },
      "from": {
       "width": "1132px"
@@ -107,7 +112,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1)",
      "tag": "div",
      "set": {
-      "width": "366px",
+      "width": "1fr",
       "padding": "0px 0px 16px 192px"
      },
      "from": {
@@ -131,7 +136,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1) > div > picture",
      "tag": "picture",
      "set": {
-      "width": "212px"
+      "width": "1fr"
      },
      "from": {
       "width": "364px"
@@ -142,7 +147,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(1) > div > picture > img",
      "tag": "img",
      "set": {
-      "width": "212px",
+      "width": "1fr",
       "height": "212px"
      },
      "from": {
@@ -155,7 +160,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(1) > div:nth-of-type(2)",
      "tag": "div",
      "set": {
-      "width": "366px",
+      "width": "1fr",
       "padding": "0px 12px 64px 12px"
      },
      "from": {
@@ -181,7 +186,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2)",
      "tag": "div",
      "set": {
-      "width": "366px"
+      "width": "1fr"
      },
      "from": {
       "width": "1132px"
@@ -192,10 +197,28 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div",
      "tag": "div",
      "set": {
-      "width": "366px"
+      "width": "1fr"
      },
      "from": {
       "width": "1132px"
+     }
+    },
+    {
+     "node": "n-000068",
+     "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div",
+     "tag": "div",
+     "set": {
+      "layout": "stack",
+      "stackDirection": "vertical",
+      "width": "1fr",
+      "gap": "12px",
+      "stackAlignment": "start",
+      "stackDistribution": "start"
+     },
+     "from": {
+      "layout": "grid",
+      "width": "1108px",
+      "gap": "11.99px 32px"
      }
     },
     {
@@ -214,7 +237,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div",
      "tag": "div",
      "set": {
-      "width": "342px"
+      "width": "1fr"
      },
      "from": {
       "width": "538px"
@@ -225,7 +248,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div > div",
      "tag": "div",
      "set": {
-      "width": "342px",
+      "width": "1fr",
       "padding": "24px 24px 24px 24px"
      },
      "from": {
@@ -238,7 +261,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(1) > div > div > div",
      "tag": "div",
      "set": {
-      "width": "294px"
+      "width": "1fr"
      },
      "from": {
       "width": "490px"
@@ -249,7 +272,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div",
      "tag": "div",
      "set": {
-      "width": "342px"
+      "width": "1fr"
      },
      "from": {
       "width": "538px"
@@ -260,12 +283,23 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > div",
      "tag": "div",
      "set": {
-      "width": "342px",
+      "width": "1fr",
       "padding": "24px 24px 24px 24px"
      },
      "from": {
       "width": "538px",
       "padding": "24px 24px 23.99px 24px"
+     }
+    },
+    {
+     "node": "n-000079",
+     "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(2) > div > div > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "490px"
      }
     },
     {
@@ -350,7 +384,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div",
      "tag": "div",
      "set": {
-      "width": "342px"
+      "width": "1fr"
      },
      "from": {
       "width": "538px"
@@ -361,7 +395,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div",
      "tag": "div",
      "set": {
-      "width": "342px"
+      "width": "1fr"
      },
      "from": {
       "width": "538px"
@@ -372,10 +406,21 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div > div",
      "tag": "div",
      "set": {
-      "width": "294px"
+      "width": "1fr"
      },
      "from": {
       "width": "490px"
+     }
+    },
+    {
+     "node": "n-000096",
+     "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(3) > div > div > a > svg",
+     "tag": "svg",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "18px"
      }
     },
     {
@@ -383,7 +428,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(4) > div",
      "tag": "div",
      "set": {
-      "width": "342px"
+      "width": "1fr"
      },
      "from": {
       "width": "538px"
@@ -394,7 +439,7 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(4) > div > div",
      "tag": "div",
      "set": {
-      "width": "342px",
+      "width": "1fr",
       "padding": "24px 24px 24px 24px",
       "gap": "24px"
      },
@@ -409,10 +454,21 @@
      "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(4) > div > div > div",
      "tag": "div",
      "set": {
-      "width": "294px"
+      "width": "1fr"
      },
      "from": {
       "width": "490px"
+     }
+    },
+    {
+     "node": "n-000103",
+     "selector": "html > body > div:nth-of-type(3) > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div > div:nth-of-type(4) > div > div > a > svg",
+     "tag": "svg",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "18px"
      }
     }
    ],
@@ -432,6 +488,10 @@
     {
      "node": "n-000079",
      "why": "child count differs"
+    },
+    {
+     "node": "n-000079",
+     "why": "spacer count differs: 0 -> 1"
     },
     {
      "node": "n-000081",
@@ -745,6 +805,184 @@
    "live": {
     "y": 94,
     "height": 1579.88
+   },
+   "liveBoxes": {
+    "n-000055": [
+     390,
+     1579.88
+    ],
+    "n-000056": [
+     390,
+     1371.88
+    ],
+    "n-000057": [
+     366,
+     239.19
+    ],
+    "n-000058": [
+     366,
+     28
+    ],
+    "n-000059": [
+     212,
+     212
+    ],
+    "n-000060": [
+     212,
+     23
+    ],
+    "n-000061": [
+     0,
+     23
+    ],
+    "n-000062": [
+     0,
+     23
+    ],
+    "n-000063": [
+     212,
+     212
+    ],
+    "n-000064": [
+     366,
+     211.19
+    ],
+    "n-000065": [
+     342,
+     147.19
+    ],
+    "n-000066": [
+     366,
+     1132.69
+    ],
+    "n-000067": [
+     366,
+     1132.69
+    ],
+    "n-000068": [
+     342,
+     1132.69
+    ],
+    "n-000069": [
+     342,
+     39.59
+    ],
+    "n-000071": [
+     342,
+     177.38
+    ],
+    "n-000072": [
+     342,
+     177.38
+    ],
+    "n-000073": [
+     294,
+     52
+    ],
+    "n-000074": [
+     294,
+     52
+    ],
+    "n-000075": [
+     234,
+     53.38
+    ],
+    "n-000077": [
+     342,
+     357.38
+    ],
+    "n-000078": [
+     342,
+     357.38
+    ],
+    "n-000079": [
+     294,
+     232
+    ],
+    "n-000080": [
+     294,
+     52
+    ],
+    "n-000082": [
+     294,
+     26
+    ],
+    "n-000083": [
+     294,
+     26
+    ],
+    "n-000084": [
+     294,
+     26
+    ],
+    "n-000085": [
+     294,
+     26
+    ],
+    "n-000086": [
+     294,
+     26
+    ],
+    "n-000087": [
+     294,
+     26
+    ],
+    "n-000088": [
+     202.34,
+     53.38
+    ],
+    "n-000089": [
+     342,
+     91.59
+    ],
+    "n-000091": [
+     342,
+     177.38
+    ],
+    "n-000092": [
+     342,
+     177.38
+    ],
+    "n-000093": [
+     294,
+     52
+    ],
+    "n-000094": [
+     294,
+     52
+    ],
+    "n-000095": [
+     246.95,
+     53.38
+    ],
+    "n-000096": [
+     18,
+     18
+    ],
+    "n-000098": [
+     342,
+     229.38
+    ],
+    "n-000099": [
+     342,
+     229.38
+    ],
+    "n-000100": [
+     294,
+     104
+    ],
+    "n-000101": [
+     294,
+     104
+    ],
+    "n-000102": [
+     197.08,
+     53.38
+    ],
+    "n-000103": [
+     18,
+     18
+    ]
    }
   }
  ]

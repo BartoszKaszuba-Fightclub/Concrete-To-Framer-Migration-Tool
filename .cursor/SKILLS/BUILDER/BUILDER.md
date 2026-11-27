@@ -89,9 +89,9 @@ An inline link stays inside its text run. It is not its own layer. Box size does
 
 When a digest asset alt or a link destination was edited in the file, use the edited value.
 
-Name every layer with its plan id (for example `n-000582 Intro wrap`; a spacer is `n-000582 spacer`) and write `<cap>/layers.json`, a map from plan id to Framer node id. A later breakpoint run finds layers through that map.
+Name every layer with its plan id (for example `n-000582 Intro wrap`; a spacer is `n-000582 spacer`; the text label inside a button or link frame is `n-000582-text`). The breakpoint phase finds layers by these names, so a layer without its plan id cannot get a breakpoint patch. Keep the names when you fix a layer later.
 
-Do not add a second breakpoint unless the task is a breakpoint run (see the task prompt); that run adds variants only on a branch it names. Do not change routes. Do not edit main.
+Do not add the 810 or 390 breakpoint in this skill. The breakpoint phase (`.cursor/SKILLS/BREAKPOINTS.md`) adds them after assembly, on the same branch. Do not change routes. Do not edit main.
 
 ## Report
 

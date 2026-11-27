@@ -34,7 +34,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div",
    "tag": "div",
    "set": {
-    "width": "390px",
+    "width": "1fr",
     "padding": "0px 12px 0px 12px"
    },
    "from": {
@@ -47,7 +47,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(1)",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 0px 0px 0px"
    },
    "from": {
@@ -60,7 +60,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(1) > div",
    "tag": "div",
    "set": {
-    "width": "366px"
+    "width": "1fr"
    },
    "from": {
     "width": "943.33px"
@@ -71,7 +71,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(1) > div > div",
    "tag": "div",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "gap": "32.01px"
    },
    "from": {
@@ -134,7 +134,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(1)",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 12px 40px 12px"
    },
    "from": {
@@ -147,7 +147,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(1) > div",
    "tag": "div",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "padding": "0px 51.84px 0px 0px",
     "gap": "24px",
     "stackDistribution": "start"
@@ -156,6 +156,17 @@
     "width": "259px",
     "padding": "0px 0px 0px 0px",
     "stackDistribution": "space-between"
+   }
+  },
+  {
+   "node": "n-000555",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(1) > div > div:nth-of-type(1) > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "34px"
    }
   },
   {
@@ -174,7 +185,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(2)",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 12px 40px 12px"
    },
    "from": {
@@ -187,7 +198,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div",
    "tag": "div",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "padding": "0px 57.03px 0px 0px",
     "gap": "24px",
     "stackDistribution": "start"
@@ -196,6 +207,17 @@
     "width": "259px",
     "padding": "0px 0px 0px 0px",
     "stackDistribution": "space-between"
+   }
+  },
+  {
+   "node": "n-000562",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(2) > div > div:nth-of-type(1) > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "34px"
    }
   },
   {
@@ -214,7 +236,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(3)",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 12px 40px 12px"
    },
    "from": {
@@ -227,7 +249,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(3) > div",
    "tag": "div",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "padding": "0px 83.97px 0px 0px",
     "gap": "24px",
     "stackDistribution": "start"
@@ -236,6 +258,17 @@
     "width": "259px",
     "padding": "0px 0.97px 0px 0px",
     "stackDistribution": "space-between"
+   }
+  },
+  {
+   "node": "n-000569",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(3) > div > div:nth-of-type(1) > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "34px"
    }
   },
   {
@@ -254,7 +287,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(4)",
    "tag": "div",
    "set": {
-    "width": "366px",
+    "width": "1fr",
     "padding": "0px 12px 40px 12px"
    },
    "from": {
@@ -267,7 +300,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(4) > div",
    "tag": "div",
    "set": {
-    "width": "342px",
+    "width": "1fr",
     "padding": "0px 52.97px 0px 0px",
     "gap": "24px",
     "stackDistribution": "start"
@@ -276,6 +309,17 @@
     "width": "259px",
     "padding": "0px 0px 0px 0px",
     "stackDistribution": "space-between"
+   }
+  },
+  {
+   "node": "n-000576",
+   "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(2) > div > div:nth-of-type(4) > div > div:nth-of-type(1) > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "42.5px"
    }
   },
   {
@@ -294,7 +338,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(3)",
    "tag": "div",
    "set": {
-    "width": "366px"
+    "width": "1fr"
    },
    "from": {
     "width": "1132px"
@@ -305,7 +349,7 @@
    "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(4) > div > div:nth-of-type(3) > div",
    "tag": "div",
    "set": {
-    "width": "366px"
+    "width": "1fr"
    },
    "from": {
     "width": "1132px"
@@ -328,5 +372,167 @@
    "node": "n-000582",
    "why": "no single match at target width"
   }
- ]
+ ],
+ "live": {
+  "n-000542": [
+   390,
+   861.41
+  ],
+  "n-000543": [
+   390,
+   733.41
+  ],
+  "n-000544": [
+   366,
+   273.66
+  ],
+  "n-000545": [
+   366,
+   273.66
+  ],
+  "n-000546": [
+   342,
+   209.66
+  ],
+  "n-000547": [
+   342,
+   73.59
+  ],
+  "n-000549": [
+   342,
+   104.06
+  ],
+  "n-000550": [
+   342,
+   382.38
+  ],
+  "n-000551": [
+   366,
+   382.38
+  ],
+  "n-000552": [
+   366,
+   95.59
+  ],
+  "n-000553": [
+   342,
+   55.59
+  ],
+  "n-000554": [
+   34,
+   51
+  ],
+  "n-000555": [
+   34,
+   34
+  ],
+  "n-000556": [
+   232.16,
+   55.59
+  ],
+  "n-000557": [
+   232.16,
+   27.59
+  ],
+  "n-000558": [
+   232.16,
+   24
+  ],
+  "n-000559": [
+   366,
+   95.59
+  ],
+  "n-000560": [
+   342,
+   55.59
+  ],
+  "n-000561": [
+   34,
+   51
+  ],
+  "n-000562": [
+   34,
+   34
+  ],
+  "n-000563": [
+   226.97,
+   55.59
+  ],
+  "n-000564": [
+   226.97,
+   27.59
+  ],
+  "n-000565": [
+   226.97,
+   24
+  ],
+  "n-000566": [
+   366,
+   95.59
+  ],
+  "n-000567": [
+   342,
+   55.59
+  ],
+  "n-000568": [
+   34,
+   51
+  ],
+  "n-000569": [
+   34,
+   34
+  ],
+  "n-000570": [
+   200.03,
+   55.59
+  ],
+  "n-000571": [
+   200.03,
+   27.59
+  ],
+  "n-000572": [
+   200.03,
+   24
+  ],
+  "n-000573": [
+   366,
+   95.59
+  ],
+  "n-000574": [
+   342,
+   55.59
+  ],
+  "n-000575": [
+   42.5,
+   51
+  ],
+  "n-000576": [
+   42.5,
+   34
+  ],
+  "n-000577": [
+   222.53,
+   55.59
+  ],
+  "n-000578": [
+   222.53,
+   27.59
+  ],
+  "n-000579": [
+   222.53,
+   24
+  ],
+  "n-000580": [
+   366,
+   53.38
+  ],
+  "n-000581": [
+   366,
+   53.38
+  ],
+  "n-000583": [
+   342,
+   53.38
+  ]
+ }
 }
