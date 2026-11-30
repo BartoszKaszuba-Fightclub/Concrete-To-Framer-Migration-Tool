@@ -157,9 +157,11 @@ const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
 const comp = await tree.getParentNodeFor(DATA.primary)
 const variants = (comp.children || []).map(c => tree.get(id(c))).filter(Boolean)
-const rep = variants.find(v => v.id !== DATA.primary && v.width === DATA.width && !v.gesture)
+// The replica is named "${w}". The page step (bp-page.mjs) links the page to its id, so the id must stay: never delete it.
+const others = variants.filter(v => v.id !== DATA.primary && !v.gesture)
+const rep = others.find(v => v.name === "${w}") || others.find(v => v.width === DATA.width)
 if (!rep) {
-  tree.createVariant(DATA.primary, "bp-${w}-${s.num}", { gesture: null, left: DATA.left, width: DATA.width })
+  tree.createVariant(DATA.primary, "bp-${w}-${s.num}", { gesture: null, name: "${w}", left: DATA.left, width: DATA.width })
   return { created: true, next: "Run this same program again." }
 }
 const REPLICA = rep.id

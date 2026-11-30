@@ -11,7 +11,8 @@
 //   node scripts/digest/bp-state.mjs --out <out> --close
 //
 // Row status: pending, building, built, needs-worker. --close marks the run complete. It refuses
-// (exit 1) while a row is pending or building, or a built row has no passing check or verification.
+// (exit 1) while a row is pending or building, a built row has no passing check or verification,
+// or the page step (bp-check.mjs --page) has not run.
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync, rmdirSync, appendFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -41,7 +42,7 @@ const write = (out, s) => { s.updatedAt = new Date().toISOString(); writeFileSyn
 export function initState(out, { slug, widths, rows }) {
   return lock(out, () => {
     const s = read(out) || { slug, widths, status: "open", createdAt: new Date().toISOString(), rows: {} };
-    s.status = "open"; delete s.closedAt;
+    s.status = "open"; delete s.closedAt; delete s.page;
     for (const r of rows) {
       const key = `${r.section}-${r.width}`;
       s.rows[key] = { ...{ status: "pending", cycles: 0 }, ...(s.rows[key] || {}), section: r.section, width: r.width, name: r.name, script: r.script, liveHeight: r.liveHeight };
@@ -65,6 +66,17 @@ export function updateRow(out, key, patch) {
   });
 }
 
+// Called by bp-check.mjs --page: the verdict of the page breakpoints.
+export function setPage(out, page) {
+  return lock(out, () => {
+    const s = read(out);
+    if (!s) throw new Error(`no ${file(out)}. Run breakpoints.mjs first.`);
+    s.page = page;
+    write(out, s);
+    return s.page;
+  });
+}
+
 function close(out) {
   return lock(out, () => {
     const s = read(out);
@@ -75,6 +87,8 @@ function close(out) {
       else if (r.status === "built" && !(r.check && r.check.pass)) open.push(`${k}: built without a passing bp-check`);
       else if (r.status === "built" && r.verified !== "pass") open.push(`${k}: built but not verified (verified: ${r.verified || "none"})`);
     }
+    // The page step runs after every row is final. Its verdict goes to findings.md; a failed page check does not block close.
+    if (!open.length && !s.page) open.push("page: no page check. Run bp-page.mjs, page-run.js and bp-check.mjs --page");
     if (open.length) return { ok: false, open };
     s.status = "complete"; s.closedAt = new Date().toISOString();
     write(out, s);
@@ -91,6 +105,7 @@ function show(s) {
     const c = r.check ? `${r.check.pass ? "PASS" : "FAIL"} ${r.check.framer}/${r.check.live}` : "-";
     console.log(`${k.padEnd(8)} ${String(r.status).padEnd(13)} ${String(r.cycles ?? 0).padEnd(6)} ${String(r.model || "-").padEnd(7)} ${c.padEnd(21)} ${r.verified || "-"}`);
   }
+  console.log(`page     ${s.page ? `${s.page.pass ? "PASS" : "FAIL"}, kept on 1200: ${s.page.kept.length}` : "not checked"}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -10,7 +10,7 @@ Read only the brief, the build-root digests it names, `tokens.json`, and the scr
 
 ## Steps
 
-Write the result file with `Status: building` and the current time on `Started` before step 1. Read `framer-api.md`, named in the brief, before your first Framer call. Keep temporary files in the scratch folder the brief names; other workers run at the same time.
+Write the result file with `Status: building` and the current time on `Started` before step 1. Read `framer-api.md`, named in the brief, before your first Framer call. Keep temporary files in the scratch folder the brief names; other workers run at the same time. The scratch folder is temporary: never read input data from it, and put nothing there that a later phase needs. Data files go in `Database`.
 
 1. Open the project on the branch in the brief. If the branch is missing, write status `failed` with that reason and stop.
 2. Create the component with the brief's name in the Assets folder Organisms. Its width is the Bounds width. If a component with that name exists from this run, continue in it instead of making a second one.

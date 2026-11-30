@@ -14,10 +14,10 @@ The digest stores CSS declarations (margins, padding, gap, flex, box-sizing) and
 - The layout plan of each root, written by:
 
 ```bash
-node scripts/digest/layout-plan.mjs Database/digest/nesting/<slug>/<width>/default/digests/<file>.json --out <scratch folder>/plan-<file>.json
+node scripts/digest/layout-plan.mjs Database/digest/nesting/<slug>/<width>/default/digests/<file>.json --out Database/digest/nesting/<slug>/<width>/default/build/plans/plan-<file>.json
 ```
 
-Run it once per build root before step 1. Each plan entry has an `id` and a `kind`:
+Run it once per build root before step 1. Plans are data for later phases, so they go in the build folder in `Database`, never in the scratch folder. If the plan file exists already, read it instead of writing it again. Each plan entry has an `id` and a `kind`:
 
 - `frame`: a container. `layout` is `stack` or `grid`. A stack has `direction`, `padding`, `gap`, `distribution`, `alignment`, `order`, and sometimes `spacers` (when a stack has spacers its gap is 0, so a spacer is the whole space). `rowFrames` lists extra horizontal row frames for wrapping content; build each one as listed. `ownText` means the node's own glyphs need a text layer in this frame next to its element children. A grid has `gridColumnCount`, `gap` as "row column", `order`, and `gridColumnWidth` when every item has the same width. `width` and `height` are the frame's own size (`auto` or px). `absoluteChildren` lists children placed by `left` and `top` inside this frame.
 - `text`: a text layer. `width` is `auto` (hug), `1fr`, or px. `widthNote` says why or what to read from the screenshot. `lines` is the source line count. `wrapper` is present when the text node has its own padding, border, fill, or radius; it gives the wrapper's padding.

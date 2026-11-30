@@ -9,7 +9,8 @@
 //
 // Usage: node scripts/digest/layout-plan.mjs <digest.json> [--out plan.json]
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname } from "node:path";
 
 const args = process.argv.slice(2);
 const file = args[0];
@@ -364,5 +365,5 @@ roots.forEach((r) => walk(r, null));
 
 const out = { digest: d.component && d.component.id, generatedFrom: "measured geometry (border boxes)", plans };
 const json = JSON.stringify(out, null, 1);
-if (outFile) writeFileSync(outFile, json);
+if (outFile) { mkdirSync(dirname(outFile), { recursive: true }); writeFileSync(outFile, json); }
 else process.stdout.write(json + "\n");

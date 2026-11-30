@@ -2,6 +2,7 @@
 // Breakpoint check: measures a replica from its Framer screenshots and compares it with the live page.
 //
 //   node scripts/digest/bp-check.mjs --slug home --width 810 --section 06 [--result <file>] [--out <dir>] [--verify]
+//   node scripts/digest/bp-check.mjs --slug home --page [--result <file>] [--out <dir>]   (page breakpoints, bp-page-check.mjs)
 //
 // <file> is the result of NN-<w>-run.js, saved as text (default <out>/<w>/NN-<w>-result.json).
 // --verify is the independent check in the close phase: default result file NN-<w>-verify.json,
@@ -21,9 +22,14 @@ import { updateRow } from "./bp-state.mjs";
 const a = process.argv.slice(2);
 const arg = (k, d = null) => { const i = a.indexOf(`--${k}`); return i >= 0 ? a[i + 1] : d; };
 const slug = arg("slug"), width = arg("width"), section = arg("section");
-if (!slug || !width || !section) { console.error("need --slug, --width, --section"); process.exit(2); }
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const out = arg("out") || join(repo, "Database/breakpoints", slug);
+// --page: check the page breakpoints instead of one row (see bp-page-check.mjs).
+if (slug && a.includes("--page")) {
+  const { pageCheck } = await import("./bp-page-check.mjs");
+  process.exit(await pageCheck({ repo, slug, out, tol: Number(arg("tolerance", "4")), resultFile: arg("result") }));
+}
+if (!slug || !width || !section) { console.error("need --slug, --width, --section (or --slug and --page)"); process.exit(2); }
 const wd = join(out, width);
 const TOL = Number(arg("tolerance", "4"));
 const verify = a.includes("--verify"), tag = verify ? "-verify" : "";
