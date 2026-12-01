@@ -1,0 +1,365 @@
+{
+  "projectId": "B64kxxljgwceYGrBUPBt",
+  "branchId": "rry31keix",
+  "activeBranch": {
+    "id": "rry31keix",
+    "title": "probe-server-api-2026-12-01",
+    "baseId": "main",
+    "createdId": "rry31keix",
+    "createdTitle": "probe-server-api-2026-12-01"
+  },
+  "typeSearch": "Searched node_modules/framer-api/dist/index.d.ts. ManagedCollection methods are getItemIds, setItemOrder, getFields, setFields, addItems, removeItems, setAsActive, setPluginData, getPluginData, getPluginDataKeys, navigateTo. None return a slug or field values. getItems exists on Collection and VectorSet. The message list has getManagedCollectionItemIds and no getManagedCollectionItems. Collection.getItems returns item field values. CollectionItem.id is the external id for managed collections.",
+  "checks": {
+    "API-1": {
+      "call": "framer.getManagedCollections(); framer.createManagedCollection('probe-api-items'); framer.getManagedCollections()",
+      "before": [],
+      "created": {
+        "id": "eQ67sykkT",
+        "name": "probe-api-items"
+      },
+      "after": [
+        {
+          "id": "eQ67sykkT",
+          "name": "probe-api-items"
+        }
+      ],
+      "error": null,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-1.png"
+    },
+    "API-2": {
+      "call": "collection.setFields(fields); collection.addItems([firstItem])",
+      "arguments": {
+        "fields": [
+          {
+            "id": "title",
+            "type": "string",
+            "name": "Title"
+          },
+          {
+            "id": "note",
+            "type": "string",
+            "name": "Note"
+          }
+        ],
+        "items": [
+          {
+            "id": "probe-api-item",
+            "slug": "probe-api-item",
+            "fieldData": {
+              "title": {
+                "type": "string",
+                "value": "Alpha"
+              },
+              "note": {
+                "type": "string",
+                "value": "One"
+              }
+            }
+          }
+        ]
+      },
+      "threw": false,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-2.png"
+    },
+    "API-3": {
+      "call": "framer.getCollection(id).getItems()",
+      "typeSearch": "Searched node_modules/framer-api/dist/index.d.ts. ManagedCollection methods are getItemIds, setItemOrder, getFields, setFields, addItems, removeItems, setAsActive, setPluginData, getPluginData, getPluginDataKeys, navigateTo. None return a slug or field values. getItems exists on Collection and VectorSet. The message list has getManagedCollectionItemIds and no getManagedCollectionItems. Collection.getItems returns item field values. CollectionItem.id is the external id for managed collections.",
+      "read": {
+        "ok": true,
+        "managedBy": "thisPlugin",
+        "name": "probe-api-items",
+        "items": [
+          {
+            "id": "probe-api-item",
+            "nodeId": "M5Uf5G9RQUk7iJraBVSXFwF",
+            "slug": "probe-api-item",
+            "fieldData": {
+              "title": {
+                "type": "string",
+                "value": "Alpha"
+              },
+              "note": {
+                "type": "string",
+                "value": "One"
+              }
+            }
+          }
+        ]
+      },
+      "match": {
+        "id": "probe-api-item",
+        "nodeId": "M5Uf5G9RQUk7iJraBVSXFwF",
+        "slug": "probe-api-item",
+        "fieldData": {
+          "title": {
+            "type": "string",
+            "value": "Alpha"
+          },
+          "note": {
+            "type": "string",
+            "value": "One"
+          }
+        }
+      },
+      "error": null,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-3.png"
+    },
+    "API-4": {
+      "call": "collection.addItems([updatedItem]); framer.getCollection(id).getItems()",
+      "before": {
+        "id": "probe-api-item",
+        "slug": "probe-api-item",
+        "fieldData": {
+          "title": {
+            "type": "string",
+            "value": "Alpha"
+          },
+          "note": {
+            "type": "string",
+            "value": "One"
+          }
+        }
+      },
+      "arguments": {
+        "id": "probe-api-item",
+        "slug": "probe-api-item-renamed",
+        "fieldData": {
+          "note": {
+            "type": "string",
+            "value": "Two"
+          }
+        }
+      },
+      "read": {
+        "id": "probe-api-item",
+        "nodeId": "M5Uf5G9RQUk7iJraBVSXFwF",
+        "slug": "probe-api-item-renamed",
+        "fieldData": {
+          "title": {
+            "type": "string",
+            "value": "Alpha"
+          },
+          "note": {
+            "type": "string",
+            "value": "Two"
+          }
+        }
+      },
+      "readError": null,
+      "error": null,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-4.png"
+    },
+    "API-6": {
+      "call": "collection.addItems([syncItem]) twice, then getItemIds for the count",
+      "payload": {
+        "id": "probe-api-sync",
+        "slug": "probe-api-sync",
+        "fieldData": {
+          "title": {
+            "type": "string",
+            "value": "Sync"
+          },
+          "note": {
+            "type": "string",
+            "value": "Same"
+          }
+        }
+      },
+      "first": {
+        "error": null,
+        "ms": 97,
+        "count": 2,
+        "countError": null,
+        "sent": 1
+      },
+      "second": {
+        "error": null,
+        "ms": 95,
+        "count": 2,
+        "countError": null,
+        "sent": 1
+      },
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-6.png"
+    },
+    "API-13": {
+      "call": "collection.addItems batch sizes 1, 5, and 20",
+      "runs": [
+        {
+          "size": 1,
+          "ms": 94,
+          "count": 3,
+          "error": null,
+          "countError": null,
+          "firstId": "probe-api-batch-1-1",
+          "lastId": "probe-api-batch-1-1"
+        },
+        {
+          "size": 5,
+          "ms": 96,
+          "count": 8,
+          "error": null,
+          "countError": null,
+          "firstId": "probe-api-batch-5-1",
+          "lastId": "probe-api-batch-5-5"
+        },
+        {
+          "size": 20,
+          "ms": 99,
+          "count": 28,
+          "error": null,
+          "countError": null,
+          "firstId": "probe-api-batch-20-1",
+          "lastId": "probe-api-batch-20-20"
+        }
+      ],
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-13.png"
+    },
+    "API-5": {
+      "call": "collection.setFields(nextFields); collection.getFields()",
+      "before": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "id": "note",
+          "name": "Note",
+          "type": "string"
+        }
+      ],
+      "arguments": [
+        {
+          "id": "title",
+          "type": "string",
+          "name": "Title"
+        },
+        {
+          "id": "note",
+          "type": "number",
+          "name": "Note"
+        }
+      ],
+      "after": [
+        {
+          "id": "title",
+          "name": "Title",
+          "type": "string"
+        },
+        {
+          "id": "note",
+          "name": "Note",
+          "type": "number"
+        }
+      ],
+      "error": null,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-5.png"
+    },
+    "API-7": {
+      "call": "framer.createDesignPage('probe-api-canvas'); framer.createFrameNode(attributes, designPage.id); framer.getNode(id)",
+      "page": {
+        "id": "yCrzAT3KC",
+        "name": "probe-api-canvas"
+      },
+      "node": {
+        "id": "zHXCwq97m",
+        "name": "probe-api-frame",
+        "type": "FrameNode"
+      },
+      "error": null,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-7.png"
+    },
+    "API-8": {
+      "call": "node.getChildren()",
+      "createdChild": {
+        "id": "kr8xPvNia",
+        "name": "probe-api-child",
+        "type": "FrameNode"
+      },
+      "children": [
+        {
+          "id": "kr8xPvNia",
+          "name": "probe-api-child",
+          "type": "FrameNode"
+        }
+      ],
+      "error": null,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-8.png"
+    },
+    "API-9": {
+      "call": "node.getRect",
+      "nodeGetRectError": null,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 240,
+        "height": 140
+      },
+      "error": null,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-9.png"
+    },
+    "API-10": {
+      "createLocale": {
+        "called": false,
+        "existing": {
+          "id": "l44URWyG8",
+          "code": "nl",
+          "slug": "nl",
+          "name": "probe-api-Dutch"
+        }
+      },
+      "setLocalizationData": {
+        "called": false,
+        "reason": "Dutch value already present for locale l44URWyG8"
+      },
+      "readBack": {
+        "groupId": "b6N36TWEv",
+        "groupName": "Probe Api Locale",
+        "sourceId": "2eGOoo1gm7ichd2UcfyY3W",
+        "sourceValue": "<p dir=\"auto\">probe-api hello</p>",
+        "localeValue": {
+          "status": "done",
+          "value": "<p dir=\"auto\">probe-api hallo</p>"
+        }
+      },
+      "error": null
+    },
+    "API-11": {
+      "call": "framer.publish() on the probe branch",
+      "deploymentId": "a32c23a25",
+      "status": "optimizing",
+      "hostnames": [
+        {
+          "hostname": "enchanting-whoever-200188--rry31keix.framer.app",
+          "type": "branch"
+        },
+        {
+          "hostname": "enchanting-whoever-200188-a32c23a25.framer.app",
+          "type": "version"
+        }
+      ],
+      "error": null,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-11.png"
+    },
+    "API-12": {
+      "call": "framer.getChangedPaths",
+      "getChangedPathsType": "function",
+      "change": {
+        "from": "probe-api-frame",
+        "to": "probe-api-frame-renamed",
+        "nodeId": "zHXCwq97m"
+      },
+      "paths": {
+        "added": [
+          "/",
+          "/probe-api-locale"
+        ],
+        "removed": [],
+        "modified": []
+      },
+      "error": null,
+      "image": "/Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/docs/component-tests/2026-12-01-cli-and-server-api/evidence/server-api/images/API-12.png"
+    }
+  },
+  "disconnected": true
+}
