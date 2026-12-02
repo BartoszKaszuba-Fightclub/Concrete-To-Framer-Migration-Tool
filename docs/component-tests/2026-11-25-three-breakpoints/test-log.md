@@ -827,7 +827,7 @@ No change needed.
 - No new recommendation. The icon is recommendation 1 of test 20, and the measure of section 01 is recommendation 1 of test 25. Both were left for a later version (Appendix C, recommendations 10 and 11).
 
 **Finding 6.** The author's prompt asked to delete the old breakpoints, which `BREAKPOINTS.md` forbids. The agent wrote its own clean-up program. It read the width "1200px" as 120 and tried to remove the Desktop breakpoint. Framer refused, so nothing was lost [33].
-- **Recommendation 3.** Give the skill one safe way to start again: a new branch from the 1200 build branch, or a clean-up script that only removes 810 and 390 replicas. Not taken further.
+- **Recommendation 3.** Give the skill one safe way to start again: a new branch from the 1200 build branch, or a clean-up script that only removes 810 and 390 replicas. Left for a later version (report, Appendix C, recommendation 24).
 
 **Finding 7.** The hook blocked no call, and no agent tried a screenshot.
 - This is recommendation 1 of test 24. For Cursor the test was left for a later version (Appendix C, recommendation 12).
