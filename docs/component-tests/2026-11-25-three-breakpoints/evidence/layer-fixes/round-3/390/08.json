@@ -1,0 +1,247 @@
+{
+ "section": "08",
+ "title": "Meer dan machines alleen",
+ "width": 390,
+ "component": "FBPriVUPa",
+ "primary": "EiSro7Qfp",
+ "status": "patchable",
+ "liveHeight": 652.67,
+ "liveTop": null,
+ "patches": 8,
+ "extraLayers": [],
+ "blockers": [],
+ "blocked": [],
+ "notes": [],
+ "roots": [
+  {
+   "root": "cmp-055",
+   "targetDigest": "../../../../../../../Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/Database/digest/nesting/zeppelin-cat/390/default/digests/cmp-058.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000314",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2)",
+     "tag": "div",
+     "set": {
+      "width": "366px",
+      "padding": "0px 0px 72px 0px",
+      "stackDirection": "vertical"
+     },
+     "from": {
+      "width": "1116px",
+      "padding": "0px 0px 80px 0px",
+      "stackDirection": "horizontal"
+     }
+    },
+    {
+     "node": "n-000315",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(1)",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "558px"
+     }
+    },
+    {
+     "node": "n-000317",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div > h2",
+     "tag": "h2",
+     "set": {
+      "fontSize": "37.27px",
+      "lineHeight": "37.27px"
+     },
+     "from": {
+      "fontSize": "64px",
+      "lineHeight": "64px"
+     }
+    },
+    {
+     "node": "n-000318",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div > p",
+     "tag": "p",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "534px"
+     }
+    },
+    {
+     "node": "n-000319",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(2)",
+     "tag": "div",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000314": {
+     "k": "frame",
+     "o": [
+      "n-000315",
+      "n-000319"
+     ]
+    },
+    "n-000315": {
+     "k": "frame",
+     "o": [
+      "n-000317",
+      "n-000318"
+     ]
+    },
+    "n-000317": {
+     "k": "text",
+     "o": []
+    },
+    "n-000318": {
+     "k": "leaf",
+     "o": []
+    },
+    "n-000319": {
+     "k": "leaf",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000314",
+   "live": {
+    "y": 7096.17,
+    "height": 174.42,
+    "x": 12,
+    "width": 366
+   },
+   "liveBoxes": {
+    "n-000314": [
+     366,
+     174.42
+    ],
+    "n-000315": [
+     366,
+     102.42
+    ],
+    "n-000317": [
+     342,
+     74.53
+    ],
+    "n-000318": [
+     342,
+     27.89
+    ]
+   }
+  },
+  {
+   "root": "cmp-056",
+   "targetDigest": "../../../../../../../Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/Database/digest/nesting/zeppelin-cat/390/default/digests/cmp-059.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000320",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(3)",
+     "tag": "div",
+     "set": {
+      "width": "366px",
+      "gap": "32.01px",
+      "stackDirection": "vertical"
+     },
+     "from": {
+      "width": "1116px",
+      "gap": "0px",
+      "stackDirection": "horizontal"
+     }
+    },
+    {
+     "node": "n-000321",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(3) > div:nth-of-type(1)",
+     "tag": "div",
+     "set": {
+      "width": "1fr",
+      "padding": "0px 12px 0px 12px"
+     },
+     "from": {
+      "width": "558px",
+      "padding": "0px 12px 55.78px 12px"
+     }
+    },
+    {
+     "node": "n-000326",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(3) > div:nth-of-type(2)",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "558px"
+     }
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000320": {
+     "k": "frame",
+     "o": [
+      "n-000321",
+      "n-000326"
+     ]
+    },
+    "n-000321": {
+     "k": "frame",
+     "o": [
+      "n-000323"
+     ]
+    },
+    "n-000323": {
+     "k": "text",
+     "o": []
+    },
+    "n-000326": {
+     "k": "frame",
+     "o": [
+      "n-000328"
+     ]
+    },
+    "n-000328": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000320",
+   "live": {
+    "y": 7270.59,
+    "height": 478.25,
+    "x": 12,
+    "width": 366
+   },
+   "liveBoxes": {
+    "n-000320": [
+     366,
+     478.25
+    ],
+    "n-000321": [
+     366,
+     167.34
+    ],
+    "n-000323": [
+     342,
+     167.34
+    ],
+    "n-000326": [
+     366,
+     278.91
+    ],
+    "n-000328": [
+     342,
+     278.91
+    ]
+   }
+  }
+ ]
+}

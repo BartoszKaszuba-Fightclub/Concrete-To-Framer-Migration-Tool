@@ -1,0 +1,66 @@
+# Token generation
+
+## Description
+
+This file has two parts that run at different times.
+
+- Part A runs once, in the builder's setup phase, before any organism exists. It creates the Assets folders and the color and text styles.
+- Part B runs in each organism worker, after its layers exist. It binds variables, makes variants, and sets links on that organism only.
+
+## Input files
+
+Read `Database/digest/tokens/<slug>/<width>/tokens.json`.
+
+Part B reads the build-root digest files the brief names, `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. Part A reads no digest.
+
+A colour token is one `colours[]` entry: `framer.name` and `framer.light`. The digest points at it with `nodes.<id>.styles.fill.ref`, `styles.typography.colourRef`, and `styles.border.colourRefs`. The colour token id on a painted side is `nodes.<id>.styles.border.colourRefs` in that digest file.
+
+A typography token is one `textStyles[]` entry. The digest name is `tokens[styles.typography.ref].proposal.name` in the organism digest. Measurements on `framer` are `tag`, `fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`, `transform`, and `colorStyle`. Heading tags use `roles`.
+
+## Part A: styles, in setup
+
+1. Create the Assets folders Templates, Organisms, and Design tokens. Reuse a folder that already has that name.
+
+2. From `tokens.json`, create one color style per `colours` entry (`framer.name`, `framer.light`) and one text style per `textStyles` entry. Read `tag`, `fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`, `transform`, and `colorStyle` from `framer`. When `letterSpacing` is `normal`, send `0em`. A stored `0em` is sent as that length. Create a heading tag only when `roles` includes it. Skip a text style whose `fontSize` is `0px`. It draws no glyphs. Write its name under Notes in `run.md`.
+
+3. A missing font is one line under Notes in `run.md`.
+
+## Part B: bindings, in the organism worker
+
+Work only inside your own component. Each missing item is one line under Missing in your result file.
+
+4. Bind each text layer and each image to a built-in Framer variable. The default is the captured value. Leave a text layer unbound when its text has a line break or an inline link run: a string variable drops both.
+
+5. When sibling layers in one organism share a box, exactly one of them has opacity 1, and the others do not, those layers become one variant per layer, in hierarchy order. Each variant shows only that layer. Shared controls that sit outside those siblings are overridden per variant. On each later variant, the control whose hidden label means previous targets the previous variant id. The control whose hidden label means next keeps `cycle`. The tap is the native variant interaction.
+
+6. Links do not get variables. `link.href` accepts only a link variable, and a Framer link variable cannot hold a default, so a variable would leave the link empty. Set the literal digest href on `link.href` (step 7) and record it in the result file. When the status is uncertain or missing, or the href is empty, write the digest reason in the result file instead.
+
+7. When the status is `value` and the anchor is not an inline run, `link.href` goes on the wrapping frame as the literal digest href. A link whose node is an svg or img sets `link.href` on that layer. A node with role `control` and a link whose `destination.status` is `value` stays a visible frame, including when the band is a wrapped grid, and `link.href` is `destination.href`. A `tel` or `mailto` link stays on the wrapping frame. The href of an anchor wrapped only by a list item and a label span belongs on that wrapping frame.
+
+8. An inline link stays inside its parent text, in source order, as its own text range. Each range `link.href` is the literal digest URL. fontName stays the run's family.
+
+9. Anchors omitted because their parent was kept become hidden frames on that component, `visible` false, each with the literal digest URL on `link.href`.
+
+## Constraints
+
+### Styles
+
+`spacing`, `borders`, `radii`, and `shadows` are applied by the organism workers. They are not color or text styles. Do not substitute a font.
+
+### Variants
+
+Do not add variants when the capture has one state, except when sibling layers in one organism share a box, exactly one of them has opacity 1, and the others do not. Do not place a second copy. On the first variant, the control whose hidden label means previous has no tap. Do not add a code override. Do not add an href on the tap. A control that only changes a slide stays a variant tap and receives no href.
+
+### Links
+
+Do not add a frame for an href that is `#` or a duplicate of its parent URL. The paragraph layer's `link.href` stays empty. Do not apply a text style that replaces the run's family. A link variable is used only where that call accepts one. When the status is uncertain or missing, or the href is empty, `link.href` stays empty. Do not use a code badge. A destination with kind `anchor` stays unlinked when that target is in no digest on the page. Do not open `structure.json` to read a class or an href.
+
+### Hidden anchors
+
+The hidden frames for anchors omitted because their parent was kept get no stack slot. Do not draw a `display: none` panel as visible layers.
+
+## Goal
+
+Part A: color and text styles and the Templates, Organisms, and Design tokens folders exist before any worker starts, and a missing font is one line in `run.md`.
+
+Part B: in each organism, text and image variables, variants for sibling layers that share a box, and link variables and hrefs are set from the digest. Omitted anchors are hidden frames.
