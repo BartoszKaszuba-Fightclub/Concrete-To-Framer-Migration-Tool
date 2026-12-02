@@ -1,0 +1,169 @@
+{
+ "section": "01",
+ "title": "Contact",
+ "width": 390,
+ "component": "sqlvlWWby",
+ "primary": "nWSmkhlHx",
+ "status": "patchable",
+ "liveHeight": 100,
+ "liveTop": 0,
+ "patches": 4,
+ "extraLayers": [
+  "n-000006",
+  "n-000008",
+  "n-000018",
+  "n-000020",
+  "n-000026"
+ ],
+ "blockers": [],
+ "blocked": [],
+ "notes": [],
+ "roots": [
+  {
+   "root": "cmp-021",
+   "targetDigest": "adhoc/390/adhoc-n-000012.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000012",
+     "selector": "html > body > div:nth-of-type(3) > header > div > div > div > ul > li:nth-of-type(1)",
+     "tag": "li",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000012": {
+     "k": "frame",
+     "o": [
+      "n-000013"
+     ]
+    },
+    "n-000013": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000012",
+   "live": null,
+   "liveBoxes": {}
+  },
+  {
+   "root": "cmp-022",
+   "targetDigest": "adhoc/390/adhoc-n-000014.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000014",
+     "selector": "html > body > div:nth-of-type(3) > header > div > div > div > ul > li:nth-of-type(2)",
+     "tag": "li",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000014": {
+     "k": "frame",
+     "o": [
+      "n-000015"
+     ]
+    },
+    "n-000015": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000014",
+   "live": null,
+   "liveBoxes": {}
+  },
+  {
+   "root": "cmp-023",
+   "targetDigest": "adhoc/390/adhoc-n-000016.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000016",
+     "selector": "html > body > div:nth-of-type(3) > header > div > div > div > ul > li:nth-of-type(3)",
+     "tag": "li",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000016": {
+     "k": "frame",
+     "o": [
+      "n-000017"
+     ]
+    },
+    "n-000017": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000016",
+   "live": null,
+   "liveBoxes": {}
+  },
+  {
+   "root": "cmp-001",
+   "targetDigest": "adhoc/390/adhoc-n-000023.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000023",
+     "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > div > a",
+     "tag": "a",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000023": {
+     "k": "frame",
+     "o": [
+      "n-000024"
+     ]
+    },
+    "n-000024": {
+     "k": "frame",
+     "o": [
+      "n-000025"
+     ]
+    },
+    "n-000025": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000023",
+   "live": null,
+   "liveBoxes": {}
+  }
+ ]
+}

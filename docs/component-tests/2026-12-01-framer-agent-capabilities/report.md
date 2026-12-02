@@ -1,225 +1,300 @@
-**Commit:** `a5c336e`. The working tree already had other uncommitted changes. This test added `docs/component-tests/2026-12-01-framer-agent-capabilities/` and did not edit pipeline code.
+**Commit:** `a5c336e` during the test. The report files are in commit `ab58225`. That commit contains only this test folder. [2]
 **Date:** 2026-12-01
-**Author:** Bartosz Kaszuba. `git config user.name` was empty. The name is the one the Framer session returned.
-**Related requirement or research question:** Which of the twelve Framer agent operations in the 2026-12-01 request can an external Cursor agent actually perform through the Framer MCP?
+**Author:** Bartosz Kaszuba
+**Related requirement or research question:** Which of the twelve Framer actions can the migration use? [1]
 
 ## Introduction
 
-This document reports one component test in Fightclub's Concrete-to-Framer migration project. The project explores an AI-assisted pipeline that helps recreate Concrete CMS websites in Framer while preserving visual quality, responsive behaviour, and native editability. See the 39 - Project plan 2.0 for the wider context.
+Some Framer actions kept a result that a later read confirmed. [3]
+Other named actions were missing, including translation and undo. [3]
+Section 6 lists both groups.
 
-The test asked whether twelve operations are available to an external agent. It did not change the pipeline. Each check was run once, on a new throwaway project, except the first look at the free-plan project.
+The test tried twelve actions on 1 December 2026. [1]
+The aim was to see which actions the migration can trust. [1]
+Each action ran once, on a new empty Framer project. [1]
+The migration files in this repo were not changed. [2]
+
+Framer is the tool that holds the new website.
+Concrete is the system the current site runs on.
+The migration copies a Concrete site into Framer.
 
 ## 1. Assumption and hypothesis
 
-**Why this test?** The migration agent will call Framer to create CMS items, pages, components, code, branches, and assets. The request listed twelve operations, including Server API names (`getManagedCollections`, `addItems`) and `setLocalizationData`. The decision this test supports is which of those calls the pipeline can rely on. The problem evidence is the request itself, quoted in [evidence/prompts/phase-1-parent.md](evidence/prompts/phase-1-parent.md).
+**Why this test?** The migration has to create content, pages, and files in Framer. [1]
+Twelve actions were listed, including content calls and translation. [1]
+This test records which of those actions returned a saved result. [3]
 
-**Hypothesis:** This test was conducted to investigate whether an external Cursor agent, using the Framer MCP `exec` tool, could complete all twelve operations and read the results back.
+**Hypothesis:** All twelve actions would finish, and a later read would match. [1]
+That did not happen. Section 6 states the split. [3]
 
-**Variable under test:** Which operation was called. The twelve operations were not one variable. They are recorded below as separate checks. No pipeline file was changed between them.
+**Variable under test:** Each check changed one action. [1]
+The twelve checks are written out in section 3.
+No migration file was changed between the checks. [2]
 
-**Also changed (confounds):** Each subagent created its own project. One early project was on the free plan. The later projects were in the Fightclub workspace on the agency plan. All of the agents were Cursor Grok 4.7. No second agent product was run. Nobody published.
+**Also changed (confounds):** The first project used Framer's free plan, which blocked branches. [4]
+A plan is the feature set on the Framer account.
+Later projects used the Fightclub agency plan, which allowed branches. [5]
+Nothing was published. [3]
 
-**Success criterion:** A check is a pass when the call returns a value that a later read confirms, or when the Framer doc and the thrown error agree that the operation is unavailable. One run cannot show that the same call works every time. The plan was one run per check.
+**Success criterion:** A later read had to show the saved value, or the error had to match Framer's notes.
+Reason: arbitrary.
+One run cannot show that the same action works every time. [6]
 
 ## 2. Methodology
 
-I opened a new Framer project and ran two scripts myself: a read of the API surface, and one CMS item. I then sent four Cursor agents the remaining checks. Each agent created its own project in workspace `4bc88d5f-2d97-4904-88ed-d58d571007a3`, called `open_project`, read the Framer docs the task named, and wrote a findings file. The prompts for those four agents were sent through the Task tool and were not copied into `evidence/prompts/`.
+Two checks ran first, on new Framer projects. [4] [5]
+Four later checks each used a new Fightclub project. [7] [8] [9] [10]
+The four later prompts were not saved. Missing.
+The first note is saved. [1]
 
-Tools: Framer MCP `list_projects`, `list_workspaces`, `create_project`, `open_project`, `read_docs`, `exec`, `create_upload_url`, `view_image`. No `npx @framer/agent`. `publishing.publish` and `deployToProduction` were not called.
+A branch is a separate copy of the Framer project.
+A content list is Framer's store of editable records.
 
-**Baseline:** There is no earlier run of these twelve checks. Commit `a5c336e` is the repo state the agents read. Framer itself has no commit in this repo.
+The steps were:
 
-**Comparable?** Same MCP credential and the same model. Different projects, different sessions, and one free-plan project against four agency-plan projects. No manual edits in the Framer editor.
+1. A new empty Framer project was created.
+2. The project was opened.
+3. One action was tried.
+4. The saved result was read back.
+5. The notes were stored in the evidence folder.
 
-**Number of runs (required):** 1 per check. A repeat was not run.
+**Baseline:** No earlier run of these twelve actions exists. [1]
+The code under test was commit `a5c336e`. [2]
+Framer itself has no commit in this repo. [2]
+
+**Comparable?** The same Framer login was used. [4] [5]
+The projects and the plan were not the same. [4] [5]
+The editor was not used by hand. [8]
+
+**Number of runs (required):** One run per check. [3]
+A repeat was not run. [3]
+
+DOT sorts evidence into a test, documents, and an expert review. [11]
 
 | DOT strategy | Method | Question | Application and evidence |
 | --- | --- | --- | --- |
-| Lab | Component test on throwaway Framer projects | Can the external agent perform each named operation and read it back? | Six probes on 2026-12-01. Findings are linked from section 3. |
-| Library | Framer project docs read in the session, plus the repo's capture scripts | Do the docs already say the operation is missing or present? | I read the CMS, project API, tree API, localization, and hosting docs in the probe session. Subagents quoted the code-component, vector, analytics, and CMS-import docs in their findings. |
-| Expert review | Expert validation | Do these one-run results match what a person sees in the Framer editor? | Planned. Section 7 is empty. |
-| Field | Not used | | Left out. No published site and no editor session. |
+| Lab | One try of each action on an empty project | Did the action save a result that could be read back? | Six checks on 2026-12-01. Section 3 links the notes. [3] |
+| Library | Framer's own notes, plus one capture script | Did the notes already say the action was missing? | Content, project, page-tree, translation, and hosting notes were read. [12] The capture line was read. [13] |
+| Expert review | Expert validation | Do these one-run results match the Framer editor? | Planned. Section 7 is not yet filled. |
+| Field | Not used | | Left out. Nothing was published, and the editor was not opened. [9] [8] |
 
-**Triangulation:** Gap. The lab results and the localization doc agree that localization calls are unavailable. Nobody has reviewed the projects in the editor, so the lab results and an expert reading are not yet compared.
-
-DOT framework: ictresearchmethods.nl.
+**Triangulation:** Missing. No expert has reviewed the projects. [11]
+The translation notes and the test agree that translation calls are missing. [7] [12]
 
 ## 3. Iterative improvement
 
-Each check below is one probe. "Pass" means the named call returned a value that a later read confirmed, or the doc and the error agree the call is unavailable. These probes have no page sections and no viewport widths. A line that would have been a section score says that instead.
+Each block below is one check.
+A pass means a later read showed the saved value.
+A pass also means the notes and the error agreed the action is missing.
+These checks have no page sections and no screen widths.
 
-The four subagent prompts were not written to `evidence/prompts/`. The parent prompt is in [evidence/prompts/phase-1-parent.md](evidence/prompts/phase-1-parent.md).
+The four later prompts were not saved. The first note is in [evidence/prompts/phase-1-parent.md](evidence/prompts/phase-1-parent.md). [1]
 
-### Parent inspection, 2026-12-01
+### Project read, 2026-12-01
 
 1. **Test setup.**
-   - The prompt was my own first script, after the user asked for a couple of tests to build context. It is not saved as a separate file. The user wording is in [evidence/prompts/phase-1-parent.md](evidence/prompts/phase-1-parent.md).
-   - No sections and no widths. The read was the empty Home page.
-   - Result: the API read returned. `getManagedCollections`, `addItems`, and `setLocalizationData` were missing. Branch creation on the free plan threw. There is no section score.
-2. **What was done.** I ran this on project `7TiNSt60v6HwDoPHRgx9` in Bartosz's Workspace, on main, read only. Findings: [evidence/probe-inspection/findings.md](evidence/probe-inspection/findings.md).
-3. **Screenshots.** No screenshot. The script only listed pages, capabilities, and method names.
+   - The first script is described in the findings. It was not saved as its own prompt file. The request wording is in the first note. [1]
+   - No sections and no widths. The page was the empty home page.
+   - Result: the project read returned. Three named calls were missing. A new branch on the free plan failed. There is no section score. [4]
+2. **What was done.** Project `7TiNSt60v6HwDoPHRgx9`, on the main copy, was read and not edited. [4]
+3. **Screenshots.** No screenshot. The check listed pages and call names only. [4]
 4. **Findings and recommendations.**
-   - **Finding 1.** `typeof api.getManagedCollections`, `api.addItems`, and `api.setLocalizationData` were `"undefined"`. `api.publishing.status()` returned `ready`, target `production`, staging off.
-   - **Recommendation 1.** Carried out in the later probe scripts. They used `api.tree` for CMS and did not call the three names. The pipeline was not changed.
-   - **Finding 2.** `api.tree.createBranch` threw `BranchingError: Branching is not included in this project’s plan`.
-   - **Recommendation 2.** Carried out from the parent CMS readback onward. Those projects were created in the Fightclub workspace.
+   - **Finding 1.** `getManagedCollections`, `addItems`, and `setLocalizationData` were missing. [4] Publish status was `ready`, aimed at production, with staging off. [4]
+   - **Recommendation 1.** Carried out in the later checks. They used the page tree for content, and did not call those three names. [5] [7] The migration files were not changed. [2]
+   - **Finding 2.** Creating a branch threw `BranchingError: Branching is not included in this project’s plan`. [4]
+   - **Recommendation 2.** Carried out from the next check on. Those projects were created in the Fightclub workspace. [5]
 
-### Parent CMS readback, 2026-12-01
+### Content readback, 2026-12-01
 
-Scope change: this probe moved to the Fightclub workspace because recommendation 2 of the parent inspection was to leave the free plan, where `createBranch` throws.
+Scope change: this check moved to the Fightclub workspace. The free plan had blocked branches. [4]
 
 1. **Test setup.**
-   - The prompt was the second script I ran. It is described in [evidence/probe-cms/findings.md](evidence/probe-cms/findings.md). The user asked to call `getManagedCollections` and `addItems`, then read the item's id, slug, and fields.
+   - The script is described in the findings. [5] The named content calls were tried, then the record's id, address, and fields were read.
    - No sections and no widths.
-   - Result: the item id and two string fields read back. The slug read back only after a patch.
-2. **What was done.** I created project `578uRJOQiTuLpyont6In` in the Fightclub workspace, branched to `probe-cms` (`a1intg3xi`), and inserted one collection item. [Branch](https://framer.com/projects/Agent-capability-probe-2026-12-01--578uRJOQiTuLpyont6In-9XlAS?branch=a1intg3xi).
-3. **Screenshots.** No screenshot. The check was a CMS read, and the collection has no canvas frame.
+   - Result: the id and two text fields came back. The address came back only after a second write. [5]
+2. **What was done.** Project `578uRJOQiTuLpyont6In` was created. Branch `probe-cms` (`a1intg3xi`) received one content record. [5] [Open the branch](https://framer.com/projects/Agent-capability-probe-2026-12-01--578uRJOQiTuLpyont6In-9XlAS?branch=a1intg3xi).
+3. **Screenshots.** No screenshot. A content record has no picture on the page. [5]
 4. **Findings and recommendations.**
-   - **Finding 1.** Recommendation 1 of the parent inspection was in place for this script: the Server API names were still missing, and the item was created with `api.tree`. Collection `R9vhEkKIX`, item `j6r8RDquX`. Title `Readback note` and body `Field check` were on the item. The slug control was absent until `tree.patch` set `$control__SgXxH3zNu` to `readback-note`. The same get then returned that slug.
-   - **Recommendation 1.** Still open. When a migration script needs a slug, it should write the slug control itself. Associating the slug variable with the title was not enough for the read.
-   - **Finding 2.** `publishing.status()` on the branch returned target `branch` and status `ready`. `publish()` was not called.
+   - **Finding 1.** Recommendation 1 of the project read was in place. The named calls were still missing. [5] Collection `R9vhEkKIX` and item `j6r8RDquX` were created. The title was `Readback note`. The body was `Field check`. [5] A slug is the address of one record. That address was empty until it was written as `readback-note`. The next read returned it. [5]
+   - **Recommendation 1.** Still open. A script that needs a slug must write that field itself. Linking the slug to the title was not enough. [5]
+   - **Finding 2.** On the branch, publish status was `ready` and the target was `branch`. Publishing was not tried. [5]
    - **Recommendation 2.** No change needed.
 
-### CMS, localization, and memory, 2026-12-01
+### Content, translation, and memory, 2026-12-01
 
 1. **Test setup.**
-   - The agent was told to search for the Server API names, create one item the documented way, try `setLocalizationData` once, then `store`/`load` in one session and again after a new `open_project`, and to insert 3 items and 30 items. The full prompt was not saved.
+   - The prompt was not saved. The check looked up the named content calls and created one record. [7]
+   - It tried translation once, stored a value, and inserted 3 records then 30. [7]
    - No sections and no widths.
-   - Result: documented CMS create and the batch inserts returned. Localization and cross-session load threw.
-2. **What was done.** Cursor agent [CMS locale and memory](3dbd4be5-b16f-49a8-ab4e-9ca926fb4eb3) on project `53eOAWrDZ9TdMKJgE3Ih`, branch `o8j7sk0qo`. [Branch](https://framer.com/projects/Probe-CMS-locale-memory--53eOAWrDZ9TdMKJgE3Ih-flFPG?branch=o8j7sk0qo&node=augiA20Il). Findings: [evidence/cms-locale-memory/findings.md](evidence/cms-locale-memory/findings.md).
-3. **Screenshots.** No screenshot. The checks did not draw a page.
+   - Result: the content record and both batches were saved. Translation failed. The stored value was gone in a new connection. [7]
+2. **What was done.** Project `53eOAWrDZ9TdMKJgE3Ih`, branch `o8j7sk0qo`. [7] [Open the branch](https://framer.com/projects/Probe-CMS-locale-memory--53eOAWrDZ9TdMKJgE3Ih-flFPG?branch=o8j7sk0qo&node=augiA20Il).
+3. **Screenshots.** No screenshot. These checks did not draw a page. [7]
 4. **Findings and recommendations.**
-   - **Finding 1.** Check 1 failed for the Server API. Recommendation 1 of the parent inspection was in place here: the names were not called. The CMS skill that the agent read does not name `getManagedCollections` or `addItems`. Both were `"undefined"`. The tree path created item `phzXGxhi0` with title `Readback note` and body `Field check`. `$control__QmyhGSTr4` was present and its value was `undefined` without a patch. Recommendation 1 of the parent CMS readback was not yet in place.
-   - **Recommendation 1.** No change needed. The slug action stays recommendation 1 of the parent CMS readback.
-   - **Finding 2.** Check 2 failed. The localization doc says localization cannot currently be implemented with `exec` or `api.tree`. `await api.setLocalizationData()` threw `TypeError: api.setLocalizationData is not a function`. No method for creating a locale, and no method for updating translations, showed up one level down `api`. The two operations could not be tested separately because neither exists on this API. No page text was translated. This is the same gap as recommendation 1 of the parent inspection.
+   - **Finding 1.** The named content calls were missing, so they were not used. [7] Recommendation 1 of the project read was in place. Item `phzXGxhi0` had title `Readback note` and body `Field check`. The slug value was empty. [7] Recommendation 1 of the content readback was not yet in place.
+   - **Recommendation 1.** No change needed. The slug action stays recommendation 1 of the content readback.
+   - **Finding 2.** Framer's translation note says this cannot be done with the current tools. [12] `setLocalizationData` threw `TypeError: api.setLocalizationData is not a function`. [7] No call exists to create a language, and none exists to update a translation. [7] No page text was translated. [7] This is the same gap as recommendation 1 of the project read.
    - **Recommendation 2.** No change needed.
-   - **Finding 3.** Check 10 failed for memory across sessions. On session `JC3eHS`, `api.store("probe", { n: 1 })` and a later `api.load("probe")` returned `{"n":1}`. After `open_project` (session `qfR6zT`) the load threw `Error: api.load could not find key "probe". Available keys: (none).` Three inserts reported `changedNodeCount` 4. Thirty inserts reported `changedNodeCount` 31. Both batches completed with `error` null. How long each batch took was left out, because the tool result had no timing field.
-   - **Recommendation 3.** Still open. Keep values the next script needs inside the script result or the project tree. `api.store` did not survive a new session.
+   - **Finding 3.** A stored value `{ n: 1 }` came back in the same connection. [7] A new connection threw `Error: api.load could not find key "probe". Available keys: (none).` [7] Three new records changed 4 nodes. Thirty new records changed 31 nodes. [7] Both batches finished with no error. [7] How long they took is left out. The result had no time field. [7]
+   - **Recommendation 3.** Still open. Keep the next step's data in the project, or in the script result. A stored value did not survive a new connection. [7]
 
-### Pages, components, selection, and code, 2026-12-01
+### Pages, pieces, selection, and code, 2026-12-01
+
+A component is a reusable piece of a page. A layer is one box on the page.
 
 1. **Test setup.**
-   - The agent was told to rename a page path, convert a frame to a component, flatten the instance, make one library component local, record `user-selection`, and create a code component plus an override. The full prompt was not saved.
-   - No sections and no widths. One page, `/probe-renamed`, on a 1200px desktop frame.
-   - Result: the path, the component, the flatten, the local library component, and the override attribute read back. The canvas selection stayed empty. Pass for those reads. The selection check did not receive a selected layer.
-2. **What was done.** Cursor agent [Pages code and selection](54e60596-a6c5-4aae-96d7-8dd81fe07328) on project `aCIXmh8e3WyRABScUjpJ`, branch `z32lir2j4` (`smooth-grain`). [Branch](https://framer.com/projects/Probe-pages-code-selection--aCIXmh8e3WyRABScUjpJ-asIaS?branch=z32lir2j4&node=augiA20Il). Findings: [evidence/pages-code-selection/findings.md](evidence/pages-code-selection/findings.md).
-3. **Screenshots.** The page screenshot shows the flattened beige frame, the black probe frame, and the accordion that came from the library component. There is no live site to put beside it. Nobody had this page open in the editor, so the right-hand cell is empty.
+   - The prompt was not saved. The check renamed a page, made a component, and flattened it. [8]
+   - It made one library piece local, read the selection, and created code. [8]
+   - No section score. One page, `/probe-renamed`, on a frame 1200 pixels wide. [8]
+   - Result: the path, the component, the flatten, the local piece, and the code link read back. The selection stayed empty. [8]
+2. **What was done.** Project `aCIXmh8e3WyRABScUjpJ`, branch `z32lir2j4` (`smooth-grain`). [8] [Open the branch](https://framer.com/projects/Probe-pages-code-selection--aCIXmh8e3WyRABScUjpJ-asIaS?branch=z32lir2j4&node=augiA20Il).
+3. **Screenshots.** The picture shows a beige box, a black box, and an accordion from the library. There is no live site beside it. The editor was not opened. [8]
 
-| The beige frame, the black frame, and the accordion rows are the layers the script created. | |
+| The beige box, the black box, and the accordion are the layers that were created. | |
 | --- | --- |
-| ![Probe page](evidence/pages-code-selection/probe-page.jpg) | No editor or live capture. The script never opened the Framer UI. |
+| ![Probe page](evidence/pages-code-selection/probe-page.jpg) | No editor picture. The editor was not opened. [8] |
 
 4. **Findings and recommendations.**
-   - **Finding 1.** Page `UCR7eyX_O` read `/probe-start`, then `/probe-renamed` after the patch. `createComponentFromFrame` returned component `rp4plCR5v` and instance `Bc1bZCLlS`. `flattenComponentInstance` returned frame `CIboYYkx7`, and the instance was gone from the serialize. `api.workspace.components.list()` returned four entries. The first, Accordion - Framer, was installed, and `makeExternalComponentLocal` with `replaceAll: false` returned local component `H4GmKCLVK`. A later read of instance `abBFBHRWZ` pointed at that local id.
-   - **Recommendation 1.** No change needed for these four tree calls, on this one run.
-   - **Finding 2.** Both `open_project` results had `canvas: []`. The scope stayed Home `augiA20Il`, including after the probe page existed. No `api` or `api.tree` method name contained `select`. Inside `exec`, `typeof selection` was `"undefined"`. The fill of frame `eTo_AP8sP` changed from `#111111` to `#E10600` only because the script passed the id.
-   - **Recommendation 2.** Still open. Pass node ids in the prompt. Do not expect the Framer canvas selection to arrive in `exec`.
-   - **Finding 3.** `ProbeLabel.tsx` (`codeFile/PYcXTF3:default`, type `component`) and `withProbeBehavior.tsx` (`codeFile/Ai2ytYq:withProbeBehavior`, type `override`) were created and `files.read` returned the source. The code-components doc, as quoted in the findings, tells the agent to attach the override id with `codeOverride`. The patch on `eTo_AP8sP` did not throw, and a later read still showed `codeOverride` `codeFile/Ai2ytYq:withProbeBehavior`. The request said Framer documents override assignment as unsupported for external agents. The quoted skill text says the opposite, and the attribute read back. I did not re-read that skill in this session. Nobody looked at the override in the editor.
-   - **Recommendation 3.** Still open. Repeat the override on one frame and look at it in the Framer UI before the pipeline trusts `codeOverride`.
-   - **Finding 4.** One exec returned `exec needs the session handle open_project returned. Call open_project first, then call exec again with it.` The retry used a new session. Two later exec calls failed the same way because the session argument was missing. Those calls did not change the project.
-   - **Recommendation 4.** Still open. Every `exec` needs the current session handle.
+   - **Finding 1.** Page `UCR7eyX_O` read `/probe-start`, then `/probe-renamed`. [8] The new component was `rp4plCR5v`. The instance was `Bc1bZCLlS`. Flattening returned frame `CIboYYkx7`, and the instance was gone. [8] The library listed four pieces. The first became local component `H4GmKCLVK`. [8]
+   - **Recommendation 1.** No change needed for these four calls, on this one run. [8]
+   - **Finding 2.** The selection was empty both times the project was opened. [8] The open page stayed Home `augiA20Il`. [8] No call name contained `select`. [8] Frame `eTo_AP8sP` changed from `#111111` to `#E10600` because the script named that id. [8]
+   - **Recommendation 2.** Still open. Put the layer id in the instructions. The editor selection does not arrive with the script. [8]
+   - **Finding 3.** Code files `ProbeLabel.tsx` and `withProbeBehavior.tsx` were created, and a later read returned the source. [8] The code note quoted in the findings says to attach the override id. [8] An override is extra code on a layer. The layer still showed that id after a later read. [8] The request said Framer documents this as unsupported. The quoted note says the opposite. [1] [8] That note was not re-read for this report. The editor was not opened. [8]
+   - **Recommendation 3.** Still open. Look at the override in the editor before the migration trusts it. [8]
+   - **Finding 4.** One call returned `exec needs the session handle open_project returned.` [8] A session is one open connection to the project. The retry used a new connection. Two later calls failed the same way and did not change the project. [8]
+   - **Recommendation 4.** Still open. Every script needs the current connection id. [8]
 
 ### Branches, publishing, and recovery, 2026-12-01
 
-Scope change: the user asked for this check on each agent, and for the approval prompt before publishing. This session only has the Framer MCP, so one agent interface was available. `publish()` was not called, because the component-test skill says not to publish a Framer site.
+Scope change: the request asked for the branch check on every connection, and for the approval prompt before publishing. [1]
+Only one Framer connection was available. [9]
+A second product was not run. [9]
+Publishing was not tried, because the component-test skill says not to publish. [6]
 
 1. **Test setup.**
-   - The agent was told to create, switch, inspect, and merge a branch, to call `publishing.status()` and not `publish()`, to look for undo, to delete a page it had just created, and to export one vector as SVG. The full prompt was not saved. The user asked to test this for each agent and to check approval prompts before publishing. This run had one agent interface.
+   - The prompt was not saved. The check created a branch, switched, and listed the changes. [9]
+   - It read publish status, looked for undo, deleted one new page, and exported one drawing. [9]
    - No sections and no widths.
-   - Result: one clean create, switch, inspect, and merge returned. `publish()` was not called, so no approval prompt appeared. Undo is missing. The page delete and a later `toSVG` returned.
-2. **What was done.** Cursor agent [Branches publish and recovery](26e6aeca-ee8b-4d15-a5ea-5727780006c5) on project `Gf8j2ghzte90Umk7puWr`. The completed branch was `uu5gucfnl` (`crisp-prism`). Findings: [evidence/branches-recovery/findings.md](evidence/branches-recovery/findings.md).
-3. **Screenshots.** No screenshot. The checks were branch metadata, a page delete, and an SVG string.
+   - Result: one create, switch, inspect, and merge returned. No approval prompt appeared. Undo is missing. The page delete and a later drawing export returned. [9]
+2. **What was done.** Project `Gf8j2ghzte90Umk7puWr`. The finished branch was `uu5gucfnl` (`crisp-prism`). [9]
+3. **Screenshots.** No screenshot. The checks were branch data, a deleted page, and a drawing file. [9]
 4. **Findings and recommendations.**
-   - **Finding 1.** Two early scripts aborted with `Assertion Error Updates may have partially applied` and `Assertion Error`. Branch `d3t16wgji` (`lucid-cove`) then disappeared. `getBranchChanges("d3t16wgji")` threw `Branch not found: d3t16wgji`. Branch `ub8lqeb5r` (`amber-horizon`) was left behind with `changes: []`. `deleteBranch` was not called.
-   - **Recommendation 1.** Still open. Keep branch scripts short. A long script here aborted after a partial write. Cleanup of the leftover branch `amber-horizon` is left out. `deleteBranch` was not called.
-   - **Finding 2.** A later script created `uu5gucfnl` (`crisp-prism`), switched to it, and inserted frame `WmIYr6K56`. `getBranchChanges()` listed one page change on Home `augiA20Il`. `publishing.status()` matched finding 2 of the parent CMS readback: `ready`, target `branch`. New in this run: `urls` was `{ "production": "" }`, with errors `[]` and warnings `[]`, and there was no `branch` preview URL. Recommendation 2 of the parent CMS readback was "No change needed" for the status read. `switchBranch("main")` and `mergeBranch("uu5gucfnl")` returned `main`. The frame was still on Home afterwards. The next `getBranchChanges("uu5gucfnl")` threw `Branch not found: uu5gucfnl`. No tool result contained an approval prompt. The publishing doc says publish "Resolves only on success."
-   - **Recommendation 2.** Still open. A preview URL and a publish approval prompt still need a run that is allowed to call `publish()` on a throwaway project. This run refused that call.
-   - **Finding 3.** 121 method names were collected. None matched `/undo/i`. Page `kMQnOTcn6` at `/probe-delete` was read, removed, and `tree.get` returned `null`. Home `augiA20Il` remained. That page script did not call `createBranch`, and the tool still reported a switch to a new branch `u3mz7fzsq` (`airy-foil`). The first `toSVG` calls threw `Node … doesn't exist` in the same script as the insert. A later script returned `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"><path d="M 4 4 L 20 4 L 20 20 L 4 20 Z" fill="#111111"></path></svg>`. The hosting doc, quoted in the findings, says proxies, custom headers, static files, and invites cannot be done from these tools. `tree.root.metadata` was read and not written. Its keys were `appleTouchIcon`, `description`, `favicon`, `faviconDark`, `googleAnalyticsTrackingId`, `preserveQueryParams`, `reducedMotion`, `socialImage`, `title`.
-   - **Recommendation 3.** Still open. This only changes the order of steps: call `toSVG` in a later script than the insert. No other fix was tried. Do not plan on an undo call.
-   - **Recommendation 4.** The unexpected switch to `airy-foil` is left out. The hosting limits (proxies, custom headers, static files, invites) are left out. The hosting doc already says those calls are unavailable, and this test did not try them.
+   - **Finding 1.** Two early scripts stopped with `Assertion Error Updates may have partially applied` and `Assertion Error`. [9] Branch `d3t16wgji` (`lucid-cove`) then disappeared. [9] Branch `ub8lqeb5r` (`amber-horizon`) stayed, with no listed changes. [9] It was not deleted. [9]
+   - **Recommendation 1.** Still open. Keep a branch script short. A long script stopped after a partial write. [9] Cleanup of `amber-horizon` is left out. [9]
+   - **Finding 2.** Branch `uu5gucfnl` was created, and frame `WmIYr6K56` was added. [9] The change list named Home. [9] Publish status matched finding 2 of the content readback: `ready`, target `branch`. [5] [9] New here: the production address was empty, and there was no branch preview address. [9] The merge back to main returned main, and the frame was still on Home. [9] The old branch id then threw `Branch not found`. [9] No approval prompt appeared. [9] Framer's publish note says publish resolves only on success. [12]
+   - **Recommendation 2.** Still open. A preview address and an approval prompt need one publish on an empty project. This run did not publish. [6] [9]
+   - **Finding 3.** 121 call names were collected. None contained undo. [9] Page `kMQnOTcn6` at `/probe-delete` was removed, and the next read was empty. Home remained. [9] That script did not create a branch, but the project moved to branch `u3mz7fzsq` (`airy-foil`). [9] A drawing export in the same script as the insert threw `Node … doesn't exist`. [9] A later script returned an SVG file 24 by 24 pixels. [9] Hosting notes say proxies, custom headers, static files, and invites cannot be done with these tools. [12] Site settings were read and not written. [9]
+   - **Recommendation 3.** Still open. This only changes the order of steps. Export the drawing in a later script. No other fix was tried. [9] Do not plan on an undo call. [9]
+   - **Recommendation 4.** The move to `airy-foil` is left out. The hosting limits are left out. Those calls were not tried. [9] [12]
 
-### Assets, inspection, external access, and recreation, 2026-12-01
+### Files, inspection, outside pages, and a rebuild, 2026-12-01
 
-Scope change: the representative page is example.com, not a Concrete page. I sent that URL so this agent would not open a client project.
+Scope change: the sample page was example.com, not a Concrete page. [10] A client project was not opened. [10]
 
 1. **Test setup.**
-   - The agent was told to upload one PNG, read Inter, insert two JSON rows, inspect the tree, query analytics without publishing, screenshot `https://example.com`, add a redirect, and rebuild a heading and paragraph from that screenshot. The full prompt was not saved. A representative Concrete page was not used. I sent example.com so the agent would not open a client project.
-   - No section grid. The built page is one card on the Home desktop frame.
-   - Result: the upload, font read, JSON rows, measurements, analytics query, fetch, and redirect read back. The rebuilt card does not match the example.com screenshot. Pass for the API reads. Fail for visual match.
-2. **What was done.** Cursor agent [Assets inspection and recreate](4fa0c415-2d20-4c66-805e-953c4044e5c6) on project `AhnYQ2c0loIDKx9q3Gvh`, branch `t9hbu6ce9`. [Branch](https://framer.com/projects/Probe-assets-inspection--AhnYQ2c0loIDKx9q3Gvh-1JMJe?branch=t9hbu6ce9). Findings: [evidence/assets-inspection/findings.md](evidence/assets-inspection/findings.md). I looked at both screenshots.
+   - The prompt was not saved. The check uploaded one image, read the Inter font, and added two records. [10]
+   - It measured the page, counted visits, fetched example.com, added a redirect, and rebuilt a heading. [10]
+   - No section grid. The built page is one card on the home frame. [10]
+   - Result: the file, font, records, measures, visit query, fetch, and redirect read back. The card does not match example.com. [10]
+2. **What was done.** Project `AhnYQ2c0loIDKx9q3Gvh`, branch `t9hbu6ce9`. [10] [Open the branch](https://framer.com/projects/Probe-assets-inspection--AhnYQ2c0loIDKx9q3Gvh-1JMJe?branch=t9hbu6ce9).
 3. **Screenshots.**
 
-| The Framer card is a left-aligned heading and one short paragraph. example.com is centered, with an icon, more sentences, translations, and a link. | |
+| The Framer card is a left heading and one short paragraph. example.com is centered, with an icon, more sentences, translations, and a link. | |
 | --- | --- |
 | ![Framer card](evidence/assets-inspection/example-card.jpg) | ![example.com](evidence/assets-inspection/example-com.jpg) |
 
 4. **Findings and recommendations.**
-   - **Finding 1.** PUT of the 8×8 PNG returned HTTP 201 and `https://framerusercontent.com/images/FYnAvL3sdWjF7qC66w0RlyErkM.png`. Frame `yYvCX5_cu` still had `data:framer/asset-reference,FYnAvL3sdWjF7qC66w0RlyErkM.png?originalFilename=probe.png&width=8&height=8` as its fill. `api.fonts.get("Inter")` returned weights 100 through 900, styles normal and italic. The docs the agent read do not name a custom font upload. Two JSON rows were inserted into collection `HEo85luj9` after the client parsed `rows.json`. The findings record slugs `probe-row-one` and `probe-row-two`. They do not say whether the slug control was patched. Recommendation 1 of the parent CMS readback was not yet in place. No binary CSV or JSON attachment API was called. `view_image` allows at most 10 URLs. Eleven images were not uploaded, so the limit was read from the tool schema and not exercised.
-   - **Recommendation 1.** Still open. Try an 11th image only if a later test needs the limit itself. Custom fonts need a documented upload method before the pipeline can send them. The slug action remains recommendation 1 of the parent CMS readback.
-   - **Finding 2.** Home's page rect was still `{ width: 0, height: 0 }`. Desktop `WQLkyLRf1` measured 1200 by 483. The image frame measured 80 by 80. `components.list()` returned no project canvas or code components. Text style `OkSM5_DjY` and color style `ovnLiEmMo` were created and read. Analytics, after the analytics guide was read, returned `[{ "pageviews": 0 }]` with no error. The site was not published. A breakpoint patch rejected `minHeight` with `Cannot apply minHeight to breakpoint node. Apply it to a direct child section instead.`
-   - **Recommendation 2.** No change needed for serialize, getRect, screenshot, styles, or the zero pageview query.
-   - **Recommendation 3.** Still open. Put `minHeight` on a direct child section. The breakpoint rejected it. When the page rect is 0 by 0, measure a frame.
-   - **Finding 3.** `api.screenshot("https://example.com")` returned an image. `fetch("https://example.com")` inside exec returned HTTP 200. Redirect `A2I2DnjqS` read back `from` `/old-probe` and `to` `/new-probe`. No private URL was fetched. The repo's capture path is `npm run extract:generic`, which `scripts/generic-extractor/cli.ts` line 52 implements as `page.goto(url, { waitUntil: "load", timeout: 60_000 })`. I read that line. The agent also cited `.cursor/SKILLS/COLLECTOR.md` and `.cursor/SKILLS/ORCHESTRATION.md`. I did not re-read those two files for this report. No Concrete API was called.
-   - **Recommendation 4.** Still open. A private or authorized source, and a Concrete collection payload, were not part of this run.
-   - **Finding 4.** The card is a `FrameNode` and two `RichTextNode`s. The heading is "Example Domain". The paragraph is one shortened sentence. The example.com image I looked at is centered, gray, with a book icon, a longer English paragraph, several translations, and a "Learn more" link. The text is readable. The layout was not reproduced. `project.canvas` was empty. All of the writing was this agent through the MCP.
-   - **Recommendation 5.** Still open. Run the same comparison on one captured Concrete section, with the live crop and the Framer crop at the same width.
+   - **Finding 1.** The image upload returned HTTP 201. [10] The frame still held that image on a later read. [10] Inter came back with weights 100 through 900, in normal and italic. [10] The notes that were read name no custom-font upload. [10] Two records were added from a local JSON file. Their slugs were `probe-row-one` and `probe-row-two`. [10] The notes do not say whether the slug was written by hand. [10] Recommendation 1 of the content readback was not yet in place. No file-attachment call was used. [10] The image viewer allows at most 10 images. An eleventh image was not sent. [10]
+   - **Recommendation 1.** Still open. Send an eleventh image only if a later test needs that limit. [10] A custom font needs a documented upload before the migration can send one. [10] The slug action remains recommendation 1 of the content readback.
+   - **Finding 2.** The home page measured 0 by 0. The desktop frame measured 1200 by 483. The image frame measured 80 by 80. [10] No project components were listed. [10] A text style and a colour style were created and read. [10] A visit query returned 0 page views, with no error. The site was not published. [10] A height setting on the breakpoint was rejected. The message said to put it on a child section. [10]
+   - **Recommendation 2.** No change needed for the measures, the styles, or the zero visit count. [10]
+   - **Recommendation 3.** Still open. Put the minimum height on a child section. [10] When the page measures 0 by 0, measure a frame. [10]
+   - **Finding 3.** A picture of `https://example.com` was returned. A fetch of that address returned HTTP 200. [10] Redirect `A2I2DnjqS` read back `/old-probe` to `/new-probe`. [10] No private address was fetched. [10] The capture script opens a public page with `page.goto`. [13] Two other repo notes were cited in the findings and were not re-read for this report. [10] No Concrete call was made. [10]
+   - **Recommendation 4.** Still open. A private source, and a Concrete content payload, were not part of this run. [10]
+   - **Finding 4.** The card is editable page layers, not code. The heading is "Example Domain". [10]
+   - The example.com picture is centered and grey. It has a book icon, a longer paragraph, translations, and a link. [10]
+   - The text is readable. The layout was not reproduced. [10]
+   - **Recommendation 5.** Still open. Repeat the comparison on one captured Concrete section, at the same width. [10]
 
 ### Other changes before the next run
 
-None in the pipeline. The new Framer projects remain in the Fightclub workspace and in Bartosz's Workspace.
+No migration file changed. [2] The new Framer projects remain in the Fightclub workspace and in the personal workspace. [4] [5]
 
-Open at the end of this run:
+Still open:
 
-- Recommendation 1 of the parent CMS readback (write the slug control). Still open.
-- Recommendation 3 of the CMS, localization, and memory test (`api.store` does not survive a new session). Still open.
-- Recommendations 2, 3, and 4 of the pages test (pass node ids, check the override in the editor, send the session handle). Still open.
-- Recommendations 1, 2, and 3 of the branches test (short branch scripts, a publish run, `toSVG` in a later script). Still open. Recommendation 4 of that test left the `airy-foil` switch and the hosting limits out.
-- Recommendations 1, 3, 4, and 5 of the assets test (font upload and the image cap, `minHeight` on a child, a private source, a Concrete section). Still open.
+- Recommendation 1 of the content readback. Write the slug field. [5]
+- Recommendation 3 of the memory check. A stored value died in a new connection. [7]
+- Recommendations 2, 3, and 4 of the pages check. Pass the layer id, check the override in the editor, and send the connection id. [8]
+- Recommendations 1, 2, and 3 of the branch check. Use a short script, try one publish, and export the drawing later. [9] Recommendation 4 left the `airy-foil` move and the hosting limits out. [9]
+- Recommendations 1, 3, 4, and 5 of the files check. Font upload, the image cap, height on a child, a private source, and a Concrete section. [10]
 
-Recommendation 1 of the parent inspection and recommendation 2 of the parent inspection were carried out in the later probes. Recommendation 2 of the parent CMS readback and recommendation 2 of the CMS, localization, and memory test needed no further change. Recommendation 1 of the pages test and recommendation 2 of the assets test needed no further change.
+Recommendation 1 and recommendation 2 of the project read were carried out in the later checks. [5] [7] Recommendation 2 of the content readback needed no further change. [5] Recommendation 2 of the translation check needed no further change. [7] Recommendation 1 of the pages check and recommendation 2 of the files check needed no further change. [8] [10]
 
 ## 4. Limitations
 
-Each check ran once. A second run could fail where this one returned.
+Each check ran once. A second run could fail where this one returned. [3]
 
-`publish()` was not called, so the approval prompt and the branch preview URL were not observed. `publishing.status()` on a branch returned an empty production URL.
+Publishing was not tried, so the approval prompt was not seen. [6] [9]
+On a branch, the production address came back empty. [9]
 
-Canvas selection was empty because nobody selected a layer in the Framer editor. The test shows what `open_project` and `exec` receive in that case.
+The selection was empty because no layer was picked in the editor. [8]
+The override id was saved, and the editor was not opened. [8]
+The code note behind that id was not re-read for this report. [8]
 
-Override assignment read back as an attribute. It was not confirmed in the editor. The request's note that assignment is unsupported, and the skill quote in the findings, were not reconciled by a second reading of the skill in this session.
+The ten-image limit was read from the tool rules. An eleventh image was not sent. [10]
 
-The ten-image limit was taken from the `view_image` schema (`maxItems` 10). No eleventh image was sent.
+Translation, undo, a custom font upload, and the named content calls were missing on this login. [4] [7] [9] [10]
+Another Framer plan was not tried. [4]
 
-Localization, undo, custom font upload, and the Server API methods were missing on this credential. A different Framer plan or a plugin token might expose them. This run did not try another credential.
+The rebuild used example.com, not a Concrete page. [10]
+A second product was not run. [9]
 
-The recreation used example.com, not a Concrete page. Visual quality on a client page is untested. Only Cursor through the Framer MCP was run.
+Memory across connections failed once. Memory in the same connection worked once. [7]
 
-Cross-session memory failed once. Same-session `store`/`load` worked once.
+The page-delete script moved the project to `airy-foil` without creating a branch. [9]
+The findings do not say why. [9]
 
-The page-delete script reported an unexpected branch switch to `airy-foil` even though the script did not call `createBranch`. I cannot tell from the findings why the tool did that.
+Four prompts were not saved as files. [7] [8] [9] [10]
 
-Subagent prompts were not saved as files.
+**Still unknown:**
+
+- Whether an approval prompt appears before publishing. [9]
+- Whether the override is visible in the editor. [8]
+- Whether a slug appears on its own when the title is set. [5] [10]
+- Why the page delete moved the project to `airy-foil`. [9]
+- How a custom font file would be uploaded. [10]
+- How a private or Concrete source would be read. [10] [13]
 
 ## 5. Recommendations
 
 | Priority | Finding and evidence | Next change or test | Success measure |
 | --- | --- | --- | --- |
-| Must | Server API names are missing. [CMS findings](evidence/cms-locale-memory/findings.md) | Call `tree.insert` and `tree.var` for collections. Write the slug control in the same script. | A read returns the id, the slug string, and the field strings without a follow-up patch. |
-| Must | `setLocalizationData` is not a function. Same file. | Keep locales out of the agent scripts until Framer documents a call. | A documented method returns a locale id, then a second call changes one translation. |
-| Must | `api.load` lost the key in a new session. Same file. | Pass data through the project tree or the script result. | A new `open_project` can read the value from the tree. |
-| Should | Free-plan `createBranch` throws. [Inspection](evidence/probe-inspection/findings.md) | Create probe and migration projects in the Fightclub workspace. | `createBranch` returns an id. |
-| Should | `user-selection.canvas` stayed `[]`. [Pages findings](evidence/pages-code-selection/findings.md) | Put the node id in the prompt. | The script changes the named id, and the selection block is quoted either way. |
-| Should | Branch preview URL and publish approval were not observed. [Branches findings](evidence/branches-recovery/findings.md) | On a throwaway project, call `publish()` once and stop if a prompt appears. | The prompt text, or the published branch URL, is in the evidence. |
-| Could | The example.com card does not match the screenshot. [Assets findings](evidence/assets-inspection/findings.md) | Repeat on one captured Concrete section. | The Framer crop and the live crop at the same width show the same blocks. |
-| Could | `codeOverride` read back, and the editor was not opened. [Pages findings](evidence/pages-code-selection/findings.md) | Open the frame in Framer and record whether the override is attached. | A screenshot of the override field, or a note that it is empty. |
+| Must | The named content calls are missing. [7] | Create the content list in the page tree. Write the slug in the same script. | A later read shows the id, the slug, and the fields. |
+| Must | Translation is not a function. [7] | Leave languages out until Framer documents a call. | One call returns a language id. A second call changes one translation. |
+| Must | A stored value was lost in a new connection. [7] | Keep the data in the project. | A new connection can read that value from the project. |
+| Should | The free plan blocked a branch. [4] | Create test projects in the Fightclub workspace. | Creating a branch returns an id. |
+| Should | The selection stayed empty. [8] | Put the layer id in the instructions. | The named layer changes, and the selection text is quoted. |
+| Should | No preview address and no approval prompt were seen. [9] | On an empty project, publish once and stop if a prompt appears. | The prompt text, or the branch address, is in the evidence. |
+| Could | The example.com card does not match the page. [10] | Repeat on one captured Concrete section. | The Framer crop and the live crop show the same blocks. |
+| Could | The override id was saved, and the editor was not opened. [8] | Open the layer and record the override field. | A picture of that field, or a note that it is empty. |
 
 ## 6. Conclusion
 
-The hypothesis is not supported. An external Cursor agent completed some of the twelve operations once, and several of the named calls are not on this API.
+The hypothesis is not supported. [3]
+Some actions returned a saved result once. Several named calls were missing. [3]
 
-The tree CMS path, page path edits, component create and flatten, making one library component local, code file creation, an override attribute, branch create/switch/merge, page removal, SVG export, image upload, Inter, JSON rows parsed in the client, measurements, a zero pageview query, a public fetch, and a redirect all returned values that a later read confirmed. `getManagedCollections`, `addItems`, and `setLocalizationData` are not functions. Localization cannot be split into create and update because neither call exists. `api.store` lasted for one session. No undo method was found. Canvas selection was empty. The example.com recreation is editable text and does not match the page. Publishing was not attempted, so the approval prompt is untested.
+Content records, page paths, components, and one local library piece read back. [5] [8]
+Code files, an override id, branches, and page removal read back. [8] [9]
+A drawing export, an image upload, the Inter font, and two JSON records read back. [9] [10]
+Measurements, a zero visit count, a public fetch, and a redirect read back. [10]
+`getManagedCollections`, `addItems`, and `setLocalizationData` are not functions. [7]
+Translation cannot be split into create and update, because neither call exists. [7]
+A stored value lasted for one connection. [7]
+No undo call was found. [9]
+The selection was empty. [8]
+The example.com card is editable text and does not match the page. [10]
+Publishing was not tried, so the approval prompt is untested. [6] [9]
 
-The strongest limit is the single run, and the unpublished, unopened editor.
+The strongest limit is the single run, plus the closed editor. [3] [8]
 
 ## 7. Expert validation
 
@@ -233,24 +308,18 @@ The strongest limit is the single run, and the unpublished, unopened editor.
 
 ## Appendix: References
 
-Framer, project docs returned by `open_project` and `read_docs` on 2026-12-01. I read these in the probe session:
+1. Request note, [evidence/prompts/phase-1-parent.md](evidence/prompts/phase-1-parent.md), 2026-12-01. Supports the twelve actions, the aim, and the request to check publishing. Used in the introduction, section 1, and section 3.
+2. Git commit `ab58225`, 2026-12-01. The commit contains only this test folder. The test ran on parent commit `a5c336e`. Supports the claim that the migration files were not changed. Used in the header, section 1, section 2, and section 3.
+3. Findings under [evidence/](evidence/), one run each, 2026-12-01. Supports the result sentences in the introduction, section 1, section 2, and section 6.
+4. [evidence/probe-inspection/findings.md](evidence/probe-inspection/findings.md), one run, free-plan project `7TiNSt60v6HwDoPHRgx9`. Supports the missing calls and the blocked branch. Used in sections 1, 2, 3, and 4.
+5. [evidence/probe-cms/findings.md](evidence/probe-cms/findings.md), one run, Fightclub project `578uRJOQiTuLpyont6In`. Supports the content readback and the branch status. Used in sections 1, 2, 3, and 6.
+6. Component-test skill, `.claude/skills/component-test/SKILL.md`. Supports the one-run limit and the choice not to publish. The skill says one run cannot separate improvement from chance, and not to publish a Framer site. Used in sections 1, 3, 4, and 6.
+7. [evidence/cms-locale-memory/findings.md](evidence/cms-locale-memory/findings.md), one run, project `53eOAWrDZ9TdMKJgE3Ih`. Supports the content, translation, and memory results. Used in sections 2, 3, 4, 5, and 6.
+8. [evidence/pages-code-selection/findings.md](evidence/pages-code-selection/findings.md), one run, project `aCIXmh8e3WyRABScUjpJ`. Supports the page, component, selection, and code results, and the page picture. Used in sections 2, 3, 4, 5, and 6.
+9. [evidence/branches-recovery/findings.md](evidence/branches-recovery/findings.md), one run, project `Gf8j2ghzte90Umk7puWr`. Supports the branch, publish-status, undo, page-delete, and drawing results. Used in sections 2, 3, 4, 5, and 6.
+10. [evidence/assets-inspection/findings.md](evidence/assets-inspection/findings.md), one run, project `AhnYQ2c0loIDKx9q3Gvh`. Supports the file, measure, fetch, redirect, and rebuild results, and the two pictures. Used in sections 2, 3, 4, 5, and 6.
+11. Report template, [docs/templates/component-test-report.md](../../templates/component-test-report.md). Supports the DOT label and the report sections. The template points at https://ictresearchmethods.nl. That site was not re-read for this rewrite.
+12. Framer project notes read on 2026-12-01: content lists, project calls, the page tree, translation, and hosting. A public link was not recorded. The translation and hosting sentences are also quoted in [7] and [9]. Supports the missing translation calls, the hosting limits, and the publish sentence. Used in sections 2, 3, and 4.
+13. `scripts/generic-extractor/cli.ts` line 52, `page.goto(url, { waitUntil: "load", timeout: 60_000 })`. Supports the public-page capture step. Used in sections 2 and 3.
 
-- CMS and Lists, `references/project/cms/part-1.md`. Supports the tree collection steps in section 3.
-- Script Project APIs, `references/script/project-apis/part-1.md`. Supports `publishing.status`, `store`, `load`, and the absence of the Server API names from the typed API.
-- Script Tree API, `references/script/tree-api/part-1.md`. Supports `createBranch`, `createComponentFromFrame`, `flattenComponentInstance`, `makeExternalComponentLocal`, `getRect`, and `toSVG`.
-- Localization, `references/project/localization/part-1.md`. The doc says localization cannot currently be implemented with `exec` or `api.tree`. Quoted in [evidence/cms-locale-memory/findings.md](evidence/cms-locale-memory/findings.md).
-- Hosting and Site Features, `references/project/hosting/part-1.md`. Supports redirects, and the statement that proxies, custom headers, static files, and invites are not available.
-
-Quoted by a subagent, and not re-read by me for this report:
-
-- `skills/code-components/part-1.md` and `references/project/components/part-1.md`, quoted in [evidence/pages-code-selection/findings.md](evidence/pages-code-selection/findings.md).
-- `skills/vectors/part-1.md`, cited in [evidence/branches-recovery/findings.md](evidence/branches-recovery/findings.md).
-- `guides/Analytics/part-1.md` and `skills/cms-import`, cited in [evidence/assets-inspection/findings.md](evidence/assets-inspection/findings.md).
-
-Repo:
-
-- `scripts/generic-extractor/cli.ts` line 52, `page.goto(url, { waitUntil: "load", timeout: 60_000 })`. I read that line. It supports the capture description in section 3.
-
-ICT Research Methods, DOT framework, https://ictresearchmethods.nl. Supports the method table in section 2.
-
-The four Task prompts are missing as files. The parent note is [evidence/prompts/phase-1-parent.md](evidence/prompts/phase-1-parent.md).
+The code-component, drawing, analytics, and content-import notes were quoted inside [8], [9], and [10]. They were not re-read for this rewrite.

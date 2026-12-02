@@ -1,0 +1,18 @@
+---
+description: No Framer screenshots. Pictures and sizes of Framer work come from scripts/framer/preview.mjs.
+alwaysApply: true
+---
+
+# No Framer screenshots
+
+These rules apply to every agent and subagent in this repo:
+
+- **No Framer program takes a screenshot.** Never call `tree.screenshot` or `api.screenshot`, and never ask the Framer agent for a picture.
+- **No pictures from a Playwright or browser MCP tool.**
+- **Why:** the Framer exec tool puts every screenshot into your context as an image. An image with extreme dimensions ends the chat ("Invalid Image"). A 672 × 1 px line did that to every worker of zeppelin-cat section 10.
+- **What to do instead:**
+  1. Publish the branch preview with `scripts/framer/publish-preview.js`, or with a run program or `page-run.js`, which publish at their end. Publish to the branch preview only, never staging or production.
+  2. Measure and picture the work with `node scripts/framer/preview.mjs`.
+  3. Open only the compare images it prints, or their parts, each at most 1600 px tall.
+- **Details:** `.cursor/SKILLS/SCREENSHOTS.md`.
+- **Enforcement:** a hook (`scripts/hooks/no-framer-screenshot.mjs`) blocks a Framer program that screenshots.

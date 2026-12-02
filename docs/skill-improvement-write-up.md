@@ -1,11 +1,14 @@
 # Case study: making the page builder finish on its own
 
 <a id="in-short"></a>
-**In short.** The page builder now finishes a full page on the test site. Before the rework, it often stopped after the first section [[1]](#ref-1). After the rework, it placed all 11 sections in two full runs [[2]](#ref-2) [[3]](#ref-3). The builder scored its own last run at 17 of 18 checks passed [[3]](#ref-3). No person has checked that score yet.
+**In short.** The page builder now finishes a full page on the test site. Before the rework, it often stopped after the first section [[1]](#ref-1). After the rework, it placed all 11 sections in two full runs [[2]](#ref-2) [[3]](#ref-3). In the last run, 17 of 18 checks passed [[3]](#ref-3). The builder scored this itself, by reading its work back from Framer (see [section 4](#4-results-and-limitations)).
+
 
 **What was done.** Between 20 and 23 November 2026, an AI agent rewrote the builder's instructions. It split the work per section and took spacing from measurements. It then tested the result three times on one website.
 
 **Why.** Fightclub must decide whether this builder is worth further investment. The earlier version did not finish pages, so it could not be judged at all.
+
+[it's more about giving the repo to opus and then talking about the results]
 
 Author: Bartosz. AI agent: Claude Code (model Opus 5.5) with the Framer connector. All times are Dutch local time. The *session log* is the record of the agent's work on 20 November [[2]](#ref-2). Technical details are in the appendix.
 
@@ -120,9 +123,17 @@ A check passes when the Framer page matches the source on that point. The checks
 
 ## 4. Results and limitations
 
-**The point.** The builder now places every section on this site. Build time and quality improved less clearly, and no person has checked the scores.
+**The point.** The builder now places every section on this site. Build time and quality improved less clearly. The quality scores come from the builder's own read-back of its work.
 
 **Comparison.** The earlier tests used other sites, older instructions and a longer list of checks [[1]](#ref-1). They show the trend, but are not a fair comparison. For single sections, round 1 is the comparison. Each version ran once.
+
+**How the score was gathered.** The builder scored its own work in three steps [[9]](#ref-9) [[13]](#ref-13):
+
+1. **Each worker checked its own section.** After building, it read the section back from Framer. It compared a Framer screenshot with the source screenshot. It compared heights, line counts, fonts, colours, padding, gaps and borders with the measurements. It fixed each difference once, then listed what was left in its result file.
+2. **Assembly checked the whole page.** It read each placed section's position and height from Framer. Every section was within 1 pixel of the source [[3]](#ref-3). It then compared one screenshot of the page with the source, section by section.
+3. **The report added it up.** M1 came from the run file's start and finish times. M2 came from counting all 631 layers. M3 to M13 came from the workers' lists of differences. M14 to M18 came from assembly's read-back.
+
+A check counted as passed only when it pointed to a file, a Framer layer or a read-back [[9]](#ref-9). For M3 to M13, "passed" means the worker listed no difference. Those values were not stored, so they cannot be re-measured from the report.
 
 | ID and topic | Before | After | What it means | Source |
 | --- | --- | --- | --- | --- |
@@ -131,8 +142,8 @@ A check passes when the Framer page matches the source on that point. The checks
 | R3: Sections placed | Often only the first section [[1]](#ref-1) | Round 1 and round 3: 11 of 11 | The main goal was met, on this site. | [[2]](#ref-2) [[3]](#ref-3) |
 | R4: Section 04 height (source: 1,172 pixels) | Round 1: correct height, pixel score 3.3, after a hand repair | Round 2: 35 pixels too high, pixel score 14.0 | Worse. The script was fixed; the section was not rebuilt. | [[2]](#ref-2) |
 | R5: Section 06 height (source: 923 pixels) | Round 1: pixel score 26.4, cards hard to read | Round 2: 17 pixels too high, pixel score 15.0 | Clearer cards, but too tall. Fixed in the script, not rebuilt. | [[2]](#ref-2) |
-| R6: Checks passed | 19 to 26 checks out of about 32, on other sites [[1]](#ref-1) | Round 1: 11 of 18. Round 3: 17 of 18; background colour failed. | Higher, but the builder scored itself. | [[2]](#ref-2) [[3]](#ref-3) |
-| R7: Sections 03 and 10 | Pixel scores: 3.0 and 1.4 | Pixel scores: 3.1 and 1.4 | Equal. Section 03 lost a shadow and a transparency effect. | [[2]](#ref-2) |
+| R6: Checks passed | 19 to 26 checks out of about 32, on other sites [[1]](#ref-1) | Round 1: 11 of 18. Round 3: 17 of 18; background colour failed. | Higher. For fonts, colours and spacing, a pass means the worker found no difference. | [[2]](#ref-2) [[3]](#ref-3) |
+| R7: Sections 03 and 10 | Round 1 pixel scores: 3.0 and 1.4 | Round 2 pixel scores: 3.1 and 1.4 | Equal scores. In round 2, section 03 lost a card shadow and a faded intro text. Round 3 kept both. | [[2]](#ref-2) [[15]](#ref-15) |
 | R8: Control site (Xelion) | No earlier result | Correct height, pixel score 3.8 | One good result; too little to prove the rules work everywhere. | [[2]](#ref-2) |
 | R9: Normal Framer layers (M2) | Not reported | Round 3: all 631 layers are normal Framer layers | Meets the goal on this page. | [[3]](#ref-3) |
 
@@ -142,7 +153,7 @@ A check passes when the Framer page matches the source on that point. The checks
 - The earlier tests used other sites and checks, so only R3 compares like with like.
 - The instructions changed between rounds 1 and 2, so round 2 mixes several changes.
 - The hand repair of section 04 flatters its round 1 score.
-- The builder scored its own work. No person has checked the scores.
+- The same agent built and scored each section. For M3 to M13 it stored only differences, not the measured values.
 - The pixel scoring script and the round 1 and 2 files were deleted. Those numbers cannot be reproduced.
 - Two files define M1 differently: time to the first block [[8]](#ref-8), or total time [[9]](#ref-9).
 
@@ -152,21 +163,57 @@ A check passes when the Framer page matches the source on that point. The checks
 - Whether the builder works on other sites, screen widths and pages.
 - Whether a build finishes when nobody is watching.
 - Who started round 3, and with which tool.
-- Whether the self-scored results hold up when a person checks them.
+- Whether an automatic comparison of every value would confirm the 17 passed checks.
 
 ## 5. Independent verification
 
-**The point.** No result has been checked by a person yet. These checks are planned; Appendix B lists the exact steps.
+**The point.** The source measurements were proven reliable by a separate test (see the proof below). The Framer results rest on the builder's own read-back (see section 4). On 1 December 2026, the agent checked three more claims against the saved files. The Framer checks below are still open. Appendix B lists the exact steps.
+
+Framer layers are named as they appear in Framer's layer panel. Each section is a Framer component named after its heading.
 
 | Claim | Planned check | Result | Date |
 | --- | --- | --- | --- |
-| R7: the source page has the shadow and transparency that section 03 lost | Look them up in the measurement file of section 03 [[14]](#ref-14). | [Not done yet] | [Not done yet] |
+| R7: the source page has a card shadow and a faded intro text in section 03 | Look them up in the measurement file of section 03 [[14]](#ref-14). | Agent: both are there. The card has a shadow; the intro text is 60% visible. | 1 December 2026 (agent) |
+| R7: round 2 lost them, round 3 kept them | In Framer, open "Waarom kiest u voor TowMotive?". Round 2: layers `n-000119` and `n-000112`. Round 3: layers "Benefits card" and "Intro". | Agent: round 2 has no shadow and full visibility. Round 3 has both effects [[15]](#ref-15). | 1 December 2026 (agent) |
 | R7: the pixel scores | Write a new scoring script and score the round 1 and 2 pages again. | [Not done yet] | [Not done yet] |
-| R4, R5: sections 04 and 06 are too high | Measure both sections in Framer. | [Not done yet] | [Not done yet] |
-| R4, R5: the script fixes work | Rebuild sections 04 and 06, then measure them. | [Not done yet] | [Not done yet] |
+| R4, R5: sections 04 and 06 are too high | On the round 2 page, select "Alle TowMotive producten" and "Deze nieuwe modellen hebben nu een trekhaak beschikbaar". Read each height. | [Not done yet] | [Not done yet] |
+| R4, R5: the script fixes work | Rebuild both sections, then measure them. | [Not done yet] | [Not done yet] |
 | R2: Framer link variables cannot hold a default address | Try it in Framer and note the version. | [Not done yet] | [Not done yet] |
 | R3, R6, R9: the round 3 page | Compare the page with the source, part by part. Measure three passed checks. | [Not done yet] | [Not done yet] |
-| R1: build times | Compare the run file with the session log. | [Not done yet] | [Not done yet] |
+| R6: the one failed check (background colour) | In "Kenniscentrum en distributeur van premium trekhaken en draagsystemen", open layer "Navy wash". The source fades to black; this layer is one flat colour. | [Not done yet] | [Not done yet] |
+| R1: build times | Compare the run file with the session log. | Agent: the run file gives 15:05 to 16:25:46, which is 80 minutes 46 seconds [[3]](#ref-3). The session log is not exported yet. | 1 December 2026 (agent) |
+| Section 6: Bartosz's deletions were never saved | List every file deletion on the code branch. | Agent: no save deletes a file. | 1 December 2026 (agent) |
+
+### Proof: the sections were measured reliably
+
+**The point.** The collector measured the test sections correctly. A separate script measured them again and matched 1,678 of 1,680 values [[16]](#ref-16) [[17]](#ref-17). The two differences are one margin that changes with timing; the element's position is identical.
+
+**Why this test.** Every result in this study depends on the source measurements. If those were wrong, a "correct" Framer page could still be wrong. The test asks: does the collector record what the browser really shows?
+
+**How it was done.** On 1 December 2026, a new script re-measured two sections on the live Towmotive page [[17]](#ref-17). It does not reuse the collector's code.
+
+1. It opens towmotive.com in a fresh browser window of 1200 by 900 pixels, the same size as the capture.
+2. It scrolls through the page and waits for fonts and images.
+3. It finds each element by the address the capture recorded.
+4. It reads position, size, padding, margins, text colour, background colour, shadow and opacity.
+5. It compares each value with the capture. Positions and sizes may differ by up to half a pixel; styles must match exactly.
+
+Both methods ask the browser the same questions. So the test proves the values were recorded and stored correctly. It does not test the browser itself.
+
+**Results** [[16]](#ref-16):
+
+| Section | Elements | Values compared | Runs | Matched |
+| --- | --- | --- | --- | --- |
+| 03, "Waarom kiest u voor TowMotive?" | 17 | 272 per run | 3 | 272 of 272, in every run |
+| 04, "Alle TowMotive producten" | 88 | 1,408 | 1 | 1,406 of 1,408 |
+| Control: section 03 at 1180 pixels wide | 17 | 272 | 1 | 210 of 272, as expected |
+
+- **Section 03 matched completely,** three times in a row. The card shadow and the faded intro text were confirmed too.
+- **Section 04 had two differences.** The page container's left and right margins were 0 pixels in the capture and 30 pixels now. Its position (30 pixels from the left) and width (1,140 pixels) were identical. A quick extra read straight after page load gave 0 pixels again. So this margin value depends on when it is read.
+- **The control run proves the test can fail.** With the window 20 pixels narrower, 62 values no longer matched.
+- **The live site had not changed** in these two sections since the capture of 20 November, eleven days earlier.
+
+**Limits of this proof.** Two of 11 sections were tested, at one width. The collector does not record text alignment, italics or rotations, so those were not tested. One margin value is timing-dependent; builders should rely on positions, not on that margin.
 
 ## 6. Critique of the AI output
 
@@ -184,7 +231,7 @@ A check passes when the Framer page matches the source on that point. The checks
 **Patterns in the agents' behaviour.** Each pattern lists what happened, then a possible explanation.
 
 - **Each worker improvised.** Workers translated the source page's style code into Framer differently [[2]](#ref-2). *Possible explanation:* the instructions left this translation open. (Unsupported: not checked against Framer documentation.)
-- **Agents used only named data.** Section 03 lost a shadow that was in its measurement file [[14]](#ref-14). *Possible explanation:* agents read only the fields their instructions name.
+- **Agents used only named data.** In round 2, section 03 lost a shadow that was in its measurement file [[14]](#ref-14). Round 3 kept it [[15]](#ref-15). *Possible explanation:* agents read only the fields their instructions name. Why round 3 did better is unknown.
 - **New rules contradicted old ones.** The reviewer agent found two conflicts [[2]](#ref-2). The earlier tests show the same trend [[1]](#ref-1). *Possible explanation:* each rule fixed one case without checking the rest.
 - **Self-checks compared numbers, not the page.** *Possible explanation:* the checklist named values, so agents compared values.
 - **The plan repeated its own error.** One script error appeared in every button column (R4). *Possible explanation:* workers were told to follow the plan over their own judgement.
@@ -200,7 +247,7 @@ A check passes when the Framer page matches the source on that point. The checks
 | 2 | R4, R5 | Rebuild sections 04 and 06. Add automatic tests for the layout plan script. | Half a day | [Not recorded yet] | Both sections within 4 pixels of the source height. |
 | 3 | R8 | Run the builder on two more sites, without changing rules in between. | 2 to 3 hours per site | [Not recorded yet] | Every section placed on each site. |
 | 4 | R1 | Choose one definition of M1. Give each check a number limit where possible. | 1 to 2 hours | [Not recorded yet] | Each check has one clear pass rule. |
-| 5 | R7 | Measure text alignment, italics and rotations. Name every style field in the instructions. | Not known yet | [Not recorded yet] | Section 03 keeps its shadow and transparency. |
+| 5 | R7 | Measure text alignment, italics and rotations. Name every style field in the instructions. | Not known yet | [Not recorded yet] | Every section keeps its shadows and transparency, as section 03 did in round 3. |
 | 6 | R2 | Test every new Framer rule in Framer before adding it. | 1 to 2 hours per rule | [Not recorded yet] | No broken Framer rules in the next three runs. |
 | 7 | Section 3 | Decide whether to delete the empty extra Framer branch. | Minutes | [Not recorded yet] | The project holds only intended branches. |
 
@@ -222,12 +269,18 @@ Rejected for now:
 
 ## Appendix B: verification steps
 
-1. Shadow and transparency: open `digests/cmp-036.json` [[14]](#ref-14). Check `styles.shadow.value` on `n-000119` and `layout.opacity` on `n-000112`.
-2. Heights: open `builder-flow-test-2` at 1200 pixels. Section 04 was reported at 1,207 pixels, section 06 at 940.
-3. Script fixes: run `node scripts/digest/layout-plan.mjs` on `cmp-039.json` and `cmp-040.json`. Then rebuild both sections.
-4. Round 3 page: open `plush-ridge`, count the sections, and measure checks M8, M9 and M17.
-5. Build times: compare `build/run.md` [[3]](#ref-3) with the exported session log [[2]](#ref-2).
-6. Saved deletions: run `git log --stat builder-flow` and confirm no save deletes the old instruction folders.
+The saved files are in the `legacy/` folder of the repository [[3]](#ref-3). Framer checks use project "Enchanting Whoever" [[12]](#ref-12).
+
+1. **Source effects in section 03.** Open `legacy/Database/digest/nesting/home/1200/default/digests/cmp-036.json` [[14]](#ref-14). Search for `n-000119` and read `styles.shadow.value`. Search for `n-000112` and read `layout.opacity`. You can also open towmotive.com in Chrome, right-click the element, and choose Inspect.
+2. **Section 03 in Framer.** Open the component "Waarom kiest u voor TowMotive?".
+   - Round 2 (Framer branch `builder-flow-test-2`): select layers `n-000119` (the card with three check marks) and `n-000112` (the intro text). Note their shadow and opacity.
+   - Round 3 (Framer branch `plush-ridge`): select layers "Benefits card" and "Intro". Note the same values.
+3. **Heights.** On Framer branch `builder-flow-test-2`, at 1200 pixels, select each section on the page, not the component. "Alle TowMotive producten" was reported at 1,207 pixels. "Deze nieuwe modellen hebben nu een trekhaak beschikbaar" was reported at 940.
+4. **Script fixes.** Run `node scripts/digest/layout-plan.mjs` on the measurement files of sections 04 and 06. They are `cmp-039.json` and `cmp-040.json` in the same folder. Then rebuild both sections.
+5. **Round 3 page.** On Framer branch `plush-ridge`, count the sections. Compare them with `legacy/Database/Screenshots/home/1200/default/screenshot.png`. Measure checks M8, M9 and M17.
+6. **Background colour.** On `plush-ridge`, open "Kenniscentrum en distributeur van premium trekhaken en draagsystemen" and select layer "Navy wash".
+7. **Build times.** Compare `legacy/Database/digest/nesting/home/1200/default/build/run.md` [[3]](#ref-3) with the exported session log [[2]](#ref-2).
+8. **Saved deletions.** Run `git log --diff-filter=D --name-only baseline-builder..builder-flow`. An empty result means no save deleted a file.
 
 ## References
 
@@ -235,26 +288,32 @@ Rejected for now:
 
 <a id="ref-2"></a>2. **Session log**, Claude Code session of 20 November 2026, id `2f6186a2`. One session on Towmotive and Xelion. Not exported yet. Supports: [In short](#in-short), [sections 2](#2-implementation-approach) to [6](#6-critique-of-the-ai-output), [Appendix A](#appendix-a-technical-details).
 
-<a id="ref-3"></a>3. **Round 3 run files**, 23 November 2026, one run on Towmotive: `Database/digest/nesting/home/1200/default/build/run.md`, the result files beside it, and `build-report.md` one folder up. Not saved in git. Supports: [In short](#in-short), [section 3](#3-process-and-decision-log), [section 4](#4-results-and-limitations), [Appendix A](#appendix-a-technical-details).
+<a id="ref-3"></a>3. **Round 3 run files**, 23 November 2026, one run on Towmotive: `legacy/Database/digest/nesting/home/1200/default/build/run.md`, the result files beside it, and `build-report.md` one folder up. Saved in git at commit `1200f44` (27 November 2026), deleted from `Database/` on 30 November, and restored to `legacy/` on 1 December. See [`legacy/README.md`](../legacy/README.md). Supports: [In short](#in-short), [section 3](#3-process-and-decision-log), [section 4](#4-results-and-limitations), [section 5](#5-independent-verification), [Appendix A](#appendix-a-technical-details), [Appendix B](#appendix-b-verification-steps).
 
 <a id="ref-4"></a>4. **Fightclub, "39 - Project plan 2.0"**. Not in the repository; link not recorded yet. Supports: [section 1](#1-context-and-assumption).
 
 <a id="ref-5"></a>5. **Towmotive home page**: https://towmotive.com/. Supports: [section 1](#1-context-and-assumption).
 
-<a id="ref-6"></a>6. **Towmotive capture**, 20 November 2026: [`Database/digest/nesting/home/1200/default/`](../Database/digest/nesting/home/1200/default/). Section heights come from the briefs in its `build/` folder. Supports: [section 1](#1-context-and-assumption).
+<a id="ref-6"></a>6. **Towmotive capture**, 20 November 2026: [`legacy/Database/digest/nesting/home/1200/default/`](../legacy/Database/digest/nesting/home/1200/default/). Section heights come from the briefs in its `build/` folder. Supports: [section 1](#1-context-and-assumption).
 
-<a id="ref-7"></a>7. **Xelion capture**: [`Database/digest/nesting/nl/1200/default/`](../Database/digest/nesting/nl/1200/default/); site https://www.xelion.com/nl. Supports: [section 1](#1-context-and-assumption).
+<a id="ref-7"></a>7. **Xelion capture**: [`legacy/Database/digest/nesting/nl/1200/default/`](../legacy/Database/digest/nesting/nl/1200/default/); site https://www.xelion.com/nl. Supports: [section 1](#1-context-and-assumption).
 
 <a id="ref-8"></a>8. **Check definitions**: `.cursor/SKILLS/pipeline-review/criteria.md` at git tag `baseline-builder`. M1 as time to the first block: line 32. Supports: [section 1](#1-context-and-assumption), [section 4](#4-results-and-limitations).
 
-<a id="ref-9"></a>9. **Builder instructions**: [`.cursor/SKILLS/BUILDER/BUILDER.md`](../.cursor/SKILLS/BUILDER/BUILDER.md). M1 as total time: line 111. Supports: [section 2](#2-implementation-approach), [section 4](#4-results-and-limitations).
+<a id="ref-9"></a>9. **Builder instructions**: [`.cursor/SKILLS/BUILDER/BUILDER.md`](../.cursor/SKILLS/BUILDER/BUILDER.md). M1 as total time: line 111. Scoring rules: line 118. Line numbers are for code branch `builder-flow`. Supports: [section 2](#2-implementation-approach), [section 4](#4-results-and-limitations).
 
 <a id="ref-10"></a>10. **Git history**: tag `baseline-builder` and code branch `builder-flow`. Changes saved on 20 November between 11:47 and 14:08; merged on 24 November. View with `git log baseline-builder..builder-flow`. Supports: [section 2](#2-implementation-approach), [section 3](#3-process-and-decision-log), [Appendix A](#appendix-a-technical-details).
 
 <a id="ref-11"></a>11. **Layout plan script**: [`scripts/digest/layout-plan.mjs`](../scripts/digest/layout-plan.mjs). Supports: [section 2](#2-implementation-approach).
 
-<a id="ref-12"></a>12. **Framer project "Enchanting Whoever"**, workspace Fightclub, with branches `builder-flow-test-1`, `builder-flow-test-2` and `plush-ridge`. Supports: [section 3](#3-process-and-decision-log), [Appendix A](#appendix-a-technical-details).
+<a id="ref-12"></a>12. **Framer project "Enchanting Whoever"**, workspace Fightclub, with branches `builder-flow-test-1`, `builder-flow-test-2` and `plush-ridge`. Supports: [section 3](#3-process-and-decision-log), [section 5](#5-independent-verification), [Appendix A](#appendix-a-technical-details), [Appendix B](#appendix-b-verification-steps).
 
-<a id="ref-13"></a>13. **Worker instructions**: [`.cursor/SKILLS/BUILDER/ORGANISM.md`](../.cursor/SKILLS/BUILDER/ORGANISM.md). Supports: [section 2](#2-implementation-approach).
+<a id="ref-13"></a>13. **Worker instructions**: [`.cursor/SKILLS/BUILDER/ORGANISM.md`](../.cursor/SKILLS/BUILDER/ORGANISM.md). Check rules: lines 25–35 on code branch `builder-flow`. Supports: [section 2](#2-implementation-approach), [section 4](#4-results-and-limitations).
 
-<a id="ref-14"></a>14. **Measurement file for section 03**: `Database/digest/nesting/home/1200/default/digests/cmp-036.json`. Supports: [section 5](#5-independent-verification), [section 6](#6-critique-of-the-ai-output), [Appendix B](#appendix-b-verification-steps).
+<a id="ref-14"></a>14. **Measurement file for section 03**: [`legacy/Database/digest/nesting/home/1200/default/digests/cmp-036.json`](../legacy/Database/digest/nesting/home/1200/default/digests/cmp-036.json). Supports: [section 5](#5-independent-verification), [section 6](#6-critique-of-the-ai-output), [Appendix B](#appendix-b-verification-steps).
+
+<a id="ref-15"></a>15. **Framer layer read-out**, 1 December 2026. The agent read section 03's layers through the Framer connector, without changing anything. Round 2 (`builder-flow-test-2`): layers `n-000119` and `n-000112` have no shadow and full opacity. Round 3 (`plush-ridge`): layer "Benefits card" has shadow `0px 4px 4px 0px rgba(0, 0, 0, 0.25)`; layer "Intro" has opacity 0.6. One read per branch. Supports: [section 4](#4-results-and-limitations), [section 5](#5-independent-verification), [section 6](#6-critique-of-the-ai-output).
+
+<a id="ref-16"></a>16. **Measurement test reports**, 1 December 2026, live towmotive.com at 1200 by 900 pixels: [`legacy/verification/measure-check-cmp-036.json`](../legacy/verification/measure-check-cmp-036.json) (section 03, 3 runs), [`measure-check-cmp-039.json`](../legacy/verification/measure-check-cmp-039.json) (section 04, 1 run) and [`measure-check-cmp-036-control-1180.json`](../legacy/verification/measure-check-cmp-036-control-1180.json) (control, 1 run). Supports: [section 5](#5-independent-verification).
+
+<a id="ref-17"></a>17. **Measurement test script**: [`scripts/verify/measure-check.mjs`](../scripts/verify/measure-check.mjs). Rerun with `node scripts/verify/measure-check.mjs legacy/Database/digest/nesting/home/1200/default cmp-036.json --runs 3`. Supports: [section 5](#5-independent-verification).

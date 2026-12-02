@@ -1,0 +1,1520 @@
+{
+ "slug": "zeppelin-cat",
+ "widths": [
+  810,
+  390
+ ],
+ "status": "complete",
+ "createdAt": "2026-12-02T09:07:15.678Z",
+ "rows": {
+  "01-810": {
+   "status": "needs-worker",
+   "cycles": 3,
+   "section": "01",
+   "width": 810,
+   "name": "Contact",
+   "script": "patchable",
+   "liveHeight": 100,
+   "startedAt": "2026-12-02T09:10:32.707Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 100,
+    "framer": 100,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-02T09:19:24.149Z"
+   },
+   "endedAt": "2026-12-02T09:20:49.774Z",
+   "note": "n-000010 yellow phone icon (15px, left of the number) is not in extraLayers, so the replica cannot add it. Number, logo and menu match; the top bar was covering the number.",
+   "replica": "rCAxUhUmY",
+   "fix": {
+    "n-000012": {
+     "visible": true,
+     "opacity": 0,
+     "position": "absolute",
+     "left": "0px",
+     "top": "0px",
+     "width": "1px",
+     "height": "1px",
+     "overflow": "hidden"
+    },
+    "n-000006": {
+     "visible": false
+    },
+    "name:Contact": {
+     "fill": "rgb(59, 59, 59)"
+    }
+   }
+  },
+  "02-810": {
+   "status": "built",
+   "cycles": 4,
+   "section": "02",
+   "width": 810,
+   "name": "Gouden Lease Deals",
+   "script": "patchable",
+   "liveHeight": 981.92,
+   "startedAt": "2026-12-02T09:10:48.344Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 981.92,
+    "framer": 982,
+    "dh": 0.08,
+    "fixFirst": [],
+    "at": "2026-12-02T09:21:14.562Z"
+   },
+   "endedAt": "2026-12-02T09:21:57.416Z",
+   "replica": "e86ooB3sd",
+   "fix": {
+    "n-000052": {
+     "width": "1fr"
+    },
+    "n-000068": {
+     "width": "1fr"
+    },
+    "n-000084": {
+     "width": "1fr",
+     "fontSize": "45px",
+     "lineHeight": "51.13px"
+    },
+    "n-000116": {
+     "width": "1fr",
+     "fontSize": "41px",
+     "lineHeight": "51.13px"
+    },
+    "n-000117": {
+     "fontSize": "16px",
+     "lineHeight": "27.9px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:28:42.948Z"
+  },
+  "03-810": {
+   "status": "needs-worker",
+   "cycles": 2,
+   "section": "03",
+   "width": 810,
+   "name": "Graafmachines",
+   "script": "patchable",
+   "liveHeight": 1056,
+   "startedAt": "2026-12-02T09:10:35.698Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1056,
+    "framer": 1056,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-02T09:15:26.088Z"
+   },
+   "endedAt": "2026-12-02T09:19:17.312Z",
+   "note": "n-000134 (heading n-000136 and paragraph n-000138) sits in the top padding and is not in this component or extraLayers. A replica cannot add it.",
+   "replica": "fG351QpRl",
+   "fix": {
+    "name:Primary": {
+     "fill": "#0b0b0b"
+    },
+    "n-000146": {
+     "padding": "125.52px 380px 16px 16px",
+     "stackAlignment": "start"
+    },
+    "n-000147": {
+     "width": "250px"
+    },
+    "n-000149": {
+     "width": "auto"
+    },
+    "n-000150": {
+     "width": "auto"
+    },
+    "n-000158": {
+     "padding": "125.52px 420px 16px 16px",
+     "stackAlignment": "start"
+    },
+    "n-000159": {
+     "width": "200px"
+    },
+    "n-000161": {
+     "width": "auto"
+    },
+    "n-000162": {
+     "width": "auto"
+    },
+    "n-000170": {
+     "padding": "125.52px 420px 16px 16px",
+     "stackAlignment": "start"
+    },
+    "n-000171": {
+     "width": "200px"
+    },
+    "n-000173": {
+     "width": "auto"
+    },
+    "n-000174": {
+     "width": "auto"
+    }
+   }
+  },
+  "04-810": {
+   "status": "built",
+   "cycles": 4,
+   "section": "04",
+   "width": 810,
+   "name": "Duurzame oplossingen voor de bouwplaats",
+   "script": "patchable",
+   "liveHeight": 1947.52,
+   "startedAt": "2026-12-02T09:10:47.066Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1947.52,
+    "framer": 1947.83,
+    "dh": 0.31,
+    "fixFirst": [],
+    "at": "2026-12-02T09:19:24.060Z"
+   },
+   "endedAt": "2026-12-02T09:20:23.642Z",
+   "replica": "gFS18Qt5b",
+   "fix": {
+    "n-000183": {
+     "fontSize": "48px",
+     "lineHeight": "51.13px"
+    },
+    "n-000206": {
+     "gap": "16px"
+    },
+    "n-000209": {
+     "padding": "8px 0px 0px 0px"
+    },
+    "name:n-000187::after": {
+     "visible": false
+    },
+    "name:n-000200::after": {
+     "visible": false
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:29:49.228Z"
+  },
+  "05-810": {
+   "status": "built",
+   "cycles": 2,
+   "section": "05",
+   "width": 810,
+   "name": "Meer inzicht, meer controle",
+   "script": "patchable",
+   "liveHeight": 888.47,
+   "startedAt": "2026-12-02T09:10:41.106Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 888.47,
+    "framer": 888.53,
+    "dh": 0.06,
+    "fixFirst": [],
+    "at": "2026-12-02T09:13:45.322Z"
+   },
+   "endedAt": "2026-12-02T09:14:11.321Z",
+   "replica": "PKrMrhjkd",
+   "fix": {
+    "n-000239": {
+     "fontSize": "33px",
+     "lineHeight": "51.13px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:30:34.004Z"
+  },
+  "06-810": {
+   "status": "built",
+   "cycles": 2,
+   "section": "06",
+   "width": 810,
+   "name": "Wat vraagt uw bouwplaats vandaag?",
+   "script": "patchable",
+   "liveHeight": 616.23,
+   "startedAt": "2026-12-02T09:11:00.342Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 616.23,
+    "framer": 616.28,
+    "dh": 0.05,
+    "fixFirst": [],
+    "at": "2026-12-02T09:18:04.012Z"
+   },
+   "endedAt": "2026-12-02T09:19:43.137Z",
+   "replica": "qKRapUHMr",
+   "fix": {
+    "n-000249": {
+     "padding": "56px 12px 80px 12px"
+    },
+    "n-000252": {
+     "padding": "24px 0px 0px 0px"
+    },
+    "n-000274": {
+     "padding": "0px 0px 0px 0px"
+    },
+    "n-000282": {
+     "padding": "0px 0px 0px 0px"
+    },
+    "n-000276": {
+     "width": "auto"
+    },
+    "n-000284": {
+     "width": "auto"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:31:16.221Z"
+  },
+  "07-810": {
+   "status": "built",
+   "cycles": 3,
+   "section": "07",
+   "width": 810,
+   "name": "Samen vooruit. Kom werken bij Zeppelin Equipment",
+   "script": "patchable",
+   "liveHeight": 990.83,
+   "startedAt": "2026-12-02T09:10:55.662Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 990.83,
+    "framer": 990.78,
+    "dh": -0.05,
+    "fixFirst": [],
+    "at": "2026-12-02T09:14:50.535Z"
+   },
+   "endedAt": "2026-12-02T09:15:16.854Z",
+   "replica": "zWgBvSVeh",
+   "fix": {
+    "n-000308": {
+     "width": "1fr",
+     "fontSize": "36px",
+     "lineHeight": "51.13px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:31:47.537Z"
+  },
+  "08-810": {
+   "status": "built",
+   "cycles": 1,
+   "section": "08",
+   "width": 810,
+   "name": "Meer dan machines alleen",
+   "script": "patchable",
+   "liveHeight": 486.14,
+   "startedAt": "2026-12-02T09:11:00.273Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 486.14,
+    "framer": 486.38,
+    "dh": 0.24,
+    "fixFirst": [],
+    "at": "2026-12-02T09:11:23.404Z"
+   },
+   "endedAt": "2026-12-02T09:11:51.417Z",
+   "replica": "OjEHBVNQH",
+   "fix": {},
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:32:21.419Z"
+  },
+  "09-810": {
+   "status": "built",
+   "cycles": 1,
+   "section": "09",
+   "width": 810,
+   "name": "Uw Bouwplaats, onze oplossing",
+   "script": "patchable",
+   "liveHeight": 475.81,
+   "startedAt": "2026-12-02T09:11:08.581Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 475.81,
+    "framer": 475.97,
+    "dh": 0.16,
+    "fixFirst": [],
+    "at": "2026-12-02T09:11:27.916Z"
+   },
+   "endedAt": "2026-12-02T09:12:03.307Z",
+   "replica": "Vq5pEXhhO",
+   "fix": {},
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:33:12.183Z"
+  },
+  "10-810": {
+   "status": "built",
+   "cycles": 1,
+   "section": "10",
+   "width": 810,
+   "name": "Zeppelin Equipment",
+   "script": "patchable",
+   "liveHeight": 1018.69,
+   "startedAt": "2026-12-02T09:11:10.266Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1018.69,
+    "framer": 1018.7,
+    "dh": 0.01,
+    "fixFirst": [],
+    "at": "2026-12-02T09:11:38.944Z"
+   },
+   "endedAt": "2026-12-02T09:12:58.767Z",
+   "replica": "P6Y5rLtUI",
+   "fix": {},
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:33:41.381Z"
+  },
+  "01-390": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "01",
+   "width": 390,
+   "name": "Contact",
+   "script": "patchable",
+   "liveHeight": 100,
+   "startedAt": "2026-12-02T09:20:49.848Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 100,
+    "framer": 100,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-02T09:21:06.525Z"
+   },
+   "endedAt": "2026-12-02T09:21:36.421Z",
+   "note": "n-000010 yellow phone icon (15px, left of the number) is not in extraLayers, so the replica cannot add it. Number, logo and menu match.",
+   "replica": "ziOuQdH1Z",
+   "fix": {
+    "n-000012": {
+     "visible": true,
+     "opacity": 0,
+     "position": "absolute",
+     "left": "0px",
+     "top": "0px",
+     "width": "1px",
+     "height": "1px",
+     "overflow": "hidden"
+    },
+    "n-000006": {
+     "visible": false
+    },
+    "name:Contact": {
+     "fill": "rgb(59, 59, 59)"
+    }
+   }
+  },
+  "02-390": {
+   "status": "built",
+   "cycles": 2,
+   "section": "02",
+   "width": 390,
+   "name": "Gouden Lease Deals",
+   "script": "patchable",
+   "liveHeight": 1009.98,
+   "startedAt": "2026-12-02T09:22:05.249Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1009.98,
+    "framer": 1010,
+    "dh": 0.02,
+    "fixFirst": [],
+    "at": "2026-12-02T09:26:42.284Z"
+   },
+   "endedAt": "2026-12-02T09:27:27.749Z",
+   "replica": "hKZqGjhUK",
+   "fix": {
+    "n-000052": {
+     "width": "1fr"
+    },
+    "n-000053": {
+     "fontSize": "17px",
+     "lineHeight": "27.9px"
+    },
+    "n-000068": {
+     "width": "1fr",
+     "fontSize": "30px",
+     "lineHeight": "37.27px"
+    },
+    "n-000069": {
+     "fontSize": "10px",
+     "lineHeight": "27.9px"
+    },
+    "n-000084": {
+     "width": "1fr"
+    },
+    "n-000100": {
+     "fontSize": "30px",
+     "lineHeight": "37.27px"
+    },
+    "n-000101": {
+     "fontSize": "12px",
+     "lineHeight": "27.9px"
+    },
+    "n-000116": {
+     "width": "1fr",
+     "fontSize": "30px",
+     "lineHeight": "37.27px"
+    },
+    "n-000117": {
+     "fontSize": "7px",
+     "lineHeight": "27.9px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:29:05.238Z"
+  },
+  "03-390": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "03",
+   "width": 390,
+   "name": "Graafmachines",
+   "script": "patchable",
+   "liveHeight": 1056,
+   "startedAt": "2026-12-02T09:19:17.454Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1056,
+    "framer": 1056,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-02T09:19:52.956Z"
+   },
+   "endedAt": "2026-12-02T09:20:21.766Z",
+   "note": "n-000138 (the intro paragraph under heading n-000136, row n-000134) sits in the top padding and is not in this component or extraLayers. A replica cannot add it.",
+   "replica": "RoAWWaZ9U",
+   "fix": {
+    "name:Primary": {
+     "fill": "#0b0b0b"
+    },
+    "n-000146": {
+     "padding": "129.3px 50px 16px 16px",
+     "stackAlignment": "start"
+    },
+    "n-000147": {
+     "width": "220px"
+    },
+    "n-000149": {
+     "width": "auto"
+    },
+    "n-000150": {
+     "width": "auto"
+    },
+    "n-000158": {
+     "padding": "129.3px 90px 16px 16px",
+     "stackAlignment": "start"
+    },
+    "n-000159": {
+     "width": "170px"
+    },
+    "n-000161": {
+     "width": "auto"
+    },
+    "n-000162": {
+     "width": "auto"
+    },
+    "n-000170": {
+     "padding": "129.3px 90px 16px 16px",
+     "stackAlignment": "start"
+    },
+    "n-000171": {
+     "width": "170px"
+    },
+    "n-000173": {
+     "width": "auto"
+    },
+    "n-000174": {
+     "width": "auto"
+    }
+   }
+  },
+  "04-390": {
+   "status": "built",
+   "cycles": 2,
+   "section": "04",
+   "width": 390,
+   "name": "Duurzame oplossingen voor de bouwplaats",
+   "script": "patchable",
+   "liveHeight": 2441.38,
+   "startedAt": "2026-12-02T09:20:23.820Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 2441.38,
+    "framer": 2441.94,
+    "dh": 0.56,
+    "fixFirst": [],
+    "at": "2026-12-02T09:23:25.774Z"
+   },
+   "endedAt": "2026-12-02T09:24:44.219Z",
+   "replica": "sk3P2oP8e",
+   "fix": {
+    "n-000183": {
+     "fontSize": "30px",
+     "lineHeight": "37.27px"
+    },
+    "n-000197": {
+     "padding": "8px 12px 8px 12px",
+     "stackAlignment": "center"
+    },
+    "n-000206": {
+     "gap": "16px"
+    },
+    "n-000209": {
+     "padding": "8px 0px 0px 0px"
+    },
+    "n-000210": {
+     "padding": "8px 4px 8px 4px",
+     "stackAlignment": "center"
+    },
+    "n-000223": {
+     "padding": "8px 12px 8px 12px",
+     "stackAlignment": "center"
+    },
+    "name:n-000187::after": {
+     "visible": false
+    },
+    "name:n-000200::after": {
+     "visible": false
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:30:08.919Z"
+  },
+  "05-390": {
+   "status": "built",
+   "cycles": 1,
+   "section": "05",
+   "width": 390,
+   "name": "Meer inzicht, meer controle",
+   "script": "patchable",
+   "liveHeight": 847.44,
+   "startedAt": "2026-12-02T09:14:11.471Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 847.44,
+    "framer": 847.59,
+    "dh": 0.15,
+    "fixFirst": [],
+    "at": "2026-12-02T09:15:23.984Z"
+   },
+   "endedAt": "2026-12-02T09:15:47.637Z",
+   "replica": "agA3dR4wD",
+   "fix": {
+    "n-000239": {
+     "fontSize": "30px",
+     "lineHeight": "37.27px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:30:56.508Z"
+  },
+  "06-390": {
+   "status": "built",
+   "cycles": 2,
+   "section": "06",
+   "width": 390,
+   "name": "Wat vraagt uw bouwplaats vandaag?",
+   "script": "patchable",
+   "liveHeight": 776.67,
+   "startedAt": "2026-12-02T09:19:43.296Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 776.67,
+    "framer": 776.73,
+    "dh": 0.06,
+    "fixFirst": [],
+    "at": "2026-12-02T09:22:35.971Z"
+   },
+   "endedAt": "2026-12-02T09:23:27.788Z",
+   "replica": "wNof4HnwX",
+   "fix": {
+    "n-000249": {
+     "padding": "56px 12px 80px 12px"
+    },
+    "n-000252": {
+     "padding": "24px 0px 0px 0px"
+    },
+    "n-000274": {
+     "padding": "0px 0px 0px 0px"
+    },
+    "n-000282": {
+     "padding": "0px 0px 0px 0px"
+    },
+    "n-000276": {
+     "width": "auto"
+    },
+    "n-000284": {
+     "width": "1fr"
+    },
+    "n-000270": {
+     "fontSize": "17px",
+     "lineHeight": "26px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:31:33.109Z"
+  },
+  "07-390": {
+   "status": "built",
+   "cycles": 1,
+   "section": "07",
+   "width": 390,
+   "name": "Samen vooruit. Kom werken bij Zeppelin Equipment",
+   "script": "patchable",
+   "liveHeight": 964.7,
+   "startedAt": "2026-12-02T09:15:16.924Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 964.7,
+    "framer": 964.83,
+    "dh": 0.13,
+    "fixFirst": [],
+    "at": "2026-12-02T09:15:41.541Z"
+   },
+   "endedAt": "2026-12-02T09:16:12.636Z",
+   "replica": "Xfrx7gyFC",
+   "fix": {
+    "n-000308": {
+     "width": "1fr",
+     "fontSize": "26px",
+     "lineHeight": "37.27px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:32:01.977Z"
+  },
+  "08-390": {
+   "status": "built",
+   "cycles": 3,
+   "section": "08",
+   "width": 390,
+   "name": "Meer dan machines alleen",
+   "script": "patchable",
+   "liveHeight": 732.67,
+   "startedAt": "2026-12-02T09:11:51.449Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 732.67,
+    "framer": 733.03,
+    "dh": 0.36,
+    "fixFirst": [],
+    "at": "2026-12-02T09:16:59.933Z"
+   },
+   "endedAt": "2026-12-02T09:17:53.464Z",
+   "replica": "e_xnHP2zn",
+   "fix": {
+    "n-000317": {
+     "width": "366px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:32:57.481Z"
+  },
+  "09-390": {
+   "status": "built",
+   "cycles": 3,
+   "section": "09",
+   "width": 390,
+   "name": "Uw Bouwplaats, onze oplossing",
+   "script": "patchable",
+   "liveHeight": 531.77,
+   "startedAt": "2026-12-02T09:12:03.383Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 531.77,
+    "framer": 531.97,
+    "dh": 0.2,
+    "fixFirst": [],
+    "at": "2026-12-02T09:15:51.599Z"
+   },
+   "endedAt": "2026-12-02T09:16:20.520Z",
+   "replica": "jf6Ntyqkr",
+   "fix": {
+    "n-000338": {
+     "width": "1fr",
+     "fontSize": "30px",
+     "lineHeight": "37.27px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:33:25.386Z"
+  },
+  "10-390": {
+   "status": "built",
+   "cycles": 3,
+   "section": "10",
+   "width": 390,
+   "name": "Zeppelin Equipment",
+   "script": "patchable",
+   "liveHeight": 1284.38,
+   "startedAt": "2026-12-02T09:12:58.806Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1284.38,
+    "framer": 1284.36,
+    "dh": -0.02,
+    "fixFirst": [],
+    "at": "2026-12-02T09:16:18.090Z"
+   },
+   "endedAt": "2026-12-02T09:16:52.717Z",
+   "replica": "Fr1nJ3Fp6",
+   "fix": {
+    "n-000535": {
+     "stackAlignment": "center"
+    },
+    "n-000537": {
+     "stackAlignment": "center"
+    },
+    "n-000539": {
+     "stackAlignment": "center"
+    },
+    "n-000545": {
+     "stackAlignment": "center"
+    },
+    "n-000547": {
+     "stackAlignment": "center"
+    },
+    "n-000549": {
+     "stackAlignment": "center"
+    },
+    "n-000536": {
+     "width": "1fr",
+     "textAlignment": "center"
+    },
+    "n-000538": {
+     "width": "1fr",
+     "textAlignment": "center"
+    },
+    "n-000540": {
+     "width": "1fr",
+     "textAlignment": "center"
+    },
+    "n-000546": {
+     "width": "1fr",
+     "textAlignment": "center"
+    },
+    "n-000548": {
+     "width": "1fr",
+     "textAlignment": "center"
+    },
+    "n-000550": {
+     "width": "1fr",
+     "textAlignment": "center"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-02T09:34:02.253Z"
+  }
+ },
+ "updatedAt": "2026-12-02T09:38:29.988Z",
+ "page": {
+  "pass": true,
+  "complete": false,
+  "at": "2026-12-02T09:36:23.578Z",
+  "page": "augiA20Il",
+  "breakpoints": {
+   "390": "rO61bi6bq",
+   "810": "zbzPpblVu"
+  },
+  "tolerance": 4,
+  "widths": {
+   "390": {
+    "breakpoint": "rO61bi6bq",
+    "mode": "measured",
+    "framerHeight": 9408,
+    "breakpointHeight": 9408,
+    "framerSections": 9408.45,
+    "liveHeight": 9645,
+    "liveSlots": 9644.99,
+    "unbuilt": [
+     "01",
+     "03"
+    ],
+    "compare": "Database/breakpoints/zeppelin-cat/page-390-compare.png",
+    "sectionCompares": [],
+    "compareParts": [
+     "Database/breakpoints/zeppelin-cat/page-390-compare-part1.png",
+     "Database/breakpoints/zeppelin-cat/page-390-compare-part2.png",
+     "Database/breakpoints/zeppelin-cat/page-390-compare-part3.png",
+     "Database/breakpoints/zeppelin-cat/page-390-compare-part4.png",
+     "Database/breakpoints/zeppelin-cat/page-390-compare-part5.png",
+     "Database/breakpoints/zeppelin-cat/page-390-compare-part6.png",
+     "Database/breakpoints/zeppelin-cat/page-390-compare-part7.png"
+    ]
+   },
+   "810": {
+    "breakpoint": "zbzPpblVu",
+    "mode": "measured",
+    "framerHeight": 8224,
+    "breakpointHeight": 8224,
+    "framerSections": 8224.47,
+    "liveHeight": 8462,
+    "liveSlots": 8461.61,
+    "unbuilt": [
+     "01",
+     "03"
+    ],
+    "compare": "Database/breakpoints/zeppelin-cat/page-810-compare.png",
+    "sectionCompares": [],
+    "compareParts": [
+     "Database/breakpoints/zeppelin-cat/page-810-compare-part1.png",
+     "Database/breakpoints/zeppelin-cat/page-810-compare-part2.png",
+     "Database/breakpoints/zeppelin-cat/page-810-compare-part3.png",
+     "Database/breakpoints/zeppelin-cat/page-810-compare-part4.png",
+     "Database/breakpoints/zeppelin-cat/page-810-compare-part5.png",
+     "Database/breakpoints/zeppelin-cat/page-810-compare-part6.png"
+    ]
+   }
+  },
+  "sections": [
+   {
+    "num": "02",
+    "w": 810,
+    "row": "built",
+    "variant": "e86ooB3sd",
+    "want": "e86ooB3sd",
+    "flow": true,
+    "live": {
+     "top": 0,
+     "h": 981.92,
+     "content": 981.92,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 0,
+     "h": 982,
+     "w": 810
+    },
+    "dH": 0.08,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "01",
+    "w": 810,
+    "row": "needs-worker",
+    "variant": "nWSmkhlHx",
+    "want": "nWSmkhlHx",
+    "flow": false,
+    "live": {
+     "top": 0,
+     "h": 100,
+     "content": 100,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": null,
+    "dH": null,
+    "step": null,
+    "cause": "unbuilt: row needs-worker, kept on the 1200 variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "03",
+    "w": 810,
+    "row": "needs-worker",
+    "variant": "fG8F4CWlg",
+    "want": "fG8F4CWlg",
+    "flow": true,
+    "live": {
+     "top": 981.92,
+     "h": 1056,
+     "content": 768,
+     "padTop": 208,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 982,
+     "h": 818,
+     "w": 810
+    },
+    "dH": -238,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the 1200 variant (expected miss)",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "above",
+      "live": [
+       50,
+       50,
+       50
+      ],
+      "framer": [
+       255,
+       255,
+       255
+      ]
+     },
+     {
+      "where": "below",
+      "live": [
+       11,
+       11,
+       11
+      ],
+      "framer": [
+       255,
+       255,
+       255
+      ]
+     }
+    ]
+   },
+   {
+    "num": "04",
+    "w": 810,
+    "row": "built",
+    "variant": "gFS18Qt5b",
+    "want": "gFS18Qt5b",
+    "flow": true,
+    "live": {
+     "top": 2037.92,
+     "h": 1947.52,
+     "content": 1947.52,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 1800,
+     "h": 1947.83,
+     "w": 810
+    },
+    "dH": 0.31,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "05",
+    "w": 810,
+    "row": "built",
+    "variant": "PKrMrhjkd",
+    "want": "PKrMrhjkd",
+    "flow": true,
+    "live": {
+     "top": 3985.44,
+     "h": 888.47,
+     "content": 888.47,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 3747.83,
+     "h": 888.53,
+     "w": 810
+    },
+    "dH": 0.06,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "06",
+    "w": 810,
+    "row": "built",
+    "variant": "qKRapUHMr",
+    "want": "qKRapUHMr",
+    "flow": true,
+    "live": {
+     "top": 4873.91,
+     "h": 616.23,
+     "content": 616.23,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 4636.36,
+     "h": 616.28,
+     "w": 810
+    },
+    "dH": 0.05,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "07",
+    "w": 810,
+    "row": "built",
+    "variant": "zWgBvSVeh",
+    "want": "zWgBvSVeh",
+    "flow": true,
+    "live": {
+     "top": 5490.14,
+     "h": 990.83,
+     "content": 830.83,
+     "padTop": 80,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 5252.64,
+     "h": 990.78,
+     "w": 810
+    },
+    "dH": -0.05,
+    "step": 0,
+    "cause": null,
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "above",
+      "live": [
+       254,
+       254,
+       254
+      ],
+      "framer": [
+       254,
+       254,
+       254
+      ]
+     },
+     {
+      "where": "below",
+      "live": [
+       254,
+       254,
+       254
+      ],
+      "framer": [
+       254,
+       254,
+       254
+      ]
+     }
+    ]
+   },
+   {
+    "num": "08",
+    "w": 810,
+    "row": "built",
+    "variant": "OjEHBVNQH",
+    "want": "OjEHBVNQH",
+    "flow": true,
+    "live": {
+     "top": 6480.97,
+     "h": 486.14,
+     "content": 406.14,
+     "padTop": 0,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 6243.42,
+     "h": 486.38,
+     "w": 810
+    },
+    "dH": 0.24,
+    "step": 0,
+    "cause": null,
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       254,
+       254,
+       254
+      ],
+      "framer": [
+       254,
+       254,
+       254
+      ]
+     }
+    ]
+   },
+   {
+    "num": "09",
+    "w": 810,
+    "row": "built",
+    "variant": "Vq5pEXhhO",
+    "want": "Vq5pEXhhO",
+    "flow": true,
+    "live": {
+     "top": 6967.11,
+     "h": 475.81,
+     "content": 475.81,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 6729.8,
+     "h": 475.97,
+     "w": 810
+    },
+    "dH": 0.16,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "10",
+    "w": 810,
+    "row": "built",
+    "variant": "P6Y5rLtUI",
+    "want": "P6Y5rLtUI",
+    "flow": true,
+    "live": {
+     "top": 7442.92,
+     "h": 1018.69,
+     "content": 1018.69,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7205.77,
+     "h": 1018.7,
+     "w": 810
+    },
+    "dH": 0.01,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "02",
+    "w": 390,
+    "row": "built",
+    "variant": "hKZqGjhUK",
+    "want": "hKZqGjhUK",
+    "flow": true,
+    "live": {
+     "top": 0,
+     "h": 1009.98,
+     "content": 1009.98,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 0,
+     "h": 1010,
+     "w": 390
+    },
+    "dH": 0.02,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "01",
+    "w": 390,
+    "row": "needs-worker",
+    "variant": "nWSmkhlHx",
+    "want": "nWSmkhlHx",
+    "flow": false,
+    "live": {
+     "top": 0,
+     "h": 100,
+     "content": 100,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": null,
+    "dH": null,
+    "step": null,
+    "cause": "unbuilt: row needs-worker, kept on the 1200 variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "03",
+    "w": 390,
+    "row": "needs-worker",
+    "variant": "fG8F4CWlg",
+    "want": "fG8F4CWlg",
+    "flow": true,
+    "live": {
+     "top": 1009.98,
+     "h": 1056,
+     "content": 768,
+     "padTop": 208,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 1010,
+     "h": 818,
+     "w": 390
+    },
+    "dH": -238,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the 1200 variant (expected miss)",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "above",
+      "live": [
+       14,
+       14,
+       14
+      ],
+      "framer": [
+       255,
+       255,
+       255
+      ]
+     },
+     {
+      "where": "below",
+      "live": [
+       11,
+       11,
+       11
+      ],
+      "framer": [
+       255,
+       255,
+       255
+      ]
+     }
+    ]
+   },
+   {
+    "num": "04",
+    "w": 390,
+    "row": "built",
+    "variant": "sk3P2oP8e",
+    "want": "sk3P2oP8e",
+    "flow": true,
+    "live": {
+     "top": 2065.98,
+     "h": 2441.38,
+     "content": 2441.38,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 1828,
+     "h": 2441.94,
+     "w": 390
+    },
+    "dH": 0.56,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "05",
+    "w": 390,
+    "row": "built",
+    "variant": "agA3dR4wD",
+    "want": "agA3dR4wD",
+    "flow": true,
+    "live": {
+     "top": 4507.36,
+     "h": 847.44,
+     "content": 847.44,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 4269.94,
+     "h": 847.59,
+     "w": 390
+    },
+    "dH": 0.15,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "06",
+    "w": 390,
+    "row": "built",
+    "variant": "wNof4HnwX",
+    "want": "wNof4HnwX",
+    "flow": true,
+    "live": {
+     "top": 5354.8,
+     "h": 776.67,
+     "content": 776.67,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 5117.53,
+     "h": 776.73,
+     "w": 390
+    },
+    "dH": 0.06,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "07",
+    "w": 390,
+    "row": "built",
+    "variant": "Xfrx7gyFC",
+    "want": "Xfrx7gyFC",
+    "flow": true,
+    "live": {
+     "top": 6131.47,
+     "h": 964.7,
+     "content": 804.7,
+     "padTop": 80,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 5894.27,
+     "h": 964.83,
+     "w": 390
+    },
+    "dH": 0.13,
+    "step": 0.01,
+    "cause": null,
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "above",
+      "live": [
+       254,
+       254,
+       254
+      ],
+      "framer": [
+       254,
+       254,
+       254
+      ]
+     },
+     {
+      "where": "below",
+      "live": [
+       254,
+       254,
+       254
+      ],
+      "framer": [
+       254,
+       254,
+       254
+      ]
+     }
+    ]
+   },
+   {
+    "num": "08",
+    "w": 390,
+    "row": "built",
+    "variant": "e_xnHP2zn",
+    "want": "e_xnHP2zn",
+    "flow": true,
+    "live": {
+     "top": 7096.17,
+     "h": 732.67,
+     "content": 652.67,
+     "padTop": 0,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 6859.09,
+     "h": 733.03,
+     "w": 390
+    },
+    "dH": 0.36,
+    "step": -0.01,
+    "cause": null,
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       254,
+       254,
+       254
+      ],
+      "framer": [
+       254,
+       254,
+       254
+      ]
+     }
+    ]
+   },
+   {
+    "num": "09",
+    "w": 390,
+    "row": "built",
+    "variant": "jf6Ntyqkr",
+    "want": "jf6Ntyqkr",
+    "flow": true,
+    "live": {
+     "top": 7828.84,
+     "h": 531.77,
+     "content": 531.77,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7592.13,
+     "h": 531.97,
+     "w": 390
+    },
+    "dH": 0.2,
+    "step": 0.01,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "10",
+    "w": 390,
+    "row": "built",
+    "variant": "Fr1nJ3Fp6",
+    "want": "Fr1nJ3Fp6",
+    "flow": true,
+    "live": {
+     "top": 8360.61,
+     "h": 1284.38,
+     "content": 1284.38,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 8124.09,
+     "h": 1284.36,
+     "w": 390
+    },
+    "dH": -0.02,
+    "step": -0.01,
+    "cause": null,
+    "mode": "measured"
+   }
+  ],
+  "kept": [
+   "01-810 (row needs-worker)",
+   "01-390 (row needs-worker)",
+   "03-810 (row needs-worker)",
+   "03-390 (row needs-worker)"
+  ],
+  "widened": [],
+  "fails": [],
+  "notes": [
+   "03-810: the space above is rgb(255,255,255) on Framer, rgb(50,50,50) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1200 primary when 1200 is wrong too",
+   "03-810: the space below is rgb(255,255,255) on Framer, rgb(11,11,11) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1200 primary when 1200 is wrong too",
+   "03-390: the space above is rgb(255,255,255) on Framer, rgb(14,14,14) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1200 primary when 1200 is wrong too",
+   "03-390: the space below is rgb(255,255,255) on Framer, rgb(11,11,11) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1200 primary when 1200 is wrong too"
+  ]
+ },
+ "closedAt": "2026-12-02T09:38:29.976Z"
+}

@@ -1,0 +1,280 @@
+{
+ "section": "07",
+ "title": "Samen vooruit. Kom werken bij Zeppelin Equipment",
+ "width": 390,
+ "component": "mt83fm1lE",
+ "primary": "Zuf_H9Vxk",
+ "status": "patchable",
+ "liveHeight": 804.7,
+ "liveTop": null,
+ "patches": 11,
+ "extraLayers": [],
+ "blockers": [],
+ "blocked": [],
+ "notes": [
+  "n-000307: 1200 spacers hidden, target gap used"
+ ],
+ "roots": [
+  {
+   "root": "cmp-054",
+   "targetDigest": "../../../../../../../Users/bartosz/Documents/Concrete-To-Framer-Migration-Tool/Database/digest/nesting/zeppelin-cat/390/default/digests/cmp-057.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000300",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1)",
+     "tag": "div",
+     "set": {
+      "width": "366px",
+      "stackDirection": "vertical"
+     },
+     "from": {
+      "width": "1116px",
+      "stackDirection": "horizontal"
+     }
+    },
+    {
+     "node": "n-000301",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "558px"
+     }
+    },
+    {
+     "node": "n-000302",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(1) > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "534px"
+     }
+    },
+    {
+     "node": "n-000306",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(1) > div > picture > img",
+     "tag": "img",
+     "set": {
+      "width": "1fr",
+      "height": "272px"
+     },
+     "from": {
+      "width": "534px",
+      "height": "624px"
+     }
+    },
+    {
+     "node": "n-000309",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+     "tag": "spacer",
+     "kind": "spacer-before",
+     "parent": "n-000307",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    },
+    {
+     "node": "n-000311",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > a",
+     "tag": "spacer",
+     "kind": "spacer-before",
+     "parent": "n-000307",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    },
+    {
+     "node": "n-000307",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+     "tag": "div",
+     "set": {
+      "width": "1fr",
+      "padding": "0px 12px 32px 12px",
+      "gap": "31.99px"
+     },
+     "from": {
+      "width": "558px",
+      "padding": "21.38px 12px 21.39px 12px",
+      "gap": "0px"
+     }
+    },
+    {
+     "node": "n-000308",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > h2",
+     "tag": "h2",
+     "set": {
+      "fontSize": "37.27px",
+      "lineHeight": "37.27px"
+     },
+     "from": {
+      "fontSize": "64px",
+      "lineHeight": "64px"
+     }
+    },
+    {
+     "node": "n-000309",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "534px"
+     }
+    },
+    {
+     "node": "n-000311",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > a",
+     "tag": "a",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "162.8px"
+     }
+    },
+    {
+     "node": "n-000312",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > a > span",
+     "tag": "span",
+     "set": {
+      "width": "1fr",
+      "padding": "8px 109.61px 8px 109.59px"
+     },
+     "from": {
+      "width": "162.8px",
+      "padding": "8px 20px 8px 20px"
+     }
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [
+    "n-000307: 1200 spacers hidden, target gap used"
+   ],
+   "plan": {
+    "n-000300": {
+     "k": "frame",
+     "o": [
+      "n-000307",
+      "n-000301"
+     ]
+    },
+    "n-000301": {
+     "k": "frame",
+     "o": [
+      "n-000302"
+     ]
+    },
+    "n-000302": {
+     "k": "frame",
+     "o": [
+      "n-000306"
+     ]
+    },
+    "n-000306": {
+     "k": "leaf",
+     "o": []
+    },
+    "n-000307": {
+     "k": "frame",
+     "o": [
+      "n-000308",
+      "n-000309",
+      "n-000311"
+     ]
+    },
+    "n-000308": {
+     "k": "text",
+     "o": []
+    },
+    "n-000309": {
+     "k": "frame",
+     "o": [
+      "n-000310"
+     ]
+    },
+    "n-000310": {
+     "k": "text",
+     "o": []
+    },
+    "n-000311": {
+     "k": "frame",
+     "o": [
+      "n-000312"
+     ]
+    },
+    "n-000312": {
+     "k": "frame",
+     "o": [
+      "n-000313"
+     ]
+    },
+    "n-000313": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000300",
+   "live": {
+    "y": 6211.47,
+    "height": 804.7,
+    "x": 12,
+    "width": 366
+   },
+   "liveBoxes": {
+    "n-000300": [
+     366,
+     804.7
+    ],
+    "n-000301": [
+     366,
+     272
+    ],
+    "n-000302": [
+     342,
+     272
+    ],
+    "n-000306": [
+     342,
+     272
+    ],
+    "n-000307": [
+     366,
+     532.7
+    ],
+    "n-000308": [
+     342,
+     111.8
+    ],
+    "n-000309": [
+     342,
+     278.91
+    ],
+    "n-000310": [
+     342,
+     278.91
+    ],
+    "n-000311": [
+     342,
+     46
+    ],
+    "n-000312": [
+     342,
+     46
+    ],
+    "n-000313": [
+     122.8,
+     30
+    ]
+   }
+  }
+ ]
+}

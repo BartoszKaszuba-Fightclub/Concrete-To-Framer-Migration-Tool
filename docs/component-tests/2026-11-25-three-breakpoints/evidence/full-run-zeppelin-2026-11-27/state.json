@@ -1,0 +1,714 @@
+{
+ "slug": "zeppelin-cat",
+ "widths": [
+  810,
+  390
+ ],
+ "status": "complete",
+ "createdAt": "2026-11-27T15:51:18.933Z",
+ "rows": {
+  "01-810": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "01",
+   "width": 810,
+   "name": "Contact",
+   "script": "needs-worker",
+   "liveHeight": null,
+   "startedAt": "2026-11-27T15:56:07.720Z",
+   "model": "grok-4.7",
+   "endedAt": "2026-11-27T15:56:07.755Z",
+   "note": "The 810 and 390 header shows the phone link (navbar-top-phone), the logo (navbar-brand) and the hamburger (navbar-toggler). Those layers are not in the 1200 primary. The primary only has Over ons (n-000012), Locaties (n-000014), Nieuws (n-000016) and Contact (n-000023), which are display:none at these widths. The primary needs the phone link, the logo and the hamburger, hidden at 1200."
+  },
+  "02-810": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "02",
+   "width": 810,
+   "name": "Gouden Lease Deals",
+   "script": "needs-worker",
+   "liveHeight": null,
+   "startedAt": "2026-11-27T15:52:43.009Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": null,
+    "framer": 1020,
+    "dh": 1020,
+    "fixFirst": [],
+    "at": "2026-11-27T15:55:23.280Z"
+   },
+   "endedAt": "2026-11-27T15:59:45.280Z",
+   "note": "swiper-scrollbar is not a layer in the primary. Live 810 progress bar is 536x7 under the cards. A replica cannot add it. The run program also matched 0 layers (names are cmp-030 n-000041, 9 children vs 5 plan roots), so the patch list is missing and bp-check has no block shots. liveHeight is null.",
+   "replica": "IB1EYrEtV"
+  },
+  "03-810": {
+   "status": "built",
+   "cycles": 3,
+   "section": "03",
+   "width": 810,
+   "name": "Graafmachines",
+   "script": "needs-worker",
+   "liveHeight": 768,
+   "startedAt": "2026-11-27T15:52:51.660Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 768,
+    "framer": 768,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-11-27T16:02:43.490Z"
+   },
+   "endedAt": "2026-11-27T16:03:14.478Z",
+   "replica": "jVy3HjZao",
+   "fix": {
+    "name:Primary": {
+     "stackDirection": "vertical",
+     "gap": "24px",
+     "padding": "0px 57px 0px 57px",
+     "height": "auto",
+     "fill": "#0b0b0b"
+    },
+    "n-000141": {
+     "height": "240px"
+    },
+    "n-000153": {
+     "height": "240px"
+    },
+    "n-000165": {
+     "height": "240px"
+    },
+    "n-000146": {
+     "padding": "125.52px 200px 16px 16px",
+     "gap": "24px",
+     "height": "240px"
+    },
+    "n-000158": {
+     "padding": "125.52px 200px 16px 16px",
+     "gap": "24px",
+     "height": "240px"
+    },
+    "n-000170": {
+     "padding": "125.52px 200px 16px 16px",
+     "gap": "24px",
+     "height": "240px"
+    },
+    "n-000147": {
+     "width": "auto"
+    },
+    "n-000159": {
+     "width": "auto"
+    },
+    "n-000171": {
+     "width": "auto"
+    },
+    "n-000148": {
+     "visible": false
+    },
+    "n-000160": {
+     "visible": false
+    },
+    "n-000172": {
+     "visible": false
+    },
+    "n-000149": {
+     "width": "auto"
+    },
+    "n-000150": {
+     "width": "auto"
+    },
+    "n-000161": {
+     "width": "auto"
+    },
+    "n-000162": {
+     "width": "auto"
+    },
+    "n-000173": {
+     "width": "auto"
+    },
+    "n-000174": {
+     "width": "auto"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-11-29T19:50:39.190Z"
+  },
+  "04-810": {
+   "status": "built",
+   "cycles": 4,
+   "section": "04",
+   "width": 810,
+   "name": "Duurzame oplossingen voor de bouwplaats",
+   "script": "needs-worker",
+   "liveHeight": 1947.52,
+   "startedAt": "2026-11-27T15:52:59.439Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1947.52,
+    "framer": 1948,
+    "dh": 0.48,
+    "fixFirst": [],
+    "at": "2026-11-27T16:04:24.605Z"
+   },
+   "endedAt": "2026-11-27T16:05:49.324Z",
+   "replica": "uA7BKSVDi",
+   "fix": {
+    "name:n-000181 div": {
+     "stackDirection": "vertical",
+     "gap": "24px"
+    },
+    "n-000183": {
+     "fontSize": "46px",
+     "lineHeight": "51.13px"
+    },
+    "name:n-000187::after": {
+     "visible": false
+    },
+    "name:n-000200::after": {
+     "visible": false
+    },
+    "n-000206": {
+     "gap": "16px"
+    },
+    "n-000209": {
+     "padding": "8px 0px 0px 0px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-11-29T19:50:39.233Z"
+  },
+  "05-810": {
+   "status": "built",
+   "cycles": 2,
+   "section": "05",
+   "width": 810,
+   "name": "Meer inzicht, meer controle",
+   "script": "needs-worker",
+   "liveHeight": 888.47,
+   "startedAt": "2026-11-27T15:53:04.351Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 888.47,
+    "framer": 889,
+    "dh": 0.53,
+    "fixFirst": [],
+    "at": "2026-11-27T15:59:35.378Z"
+   },
+   "endedAt": "2026-11-27T16:00:14.698Z",
+   "replica": "LBoNi4nr9",
+   "fix": {
+    "name:n-000238 spacer n-000240": {
+     "visible": false
+    },
+    "name:n-000238 spacer n-000243": {
+     "visible": false
+    },
+    "n-000239": {
+     "fontName": "Fira Sans Extra Condensed",
+     "fontSize": "51.13px",
+     "lineHeight": "51.13px",
+     "letterSpacing": "0em"
+    },
+    "n-000231": {
+     "$order": [
+      "n-000238",
+      "n-000232"
+     ]
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-11-29T19:50:39.265Z"
+  },
+  "06-810": {
+   "status": "built",
+   "cycles": 6,
+   "section": "06",
+   "width": 810,
+   "name": "Wat vraagt uw bouwplaats vandaag?",
+   "script": "needs-worker",
+   "liveHeight": 616.23,
+   "startedAt": "2026-11-27T15:53:24.208Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 616.23,
+    "framer": 617,
+    "dh": 0.77,
+    "fixFirst": [],
+    "at": "2026-11-27T16:08:13.165Z"
+   },
+   "endedAt": "2026-11-27T16:09:55.774Z",
+   "replica": "EPTmGpzET",
+   "fix": {
+    "n-000274": {
+     "padding": "0px 0px 0px 0px"
+    },
+    "n-000282": {
+     "padding": "0px 0px 0px 0px"
+    },
+    "n-000249": {
+     "padding": "56px 12px 80px 12px",
+     "zIndex": 2
+    },
+    "n-000248": {
+     "opacity": 0.21,
+     "top": "278px",
+     "height": "338px"
+    },
+    "n-000252": {
+     "gap": "24px"
+    },
+    "name:n-000252/row1": {
+     "stackDirection": "vertical",
+     "gap": "24px"
+    },
+    "n-000246": {
+     "overflow": "clip"
+    },
+    "n-000262": {
+     "stackDirection": "horizontal",
+     "gap": "24px"
+    },
+    "name:n-000262/row1": {
+     "width": "auto",
+     "gap": "24px"
+    },
+    "name:n-000262/row2": {
+     "width": "auto"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-11-29T19:50:39.300Z"
+  },
+  "07-810": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "07",
+   "width": 810,
+   "name": "Samen vooruit. Kom werken bij Zeppelin Equipment",
+   "script": "needs-worker",
+   "liveHeight": 830.83,
+   "startedAt": "2026-11-27T16:16:54.866Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 830.83,
+    "framer": 944,
+    "dh": 113.17,
+    "fixFirst": [
+     "n-000307"
+    ],
+    "at": "2026-11-27T18:15:51.669Z"
+   },
+   "endedAt": "2026-11-28T16:24:25.530Z",
+   "note": "worker did not finish: connection failed repeatedly after one retry"
+  },
+  "08-810": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "08",
+   "width": 810,
+   "name": "Meer dan machines alleen",
+   "script": "needs-worker",
+   "liveHeight": 406.14,
+   "startedAt": "2026-11-27T16:17:16.879Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 406.14,
+    "framer": 643,
+    "dh": 236.86,
+    "fixFirst": [
+     "n-000319",
+     "n-000318"
+    ],
+    "at": "2026-11-27T16:17:59.701Z"
+   },
+   "endedAt": "2026-11-28T16:24:25.610Z",
+   "note": "worker did not finish: connection failed repeatedly after one retry"
+  },
+  "09-810": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "09",
+   "width": 810,
+   "name": "Uw Bouwplaats, onze oplossing",
+   "script": "needs-worker",
+   "liveHeight": 475.81,
+   "startedAt": "2026-11-27T16:17:05.399Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 475.81,
+    "framer": 476,
+    "dh": 0.19,
+    "fixFirst": [],
+    "at": "2026-11-27T19:16:42.955Z"
+   },
+   "endedAt": "2026-11-28T16:24:25.681Z",
+   "note": "worker did not finish: connection failed repeatedly after one retry"
+  },
+  "10-810": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "10",
+   "width": 810,
+   "name": "Zeppelin Equipment",
+   "script": "needs-worker",
+   "liveHeight": 1018.69,
+   "startedAt": "2026-11-27T16:17:11.040Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 1018.69,
+    "framer": 2115,
+    "dh": 1096.31,
+    "fixFirst": [
+     "n-000471",
+     "n-000530",
+     "n-000350",
+     "n-000380"
+    ],
+    "at": "2026-11-28T10:08:04.148Z"
+   },
+   "endedAt": "2026-11-28T16:24:25.757Z",
+   "note": "worker did not finish: connection failed repeatedly after one retry"
+  },
+  "01-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "01",
+   "width": 390,
+   "name": "Contact",
+   "script": "needs-worker",
+   "liveHeight": null,
+   "startedAt": "2026-11-27T15:56:07.789Z",
+   "model": "grok-4.7",
+   "endedAt": "2026-11-27T15:56:07.824Z",
+   "note": "The 810 and 390 header shows the phone link (navbar-top-phone), the logo (navbar-brand) and the hamburger (navbar-toggler). Those layers are not in the 1200 primary. The primary only has Over ons (n-000012), Locaties (n-000014), Nieuws (n-000016) and Contact (n-000023), which are display:none at these widths. The primary needs the phone link, the logo and the hamburger, hidden at 1200."
+  },
+  "02-390": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "02",
+   "width": 390,
+   "name": "Gouden Lease Deals",
+   "script": "needs-worker",
+   "liveHeight": null,
+   "startedAt": "2026-11-27T15:59:45.314Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": null,
+    "framer": 1020,
+    "dh": 1020,
+    "fixFirst": [],
+    "at": "2026-11-27T16:00:02.423Z"
+   },
+   "endedAt": "2026-11-27T16:01:04.915Z",
+   "note": "swiper-scrollbar is not a layer in the primary. Live 390 progress bar is 206x7 under the cards. A replica cannot add it. The run program matched 0 layers (names are cmp-030 n-000041, 9 children vs 5 plan roots), so the patch list is missing and bp-check has no block shots. liveHeight is null.",
+   "replica": "qQOcEDnXz"
+  },
+  "03-390": {
+   "status": "built",
+   "cycles": 1,
+   "section": "03",
+   "width": 390,
+   "name": "Graafmachines",
+   "script": "needs-worker",
+   "liveHeight": 768,
+   "startedAt": "2026-11-27T16:03:14.542Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 768,
+    "framer": 768,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-11-27T16:04:21.400Z"
+   },
+   "endedAt": "2026-11-27T16:05:09.709Z",
+   "replica": "VaPZyXuPb",
+   "fix": {
+    "name:Primary": {
+     "stackDirection": "vertical",
+     "gap": "24px",
+     "padding": "0px 12px 0px 12px",
+     "height": "auto",
+     "fill": "#0b0b0b"
+    },
+    "n-000141": {
+     "height": "240px"
+    },
+    "n-000153": {
+     "height": "240px"
+    },
+    "n-000165": {
+     "height": "240px"
+    },
+    "n-000146": {
+     "padding": "129.3px 16px 16px 16px",
+     "gap": "24px",
+     "height": "240px"
+    },
+    "n-000158": {
+     "padding": "129.3px 16px 16px 16px",
+     "gap": "24px",
+     "height": "240px"
+    },
+    "n-000170": {
+     "padding": "129.3px 16px 16px 16px",
+     "gap": "24px",
+     "height": "240px"
+    },
+    "n-000147": {
+     "width": "auto"
+    },
+    "n-000159": {
+     "width": "auto"
+    },
+    "n-000171": {
+     "width": "auto"
+    },
+    "n-000148": {
+     "visible": false
+    },
+    "n-000160": {
+     "visible": false
+    },
+    "n-000172": {
+     "visible": false
+    },
+    "n-000149": {
+     "width": "auto"
+    },
+    "n-000150": {
+     "width": "auto"
+    },
+    "n-000161": {
+     "width": "auto"
+    },
+    "n-000162": {
+     "width": "auto"
+    },
+    "n-000173": {
+     "width": "auto"
+    },
+    "n-000174": {
+     "width": "auto"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-11-30T07:42:43.536Z"
+  },
+  "04-390": {
+   "status": "built",
+   "cycles": 3,
+   "section": "04",
+   "width": 390,
+   "name": "Duurzame oplossingen voor de bouwplaats",
+   "script": "needs-worker",
+   "liveHeight": 2441.38,
+   "startedAt": "2026-11-27T16:05:49.490Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 2441.38,
+    "framer": 2442,
+    "dh": 0.62,
+    "fixFirst": [],
+    "at": "2026-11-27T16:11:03.478Z"
+   },
+   "endedAt": "2026-11-27T16:12:18.963Z",
+   "replica": "H4Eknof2o",
+   "fix": {
+    "name:n-000181 div": {
+     "stackDirection": "vertical",
+     "gap": "24px"
+    },
+    "n-000183": {
+     "fontSize": "30px",
+     "lineHeight": "37.27px"
+    },
+    "name:n-000187::after": {
+     "visible": false
+    },
+    "name:n-000200::after": {
+     "visible": false
+    },
+    "n-000206": {
+     "gap": "16px"
+    },
+    "n-000209": {
+     "padding": "8px 0px 0px 0px"
+    },
+    "n-000210": {
+     "padding": "8px 12px 8px 12px",
+     "stackAlignment": "center"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-11-30T07:43:02.358Z"
+  },
+  "05-390": {
+   "status": "built",
+   "cycles": 1,
+   "section": "05",
+   "width": 390,
+   "name": "Meer inzicht, meer controle",
+   "script": "needs-worker",
+   "liveHeight": 847.44,
+   "startedAt": "2026-11-27T16:00:14.832Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 847.44,
+    "framer": 848,
+    "dh": 0.56,
+    "fixFirst": [],
+    "at": "2026-11-27T16:01:00.701Z"
+   },
+   "endedAt": "2026-11-27T16:01:44.470Z",
+   "replica": "YZq_UHw08",
+   "fix": {
+    "name:n-000238 spacer n-000240": {
+     "visible": false
+    },
+    "name:n-000238 spacer n-000243": {
+     "visible": false
+    },
+    "n-000239": {
+     "fontName": "Fira Sans Extra Condensed",
+     "fontSize": "37.27px",
+     "lineHeight": "37.27px",
+     "letterSpacing": "0em"
+    },
+    "n-000231": {
+     "$order": [
+      "n-000238",
+      "n-000232"
+     ]
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-11-30T07:43:12.790Z"
+  },
+  "06-390": {
+   "status": "built",
+   "cycles": 3,
+   "section": "06",
+   "width": 390,
+   "name": "Wat vraagt uw bouwplaats vandaag?",
+   "script": "needs-worker",
+   "liveHeight": 776.67,
+   "startedAt": "2026-11-27T16:10:11.191Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 776.67,
+    "framer": 777,
+    "dh": 0.33,
+    "fixFirst": [],
+    "at": "2026-11-27T16:13:07.411Z"
+   },
+   "endedAt": "2026-11-27T16:16:03.055Z",
+   "replica": "aU2nBowXF",
+   "fix": {
+    "n-000265": {
+     "gap": "16px"
+    },
+    "n-000266": {
+     "gap": "8px"
+    },
+    "n-000270": {
+     "width": "220px"
+    },
+    "n-000274": {
+     "padding": "0px 0px 0px 0px"
+    },
+    "n-000282": {
+     "padding": "0px 0px 0px 0px"
+    },
+    "n-000249": {
+     "padding": "56px 12px 80px 12px",
+     "zIndex": 2
+    },
+    "n-000248": {
+     "opacity": 0.21
+    },
+    "n-000252": {
+     "gap": "24px"
+    },
+    "name:n-000252/row1": {
+     "stackDirection": "vertical",
+     "gap": "24px"
+    },
+    "n-000246": {
+     "overflow": "clip"
+    },
+    "n-000262": {
+     "stackDirection": "horizontal",
+     "gap": "24px"
+    },
+    "name:n-000262/row1": {
+     "width": "auto",
+     "gap": "24px"
+    },
+    "name:n-000262/row2": {
+     "width": "auto"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-11-30T07:43:20.043Z"
+  },
+  "07-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "07",
+   "width": 390,
+   "name": "Samen vooruit. Kom werken bij Zeppelin Equipment",
+   "script": "needs-worker",
+   "liveHeight": 804.7,
+   "endedAt": "2026-11-28T16:24:25.575Z",
+   "note": "worker did not finish: connection failed repeatedly after one retry"
+  },
+  "08-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "08",
+   "width": 390,
+   "name": "Meer dan machines alleen",
+   "script": "needs-worker",
+   "liveHeight": 652.67,
+   "endedAt": "2026-11-28T16:24:25.644Z",
+   "note": "worker did not finish: connection failed repeatedly after one retry"
+  },
+  "09-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "09",
+   "width": 390,
+   "name": "Uw Bouwplaats, onze oplossing",
+   "script": "needs-worker",
+   "liveHeight": 531.77,
+   "endedAt": "2026-11-28T16:24:25.721Z",
+   "note": "worker did not finish: connection failed repeatedly after one retry"
+  },
+  "10-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "10",
+   "width": 390,
+   "name": "Zeppelin Equipment",
+   "script": "needs-worker",
+   "liveHeight": 1284.38,
+   "endedAt": "2026-11-28T16:24:25.791Z",
+   "note": "worker did not finish: connection failed repeatedly after one retry"
+  }
+ },
+ "updatedAt": "2026-11-30T07:44:27.369Z",
+ "closedAt": "2026-11-30T07:44:27.363Z"
+}

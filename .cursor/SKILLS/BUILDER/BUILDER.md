@@ -27,7 +27,9 @@ A dropped connection is not a stop. Open the project again on the same branch an
 
 The account has an active-session limit. When opening the project is refused with "active session limit", wait 2 minutes and try again, up to 3 times. Only then write a failure.
 
-Framer can move a session's first write on the run branch to a new child branch, and report it as `branchChange` in the tool result. This is not an error. Keep working on the child branch until your phase or brief is done, then merge it into the run branch with `mergeBranch(<child id>)` and read back that you are on the run branch. Write the child branch id in your result file or in `run.md`. Never merge into main.
+One session for all workers. The phase that starts workers opens the project once on the run branch and passes the session handle on. A worker gives that handle to every Framer call and does not open the project itself. Framer runs one program at a time per session and queues the rest, so workers do not overwrite each other, and the session limit does not cap the number of workers (shared session test, 1 December). Only when a call with the handle is refused because the session is unknown or closed does a worker open its own session, with the rules above, and write `own session` in its result. That fallback was not tested in Cursor.
+
+Framer can move a session's first write on the run branch to a new child branch, and report it as `branchChange` in the tool result. This is not an error. Keep working on the child branch until your phase or brief is done, then merge it into the run branch with `mergeBranch(<child id>)` and read back that you are on the run branch. Write the child branch id in your result file or in `run.md`. Never merge into main. A worker on the shared session does not merge: the other workers still write on that child branch. It writes the child branch id in its result, and the phase after the workers (assemble, or the breakpoint close) merges it once.
 
 ## Phase "setup"
 
@@ -40,9 +42,10 @@ Start only after the parent confirms `sections-prompt.md` exists.
    - Named existing branch: use it only when it is clean, with no components, styles, or pages from an earlier run. If it is not clean, create a new branch from main and write why in `run.md`.
    Write the project name, branch name, and branch id in `run.md` before any write.
 4. Follow part A of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Write each style name and its Framer id in `run.md` under `Styles`.
-   Then write `<build>/framer-api.md`: the tool names, the project id, the run branch id, the Assets folder ids, and the exact calls that worked for opening the branch, creating a folder reference, and applying a colour style and a text style. Workers read it before their first Framer call.
+   Then make the preview page (see "Preview page") and write its id and path in `run.md`.
+   Then write `<build>/framer-api.md`: the tool names, the project id, the run branch id, the preview page id and path, the Assets folder ids, and the exact calls that worked for opening the branch, creating a folder reference, and applying a colour style and a text style. Write the session handle of this phase in it too. Workers read it before their first Framer call and use that handle.
 5. Write one brief per organism. See "Briefs" below.
-6. Set `Setup done` and `Status: building` in `run.md`. Return to the parent the list of brief paths, in prompt order, and the number of workers that may run at once: 6. Stop.
+6. Set `Setup done` and `Status: building` in `run.md`. Return to the parent the list of brief paths, in prompt order, and the session handle. Stop.
 
 Do not build an organism in this phase.
 
@@ -54,6 +57,17 @@ Build roots. A block's `Digests:` line lists every digest inside that band, incl
 
 When a block has more than one build root, order them by the y of their root node, then x.
 
+## Preview page
+
+Pictures and sizes of Framer work come from the published branch preview, never from a Framer screenshot. See `.cursor/SKILLS/SCREENSHOTS.md`. The preview shows only pages, so setup makes one page for the organism checks:
+
+- It is a web page named `agent preview`, at the path `/agent-preview`.
+- Its Desktop breakpoint is 1200 px wide, with layout stack, vertical, height auto.
+- An organism worker places one instance of its own component on it, named `preview NN`, publishes the branch preview, and measures that instance with `scripts/framer/preview.mjs --path /agent-preview --layer "preview NN"`.
+- Phase "assemble" deletes the page after its check, so it never reaches main.
+
+This page is the one exception to "Do not change routes".
+
 ## Organism workers
 
 The parent starts one worker per brief, with skill `.cursor/SKILLS/BUILDER/ORGANISM.md`. If you were started without a parent that can start workers, and you have a subagent tool yourself, start them. Otherwise run `ORGANISM.md` yourself, one brief at a time, in brief order.
@@ -62,12 +76,13 @@ The parent starts one worker per brief, with skill `.cursor/SKILLS/BUILDER/ORGAN
 
 Start when the parent says the workers are done.
 
-1. Read `run.md` and every `<build>/NN-*.result.md`. Open the project on the branch in `run.md`.
+1. Read `run.md` and every `<build>/NN-*.result.md`. Open the project on the branch in `run.md`. If a result names a child branch, merge it into the run branch now, as "Framer" says.
 2. A brief with no result file, or a result whose status is not `done`, is built once more now, by you, with `ORGANISM.md`. If it still fails, keep its status and go on. Do not stop the run for one organism.
 3. Follow `.cursor/SKILLS/BUILDER/LAYOUT.md`. Place every organism that has a component. A missing organism leaves its band empty and is a report line.
-4. Check the page. For each placed instance, read back its y and height from Framer (`getRect` works on placed instances) and compare them with the brief's Bounds. Then take one screenshot of the breakpoint and compare it with the source screenshot, band by band. A difference above 4px is fixed once, then recorded.
+4. Check the page in the published branch preview, as `.cursor/SKILLS/SCREENSHOTS.md` says. Run `scripts/framer/publish-preview.js`, then `node scripts/framer/preview.mjs --url <preview url> --path <page path> --width <width> --page --boxes <build>/page-boxes.json --out <build>/page-framer.png --live <the Screenshot path> --live-top 0`. Compare each instance's y and height in the boxes file with the brief's Bounds. Open the compare parts it prints, top to bottom, and compare them with the source band by band. A difference above 4px is fixed once, then recorded. Do not take a Framer screenshot.
+   Then delete the preview page `/agent-preview` and the instances on it, and read back that the page is gone.
 5. Set `Finished` and `Status: assembled` in `run.md`. Write `<cap>/build-report.md`. See "Report".
-6. Return the report path to the parent. Do not publish.
+6. Return the report path to the parent. Do not publish beyond the branch preview that `publish-preview.js` updates; never staging or production.
 
 ## Constraints
 
@@ -91,7 +106,9 @@ When a digest asset alt or a link destination was edited in the file, use the ed
 
 Name every layer with its plan id (for example `n-000582 Intro wrap`; a spacer is `n-000582 spacer`; the text label inside a button or link frame is `n-000582-text`). The breakpoint phase finds layers by these names, so a layer without its plan id cannot get a breakpoint patch. Keep the names when you fix a layer later.
 
-Do not add the 810 or 390 breakpoint in this skill. The breakpoint phase (`.cursor/SKILLS/BREAKPOINTS.md`) adds them after assembly, on the same branch. Do not change routes. Do not edit main.
+No Framer program takes a screenshot (`tree.screenshot`, `api.screenshot`), and no agent uses a Playwright or browser MCP tool for a picture. Pictures and sizes come only from `scripts/framer/preview.mjs` on the published branch preview: `.cursor/SKILLS/SCREENSHOTS.md`. The exec tool puts every Framer screenshot into the agent's context, and an image with extreme dimensions ends the chat.
+
+Do not add the 810 or 390 breakpoint in this skill. The breakpoint phase (`.cursor/SKILLS/BREAKPOINTS.md`) adds them after assembly, on the same branch. It may also add layers that only 810 or 390 needs to an organism's primary, with `visible: false` and named after their capture id. Leave such layers in place. Do not change routes. Do not edit main.
 
 ## Report
 
@@ -132,6 +149,7 @@ Setup done: <time>
 Finished: <time>
 Project: <name>
 Branch: <name> (<id>)
+Preview page: <id>, /agent-preview (deleted in assemble: yes | no)
 Slug: <slug>
 Width: <width>
 Styles:
@@ -167,4 +185,4 @@ Scratch folder: <scratchpad>/wNN/
 
 ## Forbidden
 
-`structure.json`, `computed.json`, `snapshot.html`, the source website, publishing.
+`structure.json`, `computed.json`, `snapshot.html`, the source website, publishing (except the branch preview, through `scripts/framer/publish-preview.js` or a run program), Framer screenshots (`tree.screenshot`, `api.screenshot`), and pictures from a Playwright or browser MCP tool.

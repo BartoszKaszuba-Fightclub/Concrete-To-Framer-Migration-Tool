@@ -31,7 +31,7 @@ Leave the capture viewport unused as the page height. A layer at opacity 0 stays
 
 ### Overlays
 
-The overlay has no stack slot and no code override. Leave CSS position fixed unused. It pins to the preview, and the page screenshot does not measure it. The overlay stays on the viewport box.
+The overlay has no stack slot and no code override. Leave CSS position fixed unused. It pins to the preview, and the page check (`scripts/framer/preview.mjs --page`) does not measure it. The overlay stays on the viewport box.
 
 ### Consent
 

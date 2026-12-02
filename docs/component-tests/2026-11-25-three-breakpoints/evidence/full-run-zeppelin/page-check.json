@@ -1,0 +1,55 @@
+{
+ "pass": false,
+ "at": "2026-12-01T11:18:39.830Z",
+ "page": "augiA20Il",
+ "breakpoints": {
+  "390": "hr0q_SlyO",
+  "810": "mUvyT3MvV"
+ },
+ "widths": {
+  "390": {
+   "breakpoint": "hr0q_SlyO",
+   "framerHeight": 8600,
+   "sectionsSum": null,
+   "dh": null,
+   "liveHeight": 9645,
+   "compare": "Database/breakpoints/zeppelin-cat/page-390-compare.png"
+  },
+  "810": {
+   "breakpoint": "mUvyT3MvV",
+   "framerHeight": 8600,
+   "sectionsSum": null,
+   "dh": null,
+   "liveHeight": 8462,
+   "compare": "Database/breakpoints/zeppelin-cat/page-810-compare.png"
+  }
+ },
+ "kept": [
+  "10-810 (row needs-worker)",
+  "10-390 (row needs-worker)"
+ ],
+ "widened": [
+  "810: Contact",
+  "390: Contact"
+ ],
+ "fails": [
+  "01-810: height 108, replica 100",
+  "02-810: height 1020, replica 982",
+  "03-810: height 818, replica 768",
+  "04-810: height 1685, replica 1948",
+  "05-810: height 784, replica 889",
+  "06-810: height 1142, replica 617",
+  "07-810: height 944, replica 831",
+  "08-810: height 563, replica 407",
+  "09-810: height 658, replica 476",
+  "01-390: height 108, replica 100",
+  "02-390: height 1020, replica 1010",
+  "03-390: height 818, replica 768",
+  "04-390: height 1685, replica 2442",
+  "05-390: height 784, replica 848",
+  "06-390: height 1142, replica 777",
+  "07-390: height 944, replica 805",
+  "08-390: height 563, replica 654",
+  "09-390: height 658, replica 532"
+ ]
+}
