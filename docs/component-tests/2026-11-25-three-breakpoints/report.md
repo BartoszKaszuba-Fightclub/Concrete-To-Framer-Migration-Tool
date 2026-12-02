@@ -10,11 +10,29 @@
 | 0.1 | 2026-11-25 | Bartosz Kaszuba | Research, plan and trial run (sections 1 and 2, test 1) |
 | 0.2 | 2026-11-26 to 2026-12-01 | Bartosz Kaszuba | Tests 2 to 25 and the milestones (section 3) |
 | 0.3 | 2026-12-02 | Bartosz Kaszuba | Test 26, the criteria check (test 27), the expert interview (section 7) and a plain-language rewrite |
-| 1.0 | 2026-12-02 | Bartosz Kaszuba | Changes from the second assessment review, and the final version |
+| 1.0 | 2026-12-02 | Bartosz Kaszuba | Changes from the second assessment review, an executive summary, and the final version |
 
 Claude (an AI model, in the Claude Code app) ran many of the tests and wrote drafts of the test log and of this report from the test files. The tests were set, and the results checked and the text edited, by the author. Section 4 lists where evidence comes from an AI agent's report.
 
-**Contents:** 1. Introduction · 2. Methodology · 3. Iterative improvement · 4. Limitations · 5. Recommendations · 6. Conclusion · 7. Expert validation · Appendices A to E
+**Contents:** Executive summary · 1. Introduction · 2. Methodology · 3. Iterative improvement · 4. Limitations · 5. Recommendations · 6. Conclusion · 7. Expert validation · Appendices A to E
+
+## Executive summary
+
+**Question.** Can the tool add tablet (810 px) and phone (390 px) versions (breakpoints) to a finished desktop build in Framer much faster than building each width from scratch?
+
+**Answer: partly.** In the final run (test 26) the tool built both breakpoints of the zeppelin-cat.nl home page in 35 minutes, against an estimated 2 hours 40 minutes from scratch. It built 16 of 20 rows (one section at one width). On the published page every built section is within 1 px of the live page. Two of the ten sections still show their desktop version (section 6).
+
+**How it works.** A script compares the desktop and the live page at each width and writes a list of changes. The changes are applied to replicas (Framer's tablet and phone copies of a section, which follow the desktop content). An AI agent only handles what needs judgement, and every result is measured against the live page (section 2).
+
+**Most important insights.**
+- Fixed steps belong in a script, and the AI agent only in the steps that need judgement. This made runs faster and repeatable (section 5, recommendation 1).
+- A measured check works where an agent's own eye does not. With a pass or fail and a stop rule, a small AI model went from 0 to 4 passing rows (milestone 3).
+- The desktop build is the limit. Layers missing from it, or built outside a component, cannot be fixed on a replica (milestones 3 and 5).
+- Only a check on the published page shows what a visitor sees. It found errors that the checks per section missed (milestone 5).
+
+**Main limitation.** One complete run, on one site, from an existing desktop build (section 4).
+
+**Recommendation.** The expert, Jasper Peters, advises to first rebuild the desktop build from reusable components with flexible sizes, and then add breakpoints at Framer's standard widths 1920, 1440, 810 and 390, with the method of this report. Two changes to the current tool can be made now: the page shows a replica that only misses a layer, and unfinished rows get their own status (section 5, recommendations 7 and 8).
 
 ## 1. Introduction: Assumption and hypothesis
 
