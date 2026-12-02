@@ -1,8 +1,8 @@
-**Commit:** `a5c336e` for the scripts and skills up to 30 November. The changes of 1 and 2 December, the report and its evidence are not committed yet.  
+**Version control:** the scripts, skills, evidence and this report are on the `main` branch of the project repository, merged from `component-test/three-breakpoints-spike`.  
 **Date:** 2026-11-25 to 2026-12-02  
 **Author:** Bartosz Kaszuba  
 **Related requirement or research question:** As a designer I want the tool to produce 3 breakpoints: 1200 px (Desktop), 810 px (Tablet) and 390 px (Mobile). Adding them must not make the recreation time much longer.
-**Status:** Draft for assessment. The interview date and the Reflection (section 8) are still to be filled in by the author
+**Status:** Final, version 1.0.
 **Audience:** the Fightclub team, lead designer Jasper Peters, and the assessors
 
 | Version | Date | Author | Change |
@@ -10,20 +10,21 @@
 | 0.1 | 2026-11-25 | Bartosz Kaszuba | Research, plan and trial run (sections 1 and 2, test 1) |
 | 0.2 | 2026-11-26 to 2026-12-01 | Bartosz Kaszuba | Tests 2 to 25 and the milestones (section 3) |
 | 0.3 | 2026-12-02 | Bartosz Kaszuba | Test 26, the criteria check (test 27), the expert interview (section 7) and a plain-language rewrite |
+| 1.0 | 2026-12-02 | Bartosz Kaszuba | Changes from the second assessment review, and the final version |
 
 Claude (an AI model, in the Claude Code app) ran many of the tests and wrote drafts of the test log and of this report from the test files. The tests were set, and the results checked and the text edited, by the author. Section 4 lists where evidence comes from an AI agent's report.
 
-**Contents:** 1. Introduction · 2. Methodology · 3. Iterative improvement · 4. Limitations · 5. Recommendations · 6. Conclusion · 7. Expert validation · 8. Reflection · Appendices A to E
+**Contents:** 1. Introduction · 2. Methodology · 3. Iterative improvement · 4. Limitations · 5. Recommendations · 6. Conclusion · 7. Expert validation · Appendices A to E
 
 ## 1. Introduction: Assumption and hypothesis
 
 **Why this test?** The designer wants three breakpoints. Building each one from scratch is too slow.
 
-**What can be found in the report** This report covers the research, the prototype and its tests in Framer. The prototype was improved over 18 tests on the Towmotive an Zeppelin-cat home pages. Section 3 describes each test. Sections 4 to 6 give the limitations, the next steps and the conclusion. Section 7 is left for an expert.
+**What can be found in the report** This report covers the research, the prototype and its tests in Framer. The prototype was improved over 26 tests on the Towmotive and zeppelin-cat home pages, followed by a final check of the success criteria (test 27). Section 3 describes the tests. Sections 4 to 6 give the limitations, the next steps and the conclusion. Section 7 holds the expert interview.
 
 **Learning outcomes:** the report is evidence for Realise, Manage & Control, Analysis and Advise, at level S2. Section 7 lists them in full.
 
-**Hypothesis:** This test was conducted to investigate whether adding tablet and phone as a script-made list of changes on top of the finished desktop build would add both breakpoints much faster than building each one from scratch, for the Towmotive home page.
+**Hypothesis:** This test was conducted to investigate whether adding tablet and phone as a script-made list of changes on top of the finished desktop build would add both breakpoints much faster than building each one from scratch, for the Towmotive home page. The early tests used Towmotive. The full runs took place on the zeppelin-cat.nl home page (section 4).
 
 **Variable under test:** How the extra breakpoints are built.
 
@@ -64,7 +65,7 @@ The tool went through 26 tests between 25 November and 2 December. Section 3, "I
 
 **Comparable?** Within a run: the same site, the same Framer project and the same skills (the written instructions the agents follow). Each run uses a new Framer branch. The only differences are the variable under test and the map rule above.
 
-**Number of runs (required):** 3 test runs, each starting with a fresh desktop build. A short trial run comes first. It is not part of the verdict. How many runs took place is in section 4.
+**Number of runs:** the plan asked for 3 test runs, each starting with a fresh desktop build, after a short trial run that is not part of the verdict. Only one run went from start to close without stopping (test 26), from an existing desktop build. Section 4 gives the reasons.
 
 | DOT strategy | Method | Question | Application and evidence |
 | --- | --- | --- | --- |
@@ -94,11 +95,16 @@ A script reads the finished desktop build and the captured tablet and phone page
 6. **Fall back.** A replica cannot add, remove or move a layer [1]. If a section needs that, the script marks it needs-worker, so an AI worker builds it. A section the list covers in full is patchable.
 7. **Check.** The existing quality checks compare each section with the source screenshot at that size [9].
 
-#### Rejected alternatives
+#### Alternatives compared
 
-- **Run the whole pipeline (all steps of the tool, from capture to the finished Framer page) per width.** About four hours (section 1). Ruled out.
-- **Let AI workers rebuild each width.** Still slow, and a content edit has to be made three times.
-- **Let Framer's own AI agent make the breakpoints [5].** It gives a first pass inside the Framer editor. No way to start it from a script is described, so the tool could not run it and check the result in the same way. Ruled out for this version.
+The pipeline is all steps of the tool, from capture to the finished Framer page.
+
+| Approach | Time for 810 and 390 | Can a script start and check it | Content edits | Decision |
+| --- | --- | --- | --- | --- |
+| Run the whole pipeline per width | About 2 hours 40 minutes, estimated from 80 minutes per width [6] | Yes | Made once per width | Rejected: too slow |
+| Let AI workers rebuild each width | Not measured, slower than a script | Only the check | Made once per width | Rejected: slow, and edits made three times |
+| Let Framer's own AI agent make the breakpoints [5] | Not measured | No: no way to start it from a script is described | Made once, in the editor | Rejected for this version |
+| Edit list on replicas (chosen) | 35 minutes (test 26) [33] | Yes | Made once: replicas follow the primary [1] | Chosen |
 
 ## 3. Iterative improvement
 
@@ -114,12 +120,12 @@ The table below sums up the five milestones. Read each line of the table from le
 | 2 | 26 Nov | The script's list of changes covers most sections by itself. | Match, Compare, Apply | 3 of 11 Towmotive sections handled by the script alone, at both widths | 5 at tablet, 4 at phone |
 | 3 | 27 Nov | AI agents measure their own work and redo it until it fits. | Compare, Apply, Check | Haiku (a small, cheap AI model) built 0 passing rows alone | 4 of the 4 rows it tried |
 | 4 | 27 Nov to 1 Dec | On a second site (zeppelin-cat.nl), more than twice as many rows get built. | Match, Apply, Fall back | AI workers built 8 of the 20 rows | 18 of 20 |
-| 5 | 1 to 2 Dec | The whole page, put together, passes the check against the live page at tablet and phone width. Section 03 (and in test 26 also section 01) still shows its desktop version. | Compare, Check, Page | The page check (all sections on the assembled page, against the live page) fails for every section | Passes at both widths |
+| 5 | 1 to 2 Dec | The whole page, put together, passes the check against the live page at tablet and phone width. Section 03 (and in test 26 also section 01) still shows its desktop version. | Compare, Check, Page | The page check (all sections on the assembled page, against the live page) fails for every section | Passes at both widths for the built sections. Sections 01 and 03 are not built, so the check marks the page incomplete |
 
 ### Milestone 1: a replica can be a breakpoint (25 to 26 November)
 
 **Tests and measure.**
-- **Test 1.** Why: to find out whether a replica of a desktop section can take all the changes a phone version needs. How: Claude (the AI model family used in these tests, in the Claude Code app) built one Towmotive section at 390 as a replica, on its own branch. A small script compared the desktop and phone layout plans. What the script missed was fixed by hand.
+- **Test 1.** Why: to find out whether a replica of a desktop section can take all the changes a phone version needs. How: Claude built one Towmotive section at 390 as a replica, on its own branch. A small script compared the desktop and phone layout plans. What the script missed was fixed by hand.
 - **Test 2.** Why: to see whether a better script could replace the hand fixes (edits made by hand, which the script did not write) of test 1. How: Claude built the same section again with a new script, which also compares fonts and marks a section patchable or needs-worker.
 - Measure: the section passed in both tests, and the hand fixes went from 4 to 1 [14] [16]. It held: the section passed in every later test that built it.
 
@@ -146,7 +152,7 @@ The table below sums up the five milestones. Read each line of the table from le
 **Finding 3.** The edit list only holds what differs between the two plans. A fault in the 1200 build that both plans share is not in it, such as a list row set to hug its text (be only as wide as its content), so at 390 the text is cut off instead of wrapping.
 - Test 2, recommendation 1 (fix it in the 1200 build, or check the plan against the built layers): left for a later version (Appendix C, recommendation 20).
 
-**Finding 4.** One section is fast: about 1 minute of Framer work, against 15 minutes to build it at 1200 [6] [14]. It proofs that this approach is faster then recreation of all the layers.
+**Finding 4.** One section is fast: about 1 minute of Framer work, against 15 minutes to build it at 1200 [6] [14]. For this one section, it shows that the approach is faster than recreating all the layers.
 
 ### Milestone 2: the edit list covers most sections (26 November)
 
@@ -242,7 +248,7 @@ The table below sums up the five milestones. Read each line of the table from le
 - **Test 21.** Why: to see whether the fixes of test 20 hold in a full run with workers. How: a Cursor agent ran the breakpoint skill on a branch with the old 810 and 390 versions removed.
 - Measure: zeppelin-cat has 10 sections, so 20 rows. The AI workers built 8 of them in test 18 [25] and 18 in test 21 [28]. Their hand fixes per built row went from 10 to 5. Rows the script built with no worker at all went from 0 to 5 (test 20) [27].
 - The breakpoint work of test 21 took 35 minutes for 18 built rows, until the last section was done, against 78 minutes for the 1200 build. With the final checks, the run closed (every row marked built or needs-worker) after 63 minutes [25] [28].
-- Rows built per run from then on. The doubling held. Test 26 built 16, because one section was judged more strictly (test 26, finding 5):
+- Rows built per run from then on. The gain held. Test 26 built 16, because one section was judged more strictly (test 26, finding 5):
 
 | Run | Rows built | Sections not built |
 | --- | --- | --- |
@@ -294,7 +300,7 @@ The table below sums up the five milestones. Read each line of the table from le
 - **Test 24.** Why: to end the screenshot errors that stopped the section 10 workers. How: Claude made every picture and size come from the published branch preview, opened in Playwright, and tested it on section 10 and on the page.
 - **Test 25.** Why: to see whether tests 22 to 24 work together in a Cursor run. How: a Cursor agent rebuilt only section 10, then verified every row and ran the page step on the published preview.
 - **Test 26.** Why: to check that a run from a clean start, without leftovers of earlier runs, gives the same result. How: a Cursor agent made a new branch from the 1200 build and ran the whole breakpoint skill in one go.
-- Measure: the page check of zeppelin-cat went from failing every section at both widths to passing at both widths [30] [32]. Every measured built section is within 0.6 px of its live slot (the space the section takes on the live page, up to the next section) on the published page. The page is about 238 px short at both widths. All of it is section 03: the page shows its 1200 version, 818 px tall, where its live slot is 1056 px. No built section failed the page check [33].
+- Measure: the page check of zeppelin-cat went from failing every section at both widths to passing at both widths [30] [32]. The check passes when each measured section is within 4 px of its live slot. It marks the page incomplete while a section is not built: in test 26 that was sections 01 and 03. Every measured built section is within 0.6 px of its live slot (the space the section takes on the live page, up to the next section) on the published page. The page is about 238 px short at both widths. All of it is section 03: the page shows its 1200 version, 818 px tall, where its live slot is 1056 px. No built section failed the page check [33].
 - Section 10 went from never built on the run branch to built at both widths, in one cycle each [32].
 - It held. Test 26 built the breakpoints from a new branch in one go, in 35 minutes, of which the workers took 17, and the page check passed again at both widths. Two sections stayed on their 1200 versions [33].
 
@@ -346,13 +352,19 @@ The table below sums up the five milestones. Read each line of the table from le
 - **Time is not measured the same way in every test.** Only test 26 was timed from setup to close. Test 21 was timed from the start of its breakpoint work. Test 18 took 65 hours from start to close, mostly waiting after connection failures (test 18, finding 6). Times in tests 1 and 2 and some other tests come from the session log, not from a controlled measurement.
 - **The checks miss some errors.** The main check is the section height within 4 px, plus seven yes/no visual questions. They miss font, icon and alignment errors (milestone 4, finding 2). M1 to M18 were scored only afterwards, read-only: on the 8 rows of test 18 [26] and on the 16 rows of test 26 (test 27) [34]. Several were not measured, and no run checks them itself.
 - **Content differences.** The method assumed that tablet and phone differ from desktop only in size and position. Both sites have content that exists only at 810 or 390, such as the header items of zeppelin-cat and the progress bar of its deal slider. That part of the assumption is not true.
-- **The method and the models changed between tests.** That was the point of the iterations, but results of different tests cannot be compared as runs of one tool. The tests were run by a Cursor agent, Claude, Haiku, Sonnet and grok-4.7 (the model of the later Cursor runs), and some results may depend on the model.
+- **The method and the models changed between tests.** That was the point of the iterations, but results of different tests cannot be compared as runs of one tool. The tests were run by a Cursor agent, Claude, Haiku, Sonnet and grok-4.7 (the model of the later Cursor runs), and some results may depend on the model. The field evidence, too, is narrow: one interview with one expert, the lead designer who also asked for the breakpoints (section 7).
 
 ## 5. Recommendations
 
 These are the next steps, from this point on. Recommendations 1 to 4 look one level above the tool: they are the ways of working that worked across the 26 tests, and they are recommended for the next features of the tool. Recommendations 5 to 8 are the Must changes to the tool itself. The Should and Could changes, left for a later version, are in Appendix C. The fixes that were carried out are in Appendix A.
 
-**Overall direction.** The expert interview (section 7) changes the order of the work. First the 1200 build should become component-based (built from components, small to large: button, card, slider, section), with "fill" instead of fixed widths and heights. Only then should breakpoints be added, at Framer's standard widths 1920, 1440, 810 and 390. The method of this report still applies on top of such a build. The four Must changes below fix the current tool, and recommendations 5 and 6 may be solved by the rebuild itself.
+**Overall direction (first priority)**
+
+| Recommendation | Evidence | Effort (estimate) | Success measure |
+| --- | --- | --- | --- |
+| Rebuild the 1200 build from components, small to large (button, card, slider, section), with "fill" instead of fixed widths and heights. Then add the breakpoints at Framer's standard widths 1920, 1440, 810 and 390, with the method of this report. | The expert interview (section 7). Section 03 is blocked by an intro outside its component (milestone 5, finding 2), and the layers missing from the 1200 build limit every run (milestone 3, finding 2). | Large: a new implementation round, possibly starting in two weeks, with help from colleagues | A full run on the component-based build reaches all sections at every width, and the page check passes with no section marked not built. |
+
+This changes the requirement of the document details: four widths instead of 1200, 810 and 390. The order of the work below is to be agreed with Jasper Peters at the start of the next implementation round. The column "When" says whether a Must change is done now, on the current tool, or together with the rebuild.
 
 **Ways of working that worked**
 
@@ -361,20 +373,20 @@ These are the next steps, from this point on. Recommendations 1 to 4 look one le
 | 1 | Fixed steps in a script, and the AI agent only for what needs judgement. | With a driver script and a three-line prompt, an agent built 8 rows in about 15 minutes, of which 4 passed (test 5) [19]. After test 20 the script alone built 5 rows with no worker [27]. When a step moved from the prompt into the script without its rule, it broke: matching sections by selector (test 5, finding 2). | For each new feature, first write the steps that always go the same way as a script, and keep the agent for checking and fixing. When a rule works in a prompt, move it into the script with the step. | In the next feature, every step that a script can do is in a script before the first full run. |
 | 2 | A measured check instead of the agent's own eye. | Judging by screenshots, Haiku passed no row (test 9). With a measured check and a stop rule it passed 4 of 4 (test 13), and a second measurement gave the same heights (test 14). Height alone still passed rows with the wrong font and missing icons (test 18, finding 4). | Give every step a pass or fail that a script measures, with a stop rule. Add measures for what the height cannot see, such as font, icons and alignment. | No row passes its checks while a visual error is found by hand afterwards. |
 | 3 | A fix tested on one or two rows before a full run. | Tests 4, 7 and 24 each tried a fix on one or two rows, and each turned at least one failing row into a passing one [18] [21] [31]. The full runs, by contrast, failed on many causes at once (tests 3, 5 and 18). | Make the small test the standard step: change one thing, test it on one row, and only then run the whole page. | Every full run of the next feature is preceded by a test on one or two rows. |
-| 4 | A check of what a visitor sees, separate from the agent that built it. | The published preview showed a heading that wraps for a visitor but not on the canvas (test 24, finding 3). The page check found a gap of 528 px that no single-row check showed (test 22). A second, independent measurement gave the same heights (test 14). | End every run with a check on the published preview, run by a step that did not build the rows, for each section and for the whole page. | Every run ends with a passed or failed check on the published preview. |
+| 4 | A check of what a visitor sees, separate from the agent that built it. | The published preview showed a heading that wraps for a visitor but not on the canvas (test 24, finding 3). The page check found the page 528 px short, which no single-row check showed (test 22). A second, independent measurement gave the same heights (test 14). | End every run with a check on the published preview, run by a step that did not build the rows, for each section and for the whole page. | Every run ends with a passed or failed check on the published preview. |
 
 **Changes to the tool (Must)**
 
-| # | Priority | Effort (estimate) | Finding and evidence | Next change or test | Success measure |
-| --- | --- | --- | --- | --- | --- |
-| 5 | Must | Medium: a change to the 1200 build rules | Section 03 of zeppelin-cat lacks its intro, which sits outside the cards component (milestone 5, finding 2). The space around it is white where the live page is dark (test 22, finding 4 [30]; test 25, finding 3 [32]). | Build the intro into the section component in the 1200 build, or capture it as an extra layer. | Section 03 is built at 810 and 390, and the page is within 4 px of live at both widths. |
-| 6 | Must | Small: one rule in `bp-extra.mjs` | The 1200 header of zeppelin-cat lacks the phone number and the logo, and `bp-extra.mjs` hid them at 1200 (milestone 5, finding 9; [picture](evidence/bp2-run/01-1200-framer-header.png); test 26, finding 3 [33]). | Let `bp-extra.mjs` report a layer that the live page shows at 1200 but the 1200 build lacks as a fault of the 1200 build, and show it at 1200 instead of hiding it. | The 1200 header shows the phone number and the logo, as on the live page. |
-| 7 | Must | Small: one rule in the page step | Section 03 of zeppelin-cat shows its cards side by side at 810 and 390, and they run past the edge. The live page stacks them ([Framer](evidence/bp2-run/03-framer-cards-row.png), [live](evidence/bp2-run/03-live-cards-stacked.webp) [33]). The replicas are stacked and match the live height (1056 px), but the row is needs-worker for the missing intro, so the page shows the 1200 version (milestone 5, finding 8). | Show the replica on the page when a row is needs-worker only for a missing layer and its height check passed, and note the missing layer. | Section 03 is stacked at 810 and 390 on the published page. |
-| 8 | Must | Medium: a new status in the run state and the coordinator | An unfinished row is closed as needs-worker, the same as a row the method cannot build (milestone 4, finding 4). | Give unfinished rows their own status, and start them again in a later session. | No row is closed as needs-worker because of a connection failure. |
+| # | Priority | When | Effort (estimate) | Finding and evidence | Next change or test | Success measure |
+| --- | --- | --- | --- | --- | --- | --- |
+| 5 | Must | With the rebuild, which may solve it | Medium: a change to the 1200 build rules | Section 03 of zeppelin-cat lacks its intro, which sits outside the cards component (milestone 5, finding 2). The space around it is white where the live page is dark (test 22, finding 4 [30]; test 25, finding 3 [32]). | Build the intro into the section component in the 1200 build, or capture it as an extra layer. | Section 03 is built at 810 and 390, and the page is within 4 px of live at both widths. |
+| 6 | Must | With the rebuild, which may solve it | Small: one rule in `bp-extra.mjs` | The 1200 header of zeppelin-cat lacks the phone number and the logo, and `bp-extra.mjs` hid them at 1200 (milestone 5, finding 9; [picture](evidence/bp2-run/01-1200-framer-header.png); test 26, finding 3 [33]). | Let `bp-extra.mjs` report a layer that the live page shows at 1200 but the 1200 build lacks as a fault of the 1200 build, and show it at 1200 instead of hiding it. | The 1200 header shows the phone number and the logo, as on the live page. |
+| 7 | Must | Now | Small: one rule in the page step | Section 03 of zeppelin-cat shows its cards side by side at 810 and 390, and they run past the edge. The live page stacks them ([Framer](evidence/bp2-run/03-framer-cards-row.png), [live](evidence/bp2-run/03-live-cards-stacked.webp) [33]). The replicas are stacked and match the live height (1056 px), but the row is needs-worker for the missing intro, so the page shows the 1200 version (milestone 5, finding 8). | Show the replica on the page when a row is needs-worker only for a missing layer and its height check passed, and note the missing layer. | Section 03 is stacked at 810 and 390 on the published page. |
+| 8 | Must | Now | Medium: a new status in the run state and the coordinator | An unfinished row is closed as needs-worker, the same as a row the method cannot build (milestone 4, finding 4). | Give unfinished rows their own status, and start them again in a later session. | No row is closed as needs-worker because of a connection failure. |
 
 ## 6. Conclusion
 
-**Answer to the hypothesis: partly supported.** In test 26 (2 December) the tool built the tablet and phone breakpoints of the zeppelin-cat.nl home page in 35 minutes. It built 16 of 20 rows, and the page check passed at both widths [33]. Building the two widths from scratch would take about 2 hours 40 minutes, at about 80 minutes per width [6]. So where the method works, it is faster. The chain of runs of 1 December (tests 21 to 25) built 18 rows [28]. In its last run every measured built section was within 0.6 px of its live slot [32]. The answer stays at "partly" because only one run went from start to close, and it started from an existing 1200 build (section 4).
+**Answer to the hypothesis: partly supported.** In test 26 (2 December) the tool built the tablet and phone breakpoints of the zeppelin-cat.nl home page in 35 minutes. It built 16 of 20 rows. The page check passed at both widths for the built sections, and marked the page incomplete because sections 01 and 03 are not built [33]. Building the two widths from scratch would take about 2 hours 40 minutes (an estimate, at about 80 minutes per width [6]). So where the method works, it is faster. The chain of runs of 1 December (tests 21 to 25) built 18 rows [28]. In its last run every measured built section was within 0.6 px of its live slot [32]. The answer stays at "partly" because only one run went from start to close, and it started from an existing 1200 build (section 4).
 
 **The success criteria of section 1, checked on the result of test 26 (test 27) [34].**
 
@@ -384,13 +396,13 @@ These are the next steps, from this point on. Recommendations 1 to 4 look one le
 | Height within 4 px | Met in 16 of 16 built rows. The largest difference is 0.56 px. |
 | Framer's own building blocks, no custom code (M2) | Met in 16 of 16 built rows: no code components and no code overrides (code that changes a layer's behaviour). |
 | M3 to M18 no worse than on the 1200 build | Partly met. M4 (font size) fails on the replicas, while the 1200 build met it: hand fixes set font sizes away from the live size, mostly smaller, to fit the wider Inter font. M3 and M12 fail on both. Seven checks are not measured, and M6 only in part. |
-| Script versus worker | The script built 3 of 20 rows with no hand fix. The workers built 13 more with hand fixes. 4 rows stayed needs-worker. |
+| Script versus worker | In test 26 the script built 3 of 20 rows with no hand fix. The workers built 13 more with hand fixes. 4 rows stayed needs-worker. |
 
 **What was shown.**
 - The method works for most of a page: 9 of the 10 zeppelin-cat sections at 810 and 390 in test 25, and the assembled page matches the live page apart from section 03 [32]. In test 26 it was 8 of 10, all except 01 and 03 [33]. The hypothesis names Towmotive, but the full runs took place on zeppelin-cat (section 4). On Towmotive, 13 of the 22 rows passed at least once over tests 1 to 15, but never all in one run. At 810 these are sections 01, 03, 04, 06, 07, 08 and 10, and at 390 sections 01, 03, 04, 07, 08 and 10 (the "Result" line of each test in Appendix D).
 - It is fast where it works. On zeppelin-cat the breakpoint work of test 21 took 35 minutes for 18 built rows. Section 10 later took about 4 minutes for both widths, from setup at 15:26 to the end of its worker at 15:30 UTC (test 25) [32]. Test 5 on Towmotive built 8 rows in about 15 minutes, of which 4 passed [19].
 - Haiku can build sections alone from the skill: two sections the script could already handle, 03 and 08, at both widths (test 13) [21].
-- The script alone now builds part of the page. After test 20 it built 3 of 10 sections at 810 and 2 at 390 with no worker. Before, it built none [27].
+- The script alone now builds part of the page. In test 20 it built 3 of 10 sections at 810 and 2 at 390 with no worker (in test 26, 3 of 20 rows). Before, it built none [27].
 - The limit is the 1200 build (milestone 3, finding 2). The tool now builds most of the hidden layers itself. Section 03 is still blocked by its intro (milestone 5, finding 2). Section 01 was closed for its missing phone icon in test 26, while test 21 had built it with the same icon missing (test 26, finding 5) [33].
 - The checks now measure what a visitor sees, on the published branch preview (milestone 5). This ended the "Invalid Image" stops that kept section 10 from being built [31].
 - The page check needs slots and a measurement taken after the change (milestone 5). Without them it failed every section, or passed a wrong page [30].
@@ -408,7 +420,7 @@ These are the next steps, from this point on. Recommendations 1 to 4 look one le
 
 ## 7. Expert validation
 
-**Expert / role / date:** Jasper Peters, lead designer at Fightclub and Framer expert. Interview on [date]. Summarised in English below.
+**Expert / role / date:** Jasper Peters, lead designer at Fightclub and Framer expert. Interview held during the test period (25 November to 2 December 2026), in Dutch. Summarised in English below.
 
 **Relevant learning outcome(s):**
 1. Realise-S2: Develop and test software components according to specifications. Address requirements and unexpected issues, and integrate the components with existing ICT infrastructure.
@@ -428,9 +440,14 @@ These are the next steps, from this point on. Recommendations 1 to 4 look one le
 
 **Suggested improvement:** Go back to the core of Framer before building pages. Rebuild the Framer output from small to large components (button, card, slider, section), with variables passed to the parent. Plan a new implementation round, possibly in two weeks, and ask colleagues to help split the pages into components. The breakpoint method of this report is then run on top of the component-based build. Section 5 ("Overall direction") takes this over.
 
-## 8. Reflection
+**Where the report gives evidence for each learning outcome**
 
-[To be written by the author: what went well, what would be done differently, and what was learned for each learning outcome of section 7.]
+| Learning outcome | Evidence in this report |
+| --- | --- |
+| Realise-S2 | The working breakpoint step and its scripts (section 2, Appendix A); the 26 tests (section 3); the success criteria checked in test 27 (section 6). |
+| Manage & Control-S2 | The milestones and the measure per test (section 3); the run state, verify step and stop rules (milestones 3 and 4); the limitations (section 4). |
+| Analysis-S2 | The findings per milestone and their causes (section 3); the alternatives compared (section 2); the conclusion (section 6). |
+| Advise-S2 | The recommendations with evidence, effort and success measures (section 5, Appendix C); the expert interview and the change of direction it gives (section 7). |
 
 ## Appendices
 
@@ -465,7 +482,7 @@ Every fix that was carried out, with the file it lives in and the test that show
 | Give the page script the run branch. | `bp-page.mjs` | Test 25: the page step ran on the run branch [32] |
 | Set every section on the Tablet and Phone breakpoints to height auto. | `bp-page.mjs` | Test 25: the page check passes [32] |
 | Change the page and measure it in separate calls. | `bp-page.mjs` | Test 22 [30] |
-| Give the space between sections to one neighbour, and check each section against its live slot. | `breakpoints.mjs`, `bp-page-check.mjs` | Test 22: 528 px of the gap closed [30] |
+| Give the space between sections to one neighbour, and check each section against its live slot. | `breakpoints.mjs`, `bp-page-check.mjs` | Test 22: the page was 528 px short, and the gap closed [30] |
 | Fail a page that was not measured, check every section Framer shows, and build a row again when its live height changed. | `bp-page-check.mjs`, `bp-state.mjs` | Test 22, independent review [30] |
 | Remove a wrapper that is the same size as the one layer it holds, at every width. | `responsive-patch.mjs` | Test 23: no blocked layers [31] |
 | Text that is one line on the live page hugs its words. | `bp-extra.mjs` | Test 23: 1019 px against 1018.69 [31] |
@@ -528,6 +545,7 @@ These are the Should and Could changes to the tool. They are left for a later ve
 | 21 | Could | A section on a full-width coloured strip (a band) keeps its 1200 edges at narrower widths, and a section that overlaps the one above is only checked for which version it shows (test 22, recommendation 4 [30]). | Scale the edges of the band to the target width, and check overlapping sections by height too. | No band section overlaps its neighbour on a site that has one. |
 | 22 | Could | At 390 the button "Neem contact op" of section 09 of Towmotive is not visible. The cause was not found [18]. | Find the cause. | The button shows at 390. |
 | 23 | Could | The expert saw the results in one interview, not a full run (section 7). | Ask the expert to review the next full run, after the 1200 build is rebuilt from components. | The expert's review of that run is added to section 7. |
+| 24 | Should | Before tests 21 and 26 the old replicas were deleted on request, which `BREAKPOINTS.md` forbids. In test 26 the agent's own clean-up program tried to remove the Desktop breakpoint, and only Framer's refusal kept it (test 21, finding 7 [28]; test 26, finding 6 [33]). | Give the skill one safe way to start again: a script that removes only the 810 and 390 replicas, or a new branch from the 1200 build branch. | No run deletes a 1200 layer or the Desktop breakpoint. |
 
 ## Appendix D: Test log
 
@@ -557,7 +575,7 @@ Research files and experiment scripts: [`research/`](research/) (proposals v1 to
 18. Test 4, 2026-11-26: [`evidence/fix-test/README.md`](evidence/fix-test/README.md), with the Framer snippets and patch files. Sections 04 and 09 only.
 19. Test 5 findings, 2026-11-26: [`evidence/run-2/findings.md`](evidence/run-2/findings.md). Written by the Cursor agent. One run.
 20. Test 6, reading the test 5 replicas, 2026-11-26: [`evidence/run-2/state-dump.md`](evidence/run-2/state-dump.md). Read-only, sections 08 and 10 at 390.
-21. Claude Code session log, 26 to 27 November 2026 (not exported). Supports tests 7 to 17. The agents' own findings files for the Haiku tests were in `.scratch/` and were deleted in the repo clean-up on 27 November, so the numbers come from the agents' reports in the session log. The script and skill changes are in commits `11a3921`, `01c91fd` and `7fdb5be`.
+21. Claude Code session log, 26 to 27 November 2026 (not exported). Supports tests 7 to 17. The agents' own findings files for the Haiku tests were in `.scratch/` and were deleted in the repo clean-up on 27 November, so the numbers come from the agents' reports in the session log. These numbers of tests 7 to 17 cannot be checked against a file: the rows passed, the 203,000 tokens of test 13 and the 8 minutes of test 13. The script and skill changes are in commits `11a3921`, `01c91fd` and `7fdb5be`.
 22. Recommendations for the 1200 build: [`breakpoints-1200-structure-recommendations.md`](../../breakpoints-1200-structure-recommendations.md).
 23. Test 15, section 07 findings by another agent, 2026-11-27: `Database/breakpoints/home/findings.md` in commit `7fdb5be` (removed from the working tree in the clean-up). One section, one run.
 24. Test 19, 2026-11-30: [`breakpoints-page-assembly.md`](../../breakpoints-page-assembly.md), and commit `a5c336e` for the scripts. Tested on one branch with a hand-made run state, not in a full pipeline run.
