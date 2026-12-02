@@ -197,10 +197,9 @@ No change needed.
 
 **Finding 5.** Some sections came out much too tall. The cause was not clear from the run.
 - **Recommendation 4.** Read the replicas to find why sections grow, before any more script fixes. Carried out as test 6.
-[the recommendations should be things that were improved not "we should look a it" put it "next pass will investigate why sections were too big"]
-[I don't know what a state dump is be more specific]
+
 ## Test 6 (26 November): reading every layer of the test 5 replicas
-[I don't understand what the point of this run is add a why section] 
+
 **Test setup.**
 - Prompt: a read-only task. Edit nothing. For sections 08 and 10 at 390, list every layer of the replica and of the 1200 original, the raw program result, and answer four questions about sizes and fonts [prompt](evidence/prompts/state-dump.md).
 - Sections: 08 and 10 at 390. Nothing was built, so there is no pass or fail.
