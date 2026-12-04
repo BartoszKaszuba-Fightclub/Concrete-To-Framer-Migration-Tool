@@ -75,17 +75,11 @@ No change needed.
 **Finding 2.** The first list item ("Een zorgvuldig geselecteerde productselectie") is still cut off on the right. The plan says its row should fill the width, but the desktop build made that row hug its text. The edit list only holds what differs between the two plans, so it misses this.
 - **Recommendation 1.** Fix it in the desktop build or in a check that compares the plan with the built layers. Left for a later version (Appendix C, recommendation 20).
 
-# improvement
-
 The tests below follow in time order. Each test has four parts:
 - **Test setup**: the prompt the agent got, which sections were tested, and how many passed. The full prompts are in [`evidence/prompts/`](evidence/prompts/).
 - **What was done**: who ran the test, on which branch, and what was new. Every test uses all recommendations that were carried out before it. Only a recommendation that was not yet in place, or a step back to an earlier approach, is named.
 - Two screenshots: one thing that went well and one thing that went wrong. Framer is on the left, the live page on the right where a live crop exists.
 - **Findings and recommendations**: each finding, with the recommendation it led to right below it. A result that gave no reason or idea to improve the script, skill or prompt is left out. Each recommendation says where it was carried out (script, skill or prompt) or that it was left for a later version. A recommendation that came from the test itself has no source line. A recommendation that came from somewhere else names it: an earlier test or the research. A choice that had no source is marked "Reason: arbitrary".
-
-Rule for this report from now on: every test section follows this form, numbers are only given where they carry a finding, and every recommendation says where it was carried out.
-
-The words used are explained at the start of section 3.
 
 ## Test 3 (26 November): all sections, Cursor agent
 
@@ -517,7 +511,7 @@ No change needed.
 - **Recommendation 4.** Add visual questions on font, icons and centring, and run M3 to M18 on every built 810 and 390 row. Left for a later version (Appendix C, recommendation 9).
 
 **Finding 5.** The wrong font comes from the 1200 build. The site's fonts (ZType) are not in the Framer project, so the 1200 build used Inter (M3 not met [25]). The replicas inherit it.
-- No change to the breakpoint step. The fonts must be added before the 1200 build. Left for a later version (Appendix C, recommendation 16).
+- No change to the breakpoint step. The fonts must be added before the 1200 build. A Must for the next version (report, section 5, recommendation 5).
 
 **Finding 6.** Connection failures stopped the workers of sections 07 to 10 twice, and two close agents once each. The close phase then marked those 8 rows needs-worker with the note "worker did not finish". So "needs-worker" now means two things: the row needs something a replica cannot do, or the agent never finished. The run took 65 hours from start to close, most of it in the gaps between the failed attempts.
 - **Recommendation 5.** Give a row that did not finish its own status, and start it again in a later session instead of closing it as needs-worker. Made a Must for the next version (section 5, recommendation 8).
@@ -589,7 +583,7 @@ No change needed.
 - **Recommendation 1.** Find why the dark background of section 02 and the phone icon of section 01 are not built. Dark background: built with no hand fix in test 26 [33]. Phone icon: left for a later version (Appendix C, recommendation 10).
 
 **Finding 3.** Most rows that still fail differ by heading height. The 1200 build uses Inter, because the site's ZType fonts are not in the Framer project [25]. Inter is wider, so headings wrap to an extra line (03, 05 at 810, 07, 09 at 390) or break inside a word where the edit list sets a fixed width measured in the live font (03, 10). Section 07 is the clearest case: all seven visual questions pass, and the only difference is one extra heading line.
-- No new recommendation. Adding the fonts before the 1200 build is Appendix C, recommendation 16.
+- No new recommendation. Adding the fonts before the 1200 build is a Must for the next version (report, section 5, recommendation 5).
 
 **Finding 4.** The Framer rounds found six bugs that the offline checks did not show. Spacers named "spacer before" were not found (07). Extra layers were looked up by an exact name (10). Opacity was not compared (06, 09). The section frame kept its fixed 1200 height and padding: on 08 with several build roots, and on 07 with one, where it left a band of 160 px above the heading. Two nested layers with the same capture id both got the stack direction (04). And Framer refuses a gap on a space-between frame (10). After the fixes, 07 went from 113 to 51 px too tall at 810, 08 from 161 px to within 1 px at 810, and 04 from 320 to 47 px at 390.
 - **Recommendation 2.** Run every script change in Framer, not only offline. Carried out in this test (rounds 2 and 3).
@@ -680,7 +674,7 @@ No change needed.
 - **Recommendation 4.** Two review points are not fixed. A band section uses its 1200 edges at narrower widths, so it can overlap its neighbour when the space shrinks. A section that overlaps the one above by more than 1 px gets only a variant check. Neither happens on zeppelin-cat. Left for a later version (Appendix C, recommendation 21).
 
 **Finding 4.** The space above and below section 03 is white on Framer and dark on the live page. The 1200 build lacks the dark band and the heading "Machines die het verschil maken" above the cards. That is a gap in the 1200 build, not in the breakpoints.
-- **Recommendation 5.** Build the intro of section 03 into the section component in the 1200 build. Made a Must for the next version (section 5, recommendation 5).
+- **Recommendation 5.** Build the intro of section 03 into the section component in the 1200 build. Made a check for the rebuild (report, section 5, "Checks for the rebuild").
 
 **Finding 5.** The heading of section 08 at 810 runs past the right edge in Inter. The height check cannot see it. Left out here. Test 24 measures the published page instead (finding 3 there).
 
@@ -756,7 +750,7 @@ No change needed.
 **Test setup.**
 - Prompt: a short prompt that names the breakpoint skill and `SCREENSHOTS.md`, and starts a worker for section 10 only [prompt](evidence/prompts/section-10-images.md). A Cursor agent (grok-4.7) ran setup, the section 10 worker, the verify step, the page step and the close.
 - Sections: all 10 sections of zeppelin-cat.nl, at 810 and 390. Setup reopened only section 10. Branch `zeppelin-cat-nl-no-bp`.
-- Result: 9/10 sections passed at 810 and 9/10 at 390, all except section 03. The page check passed at both widths.
+- Result: 9/10 sections passed at 810 and 9/10 at 390, all except section 03. The page check passed at both widths for the built sections; the page is not yet complete.
 
 **What was done.** Setup ran at 15:26 UTC. The section 10 worker built both rows in one cycle each, and finished at 15:30 UTC. The coordinator then verified every built row on the published preview, ran the page step and closed the run at 15:46 UTC. It closed section 03 as needs-worker, because the intro above the cards is missing [32].
 
@@ -773,11 +767,11 @@ No change needed.
 **Finding 1.** Section 10 was built at both widths, in one cycle each, with no "Invalid Image". At 810 it is 1018.7 px against 1018.69 live, and at 390 1284.36 against 1284.38 [32]. This is the first time section 10 was built on the run branch, and the first time at 390. The worker still added one hand fix: width 1fr on 12 accordion layers. These are extra layers that were built in an earlier run, with the old fixed width. No extra layer was built or updated in this run, so the one-line text rule of test 23 did not reach them.
 - Carried out: tests 23 and 24. The old extra layers were left for a later version (test 20, recommendation 4; Appendix C, recommendation 14).
 
-**Finding 2.** The page check passed at both widths, for the first time. Every measured built section is within 0.6 px of its live slot on the published page. Section 01 was not measured (finding 4). The page is 8224 px against 8462 live at 810, and 9408 against 9645 at 390. In both cases the whole difference is section 03 (238 px), which stays on its 1200 layout [32].
+**Finding 2.** The page check passed at both widths for the built sections, for the first time. The page is not yet complete. Every measured built section is within 0.6 px of its live slot on the published page. Section 01 was not measured (finding 4). The page is 8224 px against 8462 live at 810, and 9408 against 9645 at 390. In both cases the whole difference is section 03 (238 px), which stays on its 1200 layout [32].
 - Carried out: recommendation 2 of test 21 (section height auto on the page), and recommendations 1 to 3 of test 22.
 
 **Finding 3.** Section 03 cannot be finished as a replica. Its intro is a separate layer next to the cards component, so the replica cannot add it. The cards themselves match: 1056 px at both widths.
-- This is recommendation 5 of test 22, which was made a Must for the next version (section 5, recommendation 5).
+- This is recommendation 5 of test 22, which was made a check for the rebuild (report, section 5, "Checks for the rebuild").
 
 **Finding 4.** The verify step could not measure section 01. Its run program hides the layer that `bp-check.mjs` looks for (`n-000012`), so the check cannot find it on the page. The page check could not measure it either. Section 01 passed its earlier check.
 - **Recommendation 1.** Let `bp-check.mjs` and the page check measure a visible layer of the section when the capture layer is hidden. Left for a later version (Appendix C, recommendation 11).
@@ -796,7 +790,7 @@ No change needed.
 **Test setup.**
 - Prompt: the author's words "delete: Database/breakpoints/zeppelin-cat/ Start a new sub branch from zeppelin branch delete exisitng breakpoints other than 1200 and then start building breakpoints according to the breakpoint skill" [prompt](evidence/prompts/bp2-run.md). A Cursor agent (grok-4.7) ran the whole breakpoint skill: setup, ten workers, verify, the page step and the close. Afterwards the author asked it for a run report, and it read Framer to answer two questions on faults the author had seen.
 - Sections: all 10 sections of zeppelin-cat.nl, at 810 and 390. New branch `zeppelin-cat-nl-bp2`, made from the branch of the 1200 build of 27 November, with the old 810 and 390 replicas removed and no earlier run data.
-- Result: 8/10 sections passed at 810 and 8/10 at 390, all except 01 and 03. The page check passed at both widths.
+- Result: 8/10 sections passed at 810 and 8/10 at 390, all except 01 and 03. The page check passed at both widths for the built sections; the page is not yet complete.
 
 **What was done.** The run went from the prompt at 09:03 UTC to the close at 09:38 UTC. The workers worked on all 20 rows between 09:10 and 09:27 UTC. 16 were built and 4 were closed needs-worker. The verify step passed on all 16 built rows. There was no connection failure and no restart [33].
 
@@ -810,23 +804,23 @@ No change needed.
 
 **Findings and recommendations.**
 
-**Finding 1.** This is the first breakpoint run that went from start to close in one go: 35 minutes for setup, 20 rows, verify, page step and close. The page check passed at both widths, as in the chain of runs of 1 December. The page is about 238 px short at both widths, and all of it is section 03 [33]. The run started from the 1200 build of 27 November, not from a fresh 1200 build.
+**Finding 1.** This is the first breakpoint run that went from start to close in one go: 35 minutes for setup, 20 rows, verify, page step and close. The page check passed at both widths for the built sections, as in the chain of runs of 1 December, but the page is not yet complete. The page is about 238 px short at both widths, and all of it is section 03 [33]. The run started from the 1200 build of 27 November, not from a fresh 1200 build.
 - The three runs from a fresh 1200 build, which the plan asked for, were left for a later version (see section 4).
 
 **Finding 2.** Fewer hand fixes. The 16 built rows have 58 fix entries, 3.6 per row [33]. In test 21 the 18 built rows had 5 per row [28]. Three rows needed none: 08, 09 and 10 at 810. Section 10 at 390 has the most, 12 entries, all to centre its link rows. Text alignment is not captured.
 - No new recommendation. Text alignment is recommendation 2 of test 15, which was left for a later version (Appendix C, recommendation 17).
 
 **Finding 3.** The header (section 01) at 1200 shows only the menu links and the Contact button ([picture](evidence/bp2-run/01-1200-framer-header.png)). The live header at 1200 also has a top bar with the phone number and a second bar with the logo. The 1200 build of 27 November left these out. The breakpoint run did not cause it: its hand fixes went to the replicas only. But `bp-extra.mjs` treated the phone number, logo and bars as layers that only 810 and 390 show, and built them into the 1200 version hidden. So the gap of the 1200 build was hidden instead of reported [33].
-- **Recommendation 1.** Let `bp-extra.mjs` report a layer that the live page shows at 1200 but the 1200 build lacks as a fault of the 1200 build, and show it at 1200 instead of hiding it. Made a Must for the next version (section 5, recommendation 6).
+- **Recommendation 1.** Let `bp-extra.mjs` report a layer that the live page shows at 1200 but the 1200 build lacks as a fault of the 1200 build, and show it at 1200 instead of hiding it. Made a check for the rebuild (report, section 5, "Checks for the rebuild").
 
 **Finding 4.** Section 03 at 810 and 390 is built right as a replica: the cards stack vertically and the height matches, 1056 px. The row was closed needs-worker for the missing intro, so the page keeps the horizontal 1200 version. A visitor sees the cards side by side.
-- **Recommendation 2.** Show the replica on the page when a row is needs-worker only for a missing layer and its height check passed, and note the missing layer. Made a Must for the next version (section 5, recommendation 7). The intro itself is section 5, recommendation 5.
+- **Recommendation 2.** Show the replica on the page when a row is needs-worker only for a missing layer and its height check passed, and note the missing layer. Made a Must for the next version, narrowed in version 1.1 of the report to missing decorations such as lines and icons, because a visitor would otherwise see section 03 without its heading and intro (report, section 5, recommendation 7). The intro itself is a check for the rebuild.
 
 **Finding 5.** Section 01 was closed needs-worker at both widths, because the phone icon is missing. In test 21 it was built with the same icon missing. So the worker judged it more strictly, and the page keeps the 1200 header at 810 and 390. The page check does not measure section 01, so the step back does not show in it.
 - No new recommendation. The icon is recommendation 1 of test 20, and the measure of section 01 is recommendation 1 of test 25. Both were left for a later version (Appendix C, recommendations 10 and 11).
 
 **Finding 6.** The author's prompt asked to delete the old breakpoints, which `BREAKPOINTS.md` forbids. The agent wrote its own clean-up program. It read the width "1200px" as 120 and tried to remove the Desktop breakpoint. Framer refused, so nothing was lost [33].
-- **Recommendation 3.** Give the skill one safe way to start again: a new branch from the 1200 build branch, or a clean-up script that only removes 810 and 390 replicas. Left for a later version (report, Appendix C, recommendation 24).
+- **Recommendation 3.** Give the skill one safe way to start again: a new branch from the 1200 build branch, or a clean-up script that only removes 810 and 390 replicas. Made a Must for the next version in version 1.1 of the report (section 5, recommendation 6).
 
 **Finding 7.** The hook blocked no call, and no agent tried a screenshot.
 - This is recommendation 1 of test 24. For Cursor the test was left for a later version (Appendix C, recommendation 12).
@@ -847,7 +841,81 @@ No change needed.
 **Finding 2.** No built row uses custom code: no code components, no code overrides, and no code files in the project (M2).
 
 **Finding 3.** M4 (font size) fails on the replicas, while the 1200 build met it. In 10 of 16 rows a hand fix changed a font size, and at least 7 of those moved away from the live size to fit the wider Inter font. M3 (font family) and M12 (fill colour, missing icons) fail on both. M5, M7 to M11 and M13 are not measured. M14 to M18 are met only by the workers' own yes/no answers, which passed rows with visible errors before (milestone 4, finding 2).
-- No new recommendation. The fonts are Appendix C, recommendation 16, and the icons recommendation 10.
+- No new recommendation. The fonts are a Must (report, section 5, recommendation 5), and the icons are Appendix C, recommendation 10.
 
 **Finding 4.** Framer reads give every replica a height of 200 px. Real heights come only from the published preview.
 - No new recommendation. The checks already measure the published preview (test 24).
+
+## Test 28 (4 December): repeat of test 26 from a new branch, zeppelin-cat
+
+**Test setup.**
+- Prompt: the test 26 prompt with a fixed branch name and one line that limits the clean-up: "When deleting, remove only replica variants whose width is exactly 810 or 390. Never remove the Desktop (1200) breakpoint or any 1200 layer." [prompt](evidence/prompts/repeat-runs.md). A Cursor agent (grok-4.7, the model of test 26) ran the whole breakpoint skill. Afterwards the author asked it for a run report, with no Framer edits and no screenshots.
+- Sections: all 10 sections of zeppelin-cat.nl, at 810 and 390. New branch `zeppelin-cat-nl-bp3`, made from the branch of the 1200 build of 27 November, with the old 810 and 390 replicas removed and no earlier run data.
+- Result: 8/10 sections passed at 810 (all except 01 and 03) and 7/10 at 390 (all except 01, 03 and 10). The page check passed at both widths for the built sections; the page is not yet complete.
+
+**What was done.** The run went from the prompt at 10:27 UTC to the close at 11:11 UTC, 44 minutes. The workers worked on all 20 rows between 10:35 and 10:54 UTC, 19 minutes. The verify step took 5 minutes, and found one row wrong (10-390). The retry of that row took 6 minutes, and the page step 2. 15 rows were built and 5 closed needs-worker. There was no connection failure [35].
+
+| Went well: the page at 810 on the published preview, live left and Framer right. Every section except 01 and 03 is on its replica |
+| --- |
+| ![Page at 810, live left, Framer right](evidence/bp3-run/page-810-compare.png) |
+
+| Went wrong: section 10 at 390 after the first worker, live left and Framer right. The footer links are left-aligned, and the chevrons, menu lines and social icons are missing. The verify step sent the row back for the alignment only |
+| --- |
+| ![Section 10 at 390, verify compare](evidence/bp3-run/390/10-390-verify-compare.png) |
+
+**Findings and recommendations.**
+
+**Finding 1.** The run is 9 minutes slower than test 26 (44 against 35 minutes), but the workers took about the same time (19 against 17 minutes). The extra time is the 10-390 retry and a longer setup with the clean-up. Both runs are below the limit of 78 minutes (report, section 1) [35].
+
+**Finding 2.** The safe clean-up worked. The agent removed 14 replica variants, read the widths right and did not touch Desktop. A second read found no 810 or 390 replica left and Desktop still at 1200 px. In test 26 the agent tried to remove Desktop (test 26, finding 6) [35].
+- No new recommendation. One line in the prompt was enough this time; the safe restart in the skill stays a Must (report, section 5, recommendation 6).
+
+**Finding 3.** Section 10 at 390 was built by its first worker, but the verify compare failed on visual question 7: the footer links were left-aligned where the live page centres them. The retry centred the links, but closed the row needs-worker, because the chevrons are Font Awesome icons drawn in CSS (`::before`), not layers, and their frames stay empty. In test 26 the same row was built with the chevrons missing. So the verify step caught an alignment error this time, and the page keeps the 1200 footer at 390, which is 298 px shorter than the live footer [35].
+- No new recommendation. Text alignment is Appendix C, recommendation 17, and the icons are recommendation 10. Under the narrowed rule (report, section 5, recommendation 7) this row would show its replica, because only decoration is missing.
+
+**Finding 4.** Section 03 behaves as in test 26. The replicas stack the cards and match the live height (1056 px), and the row is needs-worker for the missing intro. The script itself hides the intro (`visible: false`) and proposes a right padding of 443 to 480 px on the card text, which narrows the column so the text breaks over the live number of lines. The worker lowered it to 380 to 420 px at 810 and 50 to 90 px at 390. The page keeps the 1200 version, 238 px short at both widths [35].
+- No new recommendation. The intro is a check for the rebuild (report, section 5).
+
+**Finding 5.** Fewer hand fixes than test 26: 42 entries on 15 built rows, 2.8 per row, against 3.6. Two rows needed none (09 and 10 at 810). Font sizes were changed again: 20 font changes in 9 of 15 built rows (test 26: 18 in 10 of 16), most of them a smaller heading so the text fits on the live number of lines, as in test 26 [35].
+- No new recommendation. The fonts are a Must (report, section 5, recommendation 5).
+
+**Finding 6.** The verify step for 10-390 is from before the retry. The retry wrote no new verify file, so the alignment fix is not verified by the script [35].
+- No new recommendation. The row is needs-worker, so it is not on the page.
+
+**Finding 7.** The hook blocked no call, and no agent tried a screenshot.
+- This is Appendix C, recommendation 12.
+
+## Test 29 (4 December): second repeat of test 26 from a new branch, zeppelin-cat
+
+**Test setup.**
+- Prompt: the test 28 prompt with `bp4` in place of `bp3` [prompt](evidence/prompts/repeat-runs.md). A Cursor agent (grok-4.7) ran the whole breakpoint skill, and afterwards wrote a run report, with no Framer edits and no screenshots.
+- Sections: all 10 sections of zeppelin-cat.nl, at 810 and 390. New branch `zeppelin-cat-nl-bp4`, made from the branch of the 1200 build of 27 November, with the old 810 and 390 replicas removed and no earlier run data.
+- Result: 8/10 sections passed at 810 and 8/10 at 390, all except 01 and 03. The page check passed at both widths for the built sections; the page is not yet complete.
+
+**What was done.** The run went from the prompt at 13:22 UTC to the close at 14:02 UTC, 40 minutes. The workers worked on all 20 rows between 13:26 and 13:41 UTC, 15 minutes. The verify step took 5 minutes and sent section 04 back once. The retry took 7 minutes, and the page step 4. 16 rows were built and 4 closed needs-worker, the same rows as in test 26. There was no connection failure [36].
+
+| Went well: the page at 390 on the published preview, live left and Framer right. Every section except 01 and 03 is on its replica, section 10 included |
+| --- |
+| ![Page at 390, live left, Framer right](evidence/bp4-run/page-390-compare.png) |
+
+| Went wrong: section 03 is built right as a replica, but stays needs-worker for the missing heading and intro, so the page keeps the 1200 version with the cards side by side |
+| --- |
+| ![Section 03 at 810, compare](evidence/bp4-run/810/03-810-compare.png) |
+
+**Findings and recommendations.**
+
+**Finding 1.** The three runs give the same rows and the same page. Tests 26 and 29 built the same 16 rows; test 28 built 15, because section 10 at 390 was sent back for alignment. All three runs closed 01 and 03 needs-worker for the same reasons, and the page is 238 px short at 810 in all three. Every built row is within 0.6 px of the live height. The time was 35, 44 and 40 minutes, all below the limit of 78 minutes (report, section 1) [33] [35] [36].
+
+**Finding 2.** The verify step caught a different error in each repeat. In test 28 it was the footer alignment of section 10 at 390; in test 29 a 1 px line (a CSS `::after` rule) across the card text of section 04 at both widths. The retry hid the line, and the second verify passed. Test 26 caught neither. So the visual questions find some errors, but not the same ones each run [36].
+- No new recommendation. The visual questions are Appendix C, recommendation 9.
+
+**Finding 3.** In sections 04 and 07 the worker changed the heading font to Fira Sans Extra Condensed, a narrow font, and kept a font size equal to the line height of the live page (51.13 px at 810, 37.27 px at 390). The live headings use ZType-Cn (a condensed font that the Framer project lacks). In tests 26 and 28 the same headings got a smaller size in Inter instead. So a narrow stand-in font met the height without a smaller size. In the other rows the size was still made smaller: 19 font changes in 9 of 16 built rows (test 26: 18 in 10 of 16; test 28: 20 in 9 of 15) [36].
+- No new recommendation. It supports the fonts Must (report, section 5, recommendation 5): with the right font, fewer size changes are needed.
+
+**Finding 4.** Section 03 behaves as in tests 26 and 28: the same right padding on the card text (380 and 420 px at 810, 50 and 90 px at 390), a matching height of 1056 px, and needs-worker for the heading and intro, which sit outside the section's component. The page check also notes that the band above section 03 is white on Framer and dark on the live page [36].
+- No new recommendation. The intro is a check for the rebuild (report, section 5).
+
+**Finding 5.** 53 hand fix entries on 16 built rows, 3.3 per row (test 26: 3.6; test 28: 2.8). Six rows needed none [36].
+
+**Finding 6.** The safe clean-up worked again: 14 replica variants removed, Desktop read as 1200 px before and after. The hook blocked no call, and no agent tried a screenshot [36].
+- No new recommendation. The safe restart is a Must (report, section 5, recommendation 6); the hook in Cursor is Appendix C, recommendation 12.

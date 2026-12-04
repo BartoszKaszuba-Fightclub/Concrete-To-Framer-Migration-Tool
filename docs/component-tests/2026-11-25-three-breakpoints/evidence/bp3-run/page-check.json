@@ -1,0 +1,692 @@
+{
+ "pass": true,
+ "complete": false,
+ "at": "2026-12-04T11:09:18.469Z",
+ "page": "augiA20Il",
+ "breakpoints": {
+  "390": "w8Fm6mODS",
+  "810": "FusvWvUBg"
+ },
+ "tolerance": 4,
+ "widths": {
+  "390": {
+   "breakpoint": "w8Fm6mODS",
+   "mode": "measured",
+   "framerHeight": 9110,
+   "breakpointHeight": 9110,
+   "framerSections": 9110.11,
+   "liveHeight": 9645,
+   "liveSlots": 9644.99,
+   "unbuilt": [
+    "01",
+    "03",
+    "10"
+   ],
+   "compare": "Database/breakpoints/zeppelin-cat/page-390-compare.png",
+   "sectionCompares": [],
+   "compareParts": [
+    "Database/breakpoints/zeppelin-cat/page-390-compare-part1.png",
+    "Database/breakpoints/zeppelin-cat/page-390-compare-part2.png",
+    "Database/breakpoints/zeppelin-cat/page-390-compare-part3.png",
+    "Database/breakpoints/zeppelin-cat/page-390-compare-part4.png",
+    "Database/breakpoints/zeppelin-cat/page-390-compare-part5.png",
+    "Database/breakpoints/zeppelin-cat/page-390-compare-part6.png",
+    "Database/breakpoints/zeppelin-cat/page-390-compare-part7.png"
+   ]
+  },
+  "810": {
+   "breakpoint": "FusvWvUBg",
+   "mode": "measured",
+   "framerHeight": 8224,
+   "breakpointHeight": 8224,
+   "framerSections": 8224.47,
+   "liveHeight": 8462,
+   "liveSlots": 8461.61,
+   "unbuilt": [
+    "01",
+    "03"
+   ],
+   "compare": "Database/breakpoints/zeppelin-cat/page-810-compare.png",
+   "sectionCompares": [],
+   "compareParts": [
+    "Database/breakpoints/zeppelin-cat/page-810-compare-part1.png",
+    "Database/breakpoints/zeppelin-cat/page-810-compare-part2.png",
+    "Database/breakpoints/zeppelin-cat/page-810-compare-part3.png",
+    "Database/breakpoints/zeppelin-cat/page-810-compare-part4.png",
+    "Database/breakpoints/zeppelin-cat/page-810-compare-part5.png",
+    "Database/breakpoints/zeppelin-cat/page-810-compare-part6.png"
+   ]
+  }
+ },
+ "sections": [
+  {
+   "num": "02",
+   "w": 810,
+   "row": "built",
+   "variant": "flnQtMAgz",
+   "want": "flnQtMAgz",
+   "flow": true,
+   "live": {
+    "top": 0,
+    "h": 981.92,
+    "content": 981.92,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 0,
+    "h": 982,
+    "w": 810
+   },
+   "dH": 0.08,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "01",
+   "w": 810,
+   "row": "needs-worker",
+   "variant": "nWSmkhlHx",
+   "want": "nWSmkhlHx",
+   "flow": false,
+   "live": {
+    "top": 0,
+    "h": 100,
+    "content": 100,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "cause": "unbuilt: row needs-worker, kept on the 1200 variant (expected miss)",
+   "mode": "measured"
+  },
+  {
+   "num": "03",
+   "w": 810,
+   "row": "needs-worker",
+   "variant": "fG8F4CWlg",
+   "want": "fG8F4CWlg",
+   "flow": true,
+   "live": {
+    "top": 981.92,
+    "h": 1056,
+    "content": 768,
+    "padTop": 208,
+    "padBottom": 80
+   },
+   "framer": {
+    "top": 982,
+    "h": 818,
+    "w": 810
+   },
+   "dH": -238,
+   "step": 0,
+   "cause": "unbuilt: row needs-worker, kept on the 1200 variant (expected miss)",
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "above",
+     "live": [
+      50,
+      50,
+      50
+     ],
+     "framer": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "where": "below",
+     "live": [
+      11,
+      11,
+      11
+     ],
+     "framer": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "num": "04",
+   "w": 810,
+   "row": "built",
+   "variant": "aJDLogCOr",
+   "want": "aJDLogCOr",
+   "flow": true,
+   "live": {
+    "top": 2037.92,
+    "h": 1947.52,
+    "content": 1947.52,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 1800,
+    "h": 1947.83,
+    "w": 810
+   },
+   "dH": 0.31,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "05",
+   "w": 810,
+   "row": "built",
+   "variant": "s6QRhtcMq",
+   "want": "s6QRhtcMq",
+   "flow": true,
+   "live": {
+    "top": 3985.44,
+    "h": 888.47,
+    "content": 888.47,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 3747.83,
+    "h": 888.53,
+    "w": 810
+   },
+   "dH": 0.06,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "06",
+   "w": 810,
+   "row": "built",
+   "variant": "cvGA_3riK",
+   "want": "cvGA_3riK",
+   "flow": true,
+   "live": {
+    "top": 4873.91,
+    "h": 616.23,
+    "content": 616.23,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 4636.36,
+    "h": 616.28,
+    "w": 810
+   },
+   "dH": 0.05,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "07",
+   "w": 810,
+   "row": "built",
+   "variant": "kCq8mMm6Z",
+   "want": "kCq8mMm6Z",
+   "flow": true,
+   "live": {
+    "top": 5490.14,
+    "h": 990.83,
+    "content": 830.83,
+    "padTop": 80,
+    "padBottom": 80
+   },
+   "framer": {
+    "top": 5252.64,
+    "h": 990.78,
+    "w": 810
+   },
+   "dH": -0.05,
+   "step": 0,
+   "cause": null,
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "above",
+     "live": [
+      254,
+      254,
+      254
+     ],
+     "framer": [
+      254,
+      254,
+      254
+     ]
+    },
+    {
+     "where": "below",
+     "live": [
+      254,
+      254,
+      254
+     ],
+     "framer": [
+      254,
+      254,
+      254
+     ]
+    }
+   ]
+  },
+  {
+   "num": "08",
+   "w": 810,
+   "row": "built",
+   "variant": "cGK1Q3lgq",
+   "want": "cGK1Q3lgq",
+   "flow": true,
+   "live": {
+    "top": 6480.97,
+    "h": 486.14,
+    "content": 406.14,
+    "padTop": 0,
+    "padBottom": 80
+   },
+   "framer": {
+    "top": 6243.42,
+    "h": 486.38,
+    "w": 810
+   },
+   "dH": 0.24,
+   "step": 0,
+   "cause": null,
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "below",
+     "live": [
+      254,
+      254,
+      254
+     ],
+     "framer": [
+      254,
+      254,
+      254
+     ]
+    }
+   ]
+  },
+  {
+   "num": "09",
+   "w": 810,
+   "row": "built",
+   "variant": "bgOdDGZFY",
+   "want": "bgOdDGZFY",
+   "flow": true,
+   "live": {
+    "top": 6967.11,
+    "h": 475.81,
+    "content": 475.81,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 6729.8,
+    "h": 475.97,
+    "w": 810
+   },
+   "dH": 0.16,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "10",
+   "w": 810,
+   "row": "built",
+   "variant": "ENNeTSR0b",
+   "want": "ENNeTSR0b",
+   "flow": true,
+   "live": {
+    "top": 7442.92,
+    "h": 1018.69,
+    "content": 1018.69,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 7205.77,
+    "h": 1018.7,
+    "w": 810
+   },
+   "dH": 0.01,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "02",
+   "w": 390,
+   "row": "built",
+   "variant": "x2Z5r43or",
+   "want": "x2Z5r43or",
+   "flow": true,
+   "live": {
+    "top": 0,
+    "h": 1009.98,
+    "content": 1009.98,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 0,
+    "h": 1010,
+    "w": 390
+   },
+   "dH": 0.02,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "01",
+   "w": 390,
+   "row": "needs-worker",
+   "variant": "nWSmkhlHx",
+   "want": "nWSmkhlHx",
+   "flow": false,
+   "live": {
+    "top": 0,
+    "h": 100,
+    "content": 100,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "cause": "unbuilt: row needs-worker, kept on the 1200 variant (expected miss)",
+   "mode": "measured"
+  },
+  {
+   "num": "03",
+   "w": 390,
+   "row": "needs-worker",
+   "variant": "fG8F4CWlg",
+   "want": "fG8F4CWlg",
+   "flow": true,
+   "live": {
+    "top": 1009.98,
+    "h": 1056,
+    "content": 768,
+    "padTop": 208,
+    "padBottom": 80
+   },
+   "framer": {
+    "top": 1010,
+    "h": 818,
+    "w": 390
+   },
+   "dH": -238,
+   "step": 0,
+   "cause": "unbuilt: row needs-worker, kept on the 1200 variant (expected miss)",
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "above",
+     "live": [
+      14,
+      14,
+      14
+     ],
+     "framer": [
+      255,
+      255,
+      255
+     ]
+    },
+    {
+     "where": "below",
+     "live": [
+      11,
+      11,
+      11
+     ],
+     "framer": [
+      255,
+      255,
+      255
+     ]
+    }
+   ]
+  },
+  {
+   "num": "04",
+   "w": 390,
+   "row": "built",
+   "variant": "pYLOcz2AT",
+   "want": "pYLOcz2AT",
+   "flow": true,
+   "live": {
+    "top": 2065.98,
+    "h": 2441.38,
+    "content": 2441.38,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 1828,
+    "h": 2441.94,
+    "w": 390
+   },
+   "dH": 0.56,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "05",
+   "w": 390,
+   "row": "built",
+   "variant": "mW0APejWE",
+   "want": "mW0APejWE",
+   "flow": true,
+   "live": {
+    "top": 4507.36,
+    "h": 847.44,
+    "content": 847.44,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 4269.94,
+    "h": 847.59,
+    "w": 390
+   },
+   "dH": 0.15,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "06",
+   "w": 390,
+   "row": "built",
+   "variant": "yC5NG9ftt",
+   "want": "yC5NG9ftt",
+   "flow": true,
+   "live": {
+    "top": 5354.8,
+    "h": 776.67,
+    "content": 776.67,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 5117.53,
+    "h": 776.73,
+    "w": 390
+   },
+   "dH": 0.06,
+   "step": 0,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "07",
+   "w": 390,
+   "row": "built",
+   "variant": "vcPESx18l",
+   "want": "vcPESx18l",
+   "flow": true,
+   "live": {
+    "top": 6131.47,
+    "h": 964.7,
+    "content": 804.7,
+    "padTop": 80,
+    "padBottom": 80
+   },
+   "framer": {
+    "top": 5894.27,
+    "h": 964.83,
+    "w": 390
+   },
+   "dH": 0.13,
+   "step": 0.01,
+   "cause": null,
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "above",
+     "live": [
+      254,
+      254,
+      254
+     ],
+     "framer": [
+      254,
+      254,
+      254
+     ]
+    },
+    {
+     "where": "below",
+     "live": [
+      254,
+      254,
+      254
+     ],
+     "framer": [
+      254,
+      254,
+      254
+     ]
+    }
+   ]
+  },
+  {
+   "num": "08",
+   "w": 390,
+   "row": "built",
+   "variant": "yRCCOUpyW",
+   "want": "yRCCOUpyW",
+   "flow": true,
+   "live": {
+    "top": 7096.17,
+    "h": 732.67,
+    "content": 652.67,
+    "padTop": 0,
+    "padBottom": 80
+   },
+   "framer": {
+    "top": 6859.09,
+    "h": 733.03,
+    "w": 390
+   },
+   "dH": 0.36,
+   "step": -0.01,
+   "cause": null,
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "below",
+     "live": [
+      254,
+      254,
+      254
+     ],
+     "framer": [
+      254,
+      254,
+      254
+     ]
+    }
+   ]
+  },
+  {
+   "num": "09",
+   "w": 390,
+   "row": "built",
+   "variant": "Jlo2Q8Ho1",
+   "want": "Jlo2Q8Ho1",
+   "flow": true,
+   "live": {
+    "top": 7828.84,
+    "h": 531.77,
+    "content": 531.77,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 7592.13,
+    "h": 531.97,
+    "w": 390
+   },
+   "dH": 0.2,
+   "step": 0.01,
+   "cause": null,
+   "mode": "measured"
+  },
+  {
+   "num": "10",
+   "w": 390,
+   "row": "needs-worker",
+   "variant": "vNm98GQ6J",
+   "want": "vNm98GQ6J",
+   "flow": true,
+   "live": {
+    "top": 8360.61,
+    "h": 1284.38,
+    "content": 1284.38,
+    "padTop": 0,
+    "padBottom": 0
+   },
+   "framer": {
+    "top": 8124.09,
+    "h": 986.02,
+    "w": 390
+   },
+   "dH": -298.36,
+   "step": -0.01,
+   "cause": "unbuilt: row needs-worker, kept on the 1200 variant (expected miss)",
+   "mode": "measured"
+  }
+ ],
+ "kept": [
+  "01-810 (row needs-worker)",
+  "01-390 (row needs-worker)",
+  "03-810 (row needs-worker)",
+  "03-390 (row needs-worker)",
+  "10-390 (row needs-worker)"
+ ],
+ "widened": [],
+ "fails": [],
+ "notes": [
+  "03-810: the space above is rgb(255,255,255) on Framer, rgb(50,50,50) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1200 primary when 1200 is wrong too",
+  "03-810: the space below is rgb(255,255,255) on Framer, rgb(11,11,11) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1200 primary when 1200 is wrong too",
+  "03-390: the space above is rgb(255,255,255) on Framer, rgb(14,14,14) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1200 primary when 1200 is wrong too",
+  "03-390: the space below is rgb(255,255,255) on Framer, rgb(11,11,11) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1200 primary when 1200 is wrong too"
+ ]
+}
