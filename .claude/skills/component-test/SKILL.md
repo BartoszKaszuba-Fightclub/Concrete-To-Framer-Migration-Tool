@@ -63,6 +63,7 @@ The point: fill the report up to the method, from the approved research only.
 
 1. **Copy the template** `docs/templates/component-test-report.md` to `<test folder>/report.md`. Never edit the template.
 2. **Fill the header:**
+   - a level-1 title on the first line, "# Component test: <what is tested>", above every other header line;
    - the commit (`git rev-parse --short HEAD`), and whether the tree has uncommitted changes (Phase 5 replaces this line);
    - the date;
    - the author (ask the user once if `git config user.name` is empty);
