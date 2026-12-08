@@ -489,8 +489,8 @@ M2 to M18 were scored on test 26 only. The repeats were compared on time, height
 
 Please assess each outcome using the evidence in this document. Refer to specific sections or artefacts. Select Not assessed if there is insufficient evidence.
 
-**Expert:** [Name and role]  
-**Date:** [Date]  
+**Expert:** Marijn Stuyfzand
+**Date:** 08-12-2026
 **Rating options:** Unsatisfactory / Satisfactory / Good / Outstanding / Not assessed
 
 The descriptions below are copied exactly from Learning outcomes.
@@ -500,25 +500,25 @@ The descriptions below are copied exactly from Learning outcomes.
 **Analysis-S2**
 Analyze software development processes and products in varied environments. Solve problems creatively using basic and advanced concepts independently.
 
-**Rating:** [Expert input]
+**Rating:** Outstanding
 
 
 **Advise-S2**  
 Advice for organizing processes and information for new software: adapt to changes, select from limited approaches, tailor solutions to constraints.
 
-**Rating:** [Expert input]  
+**Rating:** Good
 
 
 **Realise-S2**  
 Develop and test software components according to specifications, address requirements, handle unpredictability, integrate smoothly with existing ICT infrastructure, select methods to resolve issues.
 
-**Rating:** [Expert input]  
+**Rating:** Outstanding
 
 
 **Manage&Control-S2**  
 Simplify: Oversee software development, improve performance, and ensure compatibility with existing systems. Deal with uncertainties when needed.
 
-**Rating:** [Expert input]  
+**Rating:** Good
 
 
 **feedback:** Ik heb je rapport gelezen en de cijfers van test 26 en 27 nagekeken. Het is goed werk. De cijfers kloppen, alle links werken en je bent eerlijk over wat niet goed ging.
