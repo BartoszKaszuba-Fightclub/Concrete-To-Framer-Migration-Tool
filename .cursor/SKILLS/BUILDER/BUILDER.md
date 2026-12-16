@@ -90,7 +90,21 @@ These apply to every phase and to every worker.
 
 Use native Framer layers. A code component or override is allowed only for one named case. These are not that case: an uncertain or empty link, a tap between variants on a shared box, a fixed or sticky bar placed on the breakpoint, and the cookie dialog and the widget placed from `consent.json`. If none was used, the report includes the line "Custom code: none".
 
-Build one layer per layout-plan entry that is not `skip`, nested as in the digest and ordered as the plan's `order`. Spacers and text wrappers from the plan are extra layers; that is expected.
+### Components
+
+Build the components first. A component is one visible part. Put each one in exactly one Assets folder from part A of `TOKENGEN.md`: Buttons, Navigation, Cards, Templates, Forms, or Specials. A page section is assembled from those components and lives in Templates. Do not build a section as loose frames.
+
+A layer the site shows at one or more widths, or on hover, stays in its component. Hide it at the widths where the site does not show it. Delete a layer the site never shows. A spacer that only holds a gap is deleted. The gap goes on the parent.
+
+Same look is one component. Look is the fill, the text colour, the border, the radius, and the font. Text that changes is a property. A different look is a second component.
+
+## Who builds a component
+
+Setup decides this before any worker starts. A component belongs to the earliest brief, in prompt order, that contains it. That brief lists it under `Create`, with its folder. A later brief that uses the same component lists it under `Wait`, with the owner's brief number and the owner's result file. The section in the brief is always that brief's own, and it is assembled in Templates.
+
+The orchestrator still starts every brief at once. A worker builds the components under its own `Create` first, and writes each Framer id and folder into its result file. It waits only when it is about to place a component from `Wait`, and it waits by reading the owner's result file until `Status` is `done`. It does not look in the Assets panel to see if the other agent has finished. When that status is `failed`, it writes a Missing line and builds the rest of the section.
+
+Build one layer per layout-plan entry that is not `skip`, nested as in the digest and ordered as the plan's `order`. Text wrappers from the plan are extra layers. A spacer whose only job is a gap is not a layer.
 
 A node whose `styles.fill.backgroundColor` has alpha above 0 is its own frame. Fill it with the colour style named by `tokens[styles.fill.ref].proposal.name` when that name is that colour, including alpha. A transparent fill leaves the frame fill unset. The visible colour is then the nearest ancestor in an open digest that has a non-transparent fill. A `backgroundImage` with status `value` sits on that colour. Paint a band with its own colour token.
 
@@ -168,7 +182,12 @@ Project: <name>
 Branch: <name> (<id>)
 Role: <role from the prompt>
 Bounds: x <start> to <end>, y <start> to <end>
-Component: <organism name>, in the Assets folder Organisms
+Component: <organism name>, in Templates, assembled from the components built first into the folders in TOKENGEN part A
+Create:
+- <component name>, folder <Buttons | Navigation | Cards | Templates | Forms | Specials>, look: <fill, text colour, border, radius, font>
+Wait:
+- <component name>, owner brief <NN>, result <path to that brief's result file>
+- none, when this brief creates every component it places
 Build roots, in order: <digest id> (<file>), ...
 Nested, do not build again: <digest ids, or none>
 Contains: <copied from the prompt>

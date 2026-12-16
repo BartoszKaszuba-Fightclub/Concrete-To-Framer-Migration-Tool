@@ -1,0 +1,14 @@
+import { chromium } from "playwright";
+const b = await chromium.launch(); const p = await b.newPage();
+await p.goto(process.argv[2], { waitUntil: "networkidle" });
+const hrefs = await p.evaluate(() => [...new Set([...document.querySelectorAll("a[href]")].map((a) => a.href))]);
+const live = await b.newPage(); await live.goto("https://towmotive.com/", { waitUntil: "networkidle" });
+const hover = await live.evaluate(() => { let n = 0; for (const s of document.styleSheets) { try { for (const r of s.cssRules) if (r.selectorText && r.selectorText.includes(":hover")) n++; } catch {} } return n; });
+const liveHrefs = await live.evaluate(() => [...new Set([...document.querySelectorAll("a[href]")].map((a) => a.href))]);
+await b.close();
+const res = [];
+await Promise.all(hrefs.map(async (h) => { if (!/^https?:/.test(h)) return res.push([h, "not http"]); try { const r = await fetch(h, { method: "GET", redirect: "follow", signal: AbortSignal.timeout(20000) }); res.push([h, r.status]); } catch (e) { res.push([h, "error " + e.cause?.code || e.message]); } }));
+const bad = res.filter(([, s]) => s !== 200);
+const norm = (u) => u.replace(/\/$/, "");
+const missing = liveHrefs.map(norm).filter((u) => !hrefs.map(norm).includes(u) && !/automerken\/[^/]+$/.test(u) || false);
+console.log(JSON.stringify({ framerLinks: hrefs.length, ok: res.length - bad.length, bad, liveHoverRules: hover, liveLinks: liveHrefs.length, liveNotInFramer: missing }, null, 1));

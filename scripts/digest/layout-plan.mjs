@@ -72,8 +72,28 @@ function isTextLeaf(n) {
   });
 }
 
-// Text that shares its box with element children (an icon, an image, a
-// badge): the glyphs need their own text layer next to those children.
+// A button or a card is one component. The plan stops at its root so the
+// worker places an instance instead of rebuilding the children as loose layers.
+function componentKind(n) {
+  const classes = n.classes || [];
+  if (n.tag === "a" && classes.some((cl) => cl === "btn" || cl.startsWith("btn-"))) return "button";
+  if (classes.includes("card")) return "card";
+  return null;
+}
+
+function instanceLabel(id) {
+  const parts = [];
+  const collect = (cur, depth) => {
+    if (depth > 6) return;
+    const n = nodes[cur];
+    if (!n) return;
+    for (const t of n.content || []) if (typeof t === "string" && t.trim()) parts.push(t.trim());
+    for (const cid of childIds(n)) collect(cid, depth + 1);
+  };
+  collect(id, 0);
+  return parts.join(" ").replace(/\s+/g, " ").slice(0, 80);
+}
+
 function isMixedText(n) {
   const runs = (n.text && n.text.runs) || [];
   if (!runs.length || isTextLeaf(n)) return false;
@@ -345,6 +365,12 @@ function walk(id, parent) {
     return;
   }
   const push = (p) => { plans.push(p); planById[p.id] = p; return p; };
+  const ck = componentKind(n);
+  if (ck) {
+    const b = box(n);
+    push({ id, tag: n.tag, kind: "instance", component: ck, label: instanceLabel(id), width: px(b.w), height: px(b.h) });
+    return;
+  }
   if (isTextLeaf(n)) {
     push(planText(n, parent, parent && planById[parent.id]));
     return;

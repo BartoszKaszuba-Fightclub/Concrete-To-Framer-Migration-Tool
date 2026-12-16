@@ -1,0 +1,1091 @@
+{
+ "site": "zeppelin-cat",
+ "generated": "2026-12-10",
+ "ms": 38,
+ "fonts": {
+  "syntheticBold": "regular",
+  "inputs": {
+   "fontsJson": true,
+   "framerFonts": false
+  },
+  "fallbackMap": {
+   "ZType-Cn": "Barlow Condensed",
+   "ZTypeVar": "Barlow"
+  },
+  "upload": [
+   "ZType-CnBold-u7D74nuG.woff2",
+   "ZTypeVar-DjbwO2w_.woff2",
+   "ZType-CnBlack-BHOjU192.woff2",
+   "ZType-Cn-C-usESYe.woff2"
+  ],
+  "sources": [
+   {
+    "source": "ZType-Cn",
+    "sourceWeight": 400,
+    "font": "Barlow Condensed",
+    "weight": 400,
+    "status": "fallback",
+    "reason": "framer-fonts.json missing: run 00-fonts and save its result",
+    "styles": [
+     "Label XS"
+    ],
+    "nodes": 3
+   },
+   {
+    "source": "ZType-Cn",
+    "sourceWeight": 668,
+    "font": "Barlow Condensed",
+    "weight": 700,
+    "status": "fallback",
+    "reason": "framer-fonts.json missing: run 00-fonts and save its result",
+    "styles": [
+     "H1"
+    ],
+    "nodes": 4
+   },
+   {
+    "source": "ZType-Cn",
+    "sourceWeight": 700,
+    "font": "Barlow Condensed",
+    "weight": 700,
+    "status": "fallback",
+    "reason": "framer-fonts.json missing: run 00-fonts and save its result",
+    "styles": [
+     "H1 Medium"
+    ],
+    "nodes": 8
+   },
+   {
+    "source": "ZType-Cn",
+    "sourceWeight": 758,
+    "font": "Barlow Condensed",
+    "weight": 800,
+    "status": "fallback",
+    "reason": "framer-fonts.json missing: run 00-fonts and save its result",
+    "styles": [
+     "Button Large",
+     "Button Small"
+    ],
+    "nodes": 17
+   },
+   {
+    "source": "ZTypeVar",
+    "sourceWeight": 400,
+    "font": "Barlow",
+    "weight": 400,
+    "status": "fallback",
+    "reason": "framer-fonts.json missing: run 00-fonts and save its result",
+    "styles": [
+     "Body Large",
+     "Label Large",
+     "Label",
+     "Body",
+     "Label Medium 2",
+     "Body Small",
+     "Label 2",
+     "Caption"
+    ],
+    "nodes": 74
+   },
+   {
+    "source": "ZTypeVar",
+    "sourceWeight": 600,
+    "font": "Barlow",
+    "weight": 600,
+    "status": "fallback",
+    "reason": "framer-fonts.json missing: run 00-fonts and save its result",
+    "styles": [
+     "Label Medium",
+     "Label Small"
+    ],
+    "nodes": 8
+   },
+   {
+    "source": "ZTypeVar",
+    "sourceWeight": 700,
+    "font": "Barlow",
+    "weight": 700,
+    "status": "fallback",
+    "reason": "framer-fonts.json missing: run 00-fonts and save its result",
+    "styles": [
+     "H2 Medium",
+     "H2 Small",
+     "Label XL"
+    ],
+    "nodes": 12
+   },
+   {
+    "source": "ZTypeVar",
+    "sourceWeight": 758,
+    "font": "Barlow",
+    "weight": 800,
+    "status": "fallback",
+    "reason": "framer-fonts.json missing: run 00-fonts and save its result",
+    "styles": [
+     "Button"
+    ],
+    "nodes": 6
+   }
+  ]
+ },
+ "colors": [
+  {
+   "folder": "Accent",
+   "name": "Brand",
+   "value": "rgba(255, 204, 0, 1)",
+   "rule": "3.4 saturated colour on fills or much text: brand accent",
+   "usage": {
+    "text": 8,
+    "background": 19,
+    "border": 0,
+    "area": 2738788
+   }
+  },
+  {
+   "folder": "Accent",
+   "name": "Info",
+   "value": "rgba(13, 110, 253, 1)",
+   "rule": "3.3 state hue (216 deg)",
+   "usage": {
+    "text": 1,
+    "background": 0,
+    "border": 0,
+    "area": 0
+   }
+  },
+  {
+   "folder": "Text",
+   "name": "Text Primary",
+   "value": "rgba(254, 254, 254, 1)",
+   "rule": "4.1 largest text weight",
+   "usage": {
+    "text": 90,
+    "background": 1,
+    "border": 2,
+    "area": 2170411
+   }
+  },
+  {
+   "folder": "Text",
+   "name": "Text Secondary",
+   "value": "rgba(33, 37, 41, 1)",
+   "rule": "4.1 next by text weight",
+   "usage": {
+    "text": 8,
+    "background": 0,
+    "border": 0,
+    "area": 0
+   }
+  },
+  {
+   "folder": "Text",
+   "name": "Text Inverse",
+   "value": "rgba(11, 11, 11, 1)",
+   "rule": "3.2 text drawn on an accent fill",
+   "usage": {
+    "text": 17,
+    "background": 10,
+    "border": 0,
+    "area": 8179526
+   }
+  },
+  {
+   "folder": "Text",
+   "name": "Text Tertiary",
+   "value": "rgba(35, 35, 35, 1)",
+   "rule": "4.1 next by text weight",
+   "usage": {
+    "text": 1,
+    "background": 1,
+    "border": 0,
+    "area": 86400
+   }
+  },
+  {
+   "folder": "Text",
+   "name": "Text Quaternary",
+   "value": "rgba(182, 182, 182, 1)",
+   "rule": "4.1 next by text weight",
+   "usage": {
+    "text": 1,
+    "background": 0,
+    "border": 0,
+    "area": 0
+   }
+  },
+  {
+   "folder": "Surface",
+   "name": "Surface Primary",
+   "value": "rgba(255, 255, 255, 1)",
+   "rule": "4.2 largest painted area",
+   "usage": {
+    "background": 1,
+    "area": 12383885
+   }
+  },
+  {
+   "folder": "Surface",
+   "name": "Surface Secondary",
+   "value": "rgba(11, 11, 11, 1)",
+   "rule": "4.2 next by painted area",
+   "usage": {
+    "background": 10,
+    "area": 8179526
+   },
+   "alsoText": true
+  },
+  {
+   "folder": "Surface",
+   "name": "Surface Tertiary",
+   "value": "rgba(254, 254, 254, 1)",
+   "rule": "4.2 next by painted area",
+   "usage": {
+    "background": 1,
+    "area": 2170411
+   },
+   "alsoText": true
+  },
+  {
+   "folder": "Surface",
+   "name": "Surface Elevated",
+   "value": "rgba(35, 35, 35, 1)",
+   "rule": "4.2 next by painted area",
+   "usage": {
+    "background": 1,
+    "area": 86400
+   },
+   "alsoText": true
+  },
+  {
+   "folder": "Surface",
+   "name": "Surface Quaternary",
+   "value": "rgba(59, 59, 59, 1)",
+   "rule": "4.2 next by painted area",
+   "usage": {
+    "background": 1,
+    "area": 69120
+   }
+  },
+  {
+   "folder": "Surface",
+   "name": "Surface Quinary",
+   "value": "rgba(231, 231, 231, 1)",
+   "rule": "4.2 next by painted area",
+   "usage": {
+    "background": 1,
+    "area": 6692
+   }
+  },
+  {
+   "folder": "Border",
+   "name": "Border Default",
+   "value": "rgba(59, 59, 59, 1)",
+   "rule": "4.3 most frequent border colour",
+   "usage": {
+    "border": 2
+   }
+  },
+  {
+   "folder": "Border",
+   "name": "Border Strong",
+   "value": "rgba(254, 254, 254, 1)",
+   "rule": "4.3 next border colour",
+   "usage": {
+    "border": 2
+   }
+  },
+  {
+   "folder": "Border",
+   "name": "Border Subtle",
+   "value": "rgba(133, 133, 133, 1)",
+   "rule": "4.3 next border colour",
+   "usage": {
+    "border": 1
+   }
+  }
+ ],
+ "gradients": [
+  "linear-gradient(0deg, rgb(0, 0, 0), rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.06))",
+  "linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.525), rgba(0, 0, 0, 0.7))"
+ ],
+ "textStyles": [
+  {
+   "name": "H1 Medium",
+   "basisId": "Y2MKhRLZT",
+   "basisName": "H1 Medium",
+   "category": "Headings",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "h2",
+   "count": 8,
+   "sourceKey": "ZType-Cn|64px|700|64px|normal|uppercase|51.13px/51.13px|37.27px/37.27px",
+   "font": "Barlow Condensed",
+   "sourceFont": "ZType-Cn",
+   "weight": 700,
+   "sourceWeight": 700,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "64px",
+   "lineHeight": "64px",
+   "letterSpacing": "0em",
+   "transform": "uppercase",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "51.13px",
+    "lineHeight": "51.13px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "37.27px",
+    "lineHeight": "37.27px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 8
+  },
+  {
+   "name": "H1",
+   "basisId": "NWySi71nx",
+   "basisName": "H1",
+   "category": "Headings",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "h2",
+   "count": 4,
+   "sourceKey": "ZType-Cn|64px|668|64px|normal|uppercase|51.13px/51.13px|37.27px/37.27px",
+   "font": "Barlow Condensed",
+   "sourceFont": "ZType-Cn",
+   "weight": 700,
+   "sourceWeight": 668,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "64px",
+   "lineHeight": "64px",
+   "letterSpacing": "0em",
+   "transform": "uppercase",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "51.13px",
+    "lineHeight": "51.13px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "37.27px",
+    "lineHeight": "37.27px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 4
+  },
+  {
+   "name": "H2 Medium",
+   "basisId": "eYkblDu0g",
+   "basisName": "H2 Medium",
+   "category": "Headings",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "h2",
+   "count": 4,
+   "sourceKey": "ZTypeVar|40px|700|40px|normal|none|34.15px/34.15px|27.85px/27.85px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 700,
+   "sourceWeight": 700,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "40px",
+   "lineHeight": "40px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(255, 204, 0, 1)",
+   "tablet": {
+    "fontSize": "34.15px",
+    "lineHeight": "34.15px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "27.85px",
+    "lineHeight": "27.85px",
+    "conflicts": 0
+   },
+   "colorStyle": "Accent/Brand",
+   "nodes": 4
+  },
+  {
+   "name": "H2 Small",
+   "basisId": "zyblypcmO",
+   "basisName": "H2 Small",
+   "category": "Headings",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 6,
+   "sourceKey": "ZTypeVar|32px|700|32px|normal|none|28.49px/28.49px|24.71px/24.71px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 700,
+   "sourceWeight": 700,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "32px",
+   "lineHeight": "32px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "28.49px",
+    "lineHeight": "28.49px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "24.71px",
+    "lineHeight": "24.71px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 6
+  },
+  {
+   "name": "Button Large",
+   "basisId": "nKnq7HCZR",
+   "basisName": "Button Large",
+   "category": "Buttons",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 16,
+   "sourceKey": "ZType-Cn|20px|758|30px|normal|none|20px/30px|20px/30px",
+   "font": "Barlow Condensed",
+   "sourceFont": "ZType-Cn",
+   "weight": 800,
+   "sourceWeight": 758,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "20px",
+   "lineHeight": "30px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(11, 11, 11, 1)",
+   "tablet": {
+    "fontSize": "20px",
+    "lineHeight": "30px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "20px",
+    "lineHeight": "30px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Inverse",
+   "nodes": 16
+  },
+  {
+   "name": "Body Large",
+   "basisId": "KZs2QWSpO",
+   "basisName": "Body Large",
+   "category": "Body",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 20,
+   "sourceKey": "ZTypeVar|18px|400|27.9px|normal|none|18px/27.9px|18px/27.9px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 400,
+   "sourceWeight": 400,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "18px",
+   "lineHeight": "27.9px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "18px",
+    "lineHeight": "27.9px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "18px",
+    "lineHeight": "27.9px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 20
+  },
+  {
+   "name": "Label Large",
+   "basisId": "AgH9oRTr3",
+   "basisName": "Label Large",
+   "category": "Labels",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 4,
+   "sourceKey": "ZTypeVar|18px|400|18px|normal|none|18px/18px|18px/18px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 400,
+   "sourceWeight": 400,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "18px",
+   "lineHeight": "18px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "18px",
+    "lineHeight": "18px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "18px",
+    "lineHeight": "18px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 4
+  },
+  {
+   "name": "Label XL",
+   "basisId": "wWyeB9Ec6",
+   "basisName": "Label XL",
+   "category": "Labels",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 2,
+   "sourceKey": "ZTypeVar|18px|700|27.9px|normal|none|18px/27.9px|18px/27.9px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 700,
+   "sourceWeight": 700,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "18px",
+   "lineHeight": "27.9px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(33, 37, 41, 1)",
+   "tablet": {
+    "fontSize": "18px",
+    "lineHeight": "27.9px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "18px",
+    "lineHeight": "27.9px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Secondary",
+   "nodes": 2
+  },
+  {
+   "name": "Label Medium",
+   "basisId": "RODeM5tBq",
+   "basisName": "Label Medium",
+   "category": "Labels",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 2,
+   "sourceKey": "ZTypeVar|18px|600|28px|normal|uppercase|16px/16px|16px/16px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 600,
+   "sourceWeight": 600,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "18px",
+   "lineHeight": "28px",
+   "letterSpacing": "0em",
+   "transform": "uppercase",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "16px",
+    "lineHeight": "16px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "16px",
+    "lineHeight": "16px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 2
+  },
+  {
+   "name": "Label",
+   "basisId": "J4YKfxY73",
+   "basisName": "Label",
+   "category": "Labels",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 36,
+   "sourceKey": "ZTypeVar|16px|400|24px|normal|none|16px/24px|16px/24px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 400,
+   "sourceWeight": 400,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 36
+  },
+  {
+   "name": "Button",
+   "basisId": "VbbinZoGr",
+   "basisName": "Button",
+   "category": "Buttons",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 6,
+   "sourceKey": "ZTypeVar|16px|758|24px|normal|uppercase|16px/24px|16px/24px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 800,
+   "sourceWeight": 758,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "letterSpacing": "0em",
+   "transform": "uppercase",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 6
+  },
+  {
+   "name": "Label Small",
+   "basisId": "Dng5JKW_x",
+   "basisName": "Label Small",
+   "category": "Labels",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 6,
+   "sourceKey": "ZTypeVar|16px|600|28px|normal|uppercase|20px/31px|20px/31px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 600,
+   "sourceWeight": 600,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "16px",
+   "lineHeight": "28px",
+   "letterSpacing": "0em",
+   "transform": "uppercase",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "20px",
+    "lineHeight": "31px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "20px",
+    "lineHeight": "31px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 6
+  },
+  {
+   "name": "Body",
+   "basisId": "E0fPBED6t",
+   "basisName": "Body",
+   "category": "Body",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 4,
+   "sourceKey": "ZTypeVar|16px|400|26px|normal|none|16px/26px|16px/26px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 400,
+   "sourceWeight": 400,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "16px",
+   "lineHeight": "26px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(255, 204, 0, 1)",
+   "tablet": {
+    "fontSize": "16px",
+    "lineHeight": "26px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "16px",
+    "lineHeight": "26px",
+    "conflicts": 0
+   },
+   "colorStyle": "Accent/Brand",
+   "nodes": 4
+  },
+  {
+   "name": "Label XS",
+   "basisId": "xVGRsLdwW",
+   "basisName": "Label XS",
+   "category": "Labels",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 3,
+   "sourceKey": "ZType-Cn|16px|400|24px|normal|none|16px/24px|16px/24px",
+   "font": "Barlow Condensed",
+   "sourceFont": "ZType-Cn",
+   "weight": 400,
+   "sourceWeight": 400,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 3
+  },
+  {
+   "name": "Label Medium 2",
+   "basisId": "RODeM5tBq",
+   "basisName": "Label Medium",
+   "category": "Labels",
+   "rule": "category full: numbered copy of the nearest style",
+   "tag": "p",
+   "count": 1,
+   "sourceKey": "ZTypeVar|16px|400|24.8px|normal|none|16px/24.8px|16px/24.8px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 400,
+   "sourceWeight": 400,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "16px",
+   "lineHeight": "24.8px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "16px",
+    "lineHeight": "24.8px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 1
+  },
+  {
+   "name": "Button Small",
+   "basisId": "fF23IFgQl",
+   "basisName": "Button Small",
+   "category": "Buttons",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 1,
+   "sourceKey": "ZType-Cn|16px|758|24px|normal|none|16px/24px|16px/24px",
+   "font": "Barlow Condensed",
+   "sourceFont": "ZType-Cn",
+   "weight": 800,
+   "sourceWeight": 758,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "16px",
+   "lineHeight": "24px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(11, 11, 11, 1)",
+   "tablet": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "16px",
+    "lineHeight": "24px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Inverse",
+   "nodes": 1
+  },
+  {
+   "name": "Body Small",
+   "basisId": "uaXG2RInG",
+   "basisName": "Body Small",
+   "category": "Body",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 1,
+   "sourceKey": "ZTypeVar|16px|400|26px|normal|none|14px/22px|14px/22px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 400,
+   "sourceWeight": 400,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "16px",
+   "lineHeight": "26px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(182, 182, 182, 1)",
+   "tablet": {
+    "fontSize": "14px",
+    "lineHeight": "22px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "14px",
+    "lineHeight": "22px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Quaternary",
+   "nodes": 1
+  },
+  {
+   "name": "Label 2",
+   "basisId": "J4YKfxY73",
+   "basisName": "Label",
+   "category": "Labels",
+   "rule": "category full: numbered copy of the nearest style",
+   "tag": "p",
+   "count": 6,
+   "sourceKey": "ZTypeVar|14px|400|28px|0.56px|none|14px/28px|14px/28px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 400,
+   "sourceWeight": 400,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "14px",
+   "lineHeight": "28px",
+   "letterSpacing": "0.56px",
+   "transform": "none",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "14px",
+    "lineHeight": "28px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "14px",
+    "lineHeight": "28px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 6
+  },
+  {
+   "name": "Caption",
+   "basisId": "ov8jaqlEU",
+   "basisName": "Caption",
+   "category": "Body",
+   "rule": "nearest unused Basis size in the category",
+   "tag": "p",
+   "count": 2,
+   "sourceKey": "ZTypeVar|14px|400|21.7px|normal|none|14px/21.7px|14px/21.7px",
+   "font": "Barlow",
+   "sourceFont": "ZTypeVar",
+   "weight": 400,
+   "sourceWeight": 400,
+   "fontStatus": "fallback",
+   "fontReason": "framer-fonts.json missing: run 00-fonts and save its result",
+   "fontSize": "14px",
+   "lineHeight": "21.7px",
+   "letterSpacing": "0em",
+   "transform": "none",
+   "color": "rgba(254, 254, 254, 1)",
+   "tablet": {
+    "fontSize": "14px",
+    "lineHeight": "21.7px",
+    "conflicts": 0
+   },
+   "phone": {
+    "fontSize": "14px",
+    "lineHeight": "21.7px",
+    "conflicts": 0
+   },
+   "colorStyle": "Text/Text Primary",
+   "nodes": 2
+  }
+ ],
+ "linkStyle": {
+  "name": "Link",
+  "color": "Text Primary"
+ },
+ "textByNode": {
+  "n-000068": "H1 Medium",
+  "n-000084": "H1 Medium",
+  "n-000100": "H1 Medium",
+  "n-000116": "H1 Medium",
+  "n-000136": "H1 Medium",
+  "n-000183": "H1 Medium",
+  "n-000317": "H1 Medium",
+  "n-000338": "H1 Medium",
+  "n-000052": "H1",
+  "n-000239": "H1",
+  "n-000255": "H1",
+  "n-000308": "H1",
+  "n-000268": "H2 Medium",
+  "n-000276": "H2 Medium",
+  "n-000284": "H2 Medium",
+  "n-000292": "H2 Medium",
+  "n-000147": "H2 Small",
+  "n-000159": "H2 Small",
+  "n-000171": "H2 Small",
+  "n-000194": "H2 Small",
+  "n-000207": "H2 Small",
+  "n-000220": "H2 Small",
+  "n-000056": "Button Large",
+  "n-000072": "Button Large",
+  "n-000088": "Button Large",
+  "n-000104": "Button Large",
+  "n-000120": "Button Large",
+  "n-000151": "Button Large",
+  "n-000163": "Button Large",
+  "n-000175": "Button Large",
+  "n-000198": "Button Large",
+  "n-000211": "Button Large",
+  "n-000224": "Button Large",
+  "n-000245": "Button Large",
+  "n-000313": "Button Large",
+  "n-000344": "Button Large",
+  "n-000480": "Button Large",
+  "n-000525": "Button Large",
+  "n-000002": "Body Large",
+  "n-000053": "Body Large",
+  "n-000069": "Body Large",
+  "n-000085": "Body Large",
+  "n-000101": "Body Large",
+  "n-000117": "Body Large",
+  "n-000138": "Body Large",
+  "n-000148": "Body Large",
+  "n-000160": "Body Large",
+  "n-000172": "Body Large",
+  "n-000185": "Body Large",
+  "n-000195": "Body Large",
+  "n-000208": "Body Large",
+  "n-000221": "Body Large",
+  "n-000241": "Body Large",
+  "n-000242": "Body Large",
+  "n-000258": "Body Large",
+  "n-000310": "Body Large",
+  "n-000328": "Body Large",
+  "n-000340": "Body Large",
+  "n-000496": "Label Large",
+  "n-000500": "Label Large",
+  "n-000503": "Label Large",
+  "n-000522": "Label Large",
+  "n-000324": "Label XL",
+  "n-000325": "Label XL",
+  "n-000475": "Label Medium",
+  "n-000498": "Label Medium",
+  "n-000358": "Label",
+  "n-000360": "Label",
+  "n-000362": "Label",
+  "n-000364": "Label",
+  "n-000366": "Label",
+  "n-000368": "Label",
+  "n-000370": "Label",
+  "n-000372": "Label",
+  "n-000374": "Label",
+  "n-000376": "Label",
+  "n-000378": "Label",
+  "n-000388": "Label",
+  "n-000390": "Label",
+  "n-000392": "Label",
+  "n-000394": "Label",
+  "n-000396": "Label",
+  "n-000406": "Label",
+  "n-000408": "Label",
+  "n-000410": "Label",
+  "n-000419": "Label",
+  "n-000421": "Label",
+  "n-000423": "Label",
+  "n-000425": "Label",
+  "n-000427": "Label",
+  "n-000429": "Label",
+  "n-000439": "Label",
+  "n-000441": "Label",
+  "n-000443": "Label",
+  "n-000445": "Label",
+  "n-000447": "Label",
+  "n-000449": "Label",
+  "n-000451": "Label",
+  "n-000461": "Label",
+  "n-000463": "Label",
+  "n-000465": "Label",
+  "n-000467": "Label",
+  "n-000352": "Button",
+  "n-000382": "Button",
+  "n-000400": "Button",
+  "n-000413": "Button",
+  "n-000433": "Button",
+  "n-000455": "Button",
+  "n-000354": "Label Small",
+  "n-000384": "Label Small",
+  "n-000402": "Label Small",
+  "n-000415": "Label Small",
+  "n-000435": "Label Small",
+  "n-000457": "Label Small",
+  "n-000270": "Body",
+  "n-000278": "Body",
+  "n-000286": "Body",
+  "n-000294": "Body",
+  "n-000013": "Label XS",
+  "n-000015": "Label XS",
+  "n-000017": "Label XS",
+  "n-000009": "Label Medium 2",
+  "n-000025": "Button Small",
+  "n-000476": "Body Small",
+  "n-000536": "Label 2",
+  "n-000538": "Label 2",
+  "n-000540": "Label 2",
+  "n-000546": "Label 2",
+  "n-000548": "Label 2",
+  "n-000550": "Label 2",
+  "n-000505": "Caption",
+  "n-000506": "Caption"
+ },
+ "unusedBasis": {
+  "colors": 25,
+  "text": [
+   "H1 Small",
+   "H2",
+   "H3",
+   "H4",
+   "H5",
+   "H6",
+   "Lead Large",
+   "Lead"
+  ]
+ }
+}

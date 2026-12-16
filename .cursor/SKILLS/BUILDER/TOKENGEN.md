@@ -19,9 +19,21 @@ A typography token is one `textStyles[]` entry. The digest name is `tokens[style
 
 ## Part A: styles, in setup
 
-1. Create the Assets folders Templates, Organisms, and Design tokens. Reuse a folder that already has that name.
+1. Create these Assets folders. Reuse a folder that already has that name. Do not create Organisms, Design tokens, or Sections.
+
+| Folder | What goes there |
+| --- | --- |
+| Buttons | Buttons, grouped by look (fill, text colour, border, radius, font) |
+| Navigation | Header, footer, and any search bar |
+| Cards | Repeated block with text plus an image, a heading, a button, or the class card |
+| Templates | Page sections. The author first called this Sections, then renamed it |
+| Forms | Visible forms, with their fields |
+| Specials | Anything that fits none of the five above |
+| Colors | Color styles. Not components |
 
 2. From `tokens.json`, create one color style per `colours` entry (`framer.name`, `framer.light`) and one text style per `textStyles` entry. Read `tag`, `fontFamily`, `fontWeight`, `fontSize`, `lineHeight`, `letterSpacing`, `transform`, and `colorStyle` from `framer`. When `letterSpacing` is `normal`, send `0em`. A stored `0em` is sent as that length. Create a heading tag only when `roles` includes it. Skip a text style whose `fontSize` is `0px`. It draws no glyphs. Write its name under Notes in `run.md`.
+
+Put every color style in Colors. A `VirtualReferenceNode` whose parent is the Colors folder and whose `reference` is the color style id. Reuse a reference that already points at that style. A color style is not left outside a folder. Text styles stay where they are.
 
 3. A missing font is one line under Notes in `run.md`.
 
@@ -61,6 +73,6 @@ The hidden frames for anchors omitted because their parent was kept get no stack
 
 ## Goal
 
-Part A: color and text styles and the Templates, Organisms, and Design tokens folders exist before any worker starts, and a missing font is one line in `run.md`.
+Part A: color and text styles and the Buttons, Navigation, Cards, Templates, Forms, Specials, and Colors folders exist before any worker starts. Every color style is in Colors. A missing font is one line in `run.md`.
 
 Part B: in each organism, text and image variables, variants for sibling layers that share a box, and link variables and hrefs are set from the digest. Omitted anchors are hidden frames.

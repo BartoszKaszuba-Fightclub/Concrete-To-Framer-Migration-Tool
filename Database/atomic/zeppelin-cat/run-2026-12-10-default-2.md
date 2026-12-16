@@ -1,0 +1,83 @@
+# Run 2026-12-10, default mode, second run (zeppelin-cat)
+
+Framer session: 8S9OJ6 (scratch project, branch n1w3ai945). Programs: Database/atomic/zeppelin-cat/programs/01-styles.js to 17-verify.js, run in file-name order with exec. No publish was run. No screenshots were taken.
+
+## Result per program
+
+| Program | ms | check | expected (index.json) | match | error |
+|---|---|---|---|---|---|
+| 01-styles | 534 | ff5c1989 | ff5c1989 | match | none |
+| 02-button | 4644 | 606a813a | 606a813a | match | none |
+| 03-cards | 1797 | 576e163e | 576e163e | match | none |
+| 04-header | 1021 | fe03c8da | fe03c8da | match | none |
+| 05-section-1 | 1440 | 579a9287 | 579a9287 | match | none |
+| 06-section-2 | 1426 | 7fa358de | 7fa358de | match | none |
+| 07-section-3 | 1268 | f912511f | f912511f | match | none |
+| 08-section-4 | 1100 | 642728ca | 642728ca | match | none |
+| 09-section-5 | 877 | 4438331a | 4438331a | match | none |
+| 10-section-6 | 954 | 3303bd86 | 3303bd86 | match | none |
+| 11-footer | 1471 | 4dd0807a | 4dd0807a | match | none |
+| 12-page | 1122 | eb94249d | eb94249d | match | none |
+| 13-template | 815 | c5396cbf | c5396cbf | match | none |
+| 14-cms | 936 | a4f50c4c | a4f50c4c | match | none |
+| 15-cleanup | 19153 | 9febf380 | 9febf380 | match | none |
+| 16-folders | 1743 | 70e3b39c | 70e3b39c | match | none |
+| 17-verify | 575 | c8768262 | c8768262 | match | none |
+
+Summed program time (the ms values): 40876 ms. Of the 17 programs, 17 matched their expected check on the first run. No program returned a top-level error, so no program was run a second time.
+
+## Timing
+
+- Start: 11:27:25
+- End: 11:35:30
+- Total: 00:08:05 (485 s)
+
+The summed program time (40.9 s) is smaller than the total; the total also includes time outside the programs' own runtime (exec round trips and reading each file).
+
+## Notes on the run
+
+- Check scope: the check value is a hash of the DATA literal in each program (line 134 in most files), not of the whole file. A matching check confirms the data literal was passed unchanged. The surrounding helper code was passed as read with the Read tool.
+- 15-cleanup took 19153 ms, far above the other programs. The log shows it removed the module Primary Button (with one Assets reference), Arrow Left and Arrow Right. No stale component was removed.
+- 16-folders canvas placement did not take effect. The program reports `canvas.key` = "ComponentNode left/top", but the log and errors show that Framer refused the position attribute: `Cannot apply left to ComponentNode` and `Cannot apply top to ComponentNode` for 13 components, and the same for LayoutTemplateNode. The "key" is a false positive: the read-back for the first component (target 0,0) matched the default position, so the program recorded the method as working. Its `refused` list does record both refusals. The components were not moved on the canvas.
+- 17-verify lists a folder named "Till Janek" among the project folders. The pipeline does not create this folder. It is reported as returned.
+- tree.errors keys per program (from the exec output; "Ground nodes overlap each other" appears in 02 to 12 and 14 and 16):
+  - 01, 13, 15, 17: no errors key.
+  - 02, 04 to 10, 12, 14: Ground nodes overlap each other.
+  - 03: Ground nodes overlap each other; CMS Collection List has no repeated descendant (4 entries, Cards 009 list).
+  - 11: Border is incomplete (14 entries); Ground nodes overlap each other.
+  - 16: Cannot apply left / top to ComponentNode (13 entries each); Cannot apply left / top to LayoutTemplateNode (1 entry each); Ground nodes overlap each other.
+
+## 16-folders: full returned output
+
+```json
+{"output":{"result":"{\"ms\":1743,\"check\":\"70e3b39c\",\"log\":[\"13 stale references removed\",\"canvas ComponentNode left/top: ignored (read back 0,0)\",\"canvas LayoutTemplateNode left/top: ignored (read back 0,0)\"],\"Buttons\":1,\"Cards\":4,\"Navigation\":2,\"Templates\":6,\"c:Accent\":2,\"c:Text\":5,\"c:Surface\":6,\"c:Border\":3,\"t:Headings\":4,\"t:Buttons\":3,\"t:Body\":4,\"t:Labels\":8,\"canvas\":{\"key\":\"ComponentNode left/top\",\"placed\":14,\"rows\":[[\"Buttons\",1,340],[\"Navigation\",2,200],[\"Cards\",4,200],[\"Templates\",7,9645]],\"refused\":[\"ComponentNode left/top: ignored (read back 0,0)\",\"LayoutTemplateNode left/top: ignored (read back 0,0)\"]}}","tree":{"changedNodeCount":89,"renamedIds":{"vr7n9b0":"entity-ref-IarjfyLS6","vr7n9i1":"entity-ref-fHlmmlI8B","vr7n9i2":"entity-ref-IWP3rTM5b","vr7n9i3":"entity-ref-X4HtP4X6k","vr7n9j4":"entity-ref-e50ukuy_o","vr7n9j5":"entity-ref-mL5NcXEMx","vr7n9j6":"entity-ref-jca8gLEHV","vr7n9k7":"entity-ref-Cr9rWn_g_","vr7n9k8":"entity-ref-WFEWObLUn","vr7n9l9":"entity-ref-JYratjAFW","vr7n9la":"entity-ref-abPcqQud3","vr7n9lb":"entity-ref-QhYg9t1Y_","vr7n9mc":"entity-ref-rKSnA0jbt"},"errors":{"Cannot apply `left` to `ComponentNode`.":["IarjfyLS6","mL5NcXEMx","jca8gLEHV","fHlmmlI8B","IWP3rTM5b","X4HtP4X6k","e50ukuy_o","Cr9rWn_g_","WFEWObLUn","JYratjAFW","abPcqQud3","QhYg9t1Y_","rKSnA0jbt"],"Cannot apply `top` to `ComponentNode`.":["IarjfyLS6","mL5NcXEMx","jca8gLEHV","fHlmmlI8B","IWP3rTM5b","X4HtP4X6k","e50ukuy_o","Cr9rWn_g_","WFEWObLUn","JYratjAFW","abPcqQud3","QhYg9t1Y_","rKSnA0jbt"],"Cannot apply `left` to `LayoutTemplateNode`.":["YbwbS4pBJ"],"Cannot apply `top` to `LayoutTemplateNode`.":["YbwbS4pBJ"]},"linter":{"warnings":{"Component variants should usually have an opaque background fill so text remains legible on different backgrounds":[{"id":"ywd2vY3FM","theme":"light"},{"id":"ILjecGQFX","theme":"light"},{"id":"P3yVb996u","theme":"light"},{"id":"zsZCPuBb7","theme":"light"},{"id":"j6dHJxQoi","theme":"light"}],"Element has zero height":["EfFo390fR","q03v9JR2s","djj4cpy31"],"Visible siblings in a stack might be too close. If this is not intended, set `gap` on the parent or wrap either sibling in a frame with `padding`.":[{"id":"AT7SpEvJr","siblingIds":["VCH4vDaJC","lxPcwYNhH"],"spacing":-300,"minSpacing":4,"axis":"horizontal"},{"id":"GEY1dGetd","siblingIds":["z8loieljZ","U8PtxaQqi"],"spacing":-514,"minSpacing":4,"axis":"vertical"},{"id":"GEY1dGetd","siblingIds":["U8PtxaQqi","b4NETO0N9"],"spacing":-500,"minSpacing":4,"axis":"vertical"},{"id":"U8PtxaQqi","siblingIds":["jvddEfvuc","bqlDM7kLD"],"spacing":-395,"minSpacing":4,"axis":"horizontal"},{"id":"U8PtxaQqi","siblingIds":["bqlDM7kLD","sjBWwOmTi"],"spacing":-363,"minSpacing":4,"axis":"horizontal"},{"id":"U8PtxaQqi","siblingIds":["sjBWwOmTi","HKbj4GjsO"],"spacing":-362,"minSpacing":4,"axis":"horizontal"},{"id":"U8PtxaQqi","siblingIds":["HKbj4GjsO","LslQupAJn"],"spacing":-344,"minSpacing":4,"axis":"horizontal"},{"id":"z8loieljZ","siblingIds":["eqBCMxMFI","on2D6H6FN"],"spacing":-696,"minSpacing":4,"axis":"horizontal"},{"id":"vHO_lOWTe","siblingIds":["z0mH51nJ6","PaNhGV8Gd"],"spacing":-300,"minSpacing":4,"axis":"horizontal"},{"id":"NLcArNjOQ","siblingIds":["fMwitYjY5","X8MgF49cV"],"spacing":-109.5,"minSpacing":4,"axis":"vertical"},{"id":"JrW8j41GM","siblingIds":["k6_AcoA5f","qUlYFaYve"],"spacing":-200,"minSpacing":4,"axis":"vertical"},{"id":"JrW8j41GM","siblingIds":["qUlYFaYve","lqgbr5gFP"],"spacing":-122,"minSpacing":4,"axis":"vertical"},{"id":"smdDgU_81","siblingIds":["Cf_AApndN","y5vl8fgV1"],"spacing":-412,"minSpacing":4,"axis":"vertical"},{"id":"smdDgU_81","siblingIds":["y5vl8fgV1","n6EYWsGD9"],"spacing":-200,"minSpacing":4,"axis":"vertical"},{"id":"smdDgU_81","siblingIds":["n6EYWsGD9","PGLN3FT9_"],"spacing":-180,"minSpacing":4,"axis":"vertical"},{"id":"sgtFrf3zY","siblingIds":["AIEJdSLRf","KFB4HU2NU"],"spacing":-122,"minSpacing":4,"axis":"vertical"}]},"errors":{"Ground nodes overlap each other":["ywd2vY3FM","knGkubGjw","sEeDEEmnP","iAuhFhW0M","UijJW4QGM","eXU0QIcZz","LDxOF7f89","GtgvrF3li","ILjecGQFX","nklVLjXXc","QXZD9DfCe","YaaAHLXZe","P3yVb996u","pUEPOeZN6","wf0Cm9_Aa","zsZCPuBb7","VjS5rEVq6","VQUNTQ8k_","XMxuO0BUh","j6dHJxQoi","sneohIkai","Uv21hc3OX","YP0RGCb3q","tbJjZp54W","vSzerdpPU","ZGmSoDJZd","hYtbDFq9t","HQ3gCt7pG","iq1BxQwe_","aoa7eC6OG","ITUbDpTL8","bgNxDee8J","AO6rdedJw","yRNOpsXT0","b2Z9PNeAJ","qoY_aySt9","W8_28jwHz","nRKvcKaQB","TstCChhIB","x0uV0F09X","jwo64c2_n","CUDsHn1yo","ygPopv8jb","KhAn6DMr8","ZEytlHJht","IoRxDZBcM"]}}},"output":"16-folders.js: folders\n"}}
+```
+
+## 17-verify: full returned output
+
+```json
+{"output":{"result":"{\"ms\":575,\"check\":\"c8768262\",\"log\":[],\"components\":{\"Primary Button\":{\"variants\":\"M/M/L/L/Dark\",\"variables\":7,\"layers\":26,\"instances\":10},\"Card 009\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":5,\"layers\":33,\"instances\":4},\"Card 011\":{\"variants\":\"Desktop/Tablet/Phone\",\"variables\":5,\"layers\":25,\"instances\":3},\"Card 012\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":5,\"layers\":41,\"instances\":4},\"Card 016\":{\"variants\":\"Desktop/Tablet/Phone\",\"variables\":2,\"layers\":22,\"instances\":0},\"Header\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":205,\"instances\":4},\"Section 1 Voorraadactie\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":113,\"instances\":16},\"Section 2 Duurzame oplossingen voor\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":65,\"instances\":12},\"Section 3 Meer inzicht meer\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":81,\"instances\":4},\"Section 4 Wat vraagt uw\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":77,\"instances\":16},\"Section 5 Samen vooruit Kom\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":109,\"instances\":4},\"Section 6 Uw Bouwplaats onze\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":53,\"instances\":4},\"Footer\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":981,\"instances\":4}},\"colourStyles\":\"16/16\",\"textStyles\":\"19/19\",\"externalModules\":[\"Circle Small\"],\"template\":{\"assigned\":true,\"breakpoints\":[\"Desktop 1920px (n-000004 Header, slot, n-000346 Footer)\",\"Laptop 1440px (n-000004 Header, slot, n-000346 Footer)\",\"Tablet 810px (n-000004 Header, slot, n-000346 Footer)\",\"Phone 390px (n-000004 Header, slot, n-000346 Footer)\"]},\"metadata\":{\"title\":\"Zeppelin Cat | De officiële Caterpillar dealer van Nederland\",\"description\":\"Zeppelin Cat is de Nederlandse dealer va\"},\"baseLocale\":{\"code\":\"nl\",\"title\":\"Dutch\"},\"breakpoints\":[\"Desktop 1920px (6 instances)\",\"Laptop 1440px (6 instances)\",\"Tablet 810px (6 instances)\",\"Phone 390px (6 instances)\"],\"collections\":{\"Cards 009\":5,\"Cards 016\":4},\"folders\":[\"Till Janek\",\"Buttons\",\"Cards\",\"Navigation\",\"Templates\",\"Accent\",\"Text\",\"Surface\",\"Border\",\"Headings\",\"Body\",\"Labels\"]}","tree":{"changedNodeCount":0},"output":"17-verify.js: verify\n"}}
+```
+
+## Re-run 16-folders and 17-verify (canvas fix)
+
+Session 8S9OJ6. Each program was passed whole as the exec "program", unchanged from its file.
+
+| Program | ms | check | index.json check | match |
+|---|---|---|---|---|
+| 16-folders.js (folders) | 2966 | 1efed8eb | 1efed8eb | yes |
+| 17-verify.js (verify) | 815 | c8768262 | c8768262 | yes |
+
+Summary: 16-folders placed 55 variant frames, all 55 read back at the target position, 0 refused. 17-verify reports 55 canvas frames and 0 overlaps.
+
+### 16-folders.js full result
+
+```json
+{"output":{"result":"{\"ms\":2966,\"check\":\"1efed8eb\",\"log\":[],\"Buttons\":1,\"Cards\":4,\"Navigation\":2,\"Templates\":6,\"c:Accent\":2,\"c:Text\":5,\"c:Surface\":6,\"c:Border\":3,\"t:Headings\":4,\"t:Buttons\":3,\"t:Body\":4,\"t:Labels\":8,\"canvas\":{\"placed\":55,\"verified\":55,\"rows\":[[\"Buttons\",1,200],[\"Navigation\",2,200],[\"Cards\",4,200],[\"Templates\",6,200],[\"Template\",1,9645]],\"refused\":[]}}","tree":{"changedNodeCount":64,"linter":{"warnings":{"Component variants should usually have an opaque background fill so text remains legible on different backgrounds":[{"id":"ywd2vY3FM","theme":"light"},{"id":"ILjecGQFX","theme":"light"},{"id":"P3yVb996u","theme":"light"},{"id":"zsZCPuBb7","theme":"light"},{"id":"j6dHJxQoi","theme":"light"}],"Element has zero height":["EfFo390fR","q03v9JR2s","djj4cpy31"],"Visible siblings in a stack might be too close. If this is not intended, set `gap` on the parent or wrap either sibling in a frame with `padding`.":[{"id":"AT7SpEvJr","siblingIds":["VCH4vDaJC","lxPcwYNhH"],"spacing":-300,"minSpacing":4,"axis":"horizontal"},{"id":"GEY1dGetd","siblingIds":["z8loieljZ","U8PtxaQqi"],"spacing":-514,"minSpacing":4,"axis":"vertical"},{"id":"GEY1dGetd","siblingIds":["U8PtxaQqi","b4NETO0N9"],"spacing":-500,"minSpacing":4,"axis":"vertical"},{"id":"U8PtxaQqi","siblingIds":["jvddEfvuc","bqlDM7kLD"],"spacing":-395,"minSpacing":4,"axis":"horizontal"},{"id":"U8PtxaQqi","siblingIds":["bqlDM7kLD","sjBWwOmTi"],"spacing":-363,"minSpacing":4,"axis":"horizontal"},{"id":"U8PtxaQqi","siblingIds":["sjBWwOmTi","HKbj4GjsO"],"spacing":-362,"minSpacing":4,"axis":"horizontal"},{"id":"U8PtxaQqi","siblingIds":["HKbj4GjsO","LslQupAJn"],"spacing":-344,"minSpacing":4,"axis":"horizontal"},{"id":"z8loieljZ","siblingIds":["eqBCMxMFI","on2D6H6FN"],"spacing":-696,"minSpacing":4,"axis":"horizontal"},{"id":"vHO_lOWTe","siblingIds":["z0mH51nJ6","PaNhGV8Gd"],"spacing":-300,"minSpacing":4,"axis":"horizontal"},{"id":"NLcArNjOQ","siblingIds":["fMwitYjY5","X8MgF49cV"],"spacing":-109.5,"minSpacing":4,"axis":"vertical"},{"id":"JrW8j41GM","siblingIds":["k6_AcoA5f","qUlYFaYve"],"spacing":-200,"minSpacing":4,"axis":"vertical"},{"id":"JrW8j41GM","siblingIds":["qUlYFaYve","lqgbr5gFP"],"spacing":-122,"minSpacing":4,"axis":"vertical"},{"id":"smdDgU_81","siblingIds":["Cf_AApndN","y5vl8fgV1"],"spacing":-412,"minSpacing":4,"axis":"vertical"},{"id":"smdDgU_81","siblingIds":["y5vl8fgV1","n6EYWsGD9"],"spacing":-200,"minSpacing":4,"axis":"vertical"},{"id":"smdDgU_81","siblingIds":["n6EYWsGD9","PGLN3FT9_"],"spacing":-180,"minSpacing":4,"axis":"vertical"},{"id":"sgtFrf3zY","siblingIds":["AIEJdSLRf","KFB4HU2NU"],"spacing":-122,"minSpacing":4,"axis":"vertical"}]}}},"output":"16-folders.js: folders\n"}}
+```
+
+### 17-verify.js full result
+
+```json
+{"output":{"result":"{\"ms\":815,\"check\":\"c8768262\",\"log\":[],\"components\":{\"Primary Button\":{\"variants\":\"M/M/L/L/Dark\",\"variables\":7,\"layers\":26,\"instances\":10},\"Card 009\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":5,\"layers\":33,\"instances\":4},\"Card 011\":{\"variants\":\"Desktop/Tablet/Phone\",\"variables\":5,\"layers\":25,\"instances\":3},\"Card 012\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":5,\"layers\":41,\"instances\":4},\"Card 016\":{\"variants\":\"Desktop/Tablet/Phone\",\"variables\":2,\"layers\":22,\"instances\":0},\"Header\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":205,\"instances\":4},\"Section 1 Voorraadactie\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":113,\"instances\":16},\"Section 2 Duurzame oplossingen voor\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":65,\"instances\":12},\"Section 3 Meer inzicht meer\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":81,\"instances\":4},\"Section 4 Wat vraagt uw\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":77,\"instances\":16},\"Section 5 Samen vooruit Kom\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":109,\"instances\":4},\"Section 6 Uw Bouwplaats onze\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":53,\"instances\":4},\"Footer\":{\"variants\":\"Desktop/Tablet/Phone/Wide\",\"variables\":0,\"layers\":981,\"instances\":4}},\"colourStyles\":\"16/16\",\"textStyles\":\"19/19\",\"externalModules\":[\"Circle Small\"],\"template\":{\"assigned\":true,\"breakpoints\":[\"Desktop 1920px (n-000004 Header, slot, n-000346 Footer)\",\"Laptop 1440px (n-000004 Header, slot, n-000346 Footer)\",\"Tablet 810px (n-000004 Header, slot, n-000346 Footer)\",\"Phone 390px (n-000004 Header, slot, n-000346 Footer)\"]},\"metadata\":{\"title\":\"Zeppelin Cat | De officiële Caterpillar dealer van Nederland\",\"description\":\"Zeppelin Cat is de Nederlandse dealer va\"},\"baseLocale\":{\"code\":\"nl\",\"title\":\"Dutch\"},\"breakpoints\":[\"Desktop 1920px (6 instances)\",\"Laptop 1440px (6 instances)\",\"Tablet 810px (6 instances)\",\"Phone 390px (6 instances)\"],\"collections\":{\"Cards 009\":5,\"Cards 016\":4},\"folders\":[\"Till Janek\",\"Buttons\",\"Cards\",\"Navigation\",\"Templates\",\"Accent\",\"Text\",\"Surface\",\"Border\",\"Headings\",\"Body\",\"Labels\"],\"canvas\":{\"frames\":55,\"overlaps\":0,\"first\":[]}}","tree":{"changedNodeCount":0},"output":"17-verify.js: verify\n"}}
+```

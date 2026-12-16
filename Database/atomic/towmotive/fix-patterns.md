@@ -1,0 +1,4 @@
+- `gap` with `space-between` is refused. Leave the gap off. (Site Navigation)
+- A link radius control on a button instance is refused (`$control__Q6zQuIFoN`). Set the radius on the button component. (Primary Button)
+- After `createComponentFromFrame`, layer ids change. Read the new tree before you patch a variant. (Hero)
+- Variant layer ids are `<variant id><primary layer id>` of the ids after the component exists, not the ids from before. (Hero)

@@ -1,0 +1,565 @@
+﻿Number,Title,Status,Iteration,Iteration start,Priority,Size,Issue state,Assignees,Labels,Created,Closed,Updated,URL,Body
+37,Improve the documents from the feedback,Backlog,Iteration 3,2026-11-02,,,OPEN,,,2026-11-12,,2026-11-12,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/37,"## Research Question
+How to implement feedback of the coaches on the documentation what is the most effective way
+
+## Description
+You need to document your stuf or you won't pass the semester
+**Reason:** KPI's
+**Evidence:** Martijn
+**Time left:** 90
+**Pivot:** Just shove what you improved in their face
+
+## mini-questions
+- [ ] What documents need improvement
+- [ ] What is the ""Rode draad"" to improve in the documents
+- [ ] What can be automated with AI
+
+## Acceptance criteria
+- [ ] Documents that received feedback are improved
+- [ ] [Another condition, if needed]
+
+## References
+* [Related tickets, research, designs, or technical references]
+
+## Feedback Metrics
+* [how do you judge you are getting closer to aswering the research question]
+
+## Jackpots
+* [Important insights from the task Fill in]
+"
+38,Set up tests,Backlog,Iteration 3,2026-11-02,,,OPEN,,,2026-11-12,,2026-11-12,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/38,"## Research Question
+How to test the Migration pipeline to improve the quality of outputs and speed of the generation
+
+## Description
+We need to test the solution on diffrent configurations of the skill and data
+**Reason:** It gives us measurable basis for advice
+**Evidence:** the test is the evidence for my claims
+**Time left:** 120
+**Pivot:** Just write what you have 
+
+## mini-questions
+- [ ] How to use AI to automate tests
+- [ ] What test set up is flexible enough to test skills and data 
+- [ ] What can we test and how to find those hypothesis
+
+## Acceptance criteria
+- [ ] Make a template for writing tests
+
+## References
+* [Related tickets, research, designs, or technical references]
+
+## Feedback Metrics
+* [how do you judge you are getting closer to aswering the research question]
+
+## Jackpots
+* [Important insights from the task Fill in]
+"
+39,Document everything you learned form improvement pipeline,Backlog,Iteration 3,2026-11-02,,,OPEN,,,2026-11-12,,2026-11-12,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/39,"## Research Question
+What insights were gathered during the automated improvement pipeline setup
+
+## Description
+We need to gather insights from running of the pipeline to uncover how to use tokens efficiently
+**Reason:** I used a lot of tokens I cannot comfirm specific insights but I get gather trends
+**Evidence:** observations study or smth
+**Time left:** 60
+**Pivot:** Just move on
+
+## mini-questions
+- [ ] What hypothesies can you construct from agents output
+- [ ] what are the results, 
+- [ ] what worked?
+
+## Acceptance criteria
+- [ ] 
+
+## References
+* [Related tickets, research, designs, or technical references]
+
+## Feedback Metrics
+* [how do you judge you are getting closer to aswering the research question]
+
+## Jackpots
+* [Important insights from the task Fill in]
+"
+11,US5: Content and style mapping,In progress,Iteration 3,2026-11-02,,,OPEN,BartoszKaszuba-Fightclub,enhancement,2026-10-05,,2026-10-05,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/11,"## Requirement
+As a designer, I want text, typography, colours, and spacing to be mapped to the correct components and reusable styles, so that less manual correction is needed.
+
+## Description
+The migration workflow should identify and map the visual characteristics from the legacy site into appropriate Framer components and reusable design tokens or styles. This reduces the amount of manual polishing required after the initial conversion.
+
+## Deliverables
+- [ ] Style mapping and token extraction workflow
+- [ ] Reviewable style-to-component matching list
+
+## Acceptance criteria
+- [ ] Text, typography, colours, and spacing are mapped to intended Framer reusable styles or component props
+- [ ] Designers can review and override mappings where source styling is ambiguous
+
+## Subtasks
+- [ ] Define style extraction rules from source HTML and CSS
+- [ ] Validate mappings against design consistency checks
+
+## Priority
+High
+
+## Dependencies / references
+- CMS migration project brief
+- Content and style mapping requirement"
+42,Make a test and let cursor run it,In progress,Iteration 3,2026-11-02,,,OPEN,,,2026-11-17,,2026-11-17,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/42,"## Research Question
+[What need, problem, or research question does this address?]
+
+## Description
+[Briefly explain the feature, its context, and the expected outcome.]
+**Reason:**
+**Evidence:**
+**Time left:**
+**Pivot:** 
+
+## mini-questions
+- [ ] [what do I need to know/ questions to answer the question]
+
+## Acceptance criteria
+- [ ] [Observable condition that must be met]
+- [ ] [Another condition, if needed]
+
+## References
+* [Related tickets, research, designs, or technical references]
+
+## Feedback Metrics
+* [how do you judge you are getting closer to aswering the research question]
+
+## Jackpots
+* [Important insights from the task Fill in]
+
+## What do you see?
+"
+8,US6: Editable component properties,Done,Iteration 3,2026-11-02,,,CLOSED,BartoszKaszuba-Fightclub,enhancement,2026-10-05,2026-11-25,2026-11-25,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/8,"## Requirement
+As a designer, I want reusable components to expose relevant properties such as text, images, colours, variants, and interaction settings, so that I can reuse and adjust them through normal Framer controls.
+
+## Description
+Components generated during migration should surface key properties through standard Framer controls so that designers can reuse and customise them without writing code. The component API should be meaningful and limited to properties that matter for content and design variations.
+
+## Deliverables
+- [ ] Editable component property specification
+- [ ] Reusable component configuration checklist
+
+## Acceptance criteria
+- [ ] Reusable components expose important editable properties via standard Framer controls
+- [ ] Designers can adjust variant, content, image, and colour values without custom code work
+
+## Subtasks
+- [ ] Define required component properties by component type
+- [ ] Validate control exposure across sample components
+
+## Priority
+High
+
+## Dependencies / references
+- CMS migration project brief
+- Editable component properties requirement"
+10,US4: Use native Framer components,Done,Iteration 3,2026-11-02,,,CLOSED,BartoszKaszuba-Fightclub,enhancement,2026-10-05,2026-11-25,2026-11-25,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/10,"## Requirement
+As a designer, I want migrated pages to use native, reusable Framer components, so that the result remains editable and maintainable.
+
+## Description
+The migration system should prefer native Framer components over customised code-heavy structures whenever possible. This keeps the result editable for non-developers and supports easier long-term maintenance and reuse across projects.
+
+## Deliverables
+- [ ] Native component mapping guidance
+- [ ] Reusable Framer component library recommendations
+
+## Acceptance criteria
+- [ ] Generated pages primarily use native Framer components
+- [ ] Reusable structures can be adjusted in the Framer UI without custom code changes
+
+## Subtasks
+- [ ] Define component mapping rules for source patterns
+- [ ] Validate native component suitability against legacy page patterns
+
+## Priority
+High
+
+## Dependencies / references
+- CMS migration project brief
+- Native Framer components and code overrides research"
+13,US2: Preserve heading semantics from H1 to H6,Done,Iteration 3,2026-11-02,,,CLOSED,BartoszKaszuba-Fightclub,enhancement,2026-10-05,2026-11-25,2026-11-25,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/13,"## Requirement
+As a designer, I want heading levels from H1 to H6 to be preserved independently of their visual styling, so that the migrated website has the correct semantic structure.
+
+## Description
+The migration process should preserve semantic heading structure even when the source HTML uses visual styling that differs from the underlying heading level. This ensures the resulting Framer pages retain proper hierarchy for accessibility, SEO, and content structure.
+
+## Deliverables
+- [ ] Heading semantic mapping rules
+- [ ] Reviewable heading correction workflow for H3+ levels
+
+## Acceptance criteria
+- [ ] H1 to H6 levels are preserved separately from visual styling decisions
+- [ ] Designers can quickly correct heading semantics that are ambiguous in the source HTML
+
+## Subtasks
+- [ ] Define semantic heading extraction rules from legacy markup
+- [ ] Validate H3-H6 fallback and manual-correction workflow
+
+## Priority
+High
+
+## Dependencies / references
+- CMS migration project brief
+- Content structure and semantic headings research notes"
+16,US1: Automatic website capture,Done,Iteration 3,2026-11-02,,,CLOSED,BartoszKaszuba-Fightclub,enhancement,2026-10-05,2026-11-25,2026-11-25,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/16,"## Requirement / Research Question
+As a designer, I want the tool to capture every source page automatically, so that I do not have to import pages one by one.
+
+## Description
+The migration workflow should automatically discover and capture the full source website, including page structure, metadata, and key content, without requiring designers to import pages one by one. This reduces manual effort and keeps the migration process consistent across large legacy sites.
+
+## Deliverables
+- [ ] Automated source-page capture workflow
+- [ ] Page coverage and import review report
+
+## Acceptance criteria
+- [ ] The system can identify and capture all source pages in scope without manual one-by-one imports
+- [ ] Designers can review captured pages and identify missing or incomplete coverage
+
+## Subtasks
+- [ ] Define page discovery rules for target source website
+- [ ] Validate automatic capture against a representative set of pages
+
+## Priority
+High
+
+## Dependencies / references
+- CMS migration project brief
+- Concrete CMS source website inventory"
+18,US7: Minimal use of code overrides,Done,Iteration 3,2026-11-02,,,CLOSED,BartoszKaszuba-Fightclub,enhancement,2026-10-05,2026-11-25,2026-11-25,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/18,"## Requirement / Research Question
+As a designer, I want the tool to use native Framer elements whenever possible and explain any necessary code overrides, so that the migrated website remains accessible to non-developers.
+
+## Description
+The migration workflow should minimise custom code and overrides, and when code is necessary it should clearly justify why the override is required and how it impacts editor usability. This preserves Framer editability and reduces long-term maintenance risk.
+
+## Deliverables
+- [ ] Native-to-override decision framework
+- [ ] Override explanation and risk review guidance
+
+## Acceptance criteria
+- [ ] The tool prefers native Framer elements for standard patterns
+- [ ] Any required override is documented and justified for designer review
+
+## Subtasks
+- [ ] Identify patterns that require overrides and those that can remain native
+- [ ] Define override documentation format for design review
+
+## Priority
+Medium
+
+## Dependencies / references
+- CMS migration project brief
+- Minimal use of code overrides requirement"
+19,Analysis of existing tool,Done,Iteration 3,2026-11-02,,,CLOSED,,,2026-10-13,2026-11-03,2026-11-03,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/19,"## Requirement / Research Question
+Content and style mapping
+
+## Description
+read Marijn's tool and extract all the best practices for you're own tool
+
+## Deliverables
+- [x] Maybe a document
+- [x] Definitely a list of good practices to adhere to 
+## Acceptance criteria
+- [x] List is simple to understand fo the team members
+- [x] List discusses high level abstractions
+
+## Priority
+[High 
+
+## Dependencies / references
+ticket #11 
+https://app.notion.com/p/50-Marijn-Tool-3f837aa43b7580d49426d092077d2d7f?source=copy_link
+"
+32,Implement Wouters feedback on readability,Done,Iteration 3,2026-11-02,,,CLOSED,,,2026-11-02,2026-11-03,2026-11-03,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/32,"## Research Question
+How to make the working of the pipeline readable.
+
+## Description
+[Briefly explain the feature, its context, and the expected outcome.]
+**Reason:** Feedback from Wouter
+**Evidence:** Notion comments
+**Time left:** 60min
+**Pivot:** Use AI and send it to Wouter
+
+## mini-questions
+- [x] Would a person not knowing nothing about the project understand what happens in the pipeline?
+
+## Acceptance criteria
+- [x] All the difficult words are explained in the ()
+
+## References
+* 
+
+## Feedback Metrics
+* You can visualize how the pipeline does what it does
+
+## Jackpots
+* You can read it in one go and it's clear you don't zone out
+"
+36,improvement pipeline outcomes review,Done,Iteration 3,2026-11-02,,,CLOSED,,,2026-11-11,2026-11-18,2026-11-18,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/36,"## Research Question
+What is the quality of the improvements made by the improvement pipeline.
+
+## Description
+I have build a pipeline that automatically improves on the my product and left it running in the night without supervision, now I need to manually review the changes AI made to see if it has actually improved on the product and what what lessons I can take from it
+
+**Reason:** Just letting AI improve on the design without reviewing it's work would diminish the agency and steering necessary to make the project succesful.
+**Evidence:** experience
+**Time left:** 120
+**Pivot:** Continue building
+
+## mini-questions
+- [x] What did the agents do during their runs
+- [x] What improvements were committed per run
+- [x] Did the commits solve the problem and improved the amount of criteria that pass?
+- [x] Which commits only worsened the performance of the pipeline
+
+## Acceptance criteria
+- [ ] Documentation made by the agent has been reviewed 
+- [ ] the history of changes has been traced back 
+
+## Feedback Metrics
+* List fills up with the ideas agent had to improve the pipeline
+
+## Jackpots
+* you have a list of ideas that worked to improve the pipeline and can reason about other ideas to improve it 
+"
+43,Experiment with rematch,Done,Iteration 3,2026-11-02,,,CLOSED,,,2026-11-19,2026-11-20,2026-11-20,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/43,"## Research Question
+[What need, problem, or research question does this address?]
+
+## Description
+[Briefly explain the feature, its context, and the expected outcome.]
+**Reason:** Rematch seems like a promising opportunity for migrating websites to framer Youp already showed better results in a month than me sitting on the project
+**Evidence:** Rematch repo
+**Time left:** 90
+**Pivot:** go on with testing of your own solution
+
+## mini-questions
+- [x] What is rematch used for 
+- [x] How does rematch work
+- [x] how can I let agents run autonomously
+
+## Feedback Metrics
+* You know what rematch is
+* You know what rematch is used for
+* You run it autonomously through agents
+
+## Jackpots
+* You got two websites exported with cloude and cursor
+"
+56,"Split the builder into setup, workers and assembly",Done,Iteration 3,2026-11-02,,,CLOSED,,,2026-12-15,2026-12-15,2026-12-15,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/56,"## Research Question
+How do I get a full page placed when one builder turn stops halfway?
+
+## Description
+The early full runs stopped before the page was placed. On 20 November the builder was split into a setup step, one worker per section, and an assembly step. Layout is taken from the measured boxes. The same day the first full Towmotive test produced a short list of fixes.
+**Reason:** One turn over every section left organisms unplaced.
+**Evidence:** 0e1a575 is the baseline from before the split. 3309abf is the setup, workers and assembly. 67435d0 builds layout from measured geometry. 7e52f75 is the fixes from that first Towmotive run.
+**Pivot:** If a worker cannot place its section, write that in the run status and continue with the next section.
+
+## mini-questions
+- [x] Where does a full run stop
+- [x] Can each section be built from its own brief
+- [x] Does measured geometry place the section
+
+## Acceptance criteria
+- [x] The builder skill has setup, organism workers and assembly
+- [x] A run status says when the project cannot be reached
+- [x] Layout comes from the measured boxes
+
+## References
+* 3309abf, 67435d0, 7e52f75, 0e1a575 (20 November 2026)
+* #44
+
+## Jackpots
+* A section can finish without holding the whole page in one turn."
+34,Project management document,Document,Iteration 3,2026-11-02,,,OPEN,,,2026-11-02,,2026-11-04,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/34,"## Research Question
+How do we finish off this sprint?
+
+## Description
+I need to look back on what deliveries, reflections, recommendations, next steps and insights did do this iteration
+**Reason:** Looking back at this sprint I will find nuggets of wisdom to use in my next sprint, 
+**Evidence:** I will create a bunch of notes as to what I should take to next iteration
+**Time left:** 90 minutes
+**Pivot:** drop it for now
+
+## mini-questions
+- [ ] what are the reflections  
+- [ ] what are the recommendations and next steps I need to work on 
+
+## Acceptance criteria
+- [ ] Deliverables
+- [ ] do deliverables match the planning 
+- [ ] what to do the next sprint to still have a succesful delivery 
+- [ ] feedback from the coach
+- [ ] feedback from the Teacher
+- [ ] Reflections 
+
+## References
+* [Related tickets, research, designs, or technical references]
+
+## Feedback Metrics
+* Why did you do it, what did you learn, was it even worth it? Don't be angry or sad, it's just nature, life.
+
+## Jackpots
+* You have discovered the connection to your deeper self and what he wants in the future
+"
+35,Document the design iterations,Document,Iteration 3,2026-11-02,,,OPEN,,,2026-11-05,,2026-11-05,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/35,"## Research Question
+How to document the design iterations for an understandable, extendable system
+
+## Description
+You do need to find a way to document the design iterations of the Concrete to framer tool
+**Reason:** DEsign will make it easier to translate ideas and design decisions into words, which makes it easier to present and explain during the sprint delivery, it also shows how different ideas have evolved.
+**Evidence:**  That's what the biggest software design framerwork C4 says
+**Time left:** 90
+**Pivot:** Continue in the last week of the sprint when you'll make a new C4 for the system
+
+## mini-questions
+- [ ] How to structure the document such that it fits in the current context, 
+- [ ] what have you done prior semesters
+- [ ] What would a level 3 student do? Look at Jordan
+
+## Acceptance criteria
+- [ ] 
+
+## References
+* [Related tickets, research, designs, or technical references]
+
+## Feedback Metrics
+* [how do you judge you are getting closer to aswering the research question]
+
+## Jackpots
+* 
+"
+22,Add a frontend and backen error to the monitoring tool,Deprecated,Iteration 3,2026-11-02,,,OPEN,,,2026-10-19,,2026-11-03,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/22,"## Requirement
+As a user I want fightclub monitoring tool to have an integration for the following capture methods through block betterstack 
+
+Browser-SDK
+Server-SDK en logs
+
+
+## Description
+[Briefly explain the feature, its context, and the expected outcome.]
+
+## Mini-questions
+- [x] connect concret to the solution
+- [x] see if other CMS es can be connected
+- [x] How to connect frontend to better stack
+- [x] How to connect backend to better stack
+- [x] How to get all the error data in the dashboard
+
+## Acceptance criteria
+- [ ] [Observable condition that must be met]
+- [ ] [Another condition, if needed]
+
+## Subtasks
+- [ ] [Task]
+- [ ] [Task]
+
+## Priority
+[High / Medium / Low]
+
+## Dependencies / references
+[Related tickets, research, designs, or technical references]
+
+## Feedback Metrics
+- [ ] [how do you judge you are getting closer to aswering the research question]
+
+## Jackpots
+- [ ] [Document the things you are happy about worked]
+"
+23,Implementation/Documentation of the CMS monitoring,Deprecated,Iteration 3,2026-11-02,,,OPEN,,,2026-10-21,,2026-10-30,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/23,"## Requirement
+As a user I want the system to visualize the exceptions from frontend and backend of my Shopify application. 
+
+## Description
+Integrate the existing better stack to shopify emmers dev environment connection in the existing fightclub monitoring tool.
+
+## Mini-questions
+- [x] how to log in
+- [x] How to integrate better stack into the thin layer
+- [ ] What kind of visualization are in accordance with vision of the product (make a flexible and expandable thin data visualization layer which can accommodate full test suite of fightclub and possible expantions)
+- [ ] Is it possible to expand it across different CMS programs 
+
+## Acceptance criteria
+- [ ] The system must expose the number of exceptions on a graph
+- [ ] The system must visually distinguish between the frontend and backend exceptions
+- [ ] The system must visualize the exceptions in relation to time in the form of a graph
+- [ ] Data must be exportable to csv
+- [ ] The website conforms and the MCP.fightclub UI kit
+- [ ] For the presentation make an indication of how much cheaper would it be to use better stack and the way that the monitoring tool would expand our monitoring flexibility and possibilities.
+
+## Dependencies / references
+- https://mcp.fightclubagency.dev/
+
+## Feedback Metrics
+- the acceptance criteria are being checked, 
+- the future vision of the tool becomes clear, 
+- You log into the environment
+- It becomes difficult to spot mistakes
+
+## Jackpots
+- Loged in 
+- Can't improve on the dashboard anymore
+- The future vision of the tool is clear and defined in two sentences, 
+- Find a way to expand to more CMS programs
+"
+40,Research how to improve the operational processes of fightclub with monospace,Deprecated,Iteration 3,2026-11-02,,,OPEN,,,2026-11-13,,2026-11-16,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/40,"## Research Question
+how to improve the operation processes of fightclub with monospace to increate the reliability of the system
+
+## Description
+Marijn interview we need to do some business research such that it becomes clear how monospace fits in the operations of fightclub and what is it's added value
+**Reason:** We want to make our systems more reliable with monospace, because custom collectors are prone to errors and need maitnance.
+**Evidence:** interviews with Xander and Marijn
+**Time left:** 90
+**Pivot:** Move on to making presentation and focus on reasoning and evidence
+
+## mini-questions
+- [ ] How does monospace fit into the organizational process
+- [ ] what is the usecase for monospace, 
+- [ ] what is the added value of monospace
+- [ ] what are the limitations and the costs
+- [ ] how to show what it's capabilities are
+- [ ] You need to integrate some permission management into the POC
+
+## Acceptance criteria
+- [ ] A research has to be conducted into the operational utility of the tool
+- [ ] 2 Usecases with a strong justification for using monospace
+
+## References
+* 
+
+## Feedback Metrics
+* The argument I am making becomes stronger with every claime backed up with evidence. The structure follows a logical line, you don't really see that it's a school document
+
+## Jackpots
+* 
+"
+41,Document monospace,Deprecated,Iteration 3,2026-11-02,,,OPEN,,,2026-11-16,,2026-11-16,https://github.com/BartoszKaszuba-Fightclub/Concrete-To-Framer-Migration-Tool/issues/41,"## Research Question
+How to complete existing documentation to ensure value for Fightclub
+
+## Description
+Documentation has been made during the creation of Monospace POC, now it needs to be complete such that the proces may become reproducible and measured.
+**Reason:** To present the most important insights from my research and be able to reread them
+**Evidence:** I get graded based on these
+**Time left:** 60
+**Pivot:** Implement feedback marijn and Kristie gave on your document
+
+## mini-questions
+- [ ] what did I make 
+- [ ] what do I want to say in this document 
+- [ ] where does this document come form?
+- [ ]  x2
+- [ ]  x3
+
+## Acceptance criteria
+- [ ] # documents ready for review
+
+## References
+* [Related tickets, research, designs, or technical references]
+
+## Feedback Metrics
+* Are documents getting better grades
+
+## Jackpots
+* no
+"

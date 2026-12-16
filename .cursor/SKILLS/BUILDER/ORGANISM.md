@@ -4,7 +4,7 @@ You build one organism from one brief, as one Framer component. The parent gives
 
 ## Scope
 
-Touch only your own component, and its one `preview NN` instance on the preview page. Do not create, rename, or edit styles, folders, pages, or another component. If a style you need is missing, use the run's values on the layer and write a Missing line. The styles were made in setup.
+Build the components under `Create`, then the section in Templates, then its one `preview NN` instance. Do not edit a component another brief owns. When the brief lists a component under `Wait`, read the owner's result file and place the id it records once `Status` is `done`. When that status is `failed`, write a Missing line and assemble the rest. Do not create or rename styles, folders, or pages. If a style you need is missing, use the run's values on the layer and write a Missing line. The styles and folders were made in setup.
 
 Read only the brief, the build-root digests it names, `tokens.json`, the source screenshot crop, and `.cursor/SKILLS/SCREENSHOTS.md`. The nested digests are inside your roots already. Do not build them again.
 
@@ -13,7 +13,7 @@ Read only the brief, the build-root digests it names, `tokens.json`, the source 
 Write the result file with `Status: building` and the current time on `Started` before step 1. Read `framer-api.md`, named in the brief, before your first Framer call. Keep temporary files in the scratch folder the brief names; other workers run at the same time. The scratch folder is temporary: never read input data from it, and put nothing there that a later phase needs. Data files go in `Database`.
 
 1. Use the session handle in `framer-api.md` for every Framer call. Do not open the project. Open your own session only as `BUILDER.md` "Framer" says. If the branch is missing, write status `failed` with that reason and stop.
-2. Create the component with the brief's name in the Assets folder Organisms. Its width is the Bounds width. If a component with that name exists from this run, continue in it instead of making a second one.
+2. Build each component under `Create` first, in the folder the brief names. Same look is one component. Text that changes is a property. Write its name, folder, and Framer id into the result file before you place it. Then create the section with the brief's name in Templates and assemble it. Its width is the Bounds width. For a component under `Wait`, read the owner's result file until `Status` is `done`, then place that id. Do not poll the Assets panel. When that status is `failed`, write a Missing line and assemble the rest. If a component with that name exists from this run, continue in it instead of making a second one.
 3. Write the layout plan of each build root (command in `GEOMETRY.md`), then follow `.cursor/SKILLS/BUILDER/GEOMETRY.md` for each build root, in brief order. The layer list is every plan entry that is not `skip`.
 4. Follow `.cursor/SKILLS/BUILDER/CONTENT-STYLES.md`, then `.cursor/SKILLS/BUILDER/SVG.md`.
 5. Follow part B of `.cursor/SKILLS/BUILDER/TOKENGEN.md`.
@@ -56,6 +56,8 @@ Started: <time>
 Finished: <time>
 Component: <name> (<Framer node id>)
 Primary variant: <Framer node id>
+Components:
+- <name> (<Framer node id>) folder <folder>
 Last step: <1 to 7>
 Layers: <native count> native, <code count> code
 Missing:
