@@ -1,6 +1,6 @@
 # Section improvements memory
 
-Updated 23 Dec 2026, 15:33. Rules, clock, one open bet, and closed tests.
+Updated 23 Dec 2026, 16:08. Rules, clock, one open bet, and closed tests. The section step reads digest files. The facts packet files are removed.
 
 ## Rules
 
@@ -33,17 +33,23 @@ Updated 23 Dec 2026, 15:33. Rules, clock, one open bet, and closed tests.
 - 23 Dec 2026 recapture at 1440: towmotive 14.9 s, zeppelin-cat 13.3 s. After the nav-dialog capture fix, zeppelin-cat recapture 11.3 s, 967 nodes. Sources: `Database/digest/nesting/towmotive/1440/default/`, `Database/digest/nesting/zeppelin-cat/1440/default/`.
 - 23 Dec 2026 overlay page rebuild: page 1440×1838. Overlay 1440×108 at 0,0. Voorraadactie 1020. Machines 818. Source: `section-improvements/runs/2026-12-23-overlay-page-2/`.
 - 23 Dec 2026 hero-card confirm, Grok 4.7 high: towmotive 90 s, zeppelin-cat 107 s. Sources: `section-improvements/runs/2026-12-23-hero-cards-towmotive-2/`, `section-improvements/runs/2026-12-23-hero-cards-zeppelin-cat-2/`.
+- 23 Dec 2026 facts2 probes, Grok 4.7 high: towmotive 79 s, zeppelin-cat 100 s. Sources: `section-improvements/runs/2026-12-23-facts2-towmotive-1/`, `section-improvements/runs/2026-12-23-facts2-zeppelin-cat-1/`.
+- 23 Dec 2026 facts3 packet, 1440 live captures: towmotive 86,769 bytes from 12,097,214 of digest JSON; zeppelin-cat 105,798 from 13,120,670. Two runs matched. Sources: `section-improvements/runs/2026-12-23-facts3-prefilter/`.
+- 23 Dec 2026 facts3 probes, Grok 4.7 high: towmotive 77 s, zeppelin-cat 93 s. Sources: `section-improvements/runs/2026-12-23-facts3-towmotive-1/`, `section-improvements/runs/2026-12-23-facts3-zeppelin-cat-1/`.
 
 ## Open
 
-- Facts packet with digest assets and split-edge boxes. Success: both 1440 sites hold the current floor, including Towmotive hero cards `cmp-032`–`cmp-035` and Zeppelin bands y 5449–6393 and y 6393–6956.
-- Closed mechanisms this bet must not repeat: reading the old packet that recorded `cmp-033` as images `[]` and svg `0`, and listing only boxes at least 90% of the viewport wide.
+- Overlay paint on the 1440 zeppelin-cat page. Success: ZType and Font Awesome are present, and the logo does not overlap Modellen.
+- Closed mechanisms this bet must not repeat: a facts packet, with or without a read-back of the written prompt.
 
 ## Parked
 
 - Coarse-split source to `Unlisted`. After `main` is split, the coarse clip stays `Unlisted`. `SECTIONS.md` now says a digest whose root sits in no single split stays Unlisted, and the split band names that clip digest beside its Build root. Overlay plus two split bands assembled while `clip-02` stayed Unlisted. Full-page assemble is still unchecked.
 - Screenshot split into parts at most 1600 px tall. Title and facts probes opened the full 1440-wide file and did not split. Pixel edges came from node boxes. Leave the split out of `SECTIONS.md`.
 - Facts packet for the 1440 section step. Confirm scorers wrote REVERT on both sites. Towmotive dropped `cmp-033`, which the 22 Dec builder created as Benefits Card. Zeppelin merged baseline bands y 5449–6393 and y 6393–6956. The skill reads digest files again.
+- Facts packet with digest assets and split-edge boxes. First probes: Towmotive 79 s REVERT, footer dropped card `cmp-093`. Zeppelin-cat 100 s KEEP, bands y 5449–6393 and y 6393–6956 held. The skill reads digest files again.
+- Facts packet plus a read-back of the written prompt. First probes: Towmotive 77 s REVERT, footer dropped card `cmp-093`. Zeppelin-cat 93 s REVERT, merged baseline bands y 5449–6393 and y 6393–6956. Both prompts listed every digest id. The skill reads digest files again.
+- Facts packet files removed on 23 Dec 2026. `SECTIONS.md` and `COLLECTOR.md` stay on digest files. `scripts/digest/section-facts.mjs`, the packet checkers, and the stored `section-facts.json` files are gone.
 
 ## Tests
 
@@ -56,3 +62,5 @@ Updated 23 Dec 2026, 15:33. Rules, clock, one open bet, and closed tests.
 - Stopped treating every `role=dialog` as consent UI, recaptured zeppelin-cat, and rebuilt overlay plus Voorraadactie and Machines. Success: overlay sits over the first band, both section heights match, desktop menu is painted. Menu items are present. Remaining misses are missing ZType and Font Awesome, and the logo overlapping Modellen.
 - Tested naming cards whose picture is a digest asset, plus a titled control tile beside a sibling card. Success: Towmotive hero names `cmp-032`–`cmp-035`, waitlist cards stay named, footer link columns stay off the cards line, and both sites hold bands and overlay. First probes named the hero cards, then also named footer columns and USP wrappers. Confirm probes after the group sentence: Towmotive 90 s, Zeppelin-cat 107 s. Hero cards stayed named. Footer cards stayed `cmp-093`. USP cards stayed `cmp-058`–`cmp-061`.
 - 23 Dec 2026 card-properties rebuild after restoring same-look components: towmotive Waitlist Card, Photo Card, and USP Item, plus zeppelin Machine Card and Feature Card, each with instance properties. Towmotive 04 1172.11 vs 1172, 06 922.63 vs 923, 07 999.84 vs 1001, 09 617 vs 617. Zeppelin 03 882 vs 818 and 06 1206 vs 1142, the same missing-font misses as the 22 Dec frozen builds. Sources: `improvement-jobs/runs/2026-12-23-card-properties-towmotive-1/`, `improvement-jobs/runs/2026-12-23-card-properties-zeppelin-cat-1/`.
+- Tested the facts packet with digest assets and split-edge boxes on both 1440 sites. Success: both sites hold the current floor, including Towmotive hero cards `cmp-032`–`cmp-035` and Zeppelin bands y 5449–6393 and y 6393–6956. Prefilter passed. Towmotive 79 s named the hero cards, then dropped footer card `cmp-093`. Zeppelin-cat 100 s KEEP. The scorer wrote Towmotive REVERT, so the facts read does not stay. Closed mechanism: section step reads a facts packet that carries asset names, control, nested ids, and half-width edges.
+- Tested the facts packet plus a read-back of the written prompt on both 1440 sites. Success: both sites hold the current floor, including Towmotive footer card `cmp-093` and hero cards `cmp-032`–`cmp-035`, and Zeppelin bands y 5449–6393 and y 6393–6956. Prefilter passed. Towmotive 77 s listed every digest and still wrote footer `cards none`. Zeppelin-cat 93 s listed every digest and merged the two baseline bands. Scorers wrote REVERT on both sites, so the facts read does not stay. Closed mechanism: section step reads `section-facts.json` and then reads the written prompt back for missing digest ids and matching components.

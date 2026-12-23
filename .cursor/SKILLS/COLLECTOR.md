@@ -5,7 +5,7 @@ description: Captures one public page at one width, writes the capture files, th
 
 # Collect a page
 
-Capture once. Derive tokens, digests, and the facts packet from the files just written. Leave Framer closed. When the parent asked for a build, stay in this session and write the section prompt with `.cursor/SKILLS/SECTIONS.md`. When the parent asked only to collect, stop after `section-facts.json`.
+Capture once. Derive tokens and digests from the files just written. Leave Framer closed. When the parent asked for a build, stay in this session and write the section prompt with `.cursor/SKILLS/SECTIONS.md`. When the parent asked only to collect, stop after the digest index.
 
 ## Inputs
 
@@ -38,27 +38,21 @@ node --import tsx scripts/digest/cli.ts \
 
 `--all` writes every button, field, and section digest, plus `digests/index.json`, in one process. Do not start one process per digest.
 
-```bash
-node scripts/digest/section-facts.mjs --slug <slug> --width <width>
-```
-
-That command writes `section-facts.json` in the capture folder. The section step reads that file.
-
 The capture dismisses a cookie banner before it reads CSS. A banner with no dismiss control fails the run. Do not capture a second width. `--sections` is ignored.
 
 ## Files
 
 The capture writes, inside the capture folder: `structure.json`, `computed.json`, `components.json`, `assets.json`, and `assets/`. It also writes `Database/Screenshots/<slug>/<width>/default/screenshot.png` and `Database/snapshots/<slug>/<width>/default/snapshot.html`.
 
-Then the two commands write `Database/digest/tokens/<slug>/<width>/tokens.json` and `Database/digest/nesting/<slug>/<width>/default/digests/index.json`. The facts command writes `section-facts.json` in that same capture folder.
+Then the two commands write `Database/digest/tokens/<slug>/<width>/tokens.json` and `Database/digest/nesting/<slug>/<width>/default/digests/index.json`.
 
-`index.json` lists each digest id, type, file name, and root ids. The section step starts at `section-facts.json`.
+`index.json` lists each digest id, type, file name, and root ids. The section step starts there.
 
 Breakpoint notes on `structure.json` are media queries plus any stylesheet that could not be read. They do not add widths.
 
 ## Subagents
 
-Run the token command first, then digest `--all` with `--tokens` pointing at the token file, then the facts command. Do not run them at the same time. Do not spawn a subagent to run them. If validation fails, fix the generator and run the command again. Do not hand-edit JSON.
+Run the token command first, then digest `--all` with `--tokens` pointing at the token file. Do not run them at the same time. Do not spawn a subagent to run them. If validation fails, fix the generator and run the command again. Do not hand-edit JSON.
 
 ## Done
 
