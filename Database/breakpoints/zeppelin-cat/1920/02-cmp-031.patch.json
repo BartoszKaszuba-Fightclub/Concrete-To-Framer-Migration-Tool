@@ -1,0 +1,123 @@
+{
+ "organism": "cmp-031",
+ "width": 1920,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000057",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "tag": "div",
+   "set": {
+    "width": "1408.72px"
+   },
+   "from": {
+    "width": "990.53px"
+   }
+  },
+  {
+   "node": "n-000058",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "990.53px"
+   }
+  },
+  {
+   "node": "n-000059",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > picture",
+   "tag": "picture",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "990.53px"
+   }
+  },
+  {
+   "node": "n-000066",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > picture > img",
+   "tag": "img",
+   "set": {
+    "width": "1408.72px",
+    "left": "0px",
+    "top": "0px",
+    "height": "600px"
+   },
+   "from": {
+    "width": "990.53px"
+   }
+  },
+  {
+   "node": "n-000067",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr",
+    "padding": "302.33px 451.91px 40px 40px"
+   },
+   "from": {
+    "width": "990.53px",
+    "padding": "274.44px 322.26px 40px 40px"
+   }
+  },
+  {
+   "node": "n-000071",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div > div > a > span",
+   "tag": "span",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "183.14px"
+   }
+  }
+ ],
+ "blockers": [],
+ "shown": [],
+ "notes": [],
+ "live": {
+  "n-000057": [
+   1408.72,
+   600
+  ],
+  "n-000058": [
+   1408.72,
+   600
+  ],
+  "n-000059": [
+   1408.72,
+   0
+  ],
+  "n-000066": [
+   1408.72,
+   600
+  ],
+  "n-000067": [
+   1408.72,
+   600
+  ],
+  "n-000068": [
+   463.66,
+   64
+  ],
+  "n-000069": [
+   916.81,
+   83.67
+  ],
+  "n-000070": [
+   183.14,
+   46
+  ],
+  "n-000071": [
+   183.14,
+   46
+  ],
+  "n-000072": [
+   143.14,
+   30
+  ]
+ }
+}

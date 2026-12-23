@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-113",
     "rootIds": [
-      "n-000537"
+      "n-000734"
     ],
     "type": "molecule"
   },
@@ -30,54 +30,127 @@
       "status": "value"
     }
   },
-  "groups": [],
+  "groups": [
+    {
+      "fieldType": "",
+      "id": "group.0001",
+      "kind": "button",
+      "occurrences": [
+        {
+          "labels": [
+            "Neem contact op"
+          ],
+          "nodeId": "n-000740",
+          "spacingRef": "spacing.0004"
+        }
+      ],
+      "styleRefs": {
+        "border": "border.0005",
+        "controlTypography": "typography.0001",
+        "fill": "colour.0004",
+        "textColours": [
+          "colour.0001"
+        ],
+        "typography": [
+          "typography.0001"
+        ]
+      },
+      "tag": "a"
+    }
+  ],
   "hierarchy": [
     {
       "childIds": [
-        "n-000538"
+        "n-000735"
       ],
-      "id": "n-000537",
+      "id": "n-000734",
       "order": 0,
       "parentId": null
     },
     {
-      "childIds": [],
-      "id": "n-000538",
+      "childIds": [
+        "n-000737",
+        "n-000738",
+        "n-000739"
+      ],
+      "id": "n-000735",
       "order": 0,
-      "parentId": "n-000537"
+      "parentId": "n-000734"
+    },
+    {
+      "childIds": [],
+      "id": "n-000737",
+      "order": 0,
+      "parentId": "n-000735"
+    },
+    {
+      "childIds": [],
+      "id": "n-000738",
+      "order": 1,
+      "parentId": "n-000735"
+    },
+    {
+      "childIds": [
+        "n-000740"
+      ],
+      "id": "n-000739",
+      "order": 2,
+      "parentId": "n-000735"
+    },
+    {
+      "childIds": [
+        "n-000741"
+      ],
+      "id": "n-000740",
+      "order": 0,
+      "parentId": "n-000739"
+    },
+    {
+      "childIds": [
+        "n-000742"
+      ],
+      "id": "n-000741",
+      "order": 0,
+      "parentId": "n-000740"
+    },
+    {
+      "childIds": [],
+      "id": "n-000742",
+      "order": 0,
+      "parentId": "n-000741"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/gebruikersvoorwaarden",
+        "href": "https://www.zeppelin-cat.nl/nl/contact",
         "kind": "external",
         "status": "value"
       },
-      "label": "Gebruikersvoorwaarden",
-      "nodeId": "n-000538"
+      "label": "Neem contact op",
+      "nodeId": "n-000740"
     }
   ],
   "nodes": {
-    "n-000537": {
+    "n-000734": {
       "assetIds": [],
       "children": [
-        "n-000538"
+        "n-000735"
       ],
       "effects": {
         "status": "empty"
       },
       "geometry": {
-        "height": 28,
+        "height": 280,
         "status": "value",
-        "width": 170.58,
-        "x": 253.89,
-        "y": 8459.92
+        "width": 372,
+        "x": 162,
+        "y": 8130.92
       },
-      "id": "n-000537",
+      "id": "n-000734",
       "layout": {
-        "display": "flex",
+        "display": "block",
         "flexDirection": "row",
         "flexWrap": "nowrap",
         "opacity": {
@@ -97,20 +170,20 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000537",
+      "sourceId": "n-000734",
       "styles": {
         "border": {
           "colourRefs": {
-            "borderBottomColor": "colour.0001",
-            "borderLeftColor": "colour.0001",
-            "borderRightColor": "colour.0001",
-            "borderTopColor": "colour.0001"
+            "borderBottomColor": "colour.0005",
+            "borderLeftColor": "colour.0005",
+            "borderRightColor": "colour.0005",
+            "borderTopColor": "colour.0005"
           },
-          "ref": "border.0001",
+          "ref": "border.0006",
           "value": {
             "borderBottomColor": {
               "status": "value",
-              "value": "rgb(231, 231, 231)"
+              "value": "rgb(33, 37, 41)"
             },
             "borderBottomLeftRadius": {
               "status": "zero",
@@ -130,7 +203,7 @@
             },
             "borderLeftColor": {
               "status": "value",
-              "value": "rgb(231, 231, 231)"
+              "value": "rgb(33, 37, 41)"
             },
             "borderLeftStyle": {
               "status": "empty",
@@ -142,7 +215,7 @@
             },
             "borderRightColor": {
               "status": "value",
-              "value": "rgb(231, 231, 231)"
+              "value": "rgb(33, 37, 41)"
             },
             "borderRightStyle": {
               "status": "empty",
@@ -154,7 +227,7 @@
             },
             "borderTopColor": {
               "status": "value",
-              "value": "rgb(231, 231, 231)"
+              "value": "rgb(33, 37, 41)"
             },
             "borderTopLeftRadius": {
               "status": "zero",
@@ -183,7 +256,247 @@
             "status": "empty",
             "value": "none"
           },
-          "ref": "colour.0003",
+          "ref": "colour.0006",
+          "role": "fill"
+        },
+        "shadow": {
+          "status": "empty",
+          "value": "none"
+        },
+        "spacing": {
+          "ref": "spacing.0003",
+          "value": {
+            "columnGap": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "marginBottom": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingBottom": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingLeft": {
+              "status": "value",
+              "value": "12px"
+            },
+            "paddingRight": {
+              "status": "value",
+              "value": "12px"
+            },
+            "paddingTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "rowGap": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            }
+          }
+        },
+        "typography": {
+          "colourRef": "colour.0005",
+          "ref": "typography.0004",
+          "value": {
+            "color": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "fontFamily": {
+              "status": "value",
+              "value": "ZTypeVar, sans-serif"
+            },
+            "fontSize": {
+              "status": "value",
+              "value": "18px"
+            },
+            "fontWeight": {
+              "status": "value",
+              "value": "400"
+            },
+            "letterSpacing": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "lineHeight": {
+              "status": "value",
+              "value": "27.9px"
+            },
+            "textTransform": {
+              "status": "empty",
+              "value": "none"
+            }
+          }
+        }
+      },
+      "tag": "div",
+      "text": {
+        "exact": {
+          "status": "value",
+          "value": "Zeppelin EquipmentZeppelin Equipment ondersteunt bouwplaatsen met betrouwbare machines, service en praktische oplossingen. Met kennis van techniek en de praktijk van het werkveld.Neem contact op"
+        },
+        "runs": [
+          {
+            "nodeId": "n-000737",
+            "text": "Zeppelin Equipment",
+            "typographyRef": "typography.0003"
+          },
+          {
+            "nodeId": "n-000738",
+            "text": "Zeppelin Equipment ondersteunt bouwplaatsen met betrouwbare machines, service en praktische oplossingen. Met kennis van techniek en de praktijk van het werkveld.",
+            "typographyRef": "typography.0002"
+          },
+          {
+            "nodeId": "n-000742",
+            "text": "Neem contact op",
+            "typographyRef": "typography.0001"
+          }
+        ]
+      }
+    },
+    "n-000735": {
+      "assetIds": [],
+      "children": [
+        "n-000737",
+        "n-000738",
+        "n-000739"
+      ],
+      "effects": {
+        "status": "empty"
+      },
+      "geometry": {
+        "height": 280,
+        "status": "value",
+        "width": 348,
+        "x": 174,
+        "y": 8130.92
+      },
+      "id": "n-000735",
+      "layout": {
+        "display": "block",
+        "flexDirection": "row",
+        "flexWrap": "nowrap",
+        "opacity": {
+          "status": "value",
+          "value": "1"
+        },
+        "position": "static",
+        "siblingOrder": 0,
+        "visibility": "visible",
+        "zIndex": {
+          "status": "value",
+          "value": "auto"
+        }
+      },
+      "parentId": "n-000734",
+      "pseudos": {
+        "status": "empty"
+      },
+      "role": "node",
+      "sourceId": "n-000735",
+      "styles": {
+        "border": {
+          "colourRefs": {
+            "borderBottomColor": "colour.0005",
+            "borderLeftColor": "colour.0005",
+            "borderRightColor": "colour.0005",
+            "borderTopColor": "colour.0005"
+          },
+          "ref": "border.0006",
+          "value": {
+            "borderBottomColor": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "borderBottomLeftRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderBottomRightRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderBottomStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderBottomWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderLeftColor": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "borderLeftStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderLeftWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderRightColor": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "borderRightStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderRightWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopColor": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "borderTopLeftRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopRightRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderTopWidth": {
+              "status": "zero",
+              "value": "0px"
+            }
+          }
+        },
+        "fill": {
+          "backgroundColor": {
+            "status": "value",
+            "value": "rgba(0, 0, 0, 0)"
+          },
+          "backgroundImage": {
+            "status": "empty",
+            "value": "none"
+          },
+          "ref": "colour.0006",
           "role": "fill"
         },
         "shadow": {
@@ -194,12 +507,249 @@
           "ref": "spacing.0002",
           "value": {
             "columnGap": {
-              "status": "value",
-              "value": "8px"
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
             },
             "marginBottom": {
               "status": "zero",
               "value": "0px"
+            },
+            "marginLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingBottom": {
+              "status": "value",
+              "value": "48px"
+            },
+            "paddingLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "rowGap": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            }
+          }
+        },
+        "typography": {
+          "colourRef": "colour.0005",
+          "ref": "typography.0004",
+          "value": {
+            "color": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "fontFamily": {
+              "status": "value",
+              "value": "ZTypeVar, sans-serif"
+            },
+            "fontSize": {
+              "status": "value",
+              "value": "18px"
+            },
+            "fontWeight": {
+              "status": "value",
+              "value": "400"
+            },
+            "letterSpacing": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "lineHeight": {
+              "status": "value",
+              "value": "27.9px"
+            },
+            "textTransform": {
+              "status": "empty",
+              "value": "none"
+            }
+          }
+        }
+      },
+      "tag": "div",
+      "text": {
+        "exact": {
+          "status": "value",
+          "value": "Zeppelin EquipmentZeppelin Equipment ondersteunt bouwplaatsen met betrouwbare machines, service en praktische oplossingen. Met kennis van techniek en de praktijk van het werkveld.Neem contact op"
+        },
+        "runs": [
+          {
+            "nodeId": "n-000737",
+            "text": "Zeppelin Equipment",
+            "typographyRef": "typography.0003"
+          },
+          {
+            "nodeId": "n-000738",
+            "text": "Zeppelin Equipment ondersteunt bouwplaatsen met betrouwbare machines, service en praktische oplossingen. Met kennis van techniek en de praktijk van het werkveld.",
+            "typographyRef": "typography.0002"
+          },
+          {
+            "nodeId": "n-000742",
+            "text": "Neem contact op",
+            "typographyRef": "typography.0001"
+          }
+        ]
+      }
+    },
+    "n-000737": {
+      "assetIds": [],
+      "children": [],
+      "effects": {
+        "status": "empty"
+      },
+      "geometry": {
+        "height": 28,
+        "status": "value",
+        "width": 348,
+        "x": 174,
+        "y": 8130.92
+      },
+      "id": "n-000737",
+      "layout": {
+        "display": "block",
+        "flexDirection": "row",
+        "flexWrap": "nowrap",
+        "opacity": {
+          "status": "value",
+          "value": "1"
+        },
+        "position": "static",
+        "siblingOrder": 0,
+        "visibility": "visible",
+        "zIndex": {
+          "status": "value",
+          "value": "auto"
+        }
+      },
+      "parentId": "n-000735",
+      "pseudos": {
+        "status": "empty"
+      },
+      "role": "label",
+      "sourceId": "n-000737",
+      "styles": {
+        "border": {
+          "colourRefs": {
+            "borderBottomColor": "colour.0003",
+            "borderLeftColor": "colour.0003",
+            "borderRightColor": "colour.0003",
+            "borderTopColor": "colour.0003"
+          },
+          "ref": "border.0004",
+          "value": {
+            "borderBottomColor": {
+              "status": "value",
+              "value": "rgb(254, 254, 254)"
+            },
+            "borderBottomLeftRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderBottomRightRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderBottomStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderBottomWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderLeftColor": {
+              "status": "value",
+              "value": "rgb(254, 254, 254)"
+            },
+            "borderLeftStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderLeftWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderRightColor": {
+              "status": "value",
+              "value": "rgb(254, 254, 254)"
+            },
+            "borderRightStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderRightWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopColor": {
+              "status": "value",
+              "value": "rgb(254, 254, 254)"
+            },
+            "borderTopLeftRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopRightRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderTopWidth": {
+              "status": "zero",
+              "value": "0px"
+            }
+          }
+        },
+        "fill": {
+          "backgroundColor": {
+            "status": "value",
+            "value": "rgba(0, 0, 0, 0)"
+          },
+          "backgroundImage": {
+            "status": "empty",
+            "value": "none"
+          },
+          "ref": "colour.0006",
+          "role": "fill"
+        },
+        "shadow": {
+          "status": "empty",
+          "value": "none"
+        },
+        "spacing": {
+          "ref": "spacing.0001",
+          "value": {
+            "columnGap": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "marginBottom": {
+              "status": "value",
+              "value": "4px"
             },
             "marginLeft": {
               "status": "zero",
@@ -230,18 +780,19 @@
               "value": "0px"
             },
             "rowGap": {
-              "status": "value",
-              "value": "8px"
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
             }
           }
         },
         "typography": {
-          "colourRef": "colour.0001",
-          "ref": "typography.0001",
+          "colourRef": "colour.0003",
+          "ref": "typography.0003",
           "value": {
             "color": {
               "status": "value",
-              "value": "rgb(231, 231, 231)"
+              "value": "rgb(254, 254, 254)"
             },
             "fontFamily": {
               "status": "value",
@@ -249,56 +800,57 @@
             },
             "fontSize": {
               "status": "value",
-              "value": "14px"
+              "value": "18px"
             },
             "fontWeight": {
               "status": "value",
-              "value": "400"
+              "value": "600"
             },
             "letterSpacing": {
-              "status": "value",
-              "value": "0.56px"
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
             },
             "lineHeight": {
               "status": "value",
-              "value": "24px"
+              "value": "28px"
             },
             "textTransform": {
-              "status": "empty",
-              "value": "none"
+              "status": "value",
+              "value": "uppercase"
             }
           }
         }
       },
-      "tag": "li",
+      "tag": "p",
       "text": {
         "exact": {
           "status": "value",
-          "value": "Gebruikersvoorwaarden"
+          "value": "Zeppelin Equipment"
         },
         "runs": [
           {
-            "nodeId": "n-000538",
-            "text": "Gebruikersvoorwaarden",
-            "typographyRef": "typography.0002"
+            "nodeId": "n-000737",
+            "text": "Zeppelin Equipment",
+            "typographyRef": "typography.0003"
           }
         ]
       }
     },
-    "n-000538": {
+    "n-000738": {
       "assetIds": [],
       "children": [],
       "effects": {
         "status": "empty"
       },
       "geometry": {
-        "height": 28,
+        "height": 130,
         "status": "value",
-        "width": 170.58,
-        "x": 253.89,
-        "y": 8459.92
+        "width": 348,
+        "x": 174,
+        "y": 8162.92
       },
-      "id": "n-000538",
+      "id": "n-000738",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -308,19 +860,19 @@
           "value": "1"
         },
         "position": "static",
-        "siblingOrder": 0,
+        "siblingOrder": 1,
         "visibility": "visible",
         "zIndex": {
           "status": "value",
           "value": "auto"
         }
       },
-      "parentId": "n-000537",
+      "parentId": "n-000735",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000538",
+      "sourceId": "n-000738",
       "styles": {
         "border": {
           "colourRefs": {
@@ -329,11 +881,11 @@
             "borderRightColor": "colour.0002",
             "borderTopColor": "colour.0002"
           },
-          "ref": "border.0002",
+          "ref": "border.0003",
           "value": {
             "borderBottomColor": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(182, 182, 182)"
             },
             "borderBottomLeftRadius": {
               "status": "zero",
@@ -353,7 +905,7 @@
             },
             "borderLeftColor": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(182, 182, 182)"
             },
             "borderLeftStyle": {
               "status": "empty",
@@ -365,7 +917,7 @@
             },
             "borderRightColor": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(182, 182, 182)"
             },
             "borderRightStyle": {
               "status": "empty",
@@ -377,7 +929,7 @@
             },
             "borderTopColor": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(182, 182, 182)"
             },
             "borderTopLeftRadius": {
               "status": "zero",
@@ -406,7 +958,7 @@
             "status": "empty",
             "value": "none"
           },
-          "ref": "colour.0003",
+          "ref": "colour.0006",
           "role": "fill"
         },
         "shadow": {
@@ -414,7 +966,7 @@
           "value": "none"
         },
         "spacing": {
-          "ref": "spacing.0001",
+          "ref": "spacing.0004",
           "value": {
             "columnGap": {
               "raw": "normal",
@@ -466,7 +1018,7 @@
           "value": {
             "color": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(182, 182, 182)"
             },
             "fontFamily": {
               "status": "value",
@@ -474,19 +1026,484 @@
             },
             "fontSize": {
               "status": "value",
-              "value": "14px"
+              "value": "16px"
             },
             "fontWeight": {
               "status": "value",
               "value": "400"
             },
             "letterSpacing": {
-              "status": "value",
-              "value": "0.56px"
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
             },
             "lineHeight": {
               "status": "value",
-              "value": "28px"
+              "value": "26px"
+            },
+            "textTransform": {
+              "status": "empty",
+              "value": "none"
+            }
+          }
+        }
+      },
+      "tag": "p",
+      "text": {
+        "exact": {
+          "status": "value",
+          "value": "Zeppelin Equipment ondersteunt bouwplaatsen met betrouwbare machines, service en praktische oplossingen. Met kennis van techniek en de praktijk van het werkveld."
+        },
+        "runs": [
+          {
+            "nodeId": "n-000738",
+            "text": "Zeppelin Equipment ondersteunt bouwplaatsen met betrouwbare machines, service en praktische oplossingen. Met kennis van techniek en de praktijk van het werkveld.",
+            "typographyRef": "typography.0002"
+          }
+        ]
+      }
+    },
+    "n-000739": {
+      "assetIds": [],
+      "children": [
+        "n-000740"
+      ],
+      "effects": {
+        "status": "empty"
+      },
+      "geometry": {
+        "height": 46,
+        "status": "value",
+        "width": 348,
+        "x": 174,
+        "y": 8316.92
+      },
+      "id": "n-000739",
+      "layout": {
+        "display": "flex",
+        "flexDirection": "row",
+        "flexWrap": "nowrap",
+        "opacity": {
+          "status": "value",
+          "value": "1"
+        },
+        "position": "static",
+        "siblingOrder": 2,
+        "visibility": "visible",
+        "zIndex": {
+          "status": "value",
+          "value": "auto"
+        }
+      },
+      "parentId": "n-000735",
+      "pseudos": {
+        "status": "empty"
+      },
+      "role": "node",
+      "sourceId": "n-000739",
+      "styles": {
+        "border": {
+          "colourRefs": {
+            "borderBottomColor": "colour.0005",
+            "borderLeftColor": "colour.0005",
+            "borderRightColor": "colour.0005",
+            "borderTopColor": "colour.0005"
+          },
+          "ref": "border.0006",
+          "value": {
+            "borderBottomColor": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "borderBottomLeftRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderBottomRightRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderBottomStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderBottomWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderLeftColor": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "borderLeftStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderLeftWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderRightColor": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "borderRightStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderRightWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopColor": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "borderTopLeftRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopRightRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderTopWidth": {
+              "status": "zero",
+              "value": "0px"
+            }
+          }
+        },
+        "fill": {
+          "backgroundColor": {
+            "status": "value",
+            "value": "rgba(0, 0, 0, 0)"
+          },
+          "backgroundImage": {
+            "status": "empty",
+            "value": "none"
+          },
+          "ref": "colour.0006",
+          "role": "fill"
+        },
+        "shadow": {
+          "status": "empty",
+          "value": "none"
+        },
+        "spacing": {
+          "ref": "spacing.0005",
+          "value": {
+            "columnGap": {
+              "status": "value",
+              "value": "24px"
+            },
+            "marginBottom": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginTop": {
+              "status": "value",
+              "value": "24px"
+            },
+            "paddingBottom": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "rowGap": {
+              "status": "value",
+              "value": "24px"
+            }
+          }
+        },
+        "typography": {
+          "colourRef": "colour.0005",
+          "ref": "typography.0004",
+          "value": {
+            "color": {
+              "status": "value",
+              "value": "rgb(33, 37, 41)"
+            },
+            "fontFamily": {
+              "status": "value",
+              "value": "ZTypeVar, sans-serif"
+            },
+            "fontSize": {
+              "status": "value",
+              "value": "18px"
+            },
+            "fontWeight": {
+              "status": "value",
+              "value": "400"
+            },
+            "letterSpacing": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "lineHeight": {
+              "status": "value",
+              "value": "27.9px"
+            },
+            "textTransform": {
+              "status": "empty",
+              "value": "none"
+            }
+          }
+        }
+      },
+      "tag": "div",
+      "text": {
+        "exact": {
+          "status": "value",
+          "value": "Neem contact op"
+        },
+        "runs": [
+          {
+            "nodeId": "n-000742",
+            "text": "Neem contact op",
+            "typographyRef": "typography.0001"
+          }
+        ]
+      }
+    },
+    "n-000740": {
+      "assetIds": [],
+      "children": [
+        "n-000741"
+      ],
+      "effects": {
+        "status": "empty"
+      },
+      "geometry": {
+        "height": 46,
+        "status": "value",
+        "width": 174.77,
+        "x": 174,
+        "y": 8316.92
+      },
+      "id": "n-000740",
+      "labelNodes": [
+        {
+          "nodeId": "n-000742",
+          "text": {
+            "status": "value",
+            "value": "Neem contact op"
+          },
+          "typographyRef": "typography.0001"
+        }
+      ],
+      "layout": {
+        "display": "block",
+        "flexDirection": "row",
+        "flexWrap": "nowrap",
+        "opacity": {
+          "status": "value",
+          "value": "1"
+        },
+        "position": "static",
+        "siblingOrder": 0,
+        "visibility": "visible",
+        "zIndex": {
+          "status": "value",
+          "value": "auto"
+        }
+      },
+      "parentId": "n-000739",
+      "pseudos": {
+        "status": "empty"
+      },
+      "role": "control",
+      "sourceId": "n-000740",
+      "styles": {
+        "border": {
+          "colourRefs": {
+            "borderBottomColor": "colour.0004",
+            "borderLeftColor": "colour.0004",
+            "borderRightColor": "colour.0004",
+            "borderTopColor": "colour.0004"
+          },
+          "ref": "border.0005",
+          "value": {
+            "borderBottomColor": {
+              "status": "value",
+              "value": "rgb(255, 204, 0)"
+            },
+            "borderBottomLeftRadius": {
+              "status": "value",
+              "value": "6px"
+            },
+            "borderBottomRightRadius": {
+              "status": "value",
+              "value": "6px"
+            },
+            "borderBottomStyle": {
+              "status": "value",
+              "value": "solid"
+            },
+            "borderBottomWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderLeftColor": {
+              "status": "value",
+              "value": "rgb(255, 204, 0)"
+            },
+            "borderLeftStyle": {
+              "status": "value",
+              "value": "solid"
+            },
+            "borderLeftWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderRightColor": {
+              "status": "value",
+              "value": "rgb(255, 204, 0)"
+            },
+            "borderRightStyle": {
+              "status": "value",
+              "value": "solid"
+            },
+            "borderRightWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopColor": {
+              "status": "value",
+              "value": "rgb(255, 204, 0)"
+            },
+            "borderTopLeftRadius": {
+              "status": "value",
+              "value": "6px"
+            },
+            "borderTopRightRadius": {
+              "status": "value",
+              "value": "6px"
+            },
+            "borderTopStyle": {
+              "status": "value",
+              "value": "solid"
+            },
+            "borderTopWidth": {
+              "status": "zero",
+              "value": "0px"
+            }
+          }
+        },
+        "fill": {
+          "backgroundColor": {
+            "status": "value",
+            "value": "rgb(255, 204, 0)"
+          },
+          "backgroundImage": {
+            "status": "empty",
+            "value": "none"
+          },
+          "ref": "colour.0004",
+          "role": "fill"
+        },
+        "shadow": {
+          "status": "empty",
+          "value": "none"
+        },
+        "spacing": {
+          "ref": "spacing.0004",
+          "value": {
+            "columnGap": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "marginBottom": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingBottom": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "rowGap": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            }
+          }
+        },
+        "typography": {
+          "colourRef": "colour.0001",
+          "ref": "typography.0001",
+          "value": {
+            "color": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "fontFamily": {
+              "status": "value",
+              "value": "ZType-Cn, sans-serif"
+            },
+            "fontSize": {
+              "status": "value",
+              "value": "20px"
+            },
+            "fontWeight": {
+              "status": "value",
+              "value": "758"
+            },
+            "letterSpacing": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "lineHeight": {
+              "status": "value",
+              "value": "30px"
             },
             "textTransform": {
               "status": "empty",
@@ -499,26 +1516,491 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Gebruikersvoorwaarden"
+          "value": "Neem contact op"
         },
         "runs": [
           {
-            "nodeId": "n-000538",
-            "text": "Gebruikersvoorwaarden",
-            "typographyRef": "typography.0002"
+            "nodeId": "n-000742",
+            "text": "Neem contact op",
+            "typographyRef": "typography.0001"
+          }
+        ]
+      }
+    },
+    "n-000741": {
+      "assetIds": [],
+      "children": [
+        "n-000742"
+      ],
+      "effects": {
+        "clipping": {
+          "status": "value",
+          "value": "overflowX: hidden; overflowY: hidden; clipPath: none; maskImage: none"
+        },
+        "status": "value"
+      },
+      "geometry": {
+        "height": 46,
+        "status": "value",
+        "width": 174.77,
+        "x": 174,
+        "y": 8316.92
+      },
+      "id": "n-000741",
+      "layout": {
+        "display": "inline-flex",
+        "flexDirection": "row",
+        "flexWrap": "nowrap",
+        "opacity": {
+          "status": "value",
+          "value": "1"
+        },
+        "position": "relative",
+        "siblingOrder": 0,
+        "visibility": "visible",
+        "zIndex": {
+          "status": "value",
+          "value": "1"
+        }
+      },
+      "parentId": "n-000740",
+      "pseudos": {
+        "status": "empty"
+      },
+      "role": "node",
+      "sourceId": "n-000741",
+      "styles": {
+        "border": {
+          "colourRefs": {
+            "borderBottomColor": "colour.0001",
+            "borderLeftColor": "colour.0001",
+            "borderRightColor": "colour.0001",
+            "borderTopColor": "colour.0001"
+          },
+          "ref": "border.0001",
+          "value": {
+            "borderBottomColor": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "borderBottomLeftRadius": {
+              "status": "value",
+              "value": "6px"
+            },
+            "borderBottomRightRadius": {
+              "status": "value",
+              "value": "6px"
+            },
+            "borderBottomStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderBottomWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderLeftColor": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "borderLeftStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderLeftWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderRightColor": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "borderRightStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderRightWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopColor": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "borderTopLeftRadius": {
+              "status": "value",
+              "value": "6px"
+            },
+            "borderTopRightRadius": {
+              "status": "value",
+              "value": "6px"
+            },
+            "borderTopStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderTopWidth": {
+              "status": "zero",
+              "value": "0px"
+            }
+          }
+        },
+        "fill": {
+          "backgroundColor": {
+            "status": "value",
+            "value": "rgba(0, 0, 0, 0)"
+          },
+          "backgroundImage": {
+            "status": "empty",
+            "value": "none"
+          },
+          "ref": "colour.0006",
+          "role": "fill"
+        },
+        "shadow": {
+          "status": "empty",
+          "value": "none"
+        },
+        "spacing": {
+          "ref": "spacing.0006",
+          "value": {
+            "columnGap": {
+              "status": "value",
+              "value": "8px"
+            },
+            "marginBottom": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingBottom": {
+              "status": "value",
+              "value": "8px"
+            },
+            "paddingLeft": {
+              "status": "value",
+              "value": "20px"
+            },
+            "paddingRight": {
+              "status": "value",
+              "value": "20px"
+            },
+            "paddingTop": {
+              "status": "value",
+              "value": "8px"
+            },
+            "rowGap": {
+              "status": "value",
+              "value": "8px"
+            }
+          }
+        },
+        "typography": {
+          "colourRef": "colour.0001",
+          "ref": "typography.0001",
+          "value": {
+            "color": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "fontFamily": {
+              "status": "value",
+              "value": "ZType-Cn, sans-serif"
+            },
+            "fontSize": {
+              "status": "value",
+              "value": "20px"
+            },
+            "fontWeight": {
+              "status": "value",
+              "value": "758"
+            },
+            "letterSpacing": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "lineHeight": {
+              "status": "value",
+              "value": "30px"
+            },
+            "textTransform": {
+              "status": "empty",
+              "value": "none"
+            }
+          }
+        }
+      },
+      "tag": "span",
+      "text": {
+        "exact": {
+          "status": "value",
+          "value": "Neem contact op"
+        },
+        "runs": [
+          {
+            "nodeId": "n-000742",
+            "text": "Neem contact op",
+            "typographyRef": "typography.0001"
+          }
+        ]
+      }
+    },
+    "n-000742": {
+      "assetIds": [],
+      "children": [],
+      "effects": {
+        "status": "empty"
+      },
+      "geometry": {
+        "height": 30,
+        "status": "value",
+        "width": 134.77,
+        "x": 194,
+        "y": 8324.92
+      },
+      "id": "n-000742",
+      "layout": {
+        "display": "block",
+        "flexDirection": "row",
+        "flexWrap": "nowrap",
+        "opacity": {
+          "status": "value",
+          "value": "1"
+        },
+        "position": "static",
+        "siblingOrder": 0,
+        "visibility": "visible",
+        "zIndex": {
+          "status": "value",
+          "value": "auto"
+        }
+      },
+      "parentId": "n-000741",
+      "pseudos": {
+        "status": "empty"
+      },
+      "role": "label",
+      "sourceId": "n-000742",
+      "styles": {
+        "border": {
+          "colourRefs": {
+            "borderBottomColor": "colour.0001",
+            "borderLeftColor": "colour.0001",
+            "borderRightColor": "colour.0001",
+            "borderTopColor": "colour.0001"
+          },
+          "ref": "border.0002",
+          "value": {
+            "borderBottomColor": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "borderBottomLeftRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderBottomRightRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderBottomStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderBottomWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderLeftColor": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "borderLeftStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderLeftWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderRightColor": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "borderRightStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderRightWidth": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopColor": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "borderTopLeftRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopRightRadius": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "borderTopStyle": {
+              "status": "empty",
+              "value": "none"
+            },
+            "borderTopWidth": {
+              "status": "zero",
+              "value": "0px"
+            }
+          }
+        },
+        "fill": {
+          "backgroundColor": {
+            "status": "value",
+            "value": "rgba(0, 0, 0, 0)"
+          },
+          "backgroundImage": {
+            "status": "empty",
+            "value": "none"
+          },
+          "ref": "colour.0006",
+          "role": "fill"
+        },
+        "shadow": {
+          "status": "empty",
+          "value": "none"
+        },
+        "spacing": {
+          "ref": "spacing.0004",
+          "value": {
+            "columnGap": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "marginBottom": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "marginTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingBottom": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingLeft": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingRight": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "paddingTop": {
+              "status": "zero",
+              "value": "0px"
+            },
+            "rowGap": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            }
+          }
+        },
+        "typography": {
+          "colourRef": "colour.0001",
+          "ref": "typography.0001",
+          "value": {
+            "color": {
+              "status": "value",
+              "value": "rgb(11, 11, 11)"
+            },
+            "fontFamily": {
+              "status": "value",
+              "value": "ZType-Cn, sans-serif"
+            },
+            "fontSize": {
+              "status": "value",
+              "value": "20px"
+            },
+            "fontWeight": {
+              "status": "value",
+              "value": "758"
+            },
+            "letterSpacing": {
+              "raw": "normal",
+              "reason": "Computed value is the keyword normal, which is not a measured length.",
+              "status": "unsupported"
+            },
+            "lineHeight": {
+              "status": "value",
+              "value": "30px"
+            },
+            "textTransform": {
+              "status": "empty",
+              "value": "none"
+            }
+          }
+        }
+      },
+      "tag": "span",
+      "text": {
+        "exact": {
+          "status": "value",
+          "value": "Neem contact op"
+        },
+        "runs": [
+          {
+            "nodeId": "n-000742",
+            "text": "Neem contact op",
+            "typographyRef": "typography.0001"
           }
         ]
       }
     }
   },
   "provenance": {
-    "folded": [],
+    "folded": [
+      {
+        "childSourceIds": [
+          "n-000737",
+          "n-000738"
+        ],
+        "reason": "wrapper-without-effect",
+        "sourceId": "n-000736"
+      }
+    ],
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000537",
+        "nodeId": "n-000734",
         "sourceIds": [
-          "n-000537"
+          "n-000734"
         ]
       }
     ]
@@ -545,11 +2027,51 @@
         ]
       }
     },
+    "border.0003": {
+      "id": "border.0003",
+      "kind": "border",
+      "proposal": {
+        "name": "border-0003",
+        "roles": [
+          "border"
+        ]
+      }
+    },
+    "border.0004": {
+      "id": "border.0004",
+      "kind": "border",
+      "proposal": {
+        "name": "border-0004",
+        "roles": [
+          "border"
+        ]
+      }
+    },
+    "border.0005": {
+      "id": "border.0005",
+      "kind": "border",
+      "proposal": {
+        "name": "border-0005",
+        "roles": [
+          "border"
+        ]
+      }
+    },
+    "border.0006": {
+      "id": "border.0006",
+      "kind": "border",
+      "proposal": {
+        "name": "border-0006",
+        "roles": [
+          "border"
+        ]
+      }
+    },
     "colour.0001": {
       "id": "colour.0001",
       "kind": "colour",
       "proposal": {
-        "name": "color/rgba-231-231-231-1",
+        "name": "color/rgba-11-11-11-1",
         "roles": [
           "border",
           "text"
@@ -560,7 +2082,7 @@
       "id": "colour.0002",
       "kind": "colour",
       "proposal": {
-        "name": "color/rgba-254-254-254-1",
+        "name": "color/rgba-182-182-182-1",
         "roles": [
           "border",
           "text"
@@ -571,7 +2093,40 @@
       "id": "colour.0003",
       "kind": "colour",
       "proposal": {
-        "name": "colour-0003",
+        "name": "color/rgba-254-254-254-1",
+        "roles": [
+          "border",
+          "text"
+        ]
+      }
+    },
+    "colour.0004": {
+      "id": "colour.0004",
+      "kind": "colour",
+      "proposal": {
+        "name": "color/rgba-255-204-0-1",
+        "roles": [
+          "border",
+          "fill"
+        ]
+      }
+    },
+    "colour.0005": {
+      "id": "colour.0005",
+      "kind": "colour",
+      "proposal": {
+        "name": "color/rgba-33-37-41-1",
+        "roles": [
+          "border",
+          "text"
+        ]
+      }
+    },
+    "colour.0006": {
+      "id": "colour.0006",
+      "kind": "colour",
+      "proposal": {
+        "name": "colour-0006",
         "roles": [
           "fill"
         ]
@@ -597,6 +2152,46 @@
         ]
       }
     },
+    "spacing.0003": {
+      "id": "spacing.0003",
+      "kind": "spacing",
+      "proposal": {
+        "name": "spacing-0003",
+        "roles": [
+          "spacing"
+        ]
+      }
+    },
+    "spacing.0004": {
+      "id": "spacing.0004",
+      "kind": "spacing",
+      "proposal": {
+        "name": "spacing-0004",
+        "roles": [
+          "spacing"
+        ]
+      }
+    },
+    "spacing.0005": {
+      "id": "spacing.0005",
+      "kind": "spacing",
+      "proposal": {
+        "name": "spacing-0005",
+        "roles": [
+          "spacing"
+        ]
+      }
+    },
+    "spacing.0006": {
+      "id": "spacing.0006",
+      "kind": "spacing",
+      "proposal": {
+        "name": "spacing-0006",
+        "roles": [
+          "spacing"
+        ]
+      }
+    },
     "typography.0001": {
       "id": "typography.0001",
       "kind": "typography",
@@ -611,7 +2206,27 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/link/ztypevar-14px-400-28px-0-56px-none",
+        "name": "text/body/ztypevar-16px-400-26px-0em-none-2",
+        "roles": [
+          "typography"
+        ]
+      }
+    },
+    "typography.0003": {
+      "id": "typography.0003",
+      "kind": "typography",
+      "proposal": {
+        "name": "text/body/ztypevar-18px-600-28px-0em-uppercase",
+        "roles": [
+          "typography"
+        ]
+      }
+    },
+    "typography.0004": {
+      "id": "typography.0004",
+      "kind": "typography",
+      "proposal": {
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-085",
     "rootIds": [
-      "n-000405"
+      "n-000639"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000406"
+        "n-000640"
       ],
-      "id": "n-000405",
+      "id": "n-000639",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000406",
+      "id": "n-000640",
       "order": 0,
-      "parentId": "n-000405"
+      "parentId": "n-000639"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/duurzame-oplossingen/batterij-en-laadoplossingen",
+        "href": "https://www.zeppelin-cat.nl/nl/recycling/mcCloskey",
         "kind": "external",
         "status": "value"
       },
-      "label": "Batterij en laadoplossingen",
-      "nodeId": "n-000406"
+      "label": "McCloskey",
+      "nodeId": "n-000640"
     }
   ],
   "nodes": {
-    "n-000405": {
+    "n-000639": {
       "assetIds": [],
       "children": [
-        "n-000406"
+        "n-000640"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 210.27,
-        "x": 590.31,
-        "y": 7721.92
+        "width": 162.72,
+        "x": 174,
+        "y": 8001.92
       },
-      "id": "n-000405",
+      "id": "n-000639",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000405",
+      "sourceId": "n-000639",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Batterij en laadoplossingen"
+          "value": "McCloskey"
         },
         "runs": [
           {
-            "nodeId": "n-000406",
-            "text": "Batterij en laadoplossingen",
+            "nodeId": "n-000640",
+            "text": "McCloskey",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000406": {
+    "n-000640": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 210.27,
-        "x": 590.31,
-        "y": 7721.92
+        "width": 162.72,
+        "x": 174,
+        "y": 8001.92
       },
-      "id": "n-000406",
+      "id": "n-000640",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000405",
+      "parentId": "n-000639",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000406",
+      "sourceId": "n-000640",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Batterij en laadoplossingen"
+          "value": "McCloskey"
         },
         "runs": [
           {
-            "nodeId": "n-000406",
-            "text": "Batterij en laadoplossingen",
+            "nodeId": "n-000640",
+            "text": "McCloskey",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000405",
+        "nodeId": "n-000639",
         "sourceIds": [
-          "n-000405"
+          "n-000639"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

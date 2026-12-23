@@ -1,0 +1,149 @@
+{
+ "digest": "n-000395",
+ "componentRoot": "n-000395",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000395",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1092px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000396",
+    "n-000401"
+   ],
+   "gap": "80px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Card n-000395"
+  },
+  {
+   "id": "n-000396",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1116px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000397",
+    "n-000399"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Card footer n-000396"
+  },
+  {
+   "id": "n-000397",
+   "tag": "div",
+   "kind": "frame",
+   "width": "558px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000398"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Card title n-000397"
+  },
+  {
+   "id": "n-000398",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr",
+   "name": "Card title n-000398"
+  },
+  {
+   "id": "n-000399",
+   "tag": "div",
+   "kind": "frame",
+   "width": "558px",
+   "height": "auto",
+   "notes": [],
+   "padding": "28.33px 12px 16px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000400"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Card text n-000399"
+  },
+  {
+   "id": "n-000400",
+   "tag": "p",
+   "kind": "text",
+   "lines": 3,
+   "width": "1fr",
+   "name": "Card text n-000400"
+  },
+  {
+   "id": "n-000401",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1116px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000402",
+    "n-000414",
+    "n-000426"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Cards n-000401"
+  },
+  {
+   "id": "n-000402",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Graafmachines Kracht, precisie en slimme technologie voor elke klus.Bekijk graaf",
+   "width": "372px",
+   "height": "450px",
+   "name": "Card Graafmachines Kracht, precisie en n-000402"
+  },
+  {
+   "id": "n-000414",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Wielladers Hoge productiviteit met maximaal comfort voor de machinist.Bekijk wie",
+   "width": "372px",
+   "height": "450px",
+   "name": "Card Wielladers Hoge productiviteit met n-000414"
+  },
+  {
+   "id": "n-000426",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Bulldozers Gebouwd voor zware inzet en maximale duwkracht.Bekijk bulldozers",
+   "width": "372px",
+   "height": "450px",
+   "name": "Card Bulldozers Gebouwd voor zware n-000426"
+  }
+ ]
+}

@@ -1,0 +1,694 @@
+{
+ "digest": "cmp-025",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000176",
+   "tag": "section",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 150px 0px 150px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000177"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000177",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1140px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 160px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000178"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000178",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1116px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 93px 0px 93px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000179"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000179",
+   "tag": "div",
+   "kind": "frame",
+   "width": "930px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000180"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000180",
+   "tag": "div",
+   "kind": "frame",
+   "width": "930px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says",
+    "children sit at different cross-axis offsets (perChildCrossOffset): wrap each child whose offset is not 0 in a frame that fills the cross axis; a positive offset is that frame's leading padding, a negative offset (the child is wider than this box) means the wrapper centres the child and keeps overflow visible"
+   ],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000181",
+    "n-000186",
+    "n-000199",
+    "n-000212"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "spacers": [
+    {
+     "before": "n-000186",
+     "size": "80px"
+    }
+   ],
+   "alignment": "start",
+   "perChildCrossOffset": [
+    {
+     "id": "n-000181",
+     "offset": "-12px"
+    },
+    {
+     "id": "n-000186",
+     "offset": "0px"
+    },
+    {
+     "id": "n-000199",
+     "offset": "0px"
+    },
+    {
+     "id": "n-000212",
+     "offset": "0px"
+    }
+   ]
+  },
+  {
+   "id": "n-000181",
+   "tag": "div",
+   "kind": "frame",
+   "width": "930px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000182",
+    "n-000184"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000182",
+   "tag": "div",
+   "kind": "frame",
+   "width": "453px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000183"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000183",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 4,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000184",
+   "tag": "div",
+   "kind": "frame",
+   "width": "453px",
+   "height": "auto",
+   "notes": [],
+   "padding": "16.88px 12px 15.99px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000185"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000185",
+   "tag": "p",
+   "kind": "text",
+   "lines": 8,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000186",
+   "tag": "div",
+   "kind": "frame",
+   "width": "930px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 40px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000187"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000187",
+   "tag": "div",
+   "kind": "frame",
+   "width": "906px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 40px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000188",
+    "n-000193"
+   ],
+   "distribution": "space-between",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000188",
+   "tag": "div",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000189"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000189",
+   "tag": "picture",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000192"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000190",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000191",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000192",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "441px",
+   "height": "320px"
+  },
+  {
+   "id": "n-000193",
+   "tag": "div",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "12px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000194",
+    "n-000195",
+    "n-000196"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "spacers": [
+    {
+     "before": "n-000195",
+     "size": "16px"
+    },
+    {
+     "before": "n-000196",
+     "size": "18.77px"
+    }
+   ],
+   "alignment": "end"
+  },
+  {
+   "id": "n-000194",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000195",
+   "tag": "p",
+   "kind": "text",
+   "lines": 7,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000196",
+   "tag": "a",
+   "kind": "frame",
+   "width": "264.3px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000197"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000197",
+   "tag": "span",
+   "kind": "frame",
+   "width": "264.3px",
+   "height": "auto",
+   "notes": [],
+   "padding": "8px 20px 8px 20px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000198"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000198",
+   "tag": "span",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000199",
+   "tag": "div",
+   "kind": "frame",
+   "width": "930px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 40px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000200"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000200",
+   "tag": "div",
+   "kind": "frame",
+   "width": "906px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 40px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000201",
+    "n-000206"
+   ],
+   "distribution": "space-between",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000201",
+   "tag": "div",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000202"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000202",
+   "tag": "picture",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000205"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000203",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000204",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000205",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "441px",
+   "height": "349.23px"
+  },
+  {
+   "id": "n-000206",
+   "tag": "div",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "12px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000207",
+    "n-000208",
+    "n-000209"
+   ],
+   "gap": "16px",
+   "distribution": "start",
+   "alignment": "end"
+  },
+  {
+   "id": "n-000207",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000208",
+   "tag": "p",
+   "kind": "text",
+   "lines": 7,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000209",
+   "tag": "a",
+   "kind": "frame",
+   "width": "300.97px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000210"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000210",
+   "tag": "span",
+   "kind": "frame",
+   "width": "300.97px",
+   "height": "auto",
+   "notes": [],
+   "padding": "8px 20px 8px 20px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000211"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000211",
+   "tag": "span",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000212",
+   "tag": "div",
+   "kind": "frame",
+   "width": "930px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000213"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000213",
+   "tag": "div",
+   "kind": "frame",
+   "width": "906px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000214",
+    "n-000219"
+   ],
+   "distribution": "space-between",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000214",
+   "tag": "div",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000215"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000215",
+   "tag": "picture",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000218"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000216",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000217",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000218",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "441px",
+   "height": "360px"
+  },
+  {
+   "id": "n-000219",
+   "tag": "div",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "12px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000220",
+    "n-000221",
+    "n-000222"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "spacers": [
+    {
+     "before": "n-000221",
+     "size": "16px"
+    },
+    {
+     "before": "n-000222",
+     "size": "82.55px"
+    }
+   ],
+   "alignment": "end"
+  },
+  {
+   "id": "n-000220",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000221",
+   "tag": "p",
+   "kind": "text",
+   "lines": 5,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000222",
+   "tag": "a",
+   "kind": "frame",
+   "width": "202.45px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000223"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000223",
+   "tag": "span",
+   "kind": "frame",
+   "width": "202.45px",
+   "height": "auto",
+   "notes": [],
+   "padding": "8px 20px 8px 20px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000224"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000224",
+   "tag": "span",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  }
+ ]
+}

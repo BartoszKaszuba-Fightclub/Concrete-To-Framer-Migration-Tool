@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-102",
     "rootIds": [
-      "n-000462"
+      "n-000700"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000463"
+        "n-000701"
       ],
-      "id": "n-000462",
+      "id": "n-000700",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000463",
+      "id": "n-000701",
       "order": 0,
-      "parentId": "n-000462"
+      "parentId": "n-000700"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/over-ons",
+        "href": "https://www.zeppelin-cat.nl/nl/services/servicecontracten",
         "kind": "external",
         "status": "value"
       },
-      "label": "Over Zeppelin Equipment",
-      "nodeId": "n-000463"
+      "label": "Servicecontracten",
+      "nodeId": "n-000701"
     }
   ],
   "nodes": {
-    "n-000462": {
+    "n-000700": {
       "assetIds": [],
       "children": [
-        "n-000463"
+        "n-000701"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 194.56,
-        "x": 1071.44,
-        "y": 7749.92
+        "width": 161.55,
+        "x": 855.23,
+        "y": 7721.92
       },
-      "id": "n-000462",
+      "id": "n-000700",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000462",
+      "sourceId": "n-000700",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Over Zeppelin Equipment"
+          "value": "Servicecontracten"
         },
         "runs": [
           {
-            "nodeId": "n-000463",
-            "text": "Over Zeppelin Equipment",
+            "nodeId": "n-000701",
+            "text": "Servicecontracten",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000463": {
+    "n-000701": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 194.56,
-        "x": 1071.44,
-        "y": 7749.92
+        "width": 161.55,
+        "x": 855.23,
+        "y": 7721.92
       },
-      "id": "n-000463",
+      "id": "n-000701",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000462",
+      "parentId": "n-000700",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000463",
+      "sourceId": "n-000701",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Over Zeppelin Equipment"
+          "value": "Servicecontracten"
         },
         "runs": [
           {
-            "nodeId": "n-000463",
-            "text": "Over Zeppelin Equipment",
+            "nodeId": "n-000701",
+            "text": "Servicecontracten",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000462",
+        "nodeId": "n-000700",
         "sourceIds": [
-          "n-000462"
+          "n-000700"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

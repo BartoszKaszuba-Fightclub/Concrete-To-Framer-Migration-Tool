@@ -1,0 +1,137 @@
+{
+ "digest": "cmp-032",
+ "componentRoot": "n-000074",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000073",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000074",
+   "tag": "div",
+   "kind": "frame",
+   "width": "990.53px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000083"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Card n-000074",
+   "absoluteChildren": [
+    {
+     "id": "n-000082",
+     "left": "0px",
+     "top": "0px",
+     "width": "990.53px",
+     "height": "600px"
+    }
+   ]
+  },
+  {
+   "id": "n-000075",
+   "tag": "picture",
+   "kind": "skip",
+   "reason": "absolute holder"
+  },
+  {
+   "id": "n-000076",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000077",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000078",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000079",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000080",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000081",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000082",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Photo n-000082"
+  },
+  {
+   "id": "n-000083",
+   "tag": "div",
+   "kind": "frame",
+   "width": "990.53px",
+   "height": "auto",
+   "notes": [],
+   "padding": "330.22px 316.22px 40px 40px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000084",
+    "n-000085",
+    "n-000086"
+   ],
+   "gap": "32px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000083"
+  },
+  {
+   "id": "n-000084",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Card title n-000084"
+  },
+  {
+   "id": "n-000085",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "629px",
+   "name": "Card text n-000085"
+  },
+  {
+   "id": "n-000086",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "Check de voorwaarden",
+   "width": "221.41px",
+   "height": "46px",
+   "name": "Button Check de voorwaarden n-000086"
+  }
+ ]
+}

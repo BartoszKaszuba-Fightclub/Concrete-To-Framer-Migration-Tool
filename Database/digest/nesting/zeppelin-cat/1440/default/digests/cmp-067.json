@@ -1,5 +1,24 @@
 {
-  "assets": [],
+  "assets": [
+    {
+      "id": "asset.0001",
+      "kind": "background",
+      "naturalHeight": {
+        "status": "value",
+        "value": "470"
+      },
+      "naturalWidth": {
+        "status": "value",
+        "value": "778"
+      },
+      "nodeId": "n-000593",
+      "originalUrl": "https://www.zeppelin-cat.nl/packages/enorm_blackbox/themes/enorm/dist/images/container-decoration-black-Bphc4Ant.svg",
+      "usablePath": {
+        "status": "value",
+        "value": "Database/digest/nesting/zeppelin-cat/1440/default/assets/container-decoration-black-Bphc4Ant.svg"
+      }
+    }
+  ],
   "capture": {
     "captureId": "zeppelin-cat-1440-default",
     "config": {
@@ -20,7 +39,7 @@
   "component": {
     "id": "cmp-067",
     "rootIds": [
-      "n-000357"
+      "n-000592"
     ],
     "type": "molecule"
   },
@@ -34,62 +53,52 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000358"
+        "n-000593"
       ],
-      "id": "n-000357",
+      "id": "n-000592",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000358",
+      "id": "n-000593",
       "order": 0,
-      "parentId": "n-000357"
+      "parentId": "n-000592"
     }
   ],
   "idStability": "capture-local",
-  "links": [
-    {
-      "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/modellen/graafmachines",
-        "kind": "external",
-        "status": "value"
-      },
-      "label": "Graafmachines",
-      "nodeId": "n-000358"
-    }
-  ],
+  "links": [],
   "nodes": {
-    "n-000357": {
+    "n-000592": {
       "assetIds": [],
       "children": [
-        "n-000358"
+        "n-000593"
       ],
       "effects": {
         "status": "empty"
       },
       "geometry": {
-        "height": 28,
+        "height": 657.45,
         "status": "value",
-        "width": 162.72,
-        "x": 174,
-        "y": 7721.92
+        "width": 1440,
+        "x": 0,
+        "y": 6956.47
       },
-      "id": "n-000357",
+      "id": "n-000592",
       "layout": {
-        "display": "list-item",
+        "display": "block",
         "flexDirection": "row",
         "flexWrap": "nowrap",
         "opacity": {
           "status": "value",
           "value": "1"
         },
-        "position": "static",
+        "position": "absolute",
         "siblingOrder": 0,
         "visibility": "visible",
         "zIndex": {
           "status": "value",
-          "value": "auto"
+          "value": "0"
         }
       },
       "parentId": null,
@@ -97,16 +106,16 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000357",
+      "sourceId": "n-000592",
       "styles": {
         "border": {
           "colourRefs": {
-            "borderBottomColor": "colour.0002",
-            "borderLeftColor": "colour.0002",
-            "borderRightColor": "colour.0002",
-            "borderTopColor": "colour.0002"
+            "borderBottomColor": "colour.0001",
+            "borderLeftColor": "colour.0001",
+            "borderRightColor": "colour.0001",
+            "borderTopColor": "colour.0001"
           },
-          "ref": "border.0002",
+          "ref": "border.0001",
           "value": {
             "borderBottomColor": {
               "status": "value",
@@ -183,7 +192,7 @@
             "status": "empty",
             "value": "none"
           },
-          "ref": "colour.0003",
+          "ref": "colour.0002",
           "role": "fill"
         },
         "shadow": {
@@ -191,7 +200,7 @@
           "value": "none"
         },
         "spacing": {
-          "ref": "spacing.0002",
+          "ref": "spacing.0001",
           "value": {
             "columnGap": {
               "raw": "normal",
@@ -238,8 +247,8 @@
           }
         },
         "typography": {
-          "colourRef": "colour.0002",
-          "ref": "typography.0002",
+          "colourRef": "colour.0001",
+          "ref": "typography.0001",
           "value": {
             "color": {
               "status": "value",
@@ -273,35 +282,31 @@
           }
         }
       },
-      "tag": "li",
+      "tag": "div",
       "text": {
         "exact": {
-          "status": "value",
-          "value": "Graafmachines"
+          "status": "empty",
+          "value": ""
         },
-        "runs": [
-          {
-            "nodeId": "n-000358",
-            "text": "Graafmachines",
-            "typographyRef": "typography.0001"
-          }
-        ]
+        "runs": []
       }
     },
-    "n-000358": {
-      "assetIds": [],
+    "n-000593": {
+      "assetIds": [
+        "asset.0001"
+      ],
       "children": [],
       "effects": {
         "status": "empty"
       },
       "geometry": {
-        "height": 28,
+        "height": 657.45,
         "status": "value",
-        "width": 162.72,
-        "x": 174,
-        "y": 7721.92
+        "width": 768,
+        "x": 672,
+        "y": 6956.47
       },
-      "id": "n-000358",
+      "id": "n-000593",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -310,7 +315,7 @@
           "status": "value",
           "value": "1"
         },
-        "position": "static",
+        "position": "absolute",
         "siblingOrder": 0,
         "visibility": "visible",
         "zIndex": {
@@ -318,12 +323,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000357",
+      "parentId": "n-000592",
       "pseudos": {
         "status": "empty"
       },
-      "role": "label",
-      "sourceId": "n-000358",
+      "role": "node",
+      "sourceId": "n-000593",
       "styles": {
         "border": {
           "colourRefs": {
@@ -336,7 +341,7 @@
           "value": {
             "borderBottomColor": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(33, 37, 41)"
             },
             "borderBottomLeftRadius": {
               "status": "zero",
@@ -356,7 +361,7 @@
             },
             "borderLeftColor": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(33, 37, 41)"
             },
             "borderLeftStyle": {
               "status": "empty",
@@ -368,7 +373,7 @@
             },
             "borderRightColor": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(33, 37, 41)"
             },
             "borderRightStyle": {
               "status": "empty",
@@ -380,7 +385,7 @@
             },
             "borderTopColor": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(33, 37, 41)"
             },
             "borderTopLeftRadius": {
               "status": "zero",
@@ -406,10 +411,10 @@
             "value": "rgba(0, 0, 0, 0)"
           },
           "backgroundImage": {
-            "status": "empty",
-            "value": "none"
+            "status": "value",
+            "value": "url(\"https://www.zeppelin-cat.nl/packages/enorm_blackbox/themes/enorm/dist/images/container-decoration-black-Bphc4Ant.svg\")"
           },
-          "ref": "colour.0003",
+          "ref": "colour.0002",
           "role": "fill"
         },
         "shadow": {
@@ -441,8 +446,8 @@
               "value": "0px"
             },
             "paddingBottom": {
-              "status": "value",
-              "value": "2px"
+              "status": "zero",
+              "value": "0px"
             },
             "paddingLeft": {
               "status": "zero",
@@ -453,8 +458,8 @@
               "value": "0px"
             },
             "paddingTop": {
-              "status": "value",
-              "value": "2px"
+              "status": "zero",
+              "value": "0px"
             },
             "rowGap": {
               "raw": "normal",
@@ -469,7 +474,7 @@
           "value": {
             "color": {
               "status": "value",
-              "value": "rgb(254, 254, 254)"
+              "value": "rgb(33, 37, 41)"
             },
             "fontFamily": {
               "status": "value",
@@ -477,7 +482,7 @@
             },
             "fontSize": {
               "status": "value",
-              "value": "16px"
+              "value": "18px"
             },
             "fontWeight": {
               "status": "value",
@@ -490,7 +495,7 @@
             },
             "lineHeight": {
               "status": "value",
-              "value": "24px"
+              "value": "27.9px"
             },
             "textTransform": {
               "status": "empty",
@@ -499,19 +504,13 @@
           }
         }
       },
-      "tag": "a",
+      "tag": "div",
       "text": {
         "exact": {
-          "status": "value",
-          "value": "Graafmachines"
+          "status": "empty",
+          "value": ""
         },
-        "runs": [
-          {
-            "nodeId": "n-000358",
-            "text": "Graafmachines",
-            "typographyRef": "typography.0001"
-          }
-        ]
+        "runs": []
       }
     }
   },
@@ -520,9 +519,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000357",
+        "nodeId": "n-000592",
         "sourceIds": [
-          "n-000357"
+          "n-000592"
         ]
       }
     ]
@@ -539,21 +538,11 @@
         ]
       }
     },
-    "border.0002": {
-      "id": "border.0002",
-      "kind": "border",
-      "proposal": {
-        "name": "border-0002",
-        "roles": [
-          "border"
-        ]
-      }
-    },
     "colour.0001": {
       "id": "colour.0001",
       "kind": "colour",
       "proposal": {
-        "name": "color/rgba-254-254-254-1",
+        "name": "color/rgba-33-37-41-1",
         "roles": [
           "border",
           "text"
@@ -564,18 +553,7 @@
       "id": "colour.0002",
       "kind": "colour",
       "proposal": {
-        "name": "color/rgba-33-37-41-1",
-        "roles": [
-          "border",
-          "text"
-        ]
-      }
-    },
-    "colour.0003": {
-      "id": "colour.0003",
-      "kind": "colour",
-      "proposal": {
-        "name": "colour-0003",
+        "name": "colour-0002",
         "roles": [
           "fill"
         ]
@@ -585,17 +563,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
-        "roles": [
-          "spacing"
-        ]
-      }
-    },
-    "spacing.0002": {
-      "id": "spacing.0002",
-      "kind": "spacing",
-      "proposal": {
-        "name": "spacing-0002",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -605,17 +573,7 @@
       "id": "typography.0001",
       "kind": "typography",
       "proposal": {
-        "name": "typography-0001",
-        "roles": [
-          "typography"
-        ]
-      }
-    },
-    "typography.0002": {
-      "id": "typography.0002",
-      "kind": "typography",
-      "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

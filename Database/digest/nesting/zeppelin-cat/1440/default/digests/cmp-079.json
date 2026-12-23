@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-079",
     "rootIds": [
-      "n-000389"
+      "n-000627"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000390"
+        "n-000628"
       ],
-      "id": "n-000389",
+      "id": "n-000627",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000390",
+      "id": "n-000628",
       "order": 0,
-      "parentId": "n-000389"
+      "parentId": "n-000627"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/verhuur/minigravers",
+        "href": "https://www.zeppelin-cat.nl/nl/modellen/overslagmachines",
         "kind": "external",
         "status": "value"
       },
-      "label": "Bulldozers",
-      "nodeId": "n-000390"
+      "label": "Overslag machines",
+      "nodeId": "n-000628"
     }
   ],
   "nodes": {
-    "n-000389": {
+    "n-000627": {
       "assetIds": [],
       "children": [
-        "n-000390"
+        "n-000628"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 144.27,
-        "x": 391.38,
-        "y": 7749.92
+        "width": 162.72,
+        "x": 174,
+        "y": 7833.92
       },
-      "id": "n-000389",
+      "id": "n-000627",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000389",
+      "sourceId": "n-000627",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Bulldozers"
+          "value": "Overslag machines"
         },
         "runs": [
           {
-            "nodeId": "n-000390",
-            "text": "Bulldozers",
+            "nodeId": "n-000628",
+            "text": "Overslag machines",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000390": {
+    "n-000628": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 144.27,
-        "x": 391.38,
-        "y": 7749.92
+        "width": 162.72,
+        "x": 174,
+        "y": 7833.92
       },
-      "id": "n-000390",
+      "id": "n-000628",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000389",
+      "parentId": "n-000627",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000390",
+      "sourceId": "n-000628",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Bulldozers"
+          "value": "Overslag machines"
         },
         "runs": [
           {
-            "nodeId": "n-000390",
-            "text": "Bulldozers",
+            "nodeId": "n-000628",
+            "text": "Overslag machines",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000389",
+        "nodeId": "n-000627",
         "sourceIds": [
-          "n-000389"
+          "n-000627"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

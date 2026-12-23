@@ -1,0 +1,325 @@
+{
+ "section": "08",
+ "title": "Het klant- en productportal van TowMotive",
+ "width": 1920,
+ "component": "p_t6ep7Go",
+ "primary": "tdf_bRAnb",
+ "status": "patchable",
+ "liveHeight": 790,
+ "liveTop": 5227.58,
+ "patches": 10,
+ "extraLayers": [],
+ "blockers": [],
+ "blocked": [],
+ "notes": [],
+ "contentTop": 5227.58,
+ "contentHeight": 790,
+ "padTop": 0,
+ "padBottom": 0,
+ "roots": [
+  {
+   "root": "cmp-037",
+   "targetDigest": "../../digest/nesting/towmotive/1920/default/digests/cmp-037.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000524",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3)",
+     "tag": "div",
+     "set": {
+      "width": "1920px",
+      "padding": "120px 240px 120px 240px"
+     },
+     "from": {
+      "width": "1440px",
+      "padding": "120px 150px 120px 150px"
+     }
+    },
+    {
+     "node": "n-000525",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3) > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "1140px"
+     }
+    },
+    {
+     "node": "n-000526",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3) > div > div",
+     "tag": "div",
+     "set": {
+      "width": "1488px"
+     },
+     "from": {
+      "width": "1188px"
+     }
+    },
+    {
+     "node": "n-000527",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3) > div > div > div:nth-of-type(1)",
+     "tag": "div",
+     "set": {
+      "width": "1fr",
+      "padding": "79.7px 40px 79.72px 40px"
+     },
+     "from": {
+      "width": "594px",
+      "padding": "33.02px 40px 33.01px 40px"
+     }
+    },
+    {
+     "node": "n-000528",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3) > div > div > div:nth-of-type(1) > div:nth-of-type(1)",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "514px"
+     }
+    },
+    {
+     "node": "n-000531",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3) > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+     "tag": "div",
+     "set": {
+      "width": "1fr",
+      "padding": "0px 156.68px 0px 0px",
+      "gap": "12px",
+      "stackDirection": "horizontal"
+     },
+     "from": {
+      "width": "514px",
+      "padding": "0px 228.48px 0px 0px",
+      "gap": "11.99px",
+      "stackDirection": "vertical"
+     }
+    },
+    {
+     "node": "n-000534",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3) > div > div > div:nth-of-type(2)",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "594px"
+     }
+    },
+    {
+     "node": "n-000535",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3) > div > div > div:nth-of-type(2) > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "514px"
+     }
+    },
+    {
+     "node": "n-000536",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3) > div > div > div:nth-of-type(2) > div > img",
+     "tag": "img",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "514px"
+     }
+    },
+    {
+     "node": "n-000537",
+     "selector": "html > body > div:nth-of-type(3) > main > div:nth-of-type(3) > div > div > div:nth-of-type(2) > div > div",
+     "tag": "div",
+     "set": {
+      "width": "523.11px",
+      "left": "75.89px",
+      "top": "440px",
+      "height": "136px"
+     },
+     "from": {
+      "width": "449px"
+     }
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000524": {
+     "k": "frame",
+     "o": [
+      "n-000525"
+     ]
+    },
+    "n-000525": {
+     "k": "frame",
+     "o": [
+      "n-000526"
+     ]
+    },
+    "n-000526": {
+     "k": "frame",
+     "o": [
+      "n-000527",
+      "n-000534"
+     ]
+    },
+    "n-000527": {
+     "k": "frame",
+     "o": [
+      "n-000528",
+      "n-000531"
+     ]
+    },
+    "n-000528": {
+     "k": "frame",
+     "o": [
+      "n-000529",
+      "n-000530"
+     ]
+    },
+    "n-000529": {
+     "k": "text",
+     "o": []
+    },
+    "n-000530": {
+     "k": "text",
+     "o": []
+    },
+    "n-000531": {
+     "k": "frame",
+     "o": [
+      "n-000532",
+      "n-000533"
+     ]
+    },
+    "n-000532": {
+     "k": "text",
+     "o": []
+    },
+    "n-000533": {
+     "k": "text",
+     "o": []
+    },
+    "n-000534": {
+     "k": "frame",
+     "o": [
+      "n-000535"
+     ]
+    },
+    "n-000535": {
+     "k": "frame",
+     "o": [
+      "n-000536"
+     ]
+    },
+    "n-000536": {
+     "k": "leaf",
+     "o": []
+    },
+    "n-000537": {
+     "k": "frame",
+     "o": [
+      "n-000539",
+      "n-000540",
+      "n-000541"
+     ]
+    },
+    "n-000539": {
+     "k": "text",
+     "o": []
+    },
+    "n-000540": {
+     "k": "text",
+     "o": []
+    },
+    "n-000541": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000524",
+   "live": {
+    "y": 5227.58,
+    "height": 790,
+    "x": 0,
+    "width": 1920
+   },
+   "liveBoxes": {
+    "n-000524": [
+     1920,
+     790
+    ],
+    "n-000525": [
+     1440,
+     550
+    ],
+    "n-000526": [
+     1488,
+     550
+    ],
+    "n-000527": [
+     744,
+     550
+    ],
+    "n-000528": [
+     664,
+     289.2
+    ],
+    "n-000529": [
+     664,
+     193.17
+    ],
+    "n-000530": [
+     664,
+     56.03
+    ],
+    "n-000531": [
+     664,
+     53.38
+    ],
+    "n-000532": [
+     285.52,
+     53.38
+    ],
+    "n-000533": [
+     209.8,
+     53.38
+    ],
+    "n-000534": [
+     744,
+     550
+    ],
+    "n-000535": [
+     664,
+     550
+    ],
+    "n-000536": [
+     664,
+     550
+    ],
+    "n-000537": [
+     523.11,
+     136
+    ],
+    "n-000539": [
+     475.11,
+     24
+    ],
+    "n-000540": [
+     475.11,
+     24
+    ],
+    "n-000541": [
+     475.11,
+     24
+    ]
+   }
+  }
+ ]
+}

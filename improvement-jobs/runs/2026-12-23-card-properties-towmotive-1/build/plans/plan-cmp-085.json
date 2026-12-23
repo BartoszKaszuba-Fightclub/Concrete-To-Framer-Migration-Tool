@@ -1,0 +1,88 @@
+{
+ "digest": "cmp-085",
+ "componentRoot": "n-000550",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000550",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000551"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Cards n-000550"
+  },
+  {
+   "id": "n-000551",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000552",
+    "n-000559",
+    "n-000566",
+    "n-000573"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Cards n-000551"
+  },
+  {
+   "id": "n-000552",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Alle benodighedenVoor uw montages",
+   "width": "283px",
+   "height": "83.19px",
+   "name": "Card Alle benodighedenVoor uw montages n-000552"
+  },
+  {
+   "id": "n-000559",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Één systeemVoor alle operationele zaken",
+   "width": "283px",
+   "height": "83.19px",
+   "name": "Card Één systeemVoor alle operationele n-000559"
+  },
+  {
+   "id": "n-000566",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "30.000 artikelenUit voorraad leverbaar",
+   "width": "283px",
+   "height": "83.19px",
+   "name": "Card 30.000 artikelenUit voorraad leverbaar n-000566"
+  },
+  {
+   "id": "n-000573",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Voor 15:30 besteldZelfde dag verzonden",
+   "width": "283px",
+   "height": "83.19px",
+   "name": "Card Voor 15:30 besteldZelfde dag n-000573"
+  }
+ ]
+}

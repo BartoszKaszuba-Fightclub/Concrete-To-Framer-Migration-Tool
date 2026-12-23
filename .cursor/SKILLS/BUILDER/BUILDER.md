@@ -57,7 +57,7 @@ Build roots. A block's `Digests:` line lists every digest inside that band, incl
 
 When a block has more than one build root, order them by the y of their root node, then x.
 
-Components first. The template block's `Components:` line names the button, card, and form digests. A button look is one Buttons component. Each card is its own Cards component, named from its title. A form is one Forms component. List each one under `Create` on the earliest brief that contains it, and under `Wait` on every later brief that uses the same button look or the same form. The brief's own template stays in Templates and is assembled from those components.
+Components first. The template block's `Components:` line names the button, card, and form digests. A button look is one Buttons component. Cards with the same look are one Cards component. Look is the fill, the text colour, the border, the radius, and the font. Name that component from its role, such as Waitlist Card or Photo Card. Content that changes between instances is a property: logo, image, title, text, and link. A different look is a second component. A form is one Forms component. List each one under `Create` on the earliest brief that contains it, with the source digest ids and the properties, and under `Wait` on every later brief that uses the same button look, the same card look, or the same form. The brief's own template stays in Templates and is assembled from those components.
 
 ## Preview page
 
@@ -80,7 +80,7 @@ Start when the parent says the workers are done.
 
 1. Read `run.md` and every `<build>/NN-*.result.md`. Open the project on the branch in `run.md`. If a result names a child branch, merge it into the run branch now, as "Framer" says.
 2. A brief with no result file, or a result whose status is not `done`, is built once more now, by you, with `TEMPLATE.md`. If it still fails, keep its status and go on. Do not stop the run for one template.
-3. Follow `.cursor/SKILLS/BUILDER/LAYOUT.md`. Place every template that has a component. A missing template leaves its band empty and is a report line.
+3. Follow `.cursor/SKILLS/BUILDER/LAYOUT.md`. Place every template that has a component. A missing template leaves its band empty and is a report line. Run `scripts/framer/place-canvas.js` with the Framer exec tool, as the whole `program`, and read back that no two variants overlap.
 4. Check the page in the published branch preview, as `.cursor/SKILLS/SCREENSHOTS.md` says. Run `scripts/framer/publish-preview.js`, then `node scripts/framer/preview.mjs --url <preview url> --path <page path> --width <width> --page --boxes <build>/page-boxes.json --out <build>/page-framer.png --live <the Screenshot path> --live-top 0`. Compare each instance's y and height in the boxes file with the brief's Bounds. Open the compare parts it prints, top to bottom, and compare them with the source band by band. A difference above 4px is fixed once, then recorded. Do not take a Framer screenshot.
    Then delete the preview page `/agent-preview` and the instances on it, and read back that the page is gone.
 5. Set `Finished` and `Status: assembled` in `run.md`. Write `<cap>/build-report.md`. See "Report".
@@ -98,7 +98,11 @@ Build the components first. A component is one visible part. Put each one in exa
 
 A layer the site shows at one or more widths, or on hover, stays in its component. Hide it at the widths where the site does not show it. Delete a layer the site never shows. A spacer that only holds a gap is deleted. The gap goes on the parent.
 
-Each card is its own component, named from its title. Write that card's title, text, and image on its layers. A button is one component per look. The label of a button may be a property. A different button look is a second component.
+Same look is one component. Look is the fill, the text colour, the border, the radius, and the font. Text, image, and logo that change between instances are properties. A button is one component per look. The label of a button is a property. A different look is a second component.
+
+A card or a button keeps the 1440 layout. Give it a Tablet or Phone variant only when that component's own layout changes at that width. Name the variant Tablet or Phone.
+
+Place every component on the canvas with `scripts/framer/place-canvas.js`, below the pages, so each variant sits beside the others.
 
 ## Who builds a component
 
@@ -186,7 +190,7 @@ Role: <role from the prompt>
 Bounds: x <start> to <end>, y <start> to <end>
 Component: <template name>, in Templates, assembled from the components built first into the folders in TOKENGEN part A
 Create:
-- <component name>, folder <Buttons | Navigation | Cards | Templates | Forms | Specials>, look: <fill, text colour, border, radius, font>
+- <component name>, folder <Buttons | Navigation | Cards | Templates | Forms | Specials>, look: <fill, text colour, border, radius, font>. Sources <digest ids>. <properties that change, or none>
 Wait:
 - <component name>, owner brief <NN>, result <path to that brief's result file>
 - none, when this brief creates every component it places

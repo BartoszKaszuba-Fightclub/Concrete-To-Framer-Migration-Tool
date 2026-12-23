@@ -1,0 +1,2483 @@
+{
+ "slug": "towmotive",
+ "widths": [
+  1920,
+  810,
+  390
+ ],
+ "status": "complete",
+ "createdAt": "2026-12-22T13:01:16.183Z",
+ "rows": {
+  "01-1920": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "01",
+   "width": 1920,
+   "name": "Account aanmaken",
+   "script": "patchable",
+   "liveHeight": 94,
+   "startedAt": "2026-12-22T13:01:37.005Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 94,
+    "framer": 93.97,
+    "dh": -0.03,
+    "fixFirst": [
+     "n-000013"
+    ],
+    "at": "2026-12-22T13:02:06.201Z"
+   },
+   "endedAt": "2026-12-22T13:02:31.677Z",
+   "note": "n-000013 and the other nav layers live in nested component Site Navigation (duo8q8jip, primary upXwMhfCm). Section replica only holds instance n-000003, so FIX cannot patch those layers. Need 1920 width/padding on the nested nav component."
+  },
+  "02-1920": {
+   "status": "needs-worker",
+   "cycles": 3,
+   "section": "02",
+   "width": 1920,
+   "name": "Kenniscentrum en distributeur van premium trekhaken en draagsystemen",
+   "script": "partial",
+   "liveHeight": 798.31,
+   "startedAt": "2026-12-22T13:01:39.978Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 798.31,
+    "framer": 786.34,
+    "dh": -11.97,
+    "fixFirst": [
+     "n-000072",
+     "n-000078"
+    ],
+    "at": "2026-12-22T13:05:08.328Z"
+   },
+   "endedAt": "2026-12-22T13:05:25.789Z",
+   "note": "n-000072 and n-000078 sit inside Portal Card and Benefits Card instances; the run program cannot patch those nested layers. n-000072 needs padding 24px on all sides (now 50px bottom). n-000081 needs a wrapping two-row list (now three 1440 row frames). n-000069/n-000089 live height includes 12px heading margin.",
+   "replica": "RQBFHQLHz"
+  },
+  "03-1920": {
+   "status": "built",
+   "cycles": 4,
+   "section": "03",
+   "width": 1920,
+   "name": "Waarom kiest u voor TowMotive?",
+   "script": "patchable",
+   "liveHeight": 790,
+   "startedAt": "2026-12-22T13:01:43.226Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 790,
+    "framer": 790,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-22T13:05:56.811Z"
+   },
+   "endedAt": "2026-12-22T13:06:04.791Z",
+   "replica": "paLOc7tTR",
+   "fix": {
+    "n-000105": {
+     "padding": "120px 216px 120px 216px"
+    },
+    "name:n-000114 Alle TowMotive voordelen": {
+     "width": "300.02px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:11:39.272Z"
+  },
+  "04-1920": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "04",
+   "width": 1920,
+   "name": "Alle TowMotive producten",
+   "script": "patchable",
+   "liveHeight": 1196.08,
+   "startedAt": "2026-12-22T13:01:41.021Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1196.08,
+    "framer": 1196.08,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-22T13:14:11.881Z"
+   },
+   "endedAt": "2026-12-22T13:16:54.220Z",
+   "replica": "lHmREGQ7U",
+   "fix": {
+    "name:n-000129 wrap": {
+     "width": "596.66px"
+    },
+    "name:n-000130 wrap": {
+     "width": "835.33px"
+    },
+    "n-000135": {
+     "$order": [
+      "n-000136",
+      "n-000162",
+      "n-000149",
+      "n-000175",
+      "n-000188",
+      "n-000201"
+     ]
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:11:46.604Z",
+   "note": "Photo Card n-000138 and n-000137 before stay 359px inside instances widened to 475px, so the photo does not fill the card and the Elektrisch title row n-000140 (411px) runs past the photo onto the next card. Those layers live in Photo Card cywmD4EAJ, not the section replica. Need 1920 image and overlay width 458.66px or 1fr on Photo Card. Card order was set with $order on n-000135."
+  },
+  "05-1920": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "05",
+   "width": 1920,
+   "name": "Altijd een trekhaak beschikbaar",
+   "script": "patchable",
+   "liveHeight": 490.44,
+   "startedAt": "2026-12-22T13:01:43.541Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 490.44,
+    "framer": 474.84,
+    "dh": -15.6,
+    "fixFirst": [
+     "n-000234"
+    ],
+    "at": "2026-12-22T13:02:59.271Z"
+   },
+   "endedAt": "2026-12-22T13:03:15.846Z",
+   "note": "n-000234 and the other logo images sit inside Brand Card instances; the replica cannot set their 24px wordmark height. n-000228 logos stay 135px and overlap the button.",
+   "replica": "cr_uSyZIo",
+   "fix": {
+    "n-000228": {
+     "padding": "0px 0px 0px 0px"
+    },
+    "n-000229": {
+     "width": "178px",
+     "height": "28.61px"
+    },
+    "n-000235": {
+     "width": "178px",
+     "height": "28.61px"
+    },
+    "n-000241": {
+     "width": "178px",
+     "height": "28.61px"
+    },
+    "n-000247": {
+     "width": "178px",
+     "height": "28.61px"
+    },
+    "n-000253": {
+     "width": "178px",
+     "height": "28.61px"
+    },
+    "n-000259": {
+     "width": "178px",
+     "height": "28.61px"
+    },
+    "n-000265": {
+     "width": "178px",
+     "height": "28.61px"
+    },
+    "n-000271": {
+     "width": "178px",
+     "height": "28.61px"
+    }
+   }
+  },
+  "06-1920": {
+   "status": "needs-worker",
+   "cycles": 3,
+   "section": "06",
+   "width": 1920,
+   "name": "Deze nieuwe modellen hebben nu een trekhaak beschikbaar",
+   "script": "patchable",
+   "liveHeight": 858.55,
+   "startedAt": "2026-12-22T13:01:46.254Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 858.55,
+    "framer": 859,
+    "dh": 0.45,
+    "fixFirst": [],
+    "at": "2026-12-22T13:05:57.410Z"
+   },
+   "endedAt": "2026-12-22T13:06:56.156Z",
+   "note": "Photo Card image n-000138 stays 358.66px inside instances widened to 449.33px; that layer is in Photo Card, not this replica. Section 07 Wide also paints over this section.",
+   "replica": "PXDDlf3ZM",
+   "fix": {
+    "n-000288": {
+     "height": "698.55px"
+    },
+    "n-000298": {
+     "padding": "0px 0px 0px 0px",
+     "position": "absolute",
+     "top": "265.17px",
+     "left": "0px",
+     "width": "100%"
+    },
+    "name:n-000427 wrap": {
+     "position": "absolute",
+     "top": "629.17px",
+     "left": "0px",
+     "width": "100%"
+    },
+    "name:n-000291 wrap": {
+     "width": "1432px"
+    }
+   }
+  },
+  "07-1920": {
+   "status": "needs-worker",
+   "cycles": 2,
+   "section": "07",
+   "width": 1920,
+   "name": "Deze trekhaken zijn binnenkort beschikbaar",
+   "script": "patchable",
+   "liveHeight": 1000.2,
+   "startedAt": "2026-12-22T13:01:42.913Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1000.2,
+    "framer": 1000.23,
+    "dh": 0.03,
+    "fixFirst": [],
+    "at": "2026-12-22T13:07:44.800Z"
+   },
+   "endedAt": "2026-12-22T13:09:21.590Z",
+   "note": "Waitlist Card root n-000448 publishes with transform translate(-50%, -50%), so card labels clip (Mercedes C-..., Nissan Mic...). Those roots live in the Waitlist Card component, not the section replica. Keep centerAnchorX/Y 0% on n-000428 so the Wide root is not translated up by 50%.",
+   "replica": "PhJl9nqRy",
+   "fix": {
+    "n-000428": {
+     "centerAnchorX": "0%",
+     "centerAnchorY": "0%",
+     "position": "relative",
+     "top": "0px"
+    }
+   }
+  },
+  "08-1920": {
+   "status": "built",
+   "cycles": 1,
+   "section": "08",
+   "width": 1920,
+   "name": "Het klant- en productportal van TowMotive",
+   "script": "patchable",
+   "liveHeight": 790,
+   "startedAt": "2026-12-22T13:01:42.861Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 790,
+    "framer": 790.03,
+    "dh": 0.03,
+    "fixFirst": [],
+    "at": "2026-12-22T13:02:34.843Z"
+   },
+   "endedAt": "2026-12-22T13:02:38.890Z",
+   "replica": "b7jV1GgL_",
+   "fix": {
+    "n-000525": {
+     "width": "auto"
+    },
+    "n-000526": {
+     "width": "1488px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:11:52.727Z"
+  },
+  "09-1920": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "09",
+   "width": 1920,
+   "name": "Uw partner in Trekhaken",
+   "script": "patchable",
+   "liveHeight": 589.39,
+   "startedAt": "2026-12-22T13:01:48.571Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 589.39,
+    "framer": 617,
+    "dh": 27.61,
+    "fixFirst": [
+     "n-000553",
+     "n-000560",
+     "n-000574"
+    ],
+    "at": "2026-12-22T13:03:24.354Z"
+   },
+   "endedAt": "2026-12-22T13:03:38.213Z",
+   "note": "USP Item inner layers n-000556/n-000563/n-000570/n-000577 stay 201px inside nested component PN_WmVZQK; section replica cannot patch them, titles wrap. Needs fill widths or a width property on the USP Item primary.",
+   "replica": "Lotz9XumM",
+   "fix": {
+    "n-000550": {
+     "width": "1fr"
+    },
+    "n-000551": {
+     "width": "1fr"
+    },
+    "n-000553": {
+     "width": "1fr"
+    },
+    "n-000560": {
+     "width": "1fr"
+    },
+    "n-000567": {
+     "width": "1fr"
+    },
+    "n-000574": {
+     "width": "1fr"
+    }
+   }
+  },
+  "10-1920": {
+   "status": "built",
+   "cycles": 3,
+   "section": "10",
+   "width": 1920,
+   "name": "Maak direct een account aan. Of neem contact op",
+   "script": "patchable",
+   "liveHeight": 334.38,
+   "startedAt": "2026-12-22T13:01:45.342Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 334.38,
+    "framer": 334.41,
+    "dh": 0.03,
+    "fixFirst": [],
+    "at": "2026-12-22T13:05:25.125Z"
+   },
+   "endedAt": "2026-12-22T13:05:33.637Z",
+   "replica": "OvEh5SZBa",
+   "fix": {
+    "n-000587": {
+     "lineHeight": "1.15em"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:12:00.556Z"
+  },
+  "11-1920": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "11",
+   "width": 1920,
+   "name": "Brieltjenspolder 30",
+   "script": "patchable",
+   "liveHeight": 601.95,
+   "startedAt": "2026-12-22T13:01:46.309Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 601.95,
+    "framer": 601.91,
+    "dh": -0.04,
+    "fixFirst": [
+     "n-000609",
+     "n-000641",
+     "n-000660",
+     "n-000667"
+    ],
+    "at": "2026-12-22T13:02:21.498Z"
+   },
+   "endedAt": "2026-12-22T13:02:44.270Z",
+   "note": "n-000592 Site Footer is a nested component instance; inner layers n-000593 to n-000674 live in Site Footer Ff86qUEVw, so the section replica cannot patch them. Need breakpoints on the nested footer or the layers in the section primary.",
+   "replica": "iP9e69HFw"
+  },
+  "01-810": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "01",
+   "width": 810,
+   "name": "Account aanmaken",
+   "script": "partial",
+   "liveHeight": 94,
+   "startedAt": "2026-12-22T13:02:31.876Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 94,
+    "framer": 93.97,
+    "dh": -0.03,
+    "fixFirst": [
+     "n-000016",
+     "n-000041"
+    ],
+    "at": "2026-12-22T13:02:44.792Z"
+   },
+   "endedAt": "2026-12-22T13:02:50.637Z",
+   "note": "Nav layers and extraLayers n-000005/n-000007/n-000018 sit in nested Site Navigation (duo8q8jip); extra.missing those ids because anchors n-000004/n-000017 are not in the section primary. Blocked n-000020 is not in extraLayers. Need tablet hamburger/logo/menu on the nested nav component."
+  },
+  "02-810": {
+   "status": "needs-worker",
+   "cycles": 2,
+   "section": "02",
+   "width": 810,
+   "name": "Kenniscentrum en distributeur van premium trekhaken en draagsystemen",
+   "script": "partial",
+   "liveHeight": 1376.28,
+   "startedAt": "2026-12-22T13:05:28.438Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 1376.28,
+    "framer": 1247.42,
+    "dh": -128.86,
+    "fixFirst": [
+     "n-000057",
+     "n-000072",
+     "n-000078"
+    ],
+    "at": "2026-12-22T13:07:33.820Z"
+   },
+   "endedAt": "2026-12-22T13:07:41.751Z",
+   "note": "n-000072 and n-000078 sit inside Portal Card and Benefits Card instances; the run program cannot patch those nested layers. n-000072 needs padding 24px on all sides. n-000081/n-000082–n-000087 need a vertical list (live items are full width). n-000099 is named n-000092 inside the second Dark Card instance.",
+   "replica": "WFmsxHBO0"
+  },
+  "03-810": {
+   "status": "built",
+   "cycles": 1,
+   "section": "03",
+   "width": 810,
+   "name": "Waarom kiest u voor TowMotive?",
+   "script": "patchable",
+   "liveHeight": 880.22,
+   "startedAt": "2026-12-22T13:06:04.946Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 880.22,
+    "framer": 880.22,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-22T13:07:35.546Z"
+   },
+   "endedAt": "2026-12-22T13:07:41.669Z",
+   "replica": "tVT5b4e65",
+   "fix": {
+    "name:n-000114 Alle TowMotive voordelen": {
+     "width": "300.02px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:11:28.598Z"
+  },
+  "04-810": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "04",
+   "width": 810,
+   "name": "Alle TowMotive producten",
+   "script": "patchable",
+   "liveHeight": 2474.47,
+   "startedAt": "2026-12-22T13:04:33.749Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 2474.47,
+    "framer": 2474.44,
+    "dh": -0.03,
+    "fixFirst": [
+     "n-000140"
+    ],
+    "at": "2026-12-22T13:07:00.124Z"
+   },
+   "endedAt": "2026-12-22T13:07:08.831Z",
+   "note": "Photo Card internals stay at 1440: n-000138 image is 359px on a 696px card, n-000140 is 632px vs live 624px, and the arrow sits outside the photo. Those layers live inside the card component, so the section replica cannot patch them. Heading wraps were set to 1fr.",
+   "fix": {
+    "name:n-000129 wrap": {
+     "width": "1fr"
+    },
+    "name:n-000130 wrap": {
+     "width": "1fr"
+    }
+   }
+  },
+  "05-810": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "05",
+   "width": 810,
+   "name": "Altijd een trekhaak beschikbaar",
+   "script": "partial",
+   "liveHeight": 611.86,
+   "startedAt": "2026-12-22T13:03:15.937Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 611.86,
+    "framer": 861.25,
+    "dh": 249.39,
+    "fixFirst": [
+     "n-000228"
+    ],
+    "at": "2026-12-22T13:04:52.633Z"
+   },
+   "endedAt": "2026-12-22T13:05:07.516Z",
+   "note": "n-000253 and n-000259 sit in n-000228/row1; live 810 needs them in row2 (4+4). A replica cannot re-parent. Wrap made n-000228 449 vs 199.61. Last-row logos also need 24px height inside Brand Card.",
+   "replica": "DF10dQoH2",
+   "fix": {
+    "n-000228/row1": {
+     "stackWrapEnabled": true,
+     "width": "1fr"
+    },
+    "n-000228/row2": {
+     "stackWrapEnabled": true,
+     "width": "1fr"
+    }
+   }
+  },
+  "06-810": {
+   "status": "built",
+   "cycles": 1,
+   "section": "06",
+   "width": 810,
+   "name": "Deze nieuwe modellen hebben nu een trekhaak beschikbaar",
+   "script": "partial",
+   "liveHeight": 731.03,
+   "startedAt": "2026-12-22T13:06:51.690Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 731.03,
+    "framer": 731,
+    "dh": -0.03,
+    "fixFirst": [],
+    "at": "2026-12-22T13:07:55.243Z"
+   },
+   "endedAt": "2026-12-22T13:08:12.921Z",
+   "replica": "hwWZbn555",
+   "fix": {
+    "n-000288": {
+     "height": "651.03px"
+    },
+    "n-000298": {
+     "padding": "0px 0px 0px 0px",
+     "position": "absolute",
+     "top": "257.66px",
+     "left": "0px",
+     "width": "100%"
+    },
+    "n-000300": {
+     "height": "280px"
+    },
+    "n-000301": {
+     "height": "280px"
+    },
+    "n-000315": {
+     "height": "280px"
+    },
+    "n-000329": {
+     "height": "280px"
+    },
+    "n-000343": {
+     "height": "280px"
+    },
+    "n-000357": {
+     "height": "280px"
+    },
+    "n-000371": {
+     "height": "280px"
+    },
+    "n-000385": {
+     "height": "280px"
+    },
+    "n-000399": {
+     "height": "280px"
+    },
+    "name:n-000427 wrap": {
+     "position": "absolute",
+     "top": "581.66px",
+     "left": "0px",
+     "width": "100%"
+    },
+    "name:n-000291 wrap": {
+     "width": "696px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:10:57.155Z"
+  },
+  "07-810": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "07",
+   "width": 810,
+   "name": "Deze trekhaken zijn binnenkort beschikbaar",
+   "script": "patchable",
+   "liveHeight": 1610.63,
+   "startedAt": "2026-12-22T13:08:14.175Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1610.63,
+    "framer": 1610.63,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-22T13:09:14.868Z"
+   },
+   "endedAt": "2026-12-22T13:09:21.556Z",
+   "note": "Waitlist Card root n-000448 publishes with transform translate(-50%, -50%), so logos and names sit left of the card and clip. Those roots live in the Waitlist Card component, not the section replica. Instance centerAnchor overrides did not clear the transform.",
+   "replica": "c35ytBw55",
+   "fix": {
+    "n-000428": {
+     "centerAnchorX": "0%",
+     "centerAnchorY": "0%",
+     "position": "relative",
+     "top": "0px"
+    }
+   }
+  },
+  "08-810": {
+   "status": "built",
+   "cycles": 0,
+   "section": "08",
+   "width": 810,
+   "name": "Het klant- en productportal van TowMotive",
+   "script": "patchable",
+   "liveHeight": 891,
+   "startedAt": "2026-12-22T13:02:38.958Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 891,
+    "framer": 891,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-22T13:02:52.564Z"
+   },
+   "endedAt": "2026-12-22T13:02:58.740Z",
+   "replica": "wLDvSIHdH",
+   "fix": {},
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:11:22.399Z"
+  },
+  "09-810": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "09",
+   "width": 810,
+   "name": "Uw partner in Trekhaken",
+   "script": "patchable",
+   "liveHeight": 581.39,
+   "startedAt": "2026-12-22T13:03:40.501Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 581.39,
+    "framer": 636.58,
+    "dh": 55.19,
+    "fixFirst": [
+     "n-000553",
+     "n-000560",
+     "n-000574"
+    ],
+    "at": "2026-12-22T13:04:12.782Z"
+   },
+   "endedAt": "2026-12-22T13:10:20.116Z",
+   "note": "USP Item inner text wraps stay 201px; section replica cannot patch nested component PN_WmVZQK"
+  },
+  "10-810": {
+   "status": "built",
+   "cycles": 1,
+   "section": "10",
+   "width": 810,
+   "name": "Maak direct een account aan. Of neem contact op",
+   "script": "patchable",
+   "liveHeight": 294.97,
+   "startedAt": "2026-12-22T13:05:35.785Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 294.97,
+    "framer": 294.97,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-22T13:06:09.150Z"
+   },
+   "endedAt": "2026-12-22T13:06:12.679Z",
+   "replica": "Pduy516XP",
+   "fix": {
+    "n-000587": {
+     "lineHeight": "1.15em"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:11:11.972Z"
+  },
+  "11-810": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "11",
+   "width": 810,
+   "name": "Brieltjenspolder 30",
+   "script": "patchable",
+   "liveHeight": 887.56,
+   "startedAt": "2026-12-22T13:02:45.295Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 887.56,
+    "framer": 601.91,
+    "dh": -285.65,
+    "fixFirst": [
+     "n-000597",
+     "n-000609",
+     "n-000624",
+     "n-000641",
+     "n-000660",
+     "n-000667"
+    ],
+    "at": "2026-12-22T13:02:57.559Z"
+   },
+   "endedAt": "2026-12-22T13:03:03.708Z",
+   "note": "n-000592 Site Footer is a nested component instance; inner layers n-000593 to n-000674 live in Site Footer Ff86qUEVw, so the section replica cannot patch them. Need breakpoints on the nested footer or the layers in the section primary.",
+   "replica": "Wf6EMe9vz"
+  },
+  "01-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "01",
+   "width": 390,
+   "name": "Account aanmaken",
+   "script": "partial",
+   "liveHeight": 94,
+   "startedAt": "2026-12-22T13:02:50.835Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 94,
+    "framer": 93.97,
+    "dh": -0.03,
+    "fixFirst": [
+     "n-000016",
+     "n-000041"
+    ],
+    "at": "2026-12-22T13:03:05.499Z"
+   },
+   "endedAt": "2026-12-22T13:03:10.999Z",
+   "note": "Nav layers and extraLayers n-000005/n-000007/n-000018 sit in nested Site Navigation (duo8q8jip); extra.missing those ids because anchors n-000004/n-000017 are not in the section primary. Blocked n-000020 is not in extraLayers. Need phone hamburger/logo/menu on the nested nav component."
+  },
+  "02-390": {
+   "status": "needs-worker",
+   "cycles": 1,
+   "section": "02",
+   "width": 390,
+   "name": "Kenniscentrum en distributeur van premium trekhaken en draagsystemen",
+   "script": "partial",
+   "liveHeight": 1579.88,
+   "startedAt": "2026-12-22T13:07:41.904Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 1579.88,
+    "framer": 1451.02,
+    "dh": -128.86,
+    "fixFirst": [
+     "n-000057",
+     "n-000072",
+     "n-000078"
+    ],
+    "at": "2026-12-22T13:08:24.521Z"
+   },
+   "endedAt": "2026-12-22T13:08:40.223Z",
+   "note": "n-000072 and n-000078 sit inside Portal Card and Benefits Card instances; the run program cannot patch those nested layers. n-000072 needs padding 24px on all sides. n-000081/n-000082–n-000087 need a vertical list. n-000099 is named n-000092 inside the second Dark Card instance.",
+   "replica": "KtxR4tV1a"
+  },
+  "03-390": {
+   "status": "built",
+   "cycles": 1,
+   "section": "03",
+   "width": 390,
+   "name": "Waarom kiest u voor TowMotive?",
+   "script": "patchable",
+   "liveHeight": 1034.42,
+   "startedAt": "2026-12-22T13:07:41.719Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1034.42,
+    "framer": 1034.41,
+    "dh": -0.01,
+    "fixFirst": [],
+    "at": "2026-12-22T13:09:04.105Z"
+   },
+   "endedAt": "2026-12-22T13:09:09.908Z",
+   "replica": "ObE6SFWjj",
+   "fix": {
+    "name:n-000114 Alle TowMotive voordelen": {
+     "width": "1fr"
+    },
+    "name:n-000115 Adviesgesprek": {
+     "width": "1fr"
+    },
+    "name:n-000121-text": {
+     "width": "1fr"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:12:12.616Z"
+  },
+  "04-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "04",
+   "width": 390,
+   "name": "Alle TowMotive producten",
+   "script": "patchable",
+   "liveHeight": 1929.73,
+   "startedAt": "2026-12-22T13:07:10.343Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 1929.73,
+    "framer": 2649.7,
+    "dh": 719.97,
+    "fixFirst": [
+     "n-000140"
+    ],
+    "at": "2026-12-22T13:07:28.868Z"
+   },
+   "endedAt": "2026-12-22T13:07:43.503Z",
+   "note": "Photo Card internals stay at 1440: n-000138 is 359x320 vs live 342x200, so each card is 120px too tall and n-000135 is 2020 vs live 1300. n-000140 is 302px vs live 294px. Those layers live inside the card component, so the section replica cannot patch them.",
+   "fix": {
+    "name:n-000129 wrap": {
+     "width": "1fr"
+    },
+    "name:n-000130 wrap": {
+     "width": "1fr"
+    }
+   }
+  },
+  "05-390": {
+   "status": "needs-worker",
+   "cycles": 2,
+   "section": "05",
+   "width": 390,
+   "name": "Altijd een trekhaak beschikbaar",
+   "script": "partial",
+   "liveHeight": 1199.13,
+   "startedAt": "2026-12-22T13:05:07.553Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1199.13,
+    "framer": 1199.13,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-22T13:06:16.256Z"
+   },
+   "endedAt": "2026-12-22T13:07:01.965Z",
+   "note": "Height check passed after wrap and gap 16px 0px, but n-000264 and n-000276 stay 135px inside Brand Card (live 24px). Compare Framer side is blank on the 20849px 390 page, so the visual check cannot pass.",
+   "replica": "yREo4QtN7",
+   "fix": {
+    "n-000228/row1": {
+     "stackWrapEnabled": true,
+     "width": "1fr",
+     "gap": "16px 0px"
+    },
+    "n-000228/row2": {
+     "stackWrapEnabled": true,
+     "width": "1fr",
+     "gap": "16px 0px"
+    }
+   }
+  },
+  "06-390": {
+   "status": "built",
+   "cycles": 4,
+   "section": "06",
+   "width": 390,
+   "name": "Deze nieuwe modellen hebben nu een trekhaak beschikbaar",
+   "script": "partial",
+   "liveHeight": 934.7,
+   "startedAt": "2026-12-22T13:08:12.956Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 934.7,
+    "framer": 935,
+    "dh": 0.3,
+    "fixFirst": [],
+    "at": "2026-12-22T13:09:52.149Z"
+   },
+   "endedAt": "2026-12-22T13:10:00.268Z",
+   "replica": "Jbm8gQXWN",
+   "fix": {
+    "n-000288": {
+     "height": "854.7px"
+    },
+    "n-000298": {
+     "padding": "0px 0px 0px 0px",
+     "position": "absolute",
+     "top": "461.33px",
+     "left": "0px",
+     "width": "100%",
+     "height": "324px",
+     "overflow": "visible"
+    },
+    "n-000300": {
+     "height": "280px",
+     "overflow": "visible"
+    },
+    "n-000413": {
+     "padding": "72px 46px 0px 46px"
+    },
+    "n-000301": {
+     "height": "280px"
+    },
+    "n-000315": {
+     "height": "280px"
+    },
+    "n-000329": {
+     "height": "280px"
+    },
+    "n-000343": {
+     "height": "280px"
+    },
+    "n-000357": {
+     "height": "280px"
+    },
+    "n-000371": {
+     "height": "280px"
+    },
+    "n-000385": {
+     "height": "280px"
+    },
+    "n-000399": {
+     "height": "280px"
+    },
+    "name:n-000427 wrap": {
+     "position": "absolute",
+     "top": "785.33px",
+     "left": "0px",
+     "width": "100%"
+    },
+    "name:n-000291 wrap": {
+     "width": "366px"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:12:23.596Z"
+  },
+  "07-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "07",
+   "width": 390,
+   "name": "Deze trekhaken zijn binnenkort beschikbaar",
+   "script": "patchable",
+   "liveHeight": 1733.86,
+   "startedAt": "2026-12-22T13:09:21.623Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1733.86,
+    "framer": 1733.83,
+    "dh": -0.03,
+    "fixFirst": [],
+    "at": "2026-12-22T13:09:37.149Z"
+   },
+   "endedAt": "2026-12-22T13:09:45.597Z",
+   "note": "Waitlist Card root n-000448 publishes with transform translate(-50%, -50%), so only the right edge of each card (partial name and chevron) shows. Those roots live in the Waitlist Card component, not the section replica.",
+   "replica": "xqpt9ixh6",
+   "fix": {
+    "n-000428": {
+     "centerAnchorX": "0%",
+     "centerAnchorY": "0%",
+     "position": "relative",
+     "top": "0px"
+    }
+   }
+  },
+  "08-390": {
+   "status": "built",
+   "cycles": 1,
+   "section": "08",
+   "width": 390,
+   "name": "Het klant- en productportal van TowMotive",
+   "script": "patchable",
+   "liveHeight": 1045.2,
+   "startedAt": "2026-12-22T13:02:58.801Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 1045.2,
+    "framer": 1045.2,
+    "dh": 0,
+    "fixFirst": [],
+    "at": "2026-12-22T13:03:50.300Z"
+   },
+   "endedAt": "2026-12-22T13:03:55.722Z",
+   "replica": "G4r_U9FCD",
+   "fix": {
+    "name:n-000532 Alle TowMotive voordelen": {
+     "width": "1fr"
+    },
+    "name:n-000533 Neem contact op": {
+     "width": "1fr"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:12:31.512Z"
+  },
+  "09-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "09",
+   "width": 390,
+   "name": "Uw partner in Trekhaken",
+   "script": "partial",
+   "liveHeight": 861.41,
+   "startedAt": "2026-12-22T13:04:17.183Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 861.41,
+    "framer": 940.59,
+    "dh": 79.18,
+    "fixFirst": [
+     "n-000553",
+     "n-000560",
+     "n-000574"
+    ],
+    "at": "2026-12-22T13:04:38.071Z"
+   },
+   "endedAt": "2026-12-22T13:04:44.400Z",
+   "note": "USP Item inner text wraps stay 201px inside nested component PN_WmVZQK; replica cannot patch n-000556 etc. Button kept visible by leaving n-000582 shown with 12px padding instead of reparenting n-000583. Needs fill widths on the USP Item primary.",
+   "replica": "Y53Ic0h6y",
+   "fix": {
+    "n-000550": {
+     "width": "1fr"
+    },
+    "n-000551": {
+     "width": "1fr"
+    },
+    "n-000580": {
+     "padding": "24px 0px 0px 0px"
+    },
+    "n-000582": {
+     "visible": true,
+     "width": "1fr",
+     "padding": "0px 12px 0px 12px"
+    }
+   }
+  },
+  "10-390": {
+   "status": "built",
+   "cycles": 1,
+   "section": "10",
+   "width": 390,
+   "name": "Maak direct een account aan. Of neem contact op",
+   "script": "patchable",
+   "liveHeight": 401.14,
+   "startedAt": "2026-12-22T13:06:13.808Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": true,
+    "live": 401.14,
+    "framer": 401.13,
+    "dh": -0.01,
+    "fixFirst": [],
+    "at": "2026-12-22T13:06:59.733Z"
+   },
+   "endedAt": "2026-12-22T13:07:07.514Z",
+   "replica": "FanNsP47U",
+   "fix": {
+    "n-000587": {
+     "lineHeight": "1.15em"
+    },
+    "name:n-000590 Neem contact op": {
+     "width": "1fr"
+    },
+    "name:n-000591 Account aanmaken": {
+     "width": "1fr"
+    }
+   },
+   "verified": "pass",
+   "verifiedAt": "2026-12-22T13:12:39.440Z"
+  },
+  "11-390": {
+   "status": "needs-worker",
+   "cycles": 0,
+   "section": "11",
+   "width": 390,
+   "name": "Brieltjenspolder 30",
+   "script": "partial",
+   "liveHeight": 1540.23,
+   "startedAt": "2026-12-22T13:03:03.764Z",
+   "model": "grok-4.7",
+   "check": {
+    "pass": false,
+    "live": 1540.23,
+    "framer": 601.91,
+    "dh": -938.32,
+    "fixFirst": [
+     "n-000597",
+     "n-000609",
+     "n-000624",
+     "n-000641",
+     "n-000660",
+     "n-000667"
+    ],
+    "at": "2026-12-22T13:03:20.257Z"
+   },
+   "endedAt": "2026-12-22T13:03:27.853Z",
+   "note": "n-000592 Site Footer is a nested component instance; inner layers n-000593 to n-000674 live in Site Footer Ff86qUEVw, so the section replica cannot patch them. Need breakpoints on the nested footer or the layers in the section primary. Also blocked: n-000594 and n-000656 reparent, n-000667 wrap rows.",
+   "replica": "F_C_VONB3"
+  }
+ },
+ "updatedAt": "2026-12-22T13:18:26.676Z",
+ "page": {
+  "pass": false,
+  "complete": false,
+  "at": "2026-12-22T13:17:59.418Z",
+  "page": "augiA20Il",
+  "breakpoints": {
+   "390": "Vx3dpeW3i",
+   "810": "FgrNZ5EFt",
+   "1440": "NitycNCb7",
+   "1920": "WQLkyLRf1"
+  },
+  "tolerance": 4,
+  "widths": {
+   "390": {
+    "breakpoint": "Vx3dpeW3i",
+    "mode": "measured",
+    "framerHeight": 8700,
+    "breakpointHeight": 8700,
+    "framerSections": 8700.01,
+    "liveHeight": 12354,
+    "liveSlots": 12353.7,
+    "unbuilt": [
+     "01",
+     "02",
+     "04",
+     "05",
+     "07",
+     "09",
+     "11"
+    ],
+    "compare": "Database/breakpoints/towmotive/page-390-compare.png",
+    "sectionCompares": [],
+    "compareParts": [
+     "Database/breakpoints/towmotive/page-390-compare-part1.png",
+     "Database/breakpoints/towmotive/page-390-compare-part2.png",
+     "Database/breakpoints/towmotive/page-390-compare-part3.png",
+     "Database/breakpoints/towmotive/page-390-compare-part4.png",
+     "Database/breakpoints/towmotive/page-390-compare-part5.png",
+     "Database/breakpoints/towmotive/page-390-compare-part6.png",
+     "Database/breakpoints/towmotive/page-390-compare-part7.png",
+     "Database/breakpoints/towmotive/page-390-compare-part8.png"
+    ]
+   },
+   "810": {
+    "breakpoint": "FgrNZ5EFt",
+    "mode": "measured",
+    "framerHeight": 8081,
+    "breakpointHeight": 8081,
+    "framerSections": 8081.46,
+    "liveHeight": 10433,
+    "liveSlots": 10433.41,
+    "unbuilt": [
+     "01",
+     "02",
+     "04",
+     "05",
+     "07",
+     "09",
+     "11"
+    ],
+    "compare": "Database/breakpoints/towmotive/page-810-compare.png",
+    "sectionCompares": [],
+    "compareParts": [
+     "Database/breakpoints/towmotive/page-810-compare-part1.png",
+     "Database/breakpoints/towmotive/page-810-compare-part2.png",
+     "Database/breakpoints/towmotive/page-810-compare-part3.png",
+     "Database/breakpoints/towmotive/page-810-compare-part4.png",
+     "Database/breakpoints/towmotive/page-810-compare-part5.png",
+     "Database/breakpoints/towmotive/page-810-compare-part6.png",
+     "Database/breakpoints/towmotive/page-810-compare-part7.png"
+    ]
+   },
+   "1440": {
+    "breakpoint": "NitycNCb7",
+    "mode": "measured",
+    "framerHeight": 8130,
+    "breakpointHeight": 8130,
+    "framerSections": 8130.31,
+    "liveHeight": 8116,
+    "liveSlots": 8115.49,
+    "unbuilt": [],
+    "compare": "Database/breakpoints/towmotive/page-1440-compare.png",
+    "sectionCompares": [
+     "Database/breakpoints/towmotive/page-1440-02-compare.png",
+     "Database/breakpoints/towmotive/page-1440-03-compare.png",
+     "Database/breakpoints/towmotive/page-1440-04-compare.png",
+     "Database/breakpoints/towmotive/page-1440-05-compare.png"
+    ],
+    "compareParts": [
+     "Database/breakpoints/towmotive/page-1440-compare-part1.png",
+     "Database/breakpoints/towmotive/page-1440-compare-part2.png",
+     "Database/breakpoints/towmotive/page-1440-compare-part3.png",
+     "Database/breakpoints/towmotive/page-1440-compare-part4.png",
+     "Database/breakpoints/towmotive/page-1440-compare-part5.png",
+     "Database/breakpoints/towmotive/page-1440-compare-part6.png"
+    ]
+   },
+   "1920": {
+    "breakpoint": "WQLkyLRf1",
+    "mode": "measured",
+    "framerHeight": 8116,
+    "breakpointHeight": 8116,
+    "framerSections": 8121.71,
+    "liveHeight": 7543,
+    "liveSlots": 7543.3,
+    "unbuilt": [
+     "01",
+     "02",
+     "04",
+     "05",
+     "06",
+     "07",
+     "09",
+     "11"
+    ],
+    "compare": "Database/breakpoints/towmotive/page-1920-compare.png",
+    "sectionCompares": [],
+    "compareParts": [
+     "Database/breakpoints/towmotive/page-1920-compare-part1.png",
+     "Database/breakpoints/towmotive/page-1920-compare-part2.png",
+     "Database/breakpoints/towmotive/page-1920-compare-part3.png",
+     "Database/breakpoints/towmotive/page-1920-compare-part4.png",
+     "Database/breakpoints/towmotive/page-1920-compare-part5.png",
+     "Database/breakpoints/towmotive/page-1920-compare-part6.png"
+    ]
+   }
+  },
+  "sections": [
+   {
+    "num": "01",
+    "w": 1920,
+    "row": "needs-worker",
+    "variant": "nkSCFB3vT",
+    "want": "nkSCFB3vT",
+    "flow": true,
+    "live": {
+     "top": 0,
+     "h": 94,
+     "content": 94,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 0,
+     "h": 93.97,
+     "w": 1920
+    },
+    "dH": -0.03,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "02",
+    "w": 1920,
+    "row": "needs-worker",
+    "variant": "CZt8lYeSn",
+    "want": "CZt8lYeSn",
+    "flow": true,
+    "live": {
+     "top": 94,
+     "h": 798.31,
+     "content": 798.31,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 94,
+     "h": 899.06,
+     "w": 1920
+    },
+    "dH": 100.75,
+    "step": 0.03,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "03",
+    "w": 1920,
+    "row": "built",
+    "variant": "paLOc7tTR",
+    "want": "paLOc7tTR",
+    "flow": true,
+    "live": {
+     "top": 892.31,
+     "h": 790,
+     "content": 790,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 993.06,
+     "h": 790,
+     "w": 1920
+    },
+    "dH": 0,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "04",
+    "w": 1920,
+    "row": "needs-worker",
+    "variant": "Np_xx_yx0",
+    "want": "Np_xx_yx0",
+    "flow": true,
+    "live": {
+     "top": 1682.31,
+     "h": 1196.08,
+     "content": 1116.08,
+     "padTop": 0,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 1783.06,
+     "h": 1172.11,
+     "w": 1920
+    },
+    "dH": -23.97,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       248,
+       248,
+       248
+      ],
+      "framer": [
+       255,
+       255,
+       255
+      ]
+     }
+    ]
+   },
+   {
+    "num": "05",
+    "w": 1920,
+    "row": "needs-worker",
+    "variant": "TxNg_ug1a",
+    "want": "TxNg_ug1a",
+    "flow": true,
+    "live": {
+     "top": 2878.39,
+     "h": 490.44,
+     "content": 410.44,
+     "padTop": 0,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 2955.17,
+     "h": 900,
+     "w": 1920
+    },
+    "dH": 409.56,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       248,
+       248,
+       248
+      ],
+      "framer": [
+       248,
+       248,
+       248
+      ]
+     }
+    ]
+   },
+   {
+    "num": "06",
+    "w": 1920,
+    "row": "needs-worker",
+    "variant": "n3Rnus_1m",
+    "want": "n3Rnus_1m",
+    "flow": true,
+    "live": {
+     "top": 3368.83,
+     "h": 858.55,
+     "content": 858.55,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 3855.17,
+     "h": 923,
+     "w": 1920
+    },
+    "dH": 64.45,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "07",
+    "w": 1920,
+    "row": "needs-worker",
+    "variant": "qMklreH5X",
+    "want": "qMklreH5X",
+    "flow": true,
+    "live": {
+     "top": 4227.38,
+     "h": 1000.2,
+     "content": 1000.2,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 4778.17,
+     "h": 1000.22,
+     "w": 1920
+    },
+    "dH": 0.02,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "08",
+    "w": 1920,
+    "row": "built",
+    "variant": "b7jV1GgL_",
+    "want": "b7jV1GgL_",
+    "flow": true,
+    "live": {
+     "top": 5227.58,
+     "h": 790,
+     "content": 790,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 5778.39,
+     "h": 790.03,
+     "w": 1920
+    },
+    "dH": 0.03,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "09",
+    "w": 1920,
+    "row": "needs-worker",
+    "variant": "w1dqfecBA",
+    "want": "w1dqfecBA",
+    "flow": true,
+    "live": {
+     "top": 6017.58,
+     "h": 589.39,
+     "content": 589.39,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 6568.42,
+     "h": 617,
+     "w": 1920
+    },
+    "dH": 27.61,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "10",
+    "w": 1920,
+    "row": "built",
+    "variant": "OvEh5SZBa",
+    "want": "OvEh5SZBa",
+    "flow": true,
+    "live": {
+     "top": 6606.97,
+     "h": 334.38,
+     "content": 334.38,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7185.42,
+     "h": 334.41,
+     "w": 1920
+    },
+    "dH": 0.03,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "11",
+    "w": 1920,
+    "row": "needs-worker",
+    "variant": "iSF9qEv92",
+    "want": "iSF9qEv92",
+    "flow": true,
+    "live": {
+     "top": 6941.34,
+     "h": 601.95,
+     "content": 601.95,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7519.83,
+     "h": 601.91,
+     "w": 1920
+    },
+    "dH": -0.04,
+    "step": 0.01,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "01",
+    "w": 1440,
+    "row": "built",
+    "variant": "nkSCFB3vT",
+    "want": "nkSCFB3vT",
+    "flow": true,
+    "live": {
+     "top": 0,
+     "h": 94,
+     "content": 94,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 0,
+     "h": 93.97,
+     "w": 1440
+    },
+    "dH": -0.03,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "02",
+    "w": 1440,
+    "row": "built",
+    "variant": "CZt8lYeSn",
+    "want": "CZt8lYeSn",
+    "flow": true,
+    "live": {
+     "top": 94,
+     "h": 911.09,
+     "content": 911.09,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 94,
+     "h": 899.06,
+     "w": 1440
+    },
+    "dH": -12.03,
+    "step": 0.03,
+    "cause": "height differs from the live slot by -12.03",
+    "mode": "measured"
+   },
+   {
+    "num": "03",
+    "w": 1440,
+    "row": "built",
+    "variant": "O6w9xVIiH",
+    "want": "O6w9xVIiH",
+    "flow": true,
+    "live": {
+     "top": 1005.09,
+     "h": 790,
+     "content": 790,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 993.06,
+     "h": 817.02,
+     "w": 1440
+    },
+    "dH": 27.02,
+    "step": 0,
+    "cause": "height differs from the live slot by 27.02",
+    "mode": "measured"
+   },
+   {
+    "num": "04",
+    "w": 1440,
+    "row": "built",
+    "variant": "Np_xx_yx0",
+    "want": "Np_xx_yx0",
+    "flow": true,
+    "live": {
+     "top": 1795.09,
+     "h": 1252.11,
+     "content": 1172.11,
+     "padTop": 0,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 1810.08,
+     "h": 1172.11,
+     "w": 1440
+    },
+    "dH": -80,
+    "step": 0,
+    "cause": "height differs from the live slot by -80",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       248,
+       248,
+       248
+      ],
+      "framer": [
+       255,
+       255,
+       255
+      ]
+     }
+    ]
+   },
+   {
+    "num": "05",
+    "w": 1440,
+    "row": "built",
+    "variant": "TxNg_ug1a",
+    "want": "TxNg_ug1a",
+    "flow": true,
+    "live": {
+     "top": 3047.2,
+     "h": 820.22,
+     "content": 740.23,
+     "padTop": 0,
+     "padBottom": 79.99
+    },
+    "framer": {
+     "top": 2982.19,
+     "h": 900,
+     "w": 1440
+    },
+    "dH": 79.78,
+    "step": 0,
+    "cause": "height differs from the live slot by 79.78",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       248,
+       248,
+       248
+      ],
+      "framer": [
+       248,
+       248,
+       248
+      ]
+     }
+    ]
+   },
+   {
+    "num": "06",
+    "w": 1440,
+    "row": "built",
+    "variant": "n3Rnus_1m",
+    "want": "n3Rnus_1m",
+    "flow": true,
+    "live": {
+     "top": 3867.42,
+     "h": 922.94,
+     "content": 922.94,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 3882.19,
+     "h": 923,
+     "w": 1440
+    },
+    "dH": 0.06,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "07",
+    "w": 1440,
+    "row": "built",
+    "variant": "qMklreH5X",
+    "want": "qMklreH5X",
+    "flow": true,
+    "live": {
+     "top": 4790.36,
+     "h": 1000.2,
+     "content": 1000.2,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 4805.19,
+     "h": 1000.22,
+     "w": 1440
+    },
+    "dH": 0.02,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "08",
+    "w": 1440,
+    "row": "built",
+    "variant": "tdf_bRAnb",
+    "want": "tdf_bRAnb",
+    "flow": true,
+    "live": {
+     "top": 5790.56,
+     "h": 790,
+     "content": 790,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 5805.41,
+     "h": 790.02,
+     "w": 1440
+    },
+    "dH": 0.02,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "09",
+    "w": 1440,
+    "row": "built",
+    "variant": "w1dqfecBA",
+    "want": "w1dqfecBA",
+    "flow": true,
+    "live": {
+     "top": 6580.56,
+     "h": 616.98,
+     "content": 616.98,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 6595.42,
+     "h": 617,
+     "w": 1440
+    },
+    "dH": 0.02,
+    "step": -0.01,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "10",
+    "w": 1440,
+    "row": "built",
+    "variant": "z6b2Lbh3R",
+    "want": "z6b2Lbh3R",
+    "flow": true,
+    "live": {
+     "top": 7197.55,
+     "h": 316,
+     "content": 316,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7212.42,
+     "h": 316,
+     "w": 1440
+    },
+    "dH": 0,
+    "step": -0.01,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "11",
+    "w": 1440,
+    "row": "built",
+    "variant": "iSF9qEv92",
+    "want": "iSF9qEv92",
+    "flow": true,
+    "live": {
+     "top": 7513.55,
+     "h": 601.95,
+     "content": 601.95,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7528.42,
+     "h": 601.91,
+     "w": 1440
+    },
+    "dH": -0.04,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "01",
+    "w": 810,
+    "row": "needs-worker",
+    "variant": "nkSCFB3vT",
+    "want": "nkSCFB3vT",
+    "flow": true,
+    "live": {
+     "top": 0,
+     "h": 94,
+     "content": 94,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 0,
+     "h": 93.97,
+     "w": 810
+    },
+    "dH": -0.03,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "02",
+    "w": 810,
+    "row": "needs-worker",
+    "variant": "CZt8lYeSn",
+    "want": "CZt8lYeSn",
+    "flow": true,
+    "live": {
+     "top": 94,
+     "h": 1376.28,
+     "content": 1376.28,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 94,
+     "h": 899.06,
+     "w": 810
+    },
+    "dH": -477.22,
+    "step": 0.03,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "03",
+    "w": 810,
+    "row": "built",
+    "variant": "tVT5b4e65",
+    "want": "tVT5b4e65",
+    "flow": true,
+    "live": {
+     "top": 1470.28,
+     "h": 880.22,
+     "content": 880.22,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 993.06,
+     "h": 880.22,
+     "w": 810
+    },
+    "dH": 0,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "04",
+    "w": 810,
+    "row": "needs-worker",
+    "variant": "Np_xx_yx0",
+    "want": "Np_xx_yx0",
+    "flow": true,
+    "live": {
+     "top": 2350.5,
+     "h": 2474.47,
+     "content": 2394.47,
+     "padTop": 0,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 1873.28,
+     "h": 1172.11,
+     "w": 810
+    },
+    "dH": -1302.36,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       248,
+       248,
+       248
+      ],
+      "framer": [
+       255,
+       255,
+       255
+      ]
+     }
+    ]
+   },
+   {
+    "num": "05",
+    "w": 810,
+    "row": "needs-worker",
+    "variant": "TxNg_ug1a",
+    "want": "TxNg_ug1a",
+    "flow": true,
+    "live": {
+     "top": 4824.97,
+     "h": 611.86,
+     "content": 531.86,
+     "padTop": 0,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 3045.39,
+     "h": 900,
+     "w": 810
+    },
+    "dH": 288.14,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       248,
+       248,
+       248
+      ],
+      "framer": [
+       248,
+       248,
+       248
+      ]
+     }
+    ]
+   },
+   {
+    "num": "06",
+    "w": 810,
+    "row": "built",
+    "variant": "hwWZbn555",
+    "want": "hwWZbn555",
+    "flow": true,
+    "live": {
+     "top": 5436.83,
+     "h": 731.03,
+     "content": 731.03,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 3945.39,
+     "h": 731,
+     "w": 810
+    },
+    "dH": -0.03,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "07",
+    "w": 810,
+    "row": "needs-worker",
+    "variant": "qMklreH5X",
+    "want": "qMklreH5X",
+    "flow": true,
+    "live": {
+     "top": 6167.86,
+     "h": 1610.63,
+     "content": 1610.63,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 4676.39,
+     "h": 1000.22,
+     "w": 810
+    },
+    "dH": -610.41,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "08",
+    "w": 810,
+    "row": "built",
+    "variant": "wLDvSIHdH",
+    "want": "wLDvSIHdH",
+    "flow": true,
+    "live": {
+     "top": 7778.48,
+     "h": 891,
+     "content": 891,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 5676.61,
+     "h": 891,
+     "w": 810
+    },
+    "dH": 0,
+    "step": 0.01,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "09",
+    "w": 810,
+    "row": "needs-worker",
+    "variant": "w1dqfecBA",
+    "want": "w1dqfecBA",
+    "flow": true,
+    "live": {
+     "top": 8669.48,
+     "h": 581.39,
+     "content": 581.39,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 6567.61,
+     "h": 617,
+     "w": 810
+    },
+    "dH": 35.61,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "10",
+    "w": 810,
+    "row": "built",
+    "variant": "Pduy516XP",
+    "want": "Pduy516XP",
+    "flow": true,
+    "live": {
+     "top": 9250.88,
+     "h": 294.97,
+     "content": 294.97,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7184.61,
+     "h": 294.97,
+     "w": 810
+    },
+    "dH": 0,
+    "step": -0.01,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "11",
+    "w": 810,
+    "row": "needs-worker",
+    "variant": "iSF9qEv92",
+    "want": "iSF9qEv92",
+    "flow": true,
+    "live": {
+     "top": 9545.84,
+     "h": 887.56,
+     "content": 887.56,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7479.58,
+     "h": 601.91,
+     "w": 810
+    },
+    "dH": -285.65,
+    "step": 0.01,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "01",
+    "w": 390,
+    "row": "needs-worker",
+    "variant": "nkSCFB3vT",
+    "want": "nkSCFB3vT",
+    "flow": true,
+    "live": {
+     "top": 0,
+     "h": 94,
+     "content": 94,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 0,
+     "h": 93.97,
+     "w": 390
+    },
+    "dH": -0.03,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "02",
+    "w": 390,
+    "row": "needs-worker",
+    "variant": "CZt8lYeSn",
+    "want": "CZt8lYeSn",
+    "flow": true,
+    "live": {
+     "top": 94,
+     "h": 1579.88,
+     "content": 1579.88,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 94,
+     "h": 899.06,
+     "w": 390
+    },
+    "dH": -680.82,
+    "step": 0.03,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "03",
+    "w": 390,
+    "row": "built",
+    "variant": "ObE6SFWjj",
+    "want": "ObE6SFWjj",
+    "flow": true,
+    "live": {
+     "top": 1673.88,
+     "h": 1034.42,
+     "content": 1034.42,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 993.06,
+     "h": 1034.41,
+     "w": 390
+    },
+    "dH": -0.01,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "04",
+    "w": 390,
+    "row": "needs-worker",
+    "variant": "Np_xx_yx0",
+    "want": "Np_xx_yx0",
+    "flow": true,
+    "live": {
+     "top": 2708.3,
+     "h": 1929.73,
+     "content": 1849.73,
+     "padTop": 0,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 2027.47,
+     "h": 1172.11,
+     "w": 390
+    },
+    "dH": -757.62,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       248,
+       248,
+       248
+      ],
+      "framer": [
+       255,
+       255,
+       255
+      ]
+     }
+    ]
+   },
+   {
+    "num": "05",
+    "w": 390,
+    "row": "needs-worker",
+    "variant": "TxNg_ug1a",
+    "want": "TxNg_ug1a",
+    "flow": true,
+    "live": {
+     "top": 4638.03,
+     "h": 1199.13,
+     "content": 1119.13,
+     "padTop": 0,
+     "padBottom": 80
+    },
+    "framer": {
+     "top": 3199.58,
+     "h": 900,
+     "w": 390
+    },
+    "dH": -299.13,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured",
+    "colour": [
+     {
+      "where": "below",
+      "live": [
+       248,
+       248,
+       248
+      ],
+      "framer": [
+       248,
+       248,
+       248
+      ]
+     }
+    ]
+   },
+   {
+    "num": "06",
+    "w": 390,
+    "row": "built",
+    "variant": "Jbm8gQXWN",
+    "want": "Jbm8gQXWN",
+    "flow": true,
+    "live": {
+     "top": 5837.16,
+     "h": 934.7,
+     "content": 934.7,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 4099.58,
+     "h": 935,
+     "w": 390
+    },
+    "dH": 0.3,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "07",
+    "w": 390,
+    "row": "needs-worker",
+    "variant": "qMklreH5X",
+    "want": "qMklreH5X",
+    "flow": true,
+    "live": {
+     "top": 6771.86,
+     "h": 1733.86,
+     "content": 1733.86,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 5034.58,
+     "h": 1000.22,
+     "w": 390
+    },
+    "dH": -733.64,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "08",
+    "w": 390,
+    "row": "built",
+    "variant": "G4r_U9FCD",
+    "want": "G4r_U9FCD",
+    "flow": true,
+    "live": {
+     "top": 8505.72,
+     "h": 1045.2,
+     "content": 1045.2,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 6034.8,
+     "h": 1045.2,
+     "w": 390
+    },
+    "dH": 0,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "09",
+    "w": 390,
+    "row": "needs-worker",
+    "variant": "w1dqfecBA",
+    "want": "w1dqfecBA",
+    "flow": true,
+    "live": {
+     "top": 9550.92,
+     "h": 861.41,
+     "content": 861.41,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7080,
+     "h": 617,
+     "w": 390
+    },
+    "dH": -244.41,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   },
+   {
+    "num": "10",
+    "w": 390,
+    "row": "built",
+    "variant": "FanNsP47U",
+    "want": "FanNsP47U",
+    "flow": true,
+    "live": {
+     "top": 10412.33,
+     "h": 401.14,
+     "content": 401.14,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 7697,
+     "h": 401.13,
+     "w": 390
+    },
+    "dH": -0.01,
+    "step": 0,
+    "cause": null,
+    "mode": "measured"
+   },
+   {
+    "num": "11",
+    "w": 390,
+    "row": "needs-worker",
+    "variant": "iSF9qEv92",
+    "want": "iSF9qEv92",
+    "flow": true,
+    "live": {
+     "top": 10813.47,
+     "h": 1540.23,
+     "content": 1540.23,
+     "padTop": 0,
+     "padBottom": 0
+    },
+    "framer": {
+     "top": 8098.13,
+     "h": 601.91,
+     "w": 390
+    },
+    "dH": -938.32,
+    "step": 0,
+    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+    "mode": "measured"
+   }
+  ],
+  "kept": [
+   "01-1920 (row needs-worker)",
+   "01-810 (row needs-worker)",
+   "01-390 (row needs-worker)",
+   "02-1920 (row needs-worker)",
+   "02-810 (row needs-worker)",
+   "02-390 (row needs-worker)",
+   "04-1920 (row needs-worker)",
+   "04-810 (row needs-worker)",
+   "04-390 (row needs-worker)",
+   "05-1920 (row needs-worker)",
+   "05-810 (row needs-worker)",
+   "05-390 (row needs-worker)",
+   "06-1920 (row needs-worker)",
+   "07-1920 (row needs-worker)",
+   "07-810 (row needs-worker)",
+   "07-390 (row needs-worker)",
+   "09-1920 (row needs-worker)",
+   "09-810 (row needs-worker)",
+   "09-390 (row needs-worker)",
+   "11-1920 (row needs-worker)",
+   "11-810 (row needs-worker)",
+   "11-390 (row needs-worker)"
+  ],
+  "widened": [],
+  "fails": [
+   "02-1440: height differs from the live slot by -12.03",
+   "03-1440: height differs from the live slot by 27.02",
+   "04-1440: height differs from the live slot by -80",
+   "05-1440: height differs from the live slot by 79.78"
+  ],
+  "notes": [
+   "no page-measure.json: variants and size attributes are not read, so causes are shorter. Run page-measure.js in its own exec after page-run.js"
+  ]
+ },
+ "closedAt": "2026-12-22T13:18:26.672Z"
+}

@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-005",
     "rootIds": [
-      "n-000102"
+      "n-000364"
     ],
     "type": "button"
   },
@@ -40,7 +40,7 @@
           "labels": [
             "Meer informatie"
           ],
-          "nodeId": "n-000102",
+          "nodeId": "n-000364",
           "spacingRef": "spacing.0001"
         }
       ],
@@ -61,25 +61,25 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000103"
+        "n-000365"
       ],
-      "id": "n-000102",
+      "id": "n-000364",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000104"
+        "n-000366"
       ],
-      "id": "n-000103",
+      "id": "n-000365",
       "order": 0,
-      "parentId": "n-000102"
+      "parentId": "n-000364"
     },
     {
       "childIds": [],
-      "id": "n-000104",
+      "id": "n-000366",
       "order": 0,
-      "parentId": "n-000103"
+      "parentId": "n-000365"
     }
   ],
   "idStability": "capture-local",
@@ -91,14 +91,14 @@
         "status": "value"
       },
       "label": "Meer informatie",
-      "nodeId": "n-000102"
+      "nodeId": "n-000364"
     }
   ],
   "nodes": {
-    "n-000102": {
+    "n-000364": {
       "assetIds": [],
       "children": [
-        "n-000103"
+        "n-000365"
       ],
       "effects": {
         "status": "empty"
@@ -110,10 +110,10 @@
         "x": 3257.59,
         "y": 702
       },
-      "id": "n-000102",
+      "id": "n-000364",
       "labelNodes": [
         {
-          "nodeId": "n-000104",
+          "nodeId": "n-000366",
           "text": {
             "status": "value",
             "value": "Meer informatie"
@@ -190,7 +190,7 @@
         "status": "value"
       },
       "role": "control",
-      "sourceId": "n-000102",
+      "sourceId": "n-000364",
       "styles": {
         "border": {
           "colourRefs": {
@@ -374,17 +374,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000104",
+            "nodeId": "n-000366",
             "text": "Meer informatie",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000103": {
+    "n-000365": {
       "assetIds": [],
       "children": [
-        "n-000104"
+        "n-000366"
       ],
       "effects": {
         "clipping": {
@@ -400,7 +400,7 @@
         "x": 3257.59,
         "y": 702
       },
-      "id": "n-000103",
+      "id": "n-000365",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -417,12 +417,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000102",
+      "parentId": "n-000364",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000103",
+      "sourceId": "n-000365",
       "styles": {
         "border": {
           "colourRefs": {
@@ -604,14 +604,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000104",
+            "nodeId": "n-000366",
             "text": "Meer informatie",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000104": {
+    "n-000366": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -624,7 +624,7 @@
         "x": 3277.59,
         "y": 710
       },
-      "id": "n-000104",
+      "id": "n-000366",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -641,12 +641,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000103",
+      "parentId": "n-000365",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000104",
+      "sourceId": "n-000366",
       "styles": {
         "border": {
           "colourRefs": {
@@ -830,7 +830,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000104",
+            "nodeId": "n-000366",
             "text": "Meer informatie",
             "typographyRef": "typography.0001"
           }
@@ -843,9 +843,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000102",
+        "nodeId": "n-000364",
         "sourceIds": [
-          "n-000102"
+          "n-000364"
         ]
       }
     ]

@@ -1,0 +1,204 @@
+{
+ "digest": "clip-01",
+ "componentRoot": "n-000005",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000005",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000006",
+    "n-000018"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000005"
+  },
+  {
+   "id": "n-000006",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "padding": "11.59px 166px 11.61px 166px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000008",
+    "n-000011"
+   ],
+   "gap": "739.44px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Row n-000006"
+  },
+  {
+   "id": "n-000007",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000008",
+   "tag": "div",
+   "kind": "text",
+   "lines": 1,
+   "width": "122px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Text n-000008"
+  },
+  {
+   "id": "n-000011",
+   "tag": "ul",
+   "kind": "frame",
+   "width": "246.97px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000013",
+    "n-000015",
+    "n-000017"
+   ],
+   "gap": "2.67px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Row n-000011"
+  },
+  {
+   "id": "n-000012",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000013",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "85px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "0px 16px 0px 16px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000013"
+  },
+  {
+   "id": "n-000014",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000015",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "82px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "0px 16px 0px 16px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000015"
+  },
+  {
+   "id": "n-000016",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000017",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "44px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "0px 16px 0px 16px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000017"
+  },
+  {
+   "id": "n-000018",
+   "tag": "nav",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "padding": "8px 166px 8px 166px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000021",
+    "n-000022"
+   ],
+   "gap": "873.03px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Navigation n-000018"
+  },
+  {
+   "id": "n-000019",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000020",
+   "tag": "a",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000021",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "135.95px",
+   "height": "36px",
+   "name": "Image n-000021"
+  },
+  {
+   "id": "n-000022",
+   "tag": "div",
+   "kind": "frame",
+   "width": "99.02px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 16px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000023"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Controls n-000022"
+  },
+  {
+   "id": "n-000023",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "Contact",
+   "width": "83.02px",
+   "height": "44px",
+   "name": "Button Contact n-000023"
+  }
+ ]
+}

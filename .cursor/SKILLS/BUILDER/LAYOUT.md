@@ -22,6 +22,7 @@ The placement check is step 4 of the assemble phase in `BUILDER.md`.
 3. When that side of `consent.json` exists and `dialog` is null, place the button widget absolute on the breakpoint, at the stored box, with the stored logo.
 4. When that side of `consent.json` exists and `dialog` is not null, place that dialog absolute on the breakpoint, at its stored box. Paint its stored `backgroundColor` and set the panel's stored visible text from the consent record.
 5. A brief whose result has no component leaves its band out of the stack. Add a fixed-height empty frame at its Bounds height in that slot, so the bands below keep their y, and write one Missing line.
+6. Run `scripts/framer/place-canvas.js` with the Framer exec tool, as the whole `program`. Each component variant then has its own place on the canvas, below the pages.
 
 ## Constraints
 
@@ -39,4 +40,4 @@ Place a consent frame only when that side of `consent.json` exists. A null `dial
 
 ## Goal
 
-Template instances are on one page in brief order, each starting at its Bounds y, the breakpoint width is `capture.viewport.width`, and the breakpoint height is the end y of the last section. Overlays and any consent frame for a side in `consent.json` sit absolute on the breakpoint, and placement has been checked by assemble step 4.
+Template instances are on one page in brief order, each starting at its Bounds y, the breakpoint width is `capture.viewport.width`, and the breakpoint height is the end y of the last section. Overlays and any consent frame for a side in `consent.json` sit absolute on the breakpoint, and placement has been checked by assemble step 4. Every component variant has its own place on the canvas, below the pages.

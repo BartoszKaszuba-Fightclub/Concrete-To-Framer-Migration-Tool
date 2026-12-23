@@ -40,7 +40,7 @@ Buckets, from the run files:
 | Bucket | Start | End |
 | --- | --- | --- |
 | collect | capture command start | digests and tokens on disk |
-| sections | section agent start | `sections-prompt.md` on disk |
+| sections | sections start | `sections-prompt.md` on disk |
 | setup | `run.md` Started | `run.md` Setup done |
 | organisms | Setup done | last organism result Finished |
 | assemble | assemble start | `run.md` Finished |

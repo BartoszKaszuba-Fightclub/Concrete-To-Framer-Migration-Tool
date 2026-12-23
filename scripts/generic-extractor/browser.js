@@ -463,7 +463,9 @@
 
   isConsentNode(el) {
     if (!(el instanceof Element)) return false;
-    const selector = "[role='dialog'], [aria-modal='true'], [id*='cookie' i], [class*='cookie' i], [id*='consent' i], [class*='consent' i], [id*='onetrust' i], [id*='cookiebot' i], [id*='cybot' i], [id*='gdpr' i]";
+    // A site menu can sit in an offcanvas with role=dialog and still paint at desktop width.
+    // Cookie and consent widgets keep their own ids and classes.
+    const selector = "[id*='cookie' i], [class*='cookie' i], [id*='consent' i], [class*='consent' i], [id*='onetrust' i], [id*='cookiebot' i], [id*='cybot' i], [id*='gdpr' i]";
     return !!el.closest(selector);
   },
 

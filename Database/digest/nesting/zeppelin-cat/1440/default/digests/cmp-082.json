@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-082",
     "rootIds": [
-      "n-000395"
+      "n-000633"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000396"
+        "n-000634"
       ],
-      "id": "n-000395",
+      "id": "n-000633",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000396",
+      "id": "n-000634",
       "order": 0,
-      "parentId": "n-000395"
+      "parentId": "n-000633"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/verhuur/walsen",
+        "href": "https://www.zeppelin-cat.nl/nl/modellen/walsen",
         "kind": "external",
         "status": "value"
       },
       "label": "Walsen",
-      "nodeId": "n-000396"
+      "nodeId": "n-000634"
     }
   ],
   "nodes": {
-    "n-000395": {
+    "n-000633": {
       "assetIds": [],
       "children": [
-        "n-000396"
+        "n-000634"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 144.27,
-        "x": 391.38,
-        "y": 7833.92
+        "width": 162.72,
+        "x": 174,
+        "y": 7917.92
       },
-      "id": "n-000395",
+      "id": "n-000633",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000395",
+      "sourceId": "n-000633",
       "styles": {
         "border": {
           "colourRefs": {
@@ -281,14 +281,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000396",
+            "nodeId": "n-000634",
             "text": "Walsen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000396": {
+    "n-000634": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 144.27,
-        "x": 391.38,
-        "y": 7833.92
+        "width": 162.72,
+        "x": 174,
+        "y": 7917.92
       },
-      "id": "n-000396",
+      "id": "n-000634",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000395",
+      "parentId": "n-000633",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000396",
+      "sourceId": "n-000634",
       "styles": {
         "border": {
           "colourRefs": {
@@ -507,7 +507,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000396",
+            "nodeId": "n-000634",
             "text": "Walsen",
             "typographyRef": "typography.0001"
           }
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000395",
+        "nodeId": "n-000633",
         "sourceIds": [
-          "n-000395"
+          "n-000633"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

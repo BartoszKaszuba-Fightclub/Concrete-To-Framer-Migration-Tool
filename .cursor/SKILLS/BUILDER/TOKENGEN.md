@@ -42,11 +42,11 @@ Put every color style in Colors. A `VirtualReferenceNode` whose parent is the Co
 
 Work only inside your own component. Each missing item is one line under Missing in your result file.
 
-4. Write the captured text and image on the layer. Add a variable only when the brief names that property. A string variable drops a line break and an inline link run, so those layers stay literal.
+4. Write the captured text and image on the layer. Add a variable when the brief names that property. Bind the matching text, image, or logo layer to it. The default is the first occurrence's captured value. A string variable drops a line break and an inline link run, so those layers stay literal.
 
 5. When sibling layers in one template share a box, exactly one of them has opacity 1, and the others do not, those layers become one variant per layer, in hierarchy order. Each variant shows only that layer. Shared controls that sit outside those siblings are overridden per variant. On each later variant, the control whose hidden label means previous targets the previous variant id. The control whose hidden label means next keeps `cycle`. The tap is the native variant interaction.
 
-6. Links do not get variables. `link.href` accepts only a link variable, and a Framer link variable cannot hold a default, so a variable would leave the link empty. Set the literal digest href on `link.href` (step 7) and record it in the result file. When the status is uncertain or missing, or the href is empty, write the digest reason in the result file instead. Framer rejects `link` on a component instance. On a button component whose instances need different destinations, put a link property on the component, bind the button frame to it, and set that property on each instance.
+6. A button or a card whose instances need different destinations gets a link property. Bind the wrapping frame to that property, and set the property on each instance from that occurrence's digest href. A link variable cannot hold a default, so the first occurrence's href is set on the first instance. A layer that is not inside such a component keeps the literal digest href on `link.href` (step 7). When the status is uncertain or missing, or the href is empty, write the digest reason in the result file instead. Framer rejects `link` on a component instance.
 
 7. When the status is `value` and the anchor is not an inline run, `link.href` goes on the wrapping frame as the literal digest href. A link whose node is an svg or img sets `link.href` on that layer. A node with role `control` and a link whose `destination.status` is `value` stays a visible frame, including when the band is a wrapped grid, and `link.href` is `destination.href`. A `tel` or `mailto` link stays on the wrapping frame. The href of an anchor wrapped only by a list item and a label span belongs on that wrapping frame.
 
@@ -62,7 +62,7 @@ Work only inside your own component. Each missing item is one line under Missing
 
 ### Variants
 
-Do not add variants when the capture has one state, except when sibling layers in one template share a box, exactly one of them has opacity 1, and the others do not. Do not place a second copy. On the first variant, the control whose hidden label means previous has no tap. Do not add a code override. Do not add an href on the tap. A control that only changes a slide stays a variant tap and receives no href.
+Do not add variants when the capture has one state, except when sibling layers in one template share a box, exactly one of them has opacity 1, and the others do not. A card or a button keeps the 1440 layout. Add a Tablet or Phone variant only when that component's own layout changes at that width. Name it Tablet or Phone. Do not place a second copy. On the first variant, the control whose hidden label means previous has no tap. Do not add a code override. Do not add an href on the tap. A control that only changes a slide stays a variant tap and receives no href. After the variants exist, run `scripts/framer/place-canvas.js` so they sit side by side on the canvas, below the pages.
 
 ### Links
 
@@ -76,4 +76,4 @@ The hidden frames for anchors omitted because their parent was kept get no stack
 
 Part A: color and text styles and the Buttons, Navigation, Cards, Templates, Forms, Specials, Colors, and Text folders exist before any worker starts. Every color style is in Colors. Every text style is in Text. A missing font is one line in `run.md`.
 
-Part B: in each template, text and image variables, variants for sibling layers that share a box, and link variables and hrefs are set from the digest. Omitted anchors are hidden frames.
+Part B: in each template, text, image, logo, and link properties, variants for sibling layers that share a box, and hrefs are set from the digest. Omitted anchors are hidden frames.

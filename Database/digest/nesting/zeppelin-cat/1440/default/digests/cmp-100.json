@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-100",
     "rootIds": [
-      "n-000450"
+      "n-000688"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000451"
+        "n-000689"
       ],
-      "id": "n-000450",
+      "id": "n-000688",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000451",
+      "id": "n-000689",
       "order": 0,
-      "parentId": "n-000450"
+      "parentId": "n-000688"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/services/vloeistofanalyse-1",
+        "href": "https://www.zeppelin-cat.nl/nl/onderhoud/motor",
         "kind": "external",
         "status": "value"
       },
-      "label": "Vloeistofanalyse",
-      "nodeId": "n-000451"
+      "label": "Motor",
+      "nodeId": "n-000689"
     }
   ],
   "nodes": {
-    "n-000450": {
+    "n-000688": {
       "assetIds": [],
       "children": [
-        "n-000451"
+        "n-000689"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 161.55,
-        "x": 855.23,
-        "y": 7889.92
+        "width": 210.27,
+        "x": 590.31,
+        "y": 7993.92
       },
-      "id": "n-000450",
+      "id": "n-000688",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000450",
+      "sourceId": "n-000688",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Vloeistofanalyse"
+          "value": "Motor"
         },
         "runs": [
           {
-            "nodeId": "n-000451",
-            "text": "Vloeistofanalyse",
+            "nodeId": "n-000689",
+            "text": "Motor",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000451": {
+    "n-000689": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 161.55,
-        "x": 855.23,
-        "y": 7889.92
+        "width": 210.27,
+        "x": 590.31,
+        "y": 7993.92
       },
-      "id": "n-000451",
+      "id": "n-000689",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000450",
+      "parentId": "n-000688",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000451",
+      "sourceId": "n-000689",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Vloeistofanalyse"
+          "value": "Motor"
         },
         "runs": [
           {
-            "nodeId": "n-000451",
-            "text": "Vloeistofanalyse",
+            "nodeId": "n-000689",
+            "text": "Motor",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000450",
+        "nodeId": "n-000688",
         "sourceIds": [
-          "n-000450"
+          "n-000688"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

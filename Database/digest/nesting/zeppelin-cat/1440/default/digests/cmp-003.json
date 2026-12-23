@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-003",
     "rootIds": [
-      "n-000070"
+      "n-000332"
     ],
     "type": "button"
   },
@@ -40,7 +40,7 @@
           "labels": [
             "Bekijk het aanbod"
           ],
-          "nodeId": "n-000070",
+          "nodeId": "n-000332",
           "spacingRef": "spacing.0001"
         }
       ],
@@ -61,25 +61,25 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000071"
+        "n-000333"
       ],
-      "id": "n-000070",
+      "id": "n-000332",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000072"
+        "n-000334"
       ],
-      "id": "n-000071",
+      "id": "n-000333",
       "order": 0,
-      "parentId": "n-000070"
+      "parentId": "n-000332"
     },
     {
       "childIds": [],
-      "id": "n-000072",
+      "id": "n-000334",
       "order": 0,
-      "parentId": "n-000071"
+      "parentId": "n-000333"
     }
   ],
   "idStability": "capture-local",
@@ -91,14 +91,14 @@
         "status": "value"
       },
       "label": "Bekijk het aanbod",
-      "nodeId": "n-000070"
+      "nodeId": "n-000332"
     }
   ],
   "nodes": {
-    "n-000070": {
+    "n-000332": {
       "assetIds": [],
       "children": [
-        "n-000071"
+        "n-000333"
       ],
       "effects": {
         "status": "empty"
@@ -110,10 +110,10 @@
         "x": 1228.53,
         "y": 702
       },
-      "id": "n-000070",
+      "id": "n-000332",
       "labelNodes": [
         {
-          "nodeId": "n-000072",
+          "nodeId": "n-000334",
           "text": {
             "status": "value",
             "value": "Bekijk het aanbod"
@@ -190,7 +190,7 @@
         "status": "value"
       },
       "role": "control",
-      "sourceId": "n-000070",
+      "sourceId": "n-000332",
       "styles": {
         "border": {
           "colourRefs": {
@@ -374,17 +374,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000072",
+            "nodeId": "n-000334",
             "text": "Bekijk het aanbod",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000071": {
+    "n-000333": {
       "assetIds": [],
       "children": [
-        "n-000072"
+        "n-000334"
       ],
       "effects": {
         "clipping": {
@@ -400,7 +400,7 @@
         "x": 1228.53,
         "y": 702
       },
-      "id": "n-000071",
+      "id": "n-000333",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -417,12 +417,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000070",
+      "parentId": "n-000332",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000071",
+      "sourceId": "n-000333",
       "styles": {
         "border": {
           "colourRefs": {
@@ -604,14 +604,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000072",
+            "nodeId": "n-000334",
             "text": "Bekijk het aanbod",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000072": {
+    "n-000334": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -624,7 +624,7 @@
         "x": 1248.53,
         "y": 710
       },
-      "id": "n-000072",
+      "id": "n-000334",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -641,12 +641,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000071",
+      "parentId": "n-000333",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000072",
+      "sourceId": "n-000334",
       "styles": {
         "border": {
           "colourRefs": {
@@ -830,7 +830,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000072",
+            "nodeId": "n-000334",
             "text": "Bekijk het aanbod",
             "typographyRef": "typography.0001"
           }
@@ -843,9 +843,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000070",
+        "nodeId": "n-000332",
         "sourceIds": [
-          "n-000070"
+          "n-000332"
         ]
       }
     ]

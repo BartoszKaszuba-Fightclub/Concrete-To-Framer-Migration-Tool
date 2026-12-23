@@ -107,20 +107,69 @@ function descendantTags(id, out = []) {
   return out;
 }
 
+function descendantIds(id, out = []) {
+  const n = nodes[id];
+  if (!n) return out;
+  out.push(id);
+  for (const cid of childIds(n)) descendantIds(cid, out);
+  return out;
+}
+
+const assetNodeIds = new Set((d.assets || []).map((asset) => asset.nodeId).filter(Boolean));
+
+function hasTitle(n) {
+  return descendantTags(n.id).some((tag) => /^h[1-6]$/.test(tag) || tag === "p");
+}
+
+function hasPicture(n) {
+  return descendantIds(n.id).some((id) => {
+    const node = nodes[id];
+    if (!node) return false;
+    if (node.tag === "img" || node.tag === "svg") return true;
+    if ((node.assetIds || []).length) return true;
+    return assetNodeIds.has(id);
+  });
+}
+
+function hasControl(n) {
+  return descendantIds(n.id).some((id) => {
+    const node = nodes[id];
+    return node && (node.tag === "button" || node.role === "control");
+  });
+}
+
+function isPictureCard(n) {
+  return hasBox(n) && box(n).w < 1200 && hasTitle(n) && hasPicture(n);
+}
+
+function isControlTile(n) {
+  return hasBox(n) && box(n).w < 1200 && hasTitle(n) && hasControl(n);
+}
+
+function containsInnerTiles(n) {
+  const counts = {};
+  for (const id of descendantIds(n.id)) {
+    if (id === n.id) continue;
+    const child = nodes[id];
+    if (!child || !child.parentId) continue;
+    if (!(isPictureCard(child) || isControlTile(child))) continue;
+    counts[child.parentId] = (counts[child.parentId] || 0) + 1;
+  }
+  return Object.values(counts).some((count) => count >= 2);
+}
+
+function isCardTile(n) {
+  return (isPictureCard(n) || isControlTile(n)) && !containsInnerTiles(n);
+}
+
 function isRepeatedCard(n) {
+  if (!isCardTile(n)) return false;
   const parent = n.parentId && nodes[n.parentId];
   if (!parent) return false;
   const sibs = childIds(parent).map((id) => nodes[id]).filter((s) => s && hasBox(s) && !isInvisible(s));
   if (sibs.length < 2) return false;
-  const tags = descendantTags(n.id);
-  const hasText = tags.some((t) => /^h[1-6]$/.test(t) || t === "p");
-  const hasMedia = tags.some((t) => t === "img" || t === "svg");
-  if (!hasText || !hasMedia) return false;
-  const same = sibs.filter((s) => {
-    const t = descendantTags(s.id);
-    return t.some((tag) => /^h[1-6]$/.test(tag) || tag === "p") && t.some((tag) => tag === "img" || tag === "svg");
-  });
-  return same.length >= 2;
+  if (isPictureCard(n) && sibs.filter((s) => isPictureCard(s) && !containsInnerTiles(s)).length >= 2) return true;
+  return isControlTile(n) && sibs.some((s) => isPictureCard(s) && !containsInnerTiles(s));
 }
 
 function textExact(n) {
@@ -203,7 +252,7 @@ const cardDigest = digestType !== "button" && (() => {
   const root = nodes[((d.component && d.component.rootIds) || [])[0]];
   if (!root || !hasBox(root) || box(root).w >= 1200) return false;
   const tags = descendantTags(root.id);
-  return tags.some((t) => /^h[1-6]$/.test(t)) && tags.some((t) => t === "img" || t === "svg");
+  return tags.some((t) => /^h[1-6]$/.test(t)) && hasPicture(root);
 })();
 
 function shortLabel(text) {

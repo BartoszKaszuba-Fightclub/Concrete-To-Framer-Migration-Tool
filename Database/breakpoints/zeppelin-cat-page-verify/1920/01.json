@@ -1,0 +1,200 @@
+{
+ "section": "01",
+ "title": "Contact",
+ "width": 1920,
+ "component": "DZXWhyO5e",
+ "primary": "j4NMFxghr",
+ "status": "patchable",
+ "liveHeight": 100,
+ "liveTop": 0,
+ "patches": 1,
+ "extraLayers": [
+  "n-000006",
+  "n-000008",
+  "n-000018",
+  "n-000020"
+ ],
+ "blockers": [],
+ "blocked": [],
+ "notes": [],
+ "contentTop": 12,
+ "contentHeight": 88,
+ "padTop": 12,
+ "padBottom": 0,
+ "roots": [
+  {
+   "root": "cmp-001",
+   "targetDigest": "../../digest/nesting/zeppelin-cat/1920/default/digests/cmp-001.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000024",
+     "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > div > a > span",
+     "tag": "span",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "83.02px"
+     }
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000023": {
+     "k": "frame",
+     "o": [
+      "n-000024"
+     ]
+    },
+    "n-000024": {
+     "k": "frame",
+     "o": [
+      "n-000025"
+     ]
+    },
+    "n-000025": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000023",
+   "live": {
+    "y": 56,
+    "height": 44,
+    "x": 1644.98,
+    "width": 83.02
+   },
+   "liveBoxes": {
+    "n-000023": [
+     83.02,
+     44
+    ],
+    "n-000024": [
+     83.02,
+     44
+    ],
+    "n-000025": [
+     51.02,
+     24
+    ]
+   }
+  },
+  {
+   "root": "cmp-021",
+   "targetDigest": "../../digest/nesting/zeppelin-cat/1920/default/digests/cmp-021.json",
+   "status": "patchable",
+   "patches": [],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000012": {
+     "k": "frame",
+     "o": [
+      "n-000013"
+     ]
+    },
+    "n-000013": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000012",
+   "live": {
+    "y": 12,
+    "height": 24,
+    "x": 1497.03,
+    "width": 87.33
+   },
+   "liveBoxes": {
+    "n-000012": [
+     87.33,
+     24
+    ],
+    "n-000013": [
+     84.66,
+     24
+    ]
+   }
+  },
+  {
+   "root": "cmp-022",
+   "targetDigest": "../../digest/nesting/zeppelin-cat/1920/default/digests/cmp-022.json",
+   "status": "patchable",
+   "patches": [],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000014": {
+     "k": "frame",
+     "o": [
+      "n-000015"
+     ]
+    },
+    "n-000015": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000014",
+   "live": {
+    "y": 12,
+    "height": 24,
+    "x": 1584.36,
+    "width": 84.44
+   },
+   "liveBoxes": {
+    "n-000014": [
+     84.44,
+     24
+    ],
+    "n-000015": [
+     81.77,
+     24
+    ]
+   }
+  },
+  {
+   "root": "cmp-023",
+   "targetDigest": "../../digest/nesting/zeppelin-cat/1920/default/digests/cmp-023.json",
+   "status": "patchable",
+   "patches": [],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000016": {
+     "k": "frame",
+     "o": [
+      "n-000017"
+     ]
+    },
+    "n-000017": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000016",
+   "live": {
+    "y": 12,
+    "height": 24,
+    "x": 1668.8,
+    "width": 75.2
+   },
+   "liveBoxes": {
+    "n-000016": [
+     75.2,
+     24
+    ],
+    "n-000017": [
+     75.2,
+     24
+    ]
+   }
+  }
+ ]
+}

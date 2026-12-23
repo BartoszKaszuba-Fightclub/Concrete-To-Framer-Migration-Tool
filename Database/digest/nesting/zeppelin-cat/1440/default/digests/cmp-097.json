@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-097",
     "rootIds": [
-      "n-000444"
+      "n-000682"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000445"
+        "n-000683"
       ],
-      "id": "n-000444",
+      "id": "n-000682",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000445",
+      "id": "n-000683",
       "order": 0,
-      "parentId": "n-000444"
+      "parentId": "n-000682"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/services/SIS-2GO",
+        "href": "https://www.zeppelin-cat.nl/nl/onderhoud/rebuild",
         "kind": "external",
         "status": "value"
       },
-      "label": "SIS(2GO)",
-      "nodeId": "n-000445"
+      "label": "Rebuild",
+      "nodeId": "n-000683"
     }
   ],
   "nodes": {
-    "n-000444": {
+    "n-000682": {
       "assetIds": [],
       "children": [
-        "n-000445"
+        "n-000683"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 161.55,
-        "x": 855.23,
-        "y": 7805.92
+        "width": 210.27,
+        "x": 590.31,
+        "y": 7909.92
       },
-      "id": "n-000444",
+      "id": "n-000682",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000444",
+      "sourceId": "n-000682",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "SIS(2GO)"
+          "value": "Rebuild"
         },
         "runs": [
           {
-            "nodeId": "n-000445",
-            "text": "SIS(2GO)",
+            "nodeId": "n-000683",
+            "text": "Rebuild",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000445": {
+    "n-000683": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 161.55,
-        "x": 855.23,
-        "y": 7805.92
+        "width": 210.27,
+        "x": 590.31,
+        "y": 7909.92
       },
-      "id": "n-000445",
+      "id": "n-000683",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000444",
+      "parentId": "n-000682",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000445",
+      "sourceId": "n-000683",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "SIS(2GO)"
+          "value": "Rebuild"
         },
         "runs": [
           {
-            "nodeId": "n-000445",
-            "text": "SIS(2GO)",
+            "nodeId": "n-000683",
+            "text": "Rebuild",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000444",
+        "nodeId": "n-000682",
         "sourceIds": [
-          "n-000444"
+          "n-000682"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

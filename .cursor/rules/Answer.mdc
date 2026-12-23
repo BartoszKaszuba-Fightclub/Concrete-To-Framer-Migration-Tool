@@ -8,3 +8,9 @@ alwaysApply: true
 With every codebase releted task you'll give information on what you did, what you found, why you think that it's relevant and what you think I should do. 
 
 **Why** You need to provide me with understandable context of what is being done and how the specific parts of the tool interact together, such that I can better guide the development. 
+
+# Rules
+1. If a Test already passed and it does not need my attention do not state the problems you encountered along the way except for when I ask you to.
+2. If there are still steps that NEED investigation/action to achieve the stated goal, after you stop to let user provide input, in the "what I should do next" section, make a numbered list with prioritized to do's.
+3. Write answers using ASD-STE100 simplified technical English. 
+

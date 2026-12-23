@@ -1,0 +1,499 @@
+{
+ "section": "01",
+ "title": "Account aanmaken",
+ "width": 390,
+ "component": "Qw5EC7ixq",
+ "primary": "icqp56gEC",
+ "status": "partial",
+ "liveHeight": 94,
+ "liveTop": 0,
+ "patches": 18,
+ "extraLayers": [
+  "n-000005",
+  "n-000007",
+  "n-000018"
+ ],
+ "blockers": [
+  {
+   "root": "clip-01",
+   "node": "n-000020",
+   "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+   "layers": [
+    "n-000020"
+   ]
+  }
+ ],
+ "blocked": [
+  "n-000020"
+ ],
+ "notes": [
+  "n-000005: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+  "n-000021: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+  "n-000023: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+  "n-000025: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+  "n-000027: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+  "n-000029: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+  "n-000031: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+  "n-000033: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)"
+ ],
+ "contentTop": 0,
+ "contentHeight": 94,
+ "padTop": 0,
+ "padBottom": 0,
+ "roots": [
+  {
+   "root": "clip-01",
+   "targetDigest": "../../digest/nesting/towmotive/390/default/digests/clip-01.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000003",
+     "selector": "html > body > div:nth-of-type(3) > nav",
+     "tag": "nav",
+     "set": {
+      "width": "390px",
+      "padding": "23px 0px 23px 0px"
+     },
+     "from": {
+      "width": "1440px",
+      "padding": "20.31px 150px 20.31px 150px"
+     }
+    },
+    {
+     "node": "n-000004",
+     "selector": "html > body > div:nth-of-type(3) > nav > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr",
+      "padding": "0px 24px 0px 24px",
+      "gap": "51px",
+      "stackDirection": "horizontal",
+      "stackAlignment": "center"
+     },
+     "from": {
+      "width": "1140px",
+      "padding": "0px 16px 0px 16px",
+      "gap": "0px",
+      "stackDirection": "vertical",
+      "stackAlignment": "start"
+     }
+    },
+    {
+     "node": "n-000012",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2)",
+     "tag": "div",
+     "set": {
+      "width": "390px",
+      "left": "0px",
+      "top": "1177px",
+      "height": "1106px"
+     },
+     "from": {
+      "width": "1108px"
+     }
+    },
+    {
+     "node": "n-000013",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr",
+      "padding": "16px 16px 15.99px 16px",
+      "gap": "812.63px",
+      "stackDirection": "vertical",
+      "stackAlignment": "start",
+      "stackDistribution": "start"
+     },
+     "from": {
+      "width": "1108px",
+      "padding": "0px 0px 0px 0px",
+      "stackDirection": "horizontal",
+      "stackAlignment": "center",
+      "stackDistribution": "space-between"
+     }
+    },
+    {
+     "node": "n-000014",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > a",
+     "tag": "a",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    },
+    {
+     "node": "n-000016",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > ul",
+     "tag": "ul",
+     "set": {
+      "width": "1fr",
+      "gap": "8px",
+      "stackDirection": "vertical",
+      "stackDistribution": "start"
+     },
+     "from": {
+      "width": "508.23px",
+      "stackDirection": "horizontal",
+      "stackDistribution": "space-between"
+     }
+    },
+    {
+     "node": "n-000017",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > ul > li:nth-of-type(1)",
+     "tag": "li",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "124px"
+     }
+    },
+    {
+     "node": "n-000019",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > ul > li:nth-of-type(1) > a:nth-of-type(2)",
+     "tag": "a",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    },
+    {
+     "node": "n-000035",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > ul > li:nth-of-type(2)",
+     "tag": "li",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "117.36px"
+     }
+    },
+    {
+     "node": "n-000036",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > ul > li:nth-of-type(2) > a",
+     "tag": "a",
+     "set": {
+      "fontSize": "22px"
+     },
+     "from": {
+      "fontSize": "16px"
+     }
+    },
+    {
+     "node": "n-000037",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > ul > li:nth-of-type(3)",
+     "tag": "li",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "81.97px"
+     }
+    },
+    {
+     "node": "n-000038",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > ul > li:nth-of-type(3) > a",
+     "tag": "a",
+     "set": {
+      "fontSize": "22px"
+     },
+     "from": {
+      "fontSize": "16px"
+     }
+    },
+    {
+     "node": "n-000039",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > ul > li:nth-of-type(4)",
+     "tag": "li",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "136.91px"
+     }
+    },
+    {
+     "node": "n-000040",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > ul > li:nth-of-type(4) > a",
+     "tag": "a",
+     "set": {
+      "fontSize": "22px"
+     },
+     "from": {
+      "fontSize": "16px"
+     }
+    },
+    {
+     "node": "n-000041",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr",
+      "gap": "0px",
+      "stackDirection": "vertical",
+      "stackDistribution": "start"
+     },
+     "from": {
+      "width": "306px",
+      "stackDirection": "horizontal",
+      "stackDistribution": "space-between"
+     }
+    },
+    {
+     "node": "n-000042",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > div > a",
+     "tag": "a",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    },
+    {
+     "node": "n-000044",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > div > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "234px"
+     }
+    },
+    {
+     "node": "n-000045",
+     "selector": "html > body > div:nth-of-type(3) > nav > div > div:nth-of-type(2) > div > div > div > a",
+     "tag": "a",
+     "set": {
+      "width": "1fr",
+      "padding": "13.18px 88px 13.2px 88px"
+     },
+     "from": {
+      "width": "234px",
+      "padding": "13.19px 26px 13.19px 26px"
+     }
+    }
+   ],
+   "blockers": [
+    {
+     "node": "n-000020",
+     "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+     "layers": [
+      "n-000020"
+     ]
+    }
+   ],
+   "shown": [
+    "n-000007",
+    "n-000006",
+    "n-000018",
+    "n-000020"
+   ],
+   "notes": [
+    "n-000005: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+    "n-000021: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+    "n-000023: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+    "n-000025: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+    "n-000027: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+    "n-000029: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+    "n-000031: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+    "n-000033: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)"
+   ],
+   "plan": {
+    "n-000003": {
+     "k": "frame",
+     "o": [
+      "n-000004"
+     ]
+    },
+    "n-000004": {
+     "k": "frame",
+     "o": [
+      "n-000012"
+     ]
+    },
+    "n-000012": {
+     "k": "frame",
+     "o": [
+      "n-000013"
+     ]
+    },
+    "n-000013": {
+     "k": "frame",
+     "o": [
+      "n-000014",
+      "n-000016",
+      "n-000041"
+     ]
+    },
+    "n-000014": {
+     "k": "frame",
+     "o": [
+      "n-000015"
+     ]
+    },
+    "n-000015": {
+     "k": "leaf",
+     "o": []
+    },
+    "n-000016": {
+     "k": "frame",
+     "o": [
+      "n-000017",
+      "n-000035",
+      "n-000037",
+      "n-000039"
+     ]
+    },
+    "n-000017": {
+     "k": "frame",
+     "o": [
+      "n-000019"
+     ]
+    },
+    "n-000019": {
+     "k": "text",
+     "o": []
+    },
+    "n-000035": {
+     "k": "frame",
+     "o": [
+      "n-000036"
+     ]
+    },
+    "n-000036": {
+     "k": "text",
+     "o": []
+    },
+    "n-000037": {
+     "k": "frame",
+     "o": [
+      "n-000038"
+     ]
+    },
+    "n-000038": {
+     "k": "text",
+     "o": []
+    },
+    "n-000039": {
+     "k": "frame",
+     "o": [
+      "n-000040"
+     ]
+    },
+    "n-000040": {
+     "k": "text",
+     "o": []
+    },
+    "n-000041": {
+     "k": "frame",
+     "o": [
+      "n-000042",
+      "n-000044"
+     ]
+    },
+    "n-000042": {
+     "k": "frame",
+     "o": [
+      "n-000043"
+     ]
+    },
+    "n-000043": {
+     "k": "leaf",
+     "o": []
+    },
+    "n-000044": {
+     "k": "frame",
+     "o": [
+      "n-000045"
+     ]
+    },
+    "n-000045": {
+     "k": "frame",
+     "o": [
+      "n-000046"
+     ]
+    },
+    "n-000046": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000003",
+   "live": {
+    "y": 0,
+    "height": 94,
+    "x": 0,
+    "width": 390
+   },
+   "liveBoxes": {
+    "n-000003": [
+     390,
+     94
+    ],
+    "n-000004": [
+     390,
+     48
+    ],
+    "n-000012": [
+     390,
+     1106
+    ],
+    "n-000013": [
+     390,
+     1106
+    ],
+    "n-000016": [
+     358,
+     208
+    ],
+    "n-000017": [
+     358,
+     46
+    ],
+    "n-000035": [
+     358,
+     46
+    ],
+    "n-000036": [
+     358,
+     46
+    ],
+    "n-000037": [
+     358,
+     46
+    ],
+    "n-000038": [
+     358,
+     46
+    ],
+    "n-000039": [
+     358,
+     46
+    ],
+    "n-000040": [
+     358,
+     46
+    ],
+    "n-000041": [
+     358,
+     53.38
+    ],
+    "n-000044": [
+     358,
+     53.38
+    ],
+    "n-000045": [
+     358,
+     53.38
+    ],
+    "n-000046": [
+     182,
+     27
+    ]
+   }
+  }
+ ]
+}

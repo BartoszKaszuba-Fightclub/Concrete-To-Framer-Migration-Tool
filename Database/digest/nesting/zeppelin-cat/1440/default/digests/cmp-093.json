@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-093",
     "rootIds": [
-      "n-000428"
+      "n-000667"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000429"
+        "n-000668"
       ],
-      "id": "n-000428",
+      "id": "n-000667",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000429",
+      "id": "n-000668",
       "order": 0,
-      "parentId": "n-000428"
+      "parentId": "n-000667"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/onderhoud/slangen-en-koppelingen",
+        "href": "https://www.zeppelin-cat.nl/nl/duurzame-oplossingen/batterij-en-laadoplossingen",
         "kind": "external",
         "status": "value"
       },
-      "label": "Slangen en koppelingen",
-      "nodeId": "n-000429"
+      "label": "Batterij en laadoplossingen",
+      "nodeId": "n-000668"
     }
   ],
   "nodes": {
-    "n-000428": {
+    "n-000667": {
       "assetIds": [],
       "children": [
-        "n-000429"
+        "n-000668"
       ],
       "effects": {
         "status": "empty"
@@ -73,9 +73,9 @@
         "status": "value",
         "width": 210.27,
         "x": 590.31,
-        "y": 8021.92
+        "y": 7721.92
       },
-      "id": "n-000428",
+      "id": "n-000667",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000428",
+      "sourceId": "n-000667",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Slangen en koppelingen"
+          "value": "Batterij en laadoplossingen"
         },
         "runs": [
           {
-            "nodeId": "n-000429",
-            "text": "Slangen en koppelingen",
+            "nodeId": "n-000668",
+            "text": "Batterij en laadoplossingen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000429": {
+    "n-000668": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -299,9 +299,9 @@
         "status": "value",
         "width": 210.27,
         "x": 590.31,
-        "y": 8021.92
+        "y": 7721.92
       },
-      "id": "n-000429",
+      "id": "n-000668",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000428",
+      "parentId": "n-000667",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000429",
+      "sourceId": "n-000668",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Slangen en koppelingen"
+          "value": "Batterij en laadoplossingen"
         },
         "runs": [
           {
-            "nodeId": "n-000429",
-            "text": "Slangen en koppelingen",
+            "nodeId": "n-000668",
+            "text": "Batterij en laadoplossingen",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000428",
+        "nodeId": "n-000667",
         "sourceIds": [
-          "n-000428"
+          "n-000667"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

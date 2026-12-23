@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-096",
     "rootIds": [
-      "n-000442"
+      "n-000680"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000443"
+        "n-000681"
       ],
-      "id": "n-000442",
+      "id": "n-000680",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000443",
+      "id": "n-000681",
       "order": 0,
-      "parentId": "n-000442"
+      "parentId": "n-000680"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/services/parts-cat-com",
+        "href": "https://www.zeppelin-cat.nl/nl/onderhoud/service-plannen",
         "kind": "external",
         "status": "value"
       },
-      "label": "Parts.cat.com",
-      "nodeId": "n-000443"
+      "label": "Service plannen",
+      "nodeId": "n-000681"
     }
   ],
   "nodes": {
-    "n-000442": {
+    "n-000680": {
       "assetIds": [],
       "children": [
-        "n-000443"
+        "n-000681"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 161.55,
-        "x": 855.23,
-        "y": 7777.92
+        "width": 210.27,
+        "x": 590.31,
+        "y": 7881.92
       },
-      "id": "n-000442",
+      "id": "n-000680",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000442",
+      "sourceId": "n-000680",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Parts.cat.com"
+          "value": "Service plannen"
         },
         "runs": [
           {
-            "nodeId": "n-000443",
-            "text": "Parts.cat.com",
+            "nodeId": "n-000681",
+            "text": "Service plannen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000443": {
+    "n-000681": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 161.55,
-        "x": 855.23,
-        "y": 7777.92
+        "width": 210.27,
+        "x": 590.31,
+        "y": 7881.92
       },
-      "id": "n-000443",
+      "id": "n-000681",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000442",
+      "parentId": "n-000680",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000443",
+      "sourceId": "n-000681",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Parts.cat.com"
+          "value": "Service plannen"
         },
         "runs": [
           {
-            "nodeId": "n-000443",
-            "text": "Parts.cat.com",
+            "nodeId": "n-000681",
+            "text": "Service plannen",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000442",
+        "nodeId": "n-000680",
         "sourceIds": [
-          "n-000442"
+          "n-000680"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

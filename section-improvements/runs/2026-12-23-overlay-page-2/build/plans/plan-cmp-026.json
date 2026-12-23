@@ -1,0 +1,699 @@
+{
+ "digest": "cmp-026",
+ "componentRoot": "n-000142",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000142",
+   "tag": "li",
+   "kind": "frame",
+   "width": "75.23px",
+   "height": "auto",
+   "notes": [],
+   "absoluteChildren": [
+    {
+     "id": "n-000145",
+     "left": "-497.86px",
+     "top": "60px",
+     "width": "1440px",
+     "height": "365px"
+    }
+   ],
+   "padding": "24px 0px 24px 63.23px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000144"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000142"
+  },
+  {
+   "id": "n-000143",
+   "tag": "a",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000144",
+   "tag": "i",
+   "kind": "leaf",
+   "width": "12px",
+   "height": "12px",
+   "name": "Shape n-000144"
+  },
+  {
+   "id": "n-000145",
+   "tag": "ul",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "padding": "52px 40px 64px 40px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000149",
+    "n-000153",
+    "n-000176"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Row n-000145",
+   "spacers": [
+    {
+     "before": "n-000153",
+     "size": "160px"
+    },
+    {
+     "before": "n-000176",
+     "size": "120px"
+    }
+   ]
+  },
+  {
+   "id": "n-000148",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000149",
+   "tag": "div",
+   "kind": "frame",
+   "width": "384.75px",
+   "height": "auto",
+   "notes": [],
+   "padding": "42px 0px 195px 377.09px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000152"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000149"
+  },
+  {
+   "id": "n-000150",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000151",
+   "tag": "a",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000152",
+   "tag": "i",
+   "kind": "leaf",
+   "width": "7.66px",
+   "height": "12px",
+   "name": "Shape n-000152"
+  },
+  {
+   "id": "n-000153",
+   "tag": "div",
+   "kind": "frame",
+   "width": "534.83px",
+   "height": "auto",
+   "notes": [
+    "wrapping content: build each entry in rowFrames as a horizontal row frame inside this vertical stack"
+   ],
+   "padding": "0px 121px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "alignment": "start",
+   "distribution": "start",
+   "gap": "0px",
+   "order": [
+    "n-000153/row1",
+    "n-000153/row2",
+    "n-000153/row3",
+    "n-000153/row4",
+    "n-000153/row5",
+    "n-000153/row6"
+   ],
+   "rowFrames": [
+    {
+     "id": "n-000153/row1",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "179.22px",
+     "distribution": "start",
+     "padding": "0px 65.45px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000155",
+      "n-000167"
+     ],
+     "geometry": {
+      "x": 584.75,
+      "y": 160,
+      "width": 413.8299999999999,
+      "height": 39
+     },
+     "name": "Row n-000153/row1"
+    },
+    {
+     "id": "n-000153/row2",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "167.58px",
+     "distribution": "start",
+     "padding": "0px 0px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000157",
+      "n-000169"
+     ],
+     "geometry": {
+      "x": 584.75,
+      "y": 199,
+      "width": 413.8299999999999,
+      "height": 54
+     },
+     "name": "Row n-000153/row2"
+    },
+    {
+     "id": "n-000153/row3",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "143.15px",
+     "distribution": "start",
+     "padding": "0px 55.93px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000159",
+      "n-000171"
+     ],
+     "geometry": {
+      "x": 584.75,
+      "y": 253,
+      "width": 413.8299999999999,
+      "height": 39
+     },
+     "name": "Row n-000153/row3"
+    },
+    {
+     "id": "n-000153/row4",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "176.69px",
+     "distribution": "start",
+     "padding": "0px 106.98px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000161",
+      "n-000173"
+     ],
+     "geometry": {
+      "x": 584.75,
+      "y": 292,
+      "width": 413.8299999999999,
+      "height": 39
+     },
+     "name": "Row n-000153/row4"
+    },
+    {
+     "id": "n-000153/row5",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "177.61px",
+     "distribution": "start",
+     "padding": "0px 90.59px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000163",
+      "n-000175"
+     ],
+     "geometry": {
+      "x": 584.75,
+      "y": 331,
+      "width": 413.8299999999999,
+      "height": 39
+     },
+     "name": "Row n-000153/row5"
+    },
+    {
+     "id": "n-000153/row6",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "0px",
+     "distribution": "start",
+     "padding": "0px 0px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000165"
+     ],
+     "geometry": {
+      "x": 584.75,
+      "y": 370,
+      "width": 413.8299999999999,
+      "height": 39
+     },
+     "name": "Row n-000153/row6"
+    }
+   ],
+   "name": "Content n-000153"
+  },
+  {
+   "id": "n-000153/row1",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "179.22px",
+   "distribution": "start",
+   "padding": "0px 65.45px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000155",
+    "n-000167"
+   ],
+   "geometry": {
+    "x": 584.75,
+    "y": 160,
+    "width": 413.8299999999999,
+    "height": 39
+   },
+   "name": "Row n-000153/row1"
+  },
+  {
+   "id": "n-000153/row2",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "167.58px",
+   "distribution": "start",
+   "padding": "0px 0px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000157",
+    "n-000169"
+   ],
+   "geometry": {
+    "x": 584.75,
+    "y": 199,
+    "width": 413.8299999999999,
+    "height": 54
+   },
+   "name": "Row n-000153/row2"
+  },
+  {
+   "id": "n-000153/row3",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "143.15px",
+   "distribution": "start",
+   "padding": "0px 55.93px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000159",
+    "n-000171"
+   ],
+   "geometry": {
+    "x": 584.75,
+    "y": 253,
+    "width": 413.8299999999999,
+    "height": 39
+   },
+   "name": "Row n-000153/row3"
+  },
+  {
+   "id": "n-000153/row4",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "176.69px",
+   "distribution": "start",
+   "padding": "0px 106.98px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000161",
+    "n-000173"
+   ],
+   "geometry": {
+    "x": 584.75,
+    "y": 292,
+    "width": 413.8299999999999,
+    "height": 39
+   },
+   "name": "Row n-000153/row4"
+  },
+  {
+   "id": "n-000153/row5",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "177.61px",
+   "distribution": "start",
+   "padding": "0px 90.59px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000163",
+    "n-000175"
+   ],
+   "geometry": {
+    "x": 584.75,
+    "y": 331,
+    "width": 413.8299999999999,
+    "height": 39
+   },
+   "name": "Row n-000153/row5"
+  },
+  {
+   "id": "n-000153/row6",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "0px",
+   "distribution": "start",
+   "padding": "0px 0px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000165"
+   ],
+   "geometry": {
+    "x": 584.75,
+    "y": 370,
+    "width": 413.8299999999999,
+    "height": 39
+   },
+   "name": "Row n-000153/row6"
+  },
+  {
+   "id": "n-000154",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000155",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "75px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000155"
+  },
+  {
+   "id": "n-000156",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000157",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "86px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000157"
+  },
+  {
+   "id": "n-000158",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000159",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "111px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000159"
+  },
+  {
+   "id": "n-000160",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000161",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "77px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000161"
+  },
+  {
+   "id": "n-000162",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000163",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "76px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000163"
+  },
+  {
+   "id": "n-000164",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000165",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "134px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000165"
+  },
+  {
+   "id": "n-000166",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000167",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "95px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000167"
+  },
+  {
+   "id": "n-000168",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000169",
+   "tag": "a",
+   "kind": "text",
+   "lines": 2,
+   "width": "161px",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000169"
+  },
+  {
+   "id": "n-000170",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000171",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "105px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000171"
+  },
+  {
+   "id": "n-000172",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000173",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "54px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000173"
+  },
+  {
+   "id": "n-000174",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000175",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "70px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000175"
+  },
+  {
+   "id": "n-000176",
+   "tag": "div",
+   "kind": "frame",
+   "width": "160.42px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 156px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000178",
+    "n-000180"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000176"
+  },
+  {
+   "id": "n-000177",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000178",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "129px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000178"
+  },
+  {
+   "id": "n-000179",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000180",
+   "tag": "a",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000180"
+  }
+ ]
+}

@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-012",
     "rootIds": [
-      "n-000196"
+      "n-000458"
     ],
     "type": "button"
   },
@@ -40,7 +40,7 @@
           "labels": [
             "Bekijk elektrische machines"
           ],
-          "nodeId": "n-000196",
+          "nodeId": "n-000458",
           "spacingRef": "spacing.0001"
         }
       ],
@@ -61,25 +61,25 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000197"
+        "n-000459"
       ],
-      "id": "n-000196",
+      "id": "n-000458",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000198"
+        "n-000460"
       ],
-      "id": "n-000197",
+      "id": "n-000459",
       "order": 0,
-      "parentId": "n-000196"
+      "parentId": "n-000458"
     },
     {
       "childIds": [],
-      "id": "n-000198",
+      "id": "n-000460",
       "order": 0,
-      "parentId": "n-000197"
+      "parentId": "n-000459"
     }
   ],
   "idStability": "capture-local",
@@ -91,14 +91,14 @@
         "status": "value"
       },
       "label": "Bekijk elektrische machines",
-      "nodeId": "n-000196"
+      "nodeId": "n-000458"
     }
   ],
   "nodes": {
-    "n-000196": {
+    "n-000458": {
       "assetIds": [],
       "children": [
-        "n-000197"
+        "n-000459"
       ],
       "effects": {
         "status": "empty"
@@ -110,10 +110,10 @@
         "x": 908.7,
         "y": 2448
       },
-      "id": "n-000196",
+      "id": "n-000458",
       "labelNodes": [
         {
-          "nodeId": "n-000198",
+          "nodeId": "n-000460",
           "text": {
             "status": "value",
             "value": "Bekijk elektrische machines"
@@ -142,7 +142,7 @@
         "status": "empty"
       },
       "role": "control",
-      "sourceId": "n-000196",
+      "sourceId": "n-000458",
       "styles": {
         "border": {
           "colourRefs": {
@@ -326,17 +326,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000198",
+            "nodeId": "n-000460",
             "text": "Bekijk elektrische machines",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000197": {
+    "n-000459": {
       "assetIds": [],
       "children": [
-        "n-000198"
+        "n-000460"
       ],
       "effects": {
         "clipping": {
@@ -352,7 +352,7 @@
         "x": 908.7,
         "y": 2448
       },
-      "id": "n-000197",
+      "id": "n-000459",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -369,12 +369,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000196",
+      "parentId": "n-000458",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000197",
+      "sourceId": "n-000459",
       "styles": {
         "border": {
           "colourRefs": {
@@ -556,14 +556,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000198",
+            "nodeId": "n-000460",
             "text": "Bekijk elektrische machines",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000198": {
+    "n-000460": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -576,7 +576,7 @@
         "x": 928.7,
         "y": 2456
       },
-      "id": "n-000198",
+      "id": "n-000460",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -593,12 +593,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000197",
+      "parentId": "n-000459",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000198",
+      "sourceId": "n-000460",
       "styles": {
         "border": {
           "colourRefs": {
@@ -782,7 +782,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000198",
+            "nodeId": "n-000460",
             "text": "Bekijk elektrische machines",
             "typographyRef": "typography.0001"
           }
@@ -795,9 +795,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000196",
+        "nodeId": "n-000458",
         "sourceIds": [
-          "n-000196"
+          "n-000458"
         ]
       }
     ]

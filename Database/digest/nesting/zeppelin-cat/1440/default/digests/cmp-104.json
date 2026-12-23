@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-104",
     "rootIds": [
-      "n-000466"
+      "n-000704"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000467"
+        "n-000705"
       ],
-      "id": "n-000466",
+      "id": "n-000704",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000467",
+      "id": "n-000705",
       "order": 0,
-      "parentId": "n-000466"
+      "parentId": "n-000704"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/nieuws",
+        "href": "https://www.zeppelin-cat.nl/nl/services/parts-cat-com",
         "kind": "external",
         "status": "value"
       },
-      "label": "Blogs & Nieuws",
-      "nodeId": "n-000467"
+      "label": "Parts.cat.com",
+      "nodeId": "n-000705"
     }
   ],
   "nodes": {
-    "n-000466": {
+    "n-000704": {
       "assetIds": [],
       "children": [
-        "n-000467"
+        "n-000705"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 194.56,
-        "x": 1071.44,
-        "y": 7805.92
+        "width": 161.55,
+        "x": 855.23,
+        "y": 7777.92
       },
-      "id": "n-000466",
+      "id": "n-000704",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000466",
+      "sourceId": "n-000704",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Blogs & Nieuws"
+          "value": "Parts.cat.com"
         },
         "runs": [
           {
-            "nodeId": "n-000467",
-            "text": "Blogs & Nieuws",
+            "nodeId": "n-000705",
+            "text": "Parts.cat.com",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000467": {
+    "n-000705": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 194.56,
-        "x": 1071.44,
-        "y": 7805.92
+        "width": 161.55,
+        "x": 855.23,
+        "y": 7777.92
       },
-      "id": "n-000467",
+      "id": "n-000705",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000466",
+      "parentId": "n-000704",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000467",
+      "sourceId": "n-000705",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Blogs & Nieuws"
+          "value": "Parts.cat.com"
         },
         "runs": [
           {
-            "nodeId": "n-000467",
-            "text": "Blogs & Nieuws",
+            "nodeId": "n-000705",
+            "text": "Parts.cat.com",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000466",
+        "nodeId": "n-000704",
         "sourceIds": [
-          "n-000466"
+          "n-000704"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

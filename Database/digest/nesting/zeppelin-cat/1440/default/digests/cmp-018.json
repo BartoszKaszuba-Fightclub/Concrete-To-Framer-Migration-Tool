@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-018",
     "rootIds": [
-      "n-000478"
+      "n-000740"
     ],
     "type": "button"
   },
@@ -40,7 +40,7 @@
           "labels": [
             "Neem contact op"
           ],
-          "nodeId": "n-000478",
+          "nodeId": "n-000740",
           "spacingRef": "spacing.0001"
         }
       ],
@@ -61,25 +61,25 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000479"
+        "n-000741"
       ],
-      "id": "n-000478",
+      "id": "n-000740",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000480"
+        "n-000742"
       ],
-      "id": "n-000479",
+      "id": "n-000741",
       "order": 0,
-      "parentId": "n-000478"
+      "parentId": "n-000740"
     },
     {
       "childIds": [],
-      "id": "n-000480",
+      "id": "n-000742",
       "order": 0,
-      "parentId": "n-000479"
+      "parentId": "n-000741"
     }
   ],
   "idStability": "capture-local",
@@ -91,14 +91,14 @@
         "status": "value"
       },
       "label": "Neem contact op",
-      "nodeId": "n-000478"
+      "nodeId": "n-000740"
     }
   ],
   "nodes": {
-    "n-000478": {
+    "n-000740": {
       "assetIds": [],
       "children": [
-        "n-000479"
+        "n-000741"
       ],
       "effects": {
         "status": "empty"
@@ -110,10 +110,10 @@
         "x": 174,
         "y": 8316.92
       },
-      "id": "n-000478",
+      "id": "n-000740",
       "labelNodes": [
         {
-          "nodeId": "n-000480",
+          "nodeId": "n-000742",
           "text": {
             "status": "value",
             "value": "Neem contact op"
@@ -142,7 +142,7 @@
         "status": "empty"
       },
       "role": "control",
-      "sourceId": "n-000478",
+      "sourceId": "n-000740",
       "styles": {
         "border": {
           "colourRefs": {
@@ -326,17 +326,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000480",
+            "nodeId": "n-000742",
             "text": "Neem contact op",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000479": {
+    "n-000741": {
       "assetIds": [],
       "children": [
-        "n-000480"
+        "n-000742"
       ],
       "effects": {
         "clipping": {
@@ -352,7 +352,7 @@
         "x": 174,
         "y": 8316.92
       },
-      "id": "n-000479",
+      "id": "n-000741",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -369,12 +369,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000478",
+      "parentId": "n-000740",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000479",
+      "sourceId": "n-000741",
       "styles": {
         "border": {
           "colourRefs": {
@@ -556,14 +556,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000480",
+            "nodeId": "n-000742",
             "text": "Neem contact op",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000480": {
+    "n-000742": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -576,7 +576,7 @@
         "x": 194,
         "y": 8324.92
       },
-      "id": "n-000480",
+      "id": "n-000742",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -593,12 +593,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000479",
+      "parentId": "n-000741",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000480",
+      "sourceId": "n-000742",
       "styles": {
         "border": {
           "colourRefs": {
@@ -782,7 +782,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000480",
+            "nodeId": "n-000742",
             "text": "Neem contact op",
             "typographyRef": "typography.0001"
           }
@@ -795,9 +795,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000478",
+        "nodeId": "n-000740",
         "sourceIds": [
-          "n-000478"
+          "n-000740"
         ]
       }
     ]

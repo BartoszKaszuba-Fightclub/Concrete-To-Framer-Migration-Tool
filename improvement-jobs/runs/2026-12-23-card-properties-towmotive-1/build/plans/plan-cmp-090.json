@@ -1,0 +1,93 @@
+{
+ "digest": "cmp-090",
+ "componentRoot": "n-000573",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000573",
+   "tag": "div",
+   "kind": "frame",
+   "width": "283px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000575",
+    "n-000577"
+   ],
+   "distribution": "space-between",
+   "alignment": "center",
+   "name": "Section n-000573"
+  },
+  {
+   "id": "n-000574",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000575",
+   "tag": "div",
+   "kind": "frame",
+   "width": "42.5px",
+   "height": "auto",
+   "notes": [],
+   "padding": "7.25px 0px 9.75px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000576"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000575"
+  },
+  {
+   "id": "n-000576",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "42.5px",
+   "height": "34px",
+   "name": "Icon n-000576"
+  },
+  {
+   "id": "n-000577",
+   "tag": "div",
+   "kind": "frame",
+   "width": "192.5px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000578",
+    "n-000579"
+   ],
+   "gap": "4px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000577"
+  },
+  {
+   "id": "n-000578",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr",
+   "name": "Text n-000578"
+  },
+  {
+   "id": "n-000579",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Text n-000579"
+  }
+ ]
+}

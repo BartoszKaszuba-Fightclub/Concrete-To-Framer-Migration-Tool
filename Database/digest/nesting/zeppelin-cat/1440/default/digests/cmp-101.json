@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-101",
     "rootIds": [
-      "n-000460"
+      "n-000690"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000461"
+        "n-000691"
       ],
-      "id": "n-000460",
+      "id": "n-000690",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000461",
+      "id": "n-000691",
       "order": 0,
-      "parentId": "n-000460"
+      "parentId": "n-000690"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/werken-bij",
+        "href": "https://www.zeppelin-cat.nl/nl/onderhoud/slangen-en-koppelingen",
         "kind": "external",
         "status": "value"
       },
-      "label": "Werken bij",
-      "nodeId": "n-000461"
+      "label": "Slangen en koppelingen",
+      "nodeId": "n-000691"
     }
   ],
   "nodes": {
-    "n-000460": {
+    "n-000690": {
       "assetIds": [],
       "children": [
-        "n-000461"
+        "n-000691"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 194.56,
-        "x": 1071.44,
-        "y": 7721.92
+        "width": 210.27,
+        "x": 590.31,
+        "y": 8021.92
       },
-      "id": "n-000460",
+      "id": "n-000690",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000460",
+      "sourceId": "n-000690",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Werken bij"
+          "value": "Slangen en koppelingen"
         },
         "runs": [
           {
-            "nodeId": "n-000461",
-            "text": "Werken bij",
+            "nodeId": "n-000691",
+            "text": "Slangen en koppelingen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000461": {
+    "n-000691": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 194.56,
-        "x": 1071.44,
-        "y": 7721.92
+        "width": 210.27,
+        "x": 590.31,
+        "y": 8021.92
       },
-      "id": "n-000461",
+      "id": "n-000691",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000460",
+      "parentId": "n-000690",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000461",
+      "sourceId": "n-000691",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Werken bij"
+          "value": "Slangen en koppelingen"
         },
         "runs": [
           {
-            "nodeId": "n-000461",
-            "text": "Werken bij",
+            "nodeId": "n-000691",
+            "text": "Slangen en koppelingen",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000460",
+        "nodeId": "n-000690",
         "sourceIds": [
-          "n-000460"
+          "n-000690"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

@@ -1,0 +1,158 @@
+{
+ "section": "10",
+ "title": "Maak direct een account aan. Of neem contact op",
+ "width": 1920,
+ "component": "NH42P52Au",
+ "primary": "z6b2Lbh3R",
+ "status": "patchable",
+ "liveHeight": 334.38,
+ "liveTop": 6606.97,
+ "patches": 4,
+ "extraLayers": [],
+ "blockers": [],
+ "blocked": [],
+ "notes": [],
+ "contentTop": 6606.97,
+ "contentHeight": 334.38,
+ "padTop": 0,
+ "padBottom": 0,
+ "roots": [
+  {
+   "root": "cmp-042",
+   "targetDigest": "../../digest/nesting/towmotive/1920/default/digests/cmp-042.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000584",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4)",
+     "tag": "section",
+     "set": {
+      "width": "1920px",
+      "padding": "112px 240px 112px 240px"
+     },
+     "from": {
+      "width": "1440px",
+      "padding": "112px 150px 112px 150px"
+     }
+    },
+    {
+     "node": "n-000585",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr",
+      "padding": "0px 28.2px 0px 12px"
+     },
+     "from": {
+      "width": "1140px",
+      "padding": "0px 21.2px 0px 12px"
+     }
+    },
+    {
+     "node": "n-000586",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div > div:nth-of-type(1)",
+     "tag": "div",
+     "set": {
+      "width": "944px"
+     },
+     "from": {
+      "width": "651px"
+     }
+    },
+    {
+     "node": "n-000587",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div > div:nth-of-type(1) > h3",
+     "tag": "h3",
+     "set": {
+      "fontSize": "48px",
+      "lineHeight": "55.2px"
+     },
+     "from": {
+      "fontSize": "40px",
+      "lineHeight": "46px"
+     }
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000584": {
+     "k": "frame",
+     "o": [
+      "n-000585"
+     ]
+    },
+    "n-000585": {
+     "k": "frame",
+     "o": [
+      "n-000586",
+      "n-000589"
+     ]
+    },
+    "n-000586": {
+     "k": "frame",
+     "o": [
+      "n-000587"
+     ]
+    },
+    "n-000587": {
+     "k": "text",
+     "o": []
+    },
+    "n-000589": {
+     "k": "frame",
+     "o": [
+      "n-000590",
+      "n-000591"
+     ]
+    },
+    "n-000590": {
+     "k": "text",
+     "o": []
+    },
+    "n-000591": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000584",
+   "live": {
+    "y": 6606.97,
+    "height": 334.38,
+    "x": 0,
+    "width": 1920
+   },
+   "liveBoxes": {
+    "n-000584": [
+     1920,
+     334.38
+    ],
+    "n-000585": [
+     1440,
+     110.38
+    ],
+    "n-000586": [
+     944,
+     110.38
+    ],
+    "n-000587": [
+     944,
+     110.38
+    ],
+    "n-000589": [
+     455.8,
+     53.38
+    ],
+    "n-000590": [
+     209.8,
+     53.38
+    ],
+    "n-000591": [
+     234,
+     53.38
+    ]
+   }
+  }
+ ]
+}

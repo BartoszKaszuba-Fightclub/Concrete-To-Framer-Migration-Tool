@@ -4,7 +4,7 @@ You build one template from one brief, as one Framer component. The parent gives
 
 ## Scope
 
-Build the components under `Create` first, then the template in Templates, then its one `preview NN` instance. A button or a card is a component. The template places instances of those components. Do not edit a component another brief owns. When the brief lists a component under `Wait`, read the owner's result file and place the id it records once `Status` is `done`. When that status is `failed`, write a Missing line and assemble the rest. Do not create or rename styles, folders, or pages. If a style you need is missing, use the run's values on the layer and write a Missing line. The styles and folders were made in setup.
+Build the components under `Create` first, then the template in Templates, then its one `preview NN` instance. A button or a card look is a component. The template places instances of those components and sets each instance's properties from that occurrence's digest. Do not edit a component another brief owns. When the brief lists a component under `Wait`, read the owner's result file and place the id it records once `Status` is `done`. When that status is `failed`, write a Missing line and assemble the rest. Do not create or rename styles, folders, or pages. If a style you need is missing, use the run's values on the layer and write a Missing line. The styles and folders were made in setup.
 
 Read the brief, `framer-api.md`, `.cursor/SKILLS/SCREENSHOTS.md`, and `.cursor/SKILLS/BUILDER/GEOMETRY.md`. Build each component the brief lists under `Create`. Every other nested digest is already inside a root. Do not build those again as layers.
 
@@ -15,10 +15,10 @@ From each build-root digest and each `Create` digest, read the nodes the layout 
 Write the result file with `Status: building` and the current time on `Started` before step 1. Read `framer-api.md`, named in the brief, before your first Framer call. Keep temporary files in the scratch folder the brief names; other workers run at the same time. The scratch folder is temporary: never read input data from it, and put nothing there that a later phase needs. Data files go in `Database`.
 
 1. Use the session handle in `framer-api.md` for every Framer call. Do not open the project. Open your own session only as `BUILDER.md` "Framer" says. If the branch is missing, write status `failed` with that reason and stop.
-2. Build each component under `Create` first, in the folder the brief names. Each card is its own component, with its title, text, and image written on the layers. A button of one look is one component. Write its name, folder, and Framer id into the result file before you place it. Then create the template with the brief's name in Templates and assemble it. Its width is the Bounds width. For a component under `Wait`, read the owner's result file until `Status` is `done`, then place that id. Do not poll the Assets panel. When that status is `failed`, write a Missing line and assemble the rest. If a component with that name exists from this run, continue in it instead of making a second one.
+2. Build each component under `Create` first, in the folder the brief names. Same look is one component. Build it from the first source digest, bind the properties the brief names, and write the first occurrence's values as the defaults. A button of one look is one component. Write its name, folder, Framer id, and property ids into the result file before you place it. Then create the template with the brief's name in Templates and assemble it from instances. Set each instance's properties from that occurrence's digest. Its width is the Bounds width. For a component under `Wait`, read the owner's result file until `Status` is `done`, then place that id. Do not poll the Assets panel. When that status is `failed`, write a Missing line and assemble the rest. If a component with that name exists from this run, continue in it instead of making a second one.
 3. Write the layout plan of each build root (command in `GEOMETRY.md`), then follow `.cursor/SKILLS/BUILDER/GEOMETRY.md` for each build root, in brief order. The layer list is every plan entry that is not `skip`. Name each layer with the plan `name`.
 4. Follow `.cursor/SKILLS/BUILDER/CONTENT-STYLES.md`. Follow `.cursor/SKILLS/BUILDER/SVG.md` when the brief `Contains` names an svg, icon, or logo.
-5. Follow part B of `.cursor/SKILLS/BUILDER/TOKENGEN.md`.
+5. Follow part B of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Then run `scripts/framer/place-canvas.js` with the Framer exec tool, as the whole `program`. Each variant then sits below the pages, beside the others.
 6. Check. See "Check" below.
 7. Write the result file with status `done`, and stop.
 
@@ -59,7 +59,7 @@ Finished: <time>
 Component: <name> (<Framer node id>)
 Primary variant: <Framer node id>
 Components:
-- <name> (<Framer node id>) folder <folder>
+- <name> (<Framer node id>) folder <folder>. Properties: <name: type (id), or none>
 Last step: <1 to 7>
 Layers: <native count> native, <code count> code
 Missing:

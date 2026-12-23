@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-013",
     "rootIds": [
-      "n-000209"
+      "n-000471"
     ],
     "type": "button"
   },
@@ -40,7 +40,7 @@
           "labels": [
             "Onze batterij en laadoplossingen"
           ],
-          "nodeId": "n-000209",
+          "nodeId": "n-000471",
           "spacingRef": "spacing.0001"
         }
       ],
@@ -61,25 +61,25 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000210"
+        "n-000472"
       ],
-      "id": "n-000209",
+      "id": "n-000471",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000211"
+        "n-000473"
       ],
-      "id": "n-000210",
+      "id": "n-000472",
       "order": 0,
-      "parentId": "n-000209"
+      "parentId": "n-000471"
     },
     {
       "childIds": [],
-      "id": "n-000211",
+      "id": "n-000473",
       "order": 0,
-      "parentId": "n-000210"
+      "parentId": "n-000472"
     }
   ],
   "idStability": "capture-local",
@@ -91,14 +91,14 @@
         "status": "value"
       },
       "label": "Onze batterij en laadoplossingen",
-      "nodeId": "n-000209"
+      "nodeId": "n-000471"
     }
   ],
   "nodes": {
-    "n-000209": {
+    "n-000471": {
       "assetIds": [],
       "children": [
-        "n-000210"
+        "n-000472"
       ],
       "effects": {
         "status": "empty"
@@ -110,10 +110,10 @@
         "x": 872.03,
         "y": 2877.23
       },
-      "id": "n-000209",
+      "id": "n-000471",
       "labelNodes": [
         {
-          "nodeId": "n-000211",
+          "nodeId": "n-000473",
           "text": {
             "status": "value",
             "value": "Onze batterij en laadoplossingen"
@@ -142,7 +142,7 @@
         "status": "empty"
       },
       "role": "control",
-      "sourceId": "n-000209",
+      "sourceId": "n-000471",
       "styles": {
         "border": {
           "colourRefs": {
@@ -326,17 +326,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000211",
+            "nodeId": "n-000473",
             "text": "Onze batterij en laadoplossingen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000210": {
+    "n-000472": {
       "assetIds": [],
       "children": [
-        "n-000211"
+        "n-000473"
       ],
       "effects": {
         "clipping": {
@@ -352,7 +352,7 @@
         "x": 872.03,
         "y": 2877.23
       },
-      "id": "n-000210",
+      "id": "n-000472",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -369,12 +369,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000209",
+      "parentId": "n-000471",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000210",
+      "sourceId": "n-000472",
       "styles": {
         "border": {
           "colourRefs": {
@@ -556,14 +556,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000211",
+            "nodeId": "n-000473",
             "text": "Onze batterij en laadoplossingen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000211": {
+    "n-000473": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -576,7 +576,7 @@
         "x": 892.03,
         "y": 2885.23
       },
-      "id": "n-000211",
+      "id": "n-000473",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -593,12 +593,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000210",
+      "parentId": "n-000472",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000211",
+      "sourceId": "n-000473",
       "styles": {
         "border": {
           "colourRefs": {
@@ -782,7 +782,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000211",
+            "nodeId": "n-000473",
             "text": "Onze batterij en laadoplossingen",
             "typographyRef": "typography.0001"
           }
@@ -795,9 +795,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000209",
+        "nodeId": "n-000471",
         "sourceIds": [
-          "n-000209"
+          "n-000471"
         ]
       }
     ]

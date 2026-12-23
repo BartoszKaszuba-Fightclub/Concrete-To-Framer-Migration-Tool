@@ -1,0 +1,121 @@
+{
+ "organism": "cmp-039",
+ "width": 1920,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000164",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3)",
+   "tag": "div",
+   "set": {
+    "width": "525.33px"
+   },
+   "from": {
+    "width": "372px"
+   }
+  },
+  {
+   "node": "n-000165",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "348px"
+   }
+  },
+  {
+   "node": "n-000166",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > picture",
+   "tag": "picture",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "348px"
+   }
+  },
+  {
+   "node": "n-000169",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > picture > img",
+   "tag": "img",
+   "set": {
+    "width": "501.33px",
+    "left": "0px",
+    "top": "0px",
+    "height": "450px"
+   },
+   "from": {
+    "width": "348px"
+   }
+  },
+  {
+   "node": "n-000170",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "348px"
+   }
+  },
+  {
+   "node": "n-000174",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(3) > div > div > a > span",
+   "tag": "span",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "176.97px"
+   }
+  }
+ ],
+ "blockers": [],
+ "shown": [],
+ "notes": [],
+ "live": {
+  "n-000164": [
+   525.33,
+   450
+  ],
+  "n-000165": [
+   501.33,
+   450
+  ],
+  "n-000166": [
+   501.33,
+   0
+  ],
+  "n-000169": [
+   501.33,
+   450
+  ],
+  "n-000170": [
+   501.33,
+   450
+  ],
+  "n-000171": [
+   158.42,
+   32
+  ],
+  "n-000172": [
+   437.33,
+   55.78
+  ],
+  "n-000173": [
+   176.97,
+   46
+  ],
+  "n-000174": [
+   176.97,
+   46
+  ],
+  "n-000175": [
+   136.97,
+   30
+  ]
+ }
+}

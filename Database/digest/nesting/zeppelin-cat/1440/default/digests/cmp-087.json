@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-087",
     "rootIds": [
-      "n-000409"
+      "n-000651"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000410"
+        "n-000652"
       ],
-      "id": "n-000409",
+      "id": "n-000651",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000410",
+      "id": "n-000652",
       "order": 0,
-      "parentId": "n-000409"
+      "parentId": "n-000651"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/duurzame-oplossingen",
+        "href": "https://www.zeppelin-cat.nl/verhuur/minigravers",
         "kind": "external",
         "status": "value"
       },
-      "label": "Advies op elektrificatie",
-      "nodeId": "n-000410"
+      "label": "Bulldozers",
+      "nodeId": "n-000652"
     }
   ],
   "nodes": {
-    "n-000409": {
+    "n-000651": {
       "assetIds": [],
       "children": [
-        "n-000410"
+        "n-000652"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 210.27,
-        "x": 590.31,
-        "y": 7777.92
+        "width": 144.27,
+        "x": 391.38,
+        "y": 7749.92
       },
-      "id": "n-000409",
+      "id": "n-000651",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000409",
+      "sourceId": "n-000651",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Advies op elektrificatie"
+          "value": "Bulldozers"
         },
         "runs": [
           {
-            "nodeId": "n-000410",
-            "text": "Advies op elektrificatie",
+            "nodeId": "n-000652",
+            "text": "Bulldozers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000410": {
+    "n-000652": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 210.27,
-        "x": 590.31,
-        "y": 7777.92
+        "width": 144.27,
+        "x": 391.38,
+        "y": 7749.92
       },
-      "id": "n-000410",
+      "id": "n-000652",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000409",
+      "parentId": "n-000651",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000410",
+      "sourceId": "n-000652",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Advies op elektrificatie"
+          "value": "Bulldozers"
         },
         "runs": [
           {
-            "nodeId": "n-000410",
-            "text": "Advies op elektrificatie",
+            "nodeId": "n-000652",
+            "text": "Bulldozers",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000409",
+        "nodeId": "n-000651",
         "sourceIds": [
-          "n-000409"
+          "n-000651"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

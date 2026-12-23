@@ -66,7 +66,14 @@ function collectLandmarks(nodes: Nodes, roots: string[]): string[] {
   const found: string[] = []
   const visit = (id: string) => {
     const node = nodes[id]
-    if (!node || isHidden(node)) return
+    if (!node) return
+    if (isHidden(node)) {
+      // A zero-size landmark can wrap a painted fixed or sticky bar. Keep the bar, leave the empty wrapper out.
+      if (node.render.display !== "none" && (node.box.width <= 0 || node.box.height <= 0)) {
+        found.push(...pinnedDescendants(nodes, id))
+      }
+      return
+    }
     const kind = landmarkKind(node)
     if (kind) {
       found.push(id)

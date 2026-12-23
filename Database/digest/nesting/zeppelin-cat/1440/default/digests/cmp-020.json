@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-020",
     "rootIds": [
-      "n-000523"
+      "n-000785"
     ],
     "type": "button"
   },
@@ -40,7 +40,7 @@
           "labels": [
             "Nu inschrijven"
           ],
-          "nodeId": "n-000523",
+          "nodeId": "n-000785",
           "spacingRef": "spacing.0001"
         }
       ],
@@ -61,34 +61,34 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000524"
+        "n-000786"
       ],
-      "id": "n-000523",
+      "id": "n-000785",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000525"
+        "n-000787"
       ],
-      "id": "n-000524",
+      "id": "n-000786",
       "order": 0,
-      "parentId": "n-000523"
+      "parentId": "n-000785"
     },
     {
       "childIds": [],
-      "id": "n-000525",
+      "id": "n-000787",
       "order": 0,
-      "parentId": "n-000524"
+      "parentId": "n-000786"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000523": {
+    "n-000785": {
       "assetIds": [],
       "children": [
-        "n-000524"
+        "n-000786"
       ],
       "effects": {
         "status": "empty"
@@ -100,10 +100,10 @@
         "x": 918,
         "y": 8292.3
       },
-      "id": "n-000523",
+      "id": "n-000785",
       "labelNodes": [
         {
-          "nodeId": "n-000525",
+          "nodeId": "n-000787",
           "text": {
             "status": "value",
             "value": "Nu inschrijven"
@@ -132,7 +132,7 @@
         "status": "empty"
       },
       "role": "control",
-      "sourceId": "n-000523",
+      "sourceId": "n-000785",
       "styles": {
         "border": {
           "colourRefs": {
@@ -316,17 +316,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000525",
+            "nodeId": "n-000787",
             "text": "Nu inschrijven",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000524": {
+    "n-000786": {
       "assetIds": [],
       "children": [
-        "n-000525"
+        "n-000787"
       ],
       "effects": {
         "clipping": {
@@ -342,7 +342,7 @@
         "x": 918,
         "y": 8292.3
       },
-      "id": "n-000524",
+      "id": "n-000786",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -359,12 +359,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000523",
+      "parentId": "n-000785",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000524",
+      "sourceId": "n-000786",
       "styles": {
         "border": {
           "colourRefs": {
@@ -546,14 +546,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000525",
+            "nodeId": "n-000787",
             "text": "Nu inschrijven",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000525": {
+    "n-000787": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -566,7 +566,7 @@
         "x": 1034.19,
         "y": 8300.3
       },
-      "id": "n-000525",
+      "id": "n-000787",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -583,12 +583,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000524",
+      "parentId": "n-000786",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000525",
+      "sourceId": "n-000787",
       "styles": {
         "border": {
           "colourRefs": {
@@ -772,7 +772,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000525",
+            "nodeId": "n-000787",
             "text": "Nu inschrijven",
             "typographyRef": "typography.0001"
           }
@@ -785,14 +785,14 @@
     "omitted": [
       {
         "reason": "display-none",
-        "sourceId": "n-000526"
+        "sourceId": "n-000788"
       }
     ],
     "roots": [
       {
-        "nodeId": "n-000523",
+        "nodeId": "n-000785",
         "sourceIds": [
-          "n-000523"
+          "n-000785"
         ]
       }
     ]

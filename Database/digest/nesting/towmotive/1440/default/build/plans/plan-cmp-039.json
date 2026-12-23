@@ -1,0 +1,209 @@
+{
+ "digest": "cmp-039",
+ "componentRoot": "n-000124",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000124",
+   "tag": "section",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "padding": "128px 158px 128px 158px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000127",
+    "n-000131"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000124"
+  },
+  {
+   "id": "n-000125",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000126",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000127",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1124px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000128"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Content n-000127"
+  },
+  {
+   "id": "n-000128",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 52px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000129",
+    "n-000130"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "end",
+   "name": "Row n-000128"
+  },
+  {
+   "id": "n-000129",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 2,
+   "width": "448px",
+   "wrapper": {
+    "padding": "0px 12px 0px 12px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Title n-000129"
+  },
+  {
+   "id": "n-000130",
+   "tag": "p",
+   "kind": "text",
+   "lines": 7,
+   "width": "637px",
+   "wrapper": {
+    "padding": "0px 12px 0px 12px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000130"
+  },
+  {
+   "id": "n-000131",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1124px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 8px 0px 8px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000135"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Cards n-000131"
+  },
+  {
+   "id": "n-000134",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000135",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1124px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 10px 0px",
+   "layout": "grid",
+   "gridColumnCount": 3,
+   "gridColumnWidth": "374.66px",
+   "gap": "18px 0px",
+   "order": [
+    "n-000136",
+    "n-000149",
+    "n-000162",
+    "n-000175",
+    "n-000188",
+    "n-000201"
+   ],
+   "name": "Cards n-000135"
+  },
+  {
+   "id": "n-000136",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Trekhaken",
+   "width": "374.66px",
+   "height": "320px",
+   "name": "Card Trekhaken n-000136"
+  },
+  {
+   "id": "n-000149",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Elektrisch wegdraaibare trekhaken",
+   "width": "374.66px",
+   "height": "320px",
+   "name": "Card Elektrisch wegdraaibare trekhaken n-000149"
+  },
+  {
+   "id": "n-000162",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Kabelsets",
+   "width": "374.66px",
+   "height": "320px",
+   "name": "Card Kabelsets n-000162"
+  },
+  {
+   "id": "n-000175",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Fietsendragers",
+   "width": "374.66px",
+   "height": "320px",
+   "name": "Card Fietsendragers n-000175"
+  },
+  {
+   "id": "n-000188",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Dakdragers",
+   "width": "374.66px",
+   "height": "320px",
+   "name": "Card Dakdragers n-000188"
+  },
+  {
+   "id": "n-000201",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Bagageboxen",
+   "width": "374.66px",
+   "height": "320px",
+   "name": "Card Bagageboxen n-000201"
+  }
+ ]
+}

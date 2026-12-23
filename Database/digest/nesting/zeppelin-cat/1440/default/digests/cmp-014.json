@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-014",
     "rootIds": [
-      "n-000222"
+      "n-000484"
     ],
     "type": "button"
   },
@@ -40,7 +40,7 @@
           "labels": [
             "Ontdek onze aanpak"
           ],
-          "nodeId": "n-000222",
+          "nodeId": "n-000484",
           "spacingRef": "spacing.0001"
         }
       ],
@@ -61,25 +61,25 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000223"
+        "n-000485"
       ],
-      "id": "n-000222",
+      "id": "n-000484",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000224"
+        "n-000486"
       ],
-      "id": "n-000223",
+      "id": "n-000485",
       "order": 0,
-      "parentId": "n-000222"
+      "parentId": "n-000484"
     },
     {
       "childIds": [],
-      "id": "n-000224",
+      "id": "n-000486",
       "order": 0,
-      "parentId": "n-000223"
+      "parentId": "n-000485"
     }
   ],
   "idStability": "capture-local",
@@ -91,14 +91,14 @@
         "status": "value"
       },
       "label": "Ontdek onze aanpak",
-      "nodeId": "n-000222"
+      "nodeId": "n-000484"
     }
   ],
   "nodes": {
-    "n-000222": {
+    "n-000484": {
       "assetIds": [],
       "children": [
-        "n-000223"
+        "n-000485"
       ],
       "effects": {
         "status": "empty"
@@ -110,10 +110,10 @@
         "x": 970.55,
         "y": 3317.23
       },
-      "id": "n-000222",
+      "id": "n-000484",
       "labelNodes": [
         {
-          "nodeId": "n-000224",
+          "nodeId": "n-000486",
           "text": {
             "status": "value",
             "value": "Ontdek onze aanpak"
@@ -142,7 +142,7 @@
         "status": "empty"
       },
       "role": "control",
-      "sourceId": "n-000222",
+      "sourceId": "n-000484",
       "styles": {
         "border": {
           "colourRefs": {
@@ -326,17 +326,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000224",
+            "nodeId": "n-000486",
             "text": "Ontdek onze aanpak",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000223": {
+    "n-000485": {
       "assetIds": [],
       "children": [
-        "n-000224"
+        "n-000486"
       ],
       "effects": {
         "clipping": {
@@ -352,7 +352,7 @@
         "x": 970.55,
         "y": 3317.23
       },
-      "id": "n-000223",
+      "id": "n-000485",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -369,12 +369,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000222",
+      "parentId": "n-000484",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000223",
+      "sourceId": "n-000485",
       "styles": {
         "border": {
           "colourRefs": {
@@ -556,14 +556,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000224",
+            "nodeId": "n-000486",
             "text": "Ontdek onze aanpak",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000224": {
+    "n-000486": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -576,7 +576,7 @@
         "x": 990.55,
         "y": 3325.23
       },
-      "id": "n-000224",
+      "id": "n-000486",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -593,12 +593,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000223",
+      "parentId": "n-000485",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000224",
+      "sourceId": "n-000486",
       "styles": {
         "border": {
           "colourRefs": {
@@ -782,7 +782,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000224",
+            "nodeId": "n-000486",
             "text": "Ontdek onze aanpak",
             "typographyRef": "typography.0001"
           }
@@ -795,9 +795,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000222",
+        "nodeId": "n-000484",
         "sourceIds": [
-          "n-000222"
+          "n-000484"
         ]
       }
     ]

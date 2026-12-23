@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-088",
     "rootIds": [
-      "n-000418"
+      "n-000653"
     ],
     "type": "molecule"
   },
@@ -34,36 +34,36 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000419"
+        "n-000654"
       ],
-      "id": "n-000418",
+      "id": "n-000653",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000419",
+      "id": "n-000654",
       "order": 0,
-      "parentId": "n-000418"
+      "parentId": "n-000653"
     }
   ],
   "idStability": "capture-local",
   "links": [
     {
       "destination": {
-        "href": "https://www.zeppelin-cat.nl/nl/onderhoud/service-plannen",
+        "href": "https://www.zeppelin-cat.nl/verhuur/wielladers",
         "kind": "external",
         "status": "value"
       },
-      "label": "Service plannen",
-      "nodeId": "n-000419"
+      "label": "Wielladers",
+      "nodeId": "n-000654"
     }
   ],
   "nodes": {
-    "n-000418": {
+    "n-000653": {
       "assetIds": [],
       "children": [
-        "n-000419"
+        "n-000654"
       ],
       "effects": {
         "status": "empty"
@@ -71,11 +71,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 210.27,
-        "x": 590.31,
-        "y": 7881.92
+        "width": 144.27,
+        "x": 391.38,
+        "y": 7777.92
       },
-      "id": "n-000418",
+      "id": "n-000653",
       "layout": {
         "display": "list-item",
         "flexDirection": "row",
@@ -97,7 +97,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000418",
+      "sourceId": "n-000653",
       "styles": {
         "border": {
           "colourRefs": {
@@ -277,18 +277,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Service plannen"
+          "value": "Wielladers"
         },
         "runs": [
           {
-            "nodeId": "n-000419",
-            "text": "Service plannen",
+            "nodeId": "n-000654",
+            "text": "Wielladers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000419": {
+    "n-000654": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -297,11 +297,11 @@
       "geometry": {
         "height": 28,
         "status": "value",
-        "width": 210.27,
-        "x": 590.31,
-        "y": 7881.92
+        "width": 144.27,
+        "x": 391.38,
+        "y": 7777.92
       },
-      "id": "n-000419",
+      "id": "n-000654",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -318,12 +318,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000418",
+      "parentId": "n-000653",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000419",
+      "sourceId": "n-000654",
       "styles": {
         "border": {
           "colourRefs": {
@@ -503,12 +503,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Service plannen"
+          "value": "Wielladers"
         },
         "runs": [
           {
-            "nodeId": "n-000419",
-            "text": "Service plannen",
+            "nodeId": "n-000654",
+            "text": "Wielladers",
             "typographyRef": "typography.0001"
           }
         ]
@@ -520,9 +520,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000418",
+        "nodeId": "n-000653",
         "sourceIds": [
-          "n-000418"
+          "n-000653"
         ]
       }
     ]
@@ -585,7 +585,7 @@
       "id": "spacing.0001",
       "kind": "spacing",
       "proposal": {
-        "name": "spacing/padding/top-2px-bottom-2px",
+        "name": "spacing-0001",
         "roles": [
           "spacing"
         ]
@@ -615,7 +615,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

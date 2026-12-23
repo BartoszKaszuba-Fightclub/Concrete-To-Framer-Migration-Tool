@@ -1,0 +1,141 @@
+{
+ "digest": "cmp-031",
+ "componentRoot": "n-000267",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000267",
+   "tag": "li",
+   "kind": "frame",
+   "width": "86.45px",
+   "height": "auto",
+   "notes": [],
+   "absoluteChildren": [
+    {
+     "id": "n-000270",
+     "left": "-1061.08px",
+     "top": "60px",
+     "width": "1440px",
+     "height": "168.8px"
+    }
+   ],
+   "padding": "24px 0px 24px 74.45px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000269"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000267"
+  },
+  {
+   "id": "n-000268",
+   "tag": "a",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000269",
+   "tag": "i",
+   "kind": "leaf",
+   "width": "12px",
+   "height": "12px",
+   "name": "Shape n-000269"
+  },
+  {
+   "id": "n-000270",
+   "tag": "ul",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "padding": "52px 663.62px 64px 40px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000276",
+    "n-000280"
+   ],
+   "gap": "160px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Row n-000270"
+  },
+  {
+   "id": "n-000273",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000274",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000275",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000276",
+   "tag": "a",
+   "kind": "frame",
+   "width": "503.3px",
+   "height": "auto",
+   "notes": [],
+   "padding": "24px 0px 16.8px 495.64px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000277"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000276",
+   "ownText": {
+    "lines": null,
+    "width": "auto",
+    "note": "this node's own glyphs need a text layer in this frame, next to its element children in source order; the plan's padding and gap came from the element children only, so take the gap between icon and text from the screenshot"
+   }
+  },
+  {
+   "id": "n-000277",
+   "tag": "i",
+   "kind": "leaf",
+   "width": "7.66px",
+   "height": "12px",
+   "name": "Shape n-000277"
+  },
+  {
+   "id": "n-000278",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000279",
+   "tag": "li",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000280",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "74px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "12px 0px 12px 0px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000280"
+  }
+ ]
+}

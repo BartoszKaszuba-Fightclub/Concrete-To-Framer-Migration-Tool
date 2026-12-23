@@ -1,0 +1,90 @@
+{
+ "organism": "cmp-042",
+ "width": 1920,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000584",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4)",
+   "tag": "section",
+   "set": {
+    "width": "1920px",
+    "padding": "112px 240px 112px 240px"
+   },
+   "from": {
+    "width": "1440px",
+    "padding": "112px 150px 112px 150px"
+   }
+  },
+  {
+   "node": "n-000585",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr",
+    "padding": "0px 28.2px 0px 12px"
+   },
+   "from": {
+    "width": "1140px",
+    "padding": "0px 21.2px 0px 12px"
+   }
+  },
+  {
+   "node": "n-000586",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "944px"
+   },
+   "from": {
+    "width": "651px"
+   }
+  },
+  {
+   "node": "n-000587",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div > div:nth-of-type(1) > h3",
+   "tag": "h3",
+   "set": {
+    "fontSize": "48px",
+    "lineHeight": "55.2px"
+   },
+   "from": {
+    "fontSize": "40px",
+    "lineHeight": "46px"
+   }
+  }
+ ],
+ "blockers": [],
+ "shown": [],
+ "notes": [],
+ "live": {
+  "n-000584": [
+   1920,
+   334.38
+  ],
+  "n-000585": [
+   1440,
+   110.38
+  ],
+  "n-000586": [
+   944,
+   110.38
+  ],
+  "n-000587": [
+   944,
+   110.38
+  ],
+  "n-000589": [
+   455.8,
+   53.38
+  ],
+  "n-000590": [
+   209.8,
+   53.38
+  ],
+  "n-000591": [
+   234,
+   53.38
+  ]
+ }
+}

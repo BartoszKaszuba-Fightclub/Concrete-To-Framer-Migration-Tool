@@ -1,0 +1,113 @@
+{
+ "digest": "n-000402",
+ "componentRoot": "n-000403",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000402",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000403",
+   "tag": "div",
+   "kind": "frame",
+   "width": "348px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000408"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Photo n-000403",
+   "absoluteChildren": [
+    {
+     "id": "n-000407",
+     "left": "0px",
+     "top": "0px",
+     "width": "348px",
+     "height": "450px"
+    }
+   ]
+  },
+  {
+   "id": "n-000404",
+   "tag": "picture",
+   "kind": "skip",
+   "reason": "absolute holder"
+  },
+  {
+   "id": "n-000405",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000406",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000407",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "348px",
+   "height": "450px",
+   "name": "Image n-000407"
+  },
+  {
+   "id": "n-000408",
+   "tag": "div",
+   "kind": "frame",
+   "width": "348px",
+   "height": "auto",
+   "notes": [],
+   "padding": "260.22px 32px 24px 32px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000409",
+    "n-000410",
+    "n-000411"
+   ],
+   "gap": "16px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000408"
+  },
+  {
+   "id": "n-000409",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "231px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Text n-000409"
+  },
+  {
+   "id": "n-000410",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr",
+   "name": "Text n-000410"
+  },
+  {
+   "id": "n-000411",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "Bekijk graafmachines",
+   "width": "213.36px",
+   "height": "46px",
+   "name": "Button Bekijk graafmachines n-000411"
+  }
+ ]
+}

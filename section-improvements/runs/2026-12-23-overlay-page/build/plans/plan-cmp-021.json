@@ -1,0 +1,38 @@
+{
+ "digest": "cmp-021",
+ "componentRoot": "n-000012",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000012",
+   "tag": "li",
+   "kind": "frame",
+   "width": "87.33px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 2.67px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000013"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Intro n-000012"
+  },
+  {
+   "id": "n-000013",
+   "tag": "a",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "wrapper": {
+    "padding": "0px 16px 0px 16px",
+    "carries": "fill, border, radius, and padding of this node; the text layer inside carries the type"
+   },
+   "name": "Text n-000013"
+  }
+ ]
+}
