@@ -1,0 +1,121 @@
+{
+ "digest": "cmp-065",
+ "componentRoot": "n-000344",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000343",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000344",
+   "tag": "div",
+   "kind": "frame",
+   "width": "349.33px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000349"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Card n-000344",
+   "absoluteChildren": [
+    {
+     "id": "n-000348",
+     "left": "0px",
+     "top": "0px",
+     "width": "349.33px",
+     "height": "320px"
+    }
+   ]
+  },
+  {
+   "id": "n-000345",
+   "tag": "picture",
+   "kind": "skip",
+   "reason": "absolute holder"
+  },
+  {
+   "id": "n-000346",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000347",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000348",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Photo n-000348"
+  },
+  {
+   "id": "n-000349",
+   "tag": "div",
+   "kind": "frame",
+   "width": "349.33px",
+   "height": "auto",
+   "notes": [],
+   "padding": "256px 24px 24px 24px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000352",
+    "n-000355"
+   ],
+   "distribution": "space-between",
+   "alignment": "start",
+   "name": "Card footer n-000349"
+  },
+  {
+   "id": "n-000350",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000351",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text shell"
+  },
+  {
+   "id": "n-000352",
+   "tag": "h5",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Card title n-000352"
+  },
+  {
+   "id": "n-000354",
+   "tag": "p",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000355",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "40px",
+   "height": "40px",
+   "name": "Button n-000355"
+  }
+ ]
+}

@@ -9,8 +9,8 @@
 //
 // Usage: node scripts/digest/layout-plan.mjs <digest.json> [--out plan.json]
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname } from "node:path";
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
 
 const args = process.argv.slice(2);
 const file = args[0];
@@ -23,9 +23,23 @@ const outFile = outIdx >= 0 ? args[outIdx + 1] : null;
 
 const d = JSON.parse(readFileSync(file, "utf8"));
 const nodes = d.nodes;
+// Nested button digests keep role "control" on their own root. Inside a parent
+// digest that same node is often role "node", so the parent plan reads index.json.
+const nestedButtonRoots = new Set();
+const indexFile = join(dirname(file), "index.json");
+if (existsSync(indexFile)) {
+  const index = JSON.parse(readFileSync(indexFile, "utf8"));
+  const ownRoots = new Set((d.component && d.component.rootIds) || []);
+  for (const entry of index.digests || []) {
+    if (entry.type !== "button") continue;
+    for (const id of entry.rootIds || []) {
+      if (!ownRoots.has(id)) nestedButtonRoots.add(id);
+    }
+  }
+}
 const EPS = 1; // px tolerance for "equal"
-// The fill rule for one-line text only runs below the desktop width, so the 1200 plan stays as built.
-const narrowCapture = ((d.capture && d.capture.viewport && d.capture.viewport.width) || 1200) < 1200;
+// The fill rule for one-line text only runs below the desktop width, so the 1440 plan stays as built.
+const narrowCapture = ((d.capture && d.capture.viewport && d.capture.viewport.width) || 1440) < 1440;
 
 const r2 = (v) => (Math.abs(v) < 0.5 ? 0 : Math.round(v * 100) / 100);
 const px = (v) => `${r2(v)}px`;
@@ -74,24 +88,66 @@ function isTextLeaf(n) {
 
 // A button or a card is one component. The plan stops at its root so the
 // worker places an instance instead of rebuilding the children as loose layers.
+// Digest nodes store no classes, so the stop uses role, tag, and repeated cards.
 function componentKind(n) {
+  const roots = (d.component && d.component.rootIds) || [];
+  if (roots.includes(n.id)) return null;
   const classes = n.classes || [];
+  if (nestedButtonRoots.has(n.id) || n.role === "control" || n.tag === "button") return "button";
   if (n.tag === "a" && classes.some((cl) => cl === "btn" || cl.startsWith("btn-"))) return "button";
-  if (classes.includes("card")) return "card";
+  if (classes.includes("card") || isRepeatedCard(n)) return "card";
   return null;
 }
 
+function descendantTags(id, out = []) {
+  const n = nodes[id];
+  if (!n) return out;
+  out.push(n.tag);
+  for (const cid of childIds(n)) descendantTags(cid, out);
+  return out;
+}
+
+function isRepeatedCard(n) {
+  const parent = n.parentId && nodes[n.parentId];
+  if (!parent) return false;
+  const sibs = childIds(parent).map((id) => nodes[id]).filter((s) => s && hasBox(s) && !isInvisible(s));
+  if (sibs.length < 2) return false;
+  const tags = descendantTags(n.id);
+  const hasText = tags.some((t) => /^h[1-6]$/.test(t) || t === "p");
+  const hasMedia = tags.some((t) => t === "img" || t === "svg");
+  if (!hasText || !hasMedia) return false;
+  const same = sibs.filter((s) => {
+    const t = descendantTags(s.id);
+    return t.some((tag) => /^h[1-6]$/.test(tag) || tag === "p") && t.some((tag) => tag === "img" || tag === "svg");
+  });
+  return same.length >= 2;
+}
+
+function textExact(n) {
+  const exact = n && n.text && n.text.exact;
+  if (typeof exact === "string") return exact.trim();
+  if (exact && typeof exact.value === "string") return exact.value.trim();
+  return "";
+}
+
 function instanceLabel(id) {
-  const parts = [];
+  const headings = [];
+  const texts = [];
   const collect = (cur, depth) => {
     if (depth > 6) return;
     const n = nodes[cur];
     if (!n) return;
-    for (const t of n.content || []) if (typeof t === "string" && t.trim()) parts.push(t.trim());
+    const value = textExact(n);
+    if (value) {
+      if (/^h[1-6]$/.test(n.tag)) headings.push(value);
+      else texts.push(value);
+    }
+    for (const t of n.content || []) if (typeof t === "string" && t.trim()) texts.push(t.trim());
     for (const cid of childIds(n)) collect(cid, depth + 1);
   };
   collect(id, 0);
-  return parts.join(" ").replace(/\s+/g, " ").slice(0, 80);
+  const label = (headings[0] || texts[0] || "").replace(/\s+/g, " ");
+  return label.slice(0, 80);
 }
 
 function isMixedText(n) {
@@ -115,6 +171,76 @@ const hasRadius = (n) => {
   const v = n.styles && n.styles.border && n.styles.border.value;
   return !!v && ["TopLeft", "TopRight", "BottomRight", "BottomLeft"].some((c) => num(v[`border${c}Radius`]) > 0);
 };
+const hasBorder = (n) => {
+  const v = n.styles && n.styles.border && n.styles.border.value;
+  return !!v && ["Top", "Right", "Bottom", "Left"].some((side) => num(v[`border${side}Width`]) > 0);
+};
+const clips = (n) => {
+  const v = n.effects && n.effects.clipping && n.effects.clipping.value;
+  return typeof v === "string" && /hidden|clip/.test(v);
+};
+
+// A wrapper that only repeats its child's box adds a layer a designer does not need.
+function isPassThrough(n) {
+  const roots = (d.component && d.component.rootIds) || [];
+  if (roots.includes(n.id)) return false;
+  if (hasFill(n) || hasRadius(n) || hasBorder(n) || clips(n)) return false;
+  const kids = childIds(n).map((id) => nodes[id]).filter((c) => c && !isInvisible(c));
+  if (kids.length !== 1 || isOutOfFlow(kids[0])) return false;
+  const P = box(n);
+  const C = box(kids[0]);
+  return Math.abs(P.x - C.x) <= EPS && Math.abs(P.y - C.y) <= EPS && Math.abs(P.w - C.w) <= EPS && Math.abs(P.h - C.h) <= EPS;
+}
+
+const digestType = (() => {
+  if (!existsSync(indexFile)) return null;
+  const index = JSON.parse(readFileSync(indexFile, "utf8"));
+  const own = new Set((d.component && d.component.rootIds) || []);
+  const hit = (index.digests || []).find((e) => (e.rootIds || []).some((id) => own.has(id)));
+  return hit ? hit.type : null;
+})();
+const cardDigest = digestType !== "button" && (() => {
+  const root = nodes[((d.component && d.component.rootIds) || [])[0]];
+  if (!root || !hasBox(root) || box(root).w >= 1200) return false;
+  const tags = descendantTags(root.id);
+  return tags.some((t) => /^h[1-6]$/.test(t)) && tags.some((t) => t === "img" || t === "svg");
+})();
+
+function shortLabel(text) {
+  return (text || "").split(" ").slice(0, 4).join(" ");
+}
+
+function layerName(n, plan) {
+  const id = n.id;
+  const roots = (d.component && d.component.rootIds) || [];
+  const buttonRoot = roots.includes(n.id) && (n.role === "control" || n.tag === "button");
+  if (plan.kind === "text") {
+    if (buttonRoot) {
+      const label = shortLabel(instanceLabel(n.id));
+      return `Button${label ? " " + label : ""} ${id}`;
+    }
+    if (cardDigest) return `${/^h[1-6]$/.test(n.tag) ? "Card title" : "Card text"} ${id}`;
+    return `${/^h[1-6]$/.test(n.tag) ? "Title" : "Text"} ${id}`;
+  }
+  if (plan.kind === "leaf") {
+    if (n.tag === "img") return `${cardDigest ? "Photo" : "Image"} ${id}`;
+    if (n.tag === "svg") return `${cardDigest ? "Logo" : "Icon"} ${id}`;
+    return `Shape ${id}`;
+  }
+  if (plan.kind === "instance") {
+    const kind = plan.component === "button" ? "Button" : "Card";
+    const label = shortLabel(plan.label || "");
+    return `${kind}${label ? " " + label : ""} ${id}`;
+  }
+  if (buttonRoot) {
+    const label = shortLabel(instanceLabel(n.id));
+    return `Button${label ? " " + label : ""} ${id}`;
+  }
+  if (n.tag === "nav") return `Navigation ${id}`;
+  if (cardDigest && roots.includes(n.id)) return `Card ${id}`;
+  if (plan.layout === "grid" || plan.direction === "horizontal") return `Row ${id}`;
+  return `Content ${id}`;
+}
 
 // Not a layer: no visible box and nothing inside it.
 function isInvisible(n) {
@@ -364,11 +490,23 @@ function walk(id, parent) {
     plans.push({ id, tag: n.tag, kind: "skip", reason: "no visible box and nothing inside it" });
     return;
   }
-  const push = (p) => { plans.push(p); planById[p.id] = p; return p; };
+  const push = (p) => {
+    if (p.kind !== "skip") {
+      p.name = nodes[p.id] ? layerName(nodes[p.id], p) : `Row ${p.id}`;
+    }
+    plans.push(p);
+    planById[p.id] = p;
+    return p;
+  };
   const ck = componentKind(n);
   if (ck) {
     const b = box(n);
     push({ id, tag: n.tag, kind: "instance", component: ck, label: instanceLabel(id), width: px(b.w), height: px(b.h) });
+    return;
+  }
+  if (isPassThrough(n)) {
+    plans.push({ id, tag: n.tag, kind: "skip", reason: "pass-through wrapper" });
+    for (const cid of childIds(n)) walk(cid, parent);
     return;
   }
   if (isTextLeaf(n)) {
@@ -377,11 +515,11 @@ function walk(id, parent) {
   }
   if (!childIds(n).length) {
     const b = box(n);
-    plans.push({ id, tag: n.tag, kind: "leaf", width: px(b.w), height: px(b.h) });
+    push({ id, tag: n.tag, kind: "leaf", width: px(b.w), height: px(b.h) });
     return;
   }
   const cp = push(planContainer(n));
-  if (cp.rowFrames) cp.rowFrames.forEach((r) => plans.push(r));
+  if (cp.rowFrames) cp.rowFrames.forEach((r) => push(r));
   if (isMixedText(n)) {
     cp.ownText = { lines: null, width: "auto", note: "this node's own glyphs need a text layer in this frame, next to its element children in source order; the plan's padding and gap came from the element children only, so take the gap between icon and text from the screenshot" };
   }
@@ -389,7 +527,448 @@ function walk(id, parent) {
 }
 roots.forEach((r) => walk(r, null));
 
-const out = { digest: d.component && d.component.id, generatedFrom: "measured geometry (border boxes)", plans };
+// A skipped wrapper stays in the parent's digest children. Point order, spacers,
+// and absoluteChildren at the kept descendant so the worker never looks up a skip.
+const planOf = (id) => plans.find((p) => p.id === id);
+function keptIds(id) {
+  const entry = planOf(id);
+  if (!entry) return nodes[id] ? childIds(nodes[id]).flatMap(keptIds) : [id];
+  if (entry.kind !== "skip") return [id];
+  if ((entry.reason === "pass-through wrapper" || entry.reason === "folded into parent" || entry.reason === "text column" || entry.reason === "text shell" || entry.reason === "unpainted component root") && nodes[id]) {
+    return childIds(nodes[id]).flatMap(keptIds);
+  }
+  return [];
+}
+for (const p of plans) {
+  if (p.order) p.order = p.order.flatMap(keptIds);
+  if (p.spacers) {
+    p.spacers = p.spacers.flatMap((s) => keptIds(s.before).slice(0, 1).map((id) => ({ before: id, size: s.size })));
+  }
+  if (p.perChildCrossOffset) {
+    p.perChildCrossOffset = p.perChildCrossOffset.flatMap((o) => keptIds(o.id).slice(0, 1).map((id) => ({ id, offset: o.offset })));
+  }
+  if (p.absoluteChildren) {
+    const parentBox = nodes[p.id] ? box(nodes[p.id]) : null;
+    p.absoluteChildren = p.absoluteChildren.flatMap((ch) => keptIds(ch.id).map((id) => {
+      if (id === ch.id || !parentBox || !nodes[id]) return { ...ch, id };
+      const b = box(nodes[id]);
+      return { id, left: px(b.x - parentBox.x), top: px(b.y - parentBox.y), width: px(b.w), height: px(b.h) };
+    }));
+  }
+  if (p.rowFrames) {
+    for (const row of p.rowFrames) {
+      if (row.order) row.order = row.order.flatMap(keptIds);
+    }
+  }
+}
+
+function frameBox(plan) {
+  if (nodes[plan.id]) return box(nodes[plan.id]);
+  if (plan.geometry) return { x: plan.geometry.x, y: plan.geometry.y, w: plan.geometry.width, h: plan.geometry.height };
+  return null;
+}
+function childBox(id) {
+  if (nodes[id]) return box(nodes[id]);
+  const p = planOf(id);
+  if (p && p.geometry) return { x: p.geometry.x, y: p.geometry.y, w: p.geometry.width, h: p.geometry.height };
+  return null;
+}
+function padOf(plan) {
+  if (!plan.padding) return [0, 0, 0, 0];
+  return plan.padding.split(" ").map((v) => parseFloat(v) || 0);
+}
+function painted(n) {
+  return !!(n && (hasFill(n) || hasRadius(n) || hasBorder(n) || clips(n)));
+}
+function fillsParent(parent, child) {
+  const P = frameBox(parent);
+  const C = childBox(child.id);
+  if (!P || !C) return false;
+  const [pt, pr, pb, pl] = padOf(parent);
+  return Math.abs(C.x - (P.x + pl)) <= EPS
+    && Math.abs(C.y - (P.y + pt)) <= EPS
+    && Math.abs(C.x + C.w - (P.x + P.w - pr)) <= EPS
+    && Math.abs(C.y + C.h - (P.y + P.h - pb)) <= EPS;
+}
+function remeasure(parent) {
+  const P = frameBox(parent);
+  const kids = (parent.order || []).map((id) => ({ id, b: childBox(id) })).filter((k) => k.b);
+  if (!P || !kids.length) return;
+  const left = Math.min(...kids.map((k) => k.b.x));
+  const right = Math.max(...kids.map((k) => k.b.x + k.b.w));
+  const top = Math.min(...kids.map((k) => k.b.y));
+  const bottom = Math.max(...kids.map((k) => k.b.y + k.b.h));
+  parent.padding = [top - P.y, P.x + P.w - right, P.y + P.h - bottom, left - P.x].map((v) => px(Math.max(0, v))).join(" ");
+  const horizontal = parent.direction === "horizontal";
+  const items = [...kids].sort((a, b) => (horizontal ? a.b.x - b.b.x : a.b.y - b.b.y));
+  parent.order = items.map((k) => k.id);
+  const gaps = items.slice(1).map((k, i) => (horizontal ? k.b.x - (items[i].b.x + items[i].b.w) : k.b.y - (items[i].b.y + items[i].b.h)));
+  const base = gaps.length ? Math.max(0, Math.min(...gaps)) : 0;
+  const uniform = gaps.every((g) => Math.abs(g - base) <= EPS);
+  parent.gap = uniform ? px(base) : "0px";
+  if (!uniform) {
+    parent.spacers = items.slice(1)
+      .map((k, i) => ({ before: k.id, size: r2(Math.max(0, gaps[i])) }))
+      .filter((s) => s.size > 0)
+      .map((s) => ({ before: s.before, size: px(s.size) }));
+  } else delete parent.spacers;
+}
+function markSkip(plan, reason) {
+  const id = plan.id;
+  const tag = plan.tag;
+  for (const key of Object.keys(plan)) delete plan[key];
+  plan.id = id;
+  plan.tag = tag;
+  plan.kind = "skip";
+  plan.reason = reason;
+}
+function addPadding(parentPad, childPad) {
+  const a = padOf({ padding: parentPad });
+  const b = padOf({ padding: childPad });
+  return a.map((v, i) => px(v + b[i])).join(" ");
+}
+
+// A single unpainted child that fills its parent only repeats that parent.
+// Fold it in and keep the child's padding, gap, and children on the parent.
+let folded = true;
+while (folded) {
+  folded = false;
+  for (const parent of plans) {
+    if (parent.kind !== "frame" || !parent.order || parent.order.length !== 1) continue;
+    if (parent.spacers || parent.perChildCrossOffset) continue;
+    const child = planOf(parent.order[0]);
+    if (!child || child.kind !== "frame" || child.synthetic) continue;
+    if (painted(nodes[child.id])) continue;
+    if (child.absoluteChildren && child.absoluteChildren.length) continue;
+    if (!fillsParent(parent, child)) continue;
+    parent.padding = addPadding(parent.padding, child.padding);
+    parent.layout = child.layout || parent.layout;
+    parent.direction = child.direction || parent.direction;
+    parent.alignment = child.alignment || parent.alignment;
+    parent.distribution = child.distribution || parent.distribution;
+    parent.order = [...(child.order || [])];
+    if (child.distribution === "space-between") delete parent.gap;
+    else parent.gap = child.gap;
+    if (child.spacers) parent.spacers = child.spacers;
+    else delete parent.spacers;
+    if (child.rowFrames) parent.rowFrames = child.rowFrames;
+    if (child.notes && child.notes.length) parent.notes = [...(parent.notes || []), ...child.notes];
+    if (child.height && child.height !== "auto") parent.height = child.height;
+    markSkip(child, "folded into parent");
+    folded = true;
+  }
+}
+
+function crossFits(parent, id) {
+  const P = frameBox(parent);
+  const C = childBox(id);
+  if (!P || !C) return [];
+  const [pt, pr, pb, pl] = padOf(parent);
+  const fits = [];
+  if (parent.direction === "vertical") {
+    const leftGap = C.x - (P.x + pl);
+    const rightGap = (P.x + P.w - pr) - (C.x + C.w);
+    if (Math.abs(leftGap) <= EPS) fits.push("start");
+    if (Math.abs(rightGap) <= EPS) fits.push("end");
+    if (Math.abs(leftGap - rightGap) <= EPS) fits.push("center");
+    return fits;
+  }
+  const topGap = C.y - (P.y + pt);
+  const botGap = (P.y + P.h - pb) - (C.y + C.h);
+  if (Math.abs(topGap) <= EPS) fits.push("start");
+  if (Math.abs(botGap) <= EPS) fits.push("end");
+  if (Math.abs(topGap - botGap) <= EPS) fits.push("center");
+  return fits;
+}
+function sharedCross(parent, ids) {
+  const fits = ids.map((id) => crossFits(parent, id));
+  if (fits.some((f) => !f.length)) return null;
+  return ["start", "end", "center"].find((align) => fits.every((f) => f.includes(align))) || null;
+}
+
+// Text has no padding and no margin. An unpainted frame that only holds one
+// text can go: the text keeps its measured width, and the parent takes the
+// inset as padding. The drop stays only when every sibling can share one
+// cross-axis alignment.
+for (const parent of plans) {
+  if (parent.kind !== "frame" || (parent.direction !== "horizontal" && parent.direction !== "vertical") || !parent.order) continue;
+  const savedOrder = parent.order.slice();
+  const savedPad = parent.padding;
+  const savedGap = parent.gap;
+  const savedAlign = parent.alignment;
+  const savedSpacers = parent.spacers;
+  const next = [];
+  const lifted = [];
+  for (const id of parent.order) {
+    const col = planOf(id);
+    if (!col || col.kind !== "frame" || painted(nodes[col.id]) || col.synthetic || (col.absoluteChildren && col.absoluteChildren.length)) {
+      next.push(id);
+      continue;
+    }
+    const kids = (col.order || []).map(planOf).filter((k) => k && k.kind !== "skip");
+    if (kids.length !== 1 || kids[0].kind !== "text" || !nodes[kids[0].id] || !nodes[col.id]) {
+      next.push(id);
+      continue;
+    }
+    const text = kids[0];
+    const C = box(nodes[col.id]);
+    const T = box(nodes[text.id]);
+    if (T.x < C.x - EPS || T.x + T.w > C.x + C.w + EPS || T.y < C.y - EPS || T.y + T.h > C.y + C.h + EPS) {
+      next.push(id);
+      continue;
+    }
+    lifted.push({ col, text });
+    next.push(text.id);
+  }
+  if (!lifted.length) continue;
+  parent.order = next;
+  remeasure(parent);
+  const align = sharedCross(parent, parent.order);
+  if (!align) {
+    parent.order = savedOrder;
+    parent.padding = savedPad;
+    parent.gap = savedGap;
+    parent.alignment = savedAlign;
+    if (savedSpacers) parent.spacers = savedSpacers;
+    else delete parent.spacers;
+    continue;
+  }
+  for (const item of lifted) {
+    item.text.width = px(Math.ceil(box(nodes[item.text.id]).w));
+    markSkip(item.col, "text column");
+  }
+  parent.alignment = align;
+}
+
+function crossPlace(parent, id) {
+  const P = frameBox(parent);
+  const C = childBox(id);
+  if (!P || !C) return null;
+  const [pt, pr, pb, pl] = padOf(parent);
+  const topGap = C.y - (P.y + pt);
+  const botGap = (P.y + P.h - pb) - (C.y + C.h);
+  let vertical = null;
+  if (Math.abs(topGap) <= EPS) vertical = "start";
+  else if (Math.abs(botGap) <= EPS) vertical = "end";
+  else if (Math.abs(topGap - botGap) <= EPS) vertical = "center";
+  const leftGap = C.x - (P.x + pl);
+  const rightGap = (P.x + P.w - pr) - (C.x + C.w);
+  let horizontal = "start";
+  if (Math.abs(rightGap) <= EPS && leftGap > EPS) horizontal = "end";
+  else if (Math.abs(leftGap - rightGap) <= EPS && leftGap > EPS) horizontal = "center";
+  return { vertical, horizontal };
+}
+
+// A picture or empty frame whose only children are absolute takes no flow space.
+// Those children can sit on the parent at the same offsets.
+for (const parent of plans) {
+  if (parent.kind !== "frame" || parent.direction !== "vertical" || !parent.order) continue;
+  const next = [];
+  for (const id of parent.order) {
+    const holder = planOf(id);
+    const n = nodes[id];
+    const b = n && hasBox(n) ? box(n) : null;
+    const flow = holder && holder.kind === "frame" ? (holder.order || []).map(planOf).filter((k) => k && k.kind !== "skip") : [];
+    if (holder && holder.kind === "frame" && n && !painted(n) && b && b.h <= EPS && flow.length === 0 && holder.absoluteChildren && holder.absoluteChildren.length) {
+      const P = frameBox(parent);
+      for (const ch of holder.absoluteChildren) {
+        const cb = childBox(ch.id);
+        if (!P || !cb) continue;
+        (parent.absoluteChildren = parent.absoluteChildren || []).push({
+          id: ch.id,
+          left: px(cb.x - P.x),
+          top: px(cb.y - P.y),
+          width: px(cb.w),
+          height: px(cb.h),
+        });
+      }
+      markSkip(holder, "absolute holder");
+      continue;
+    }
+    next.push(id);
+  }
+  parent.order = next;
+}
+
+// Text has no margin. A shell that only holds one text, with the text on the
+// shell's top-left and the same width, can go when the parent can keep every
+// child's measured place. Extra height below the text is margin or leftover
+// stretch: on a vertical parent it becomes padding or stays in the parent box;
+// on a horizontal parent the siblings keep their own cross-axis place.
+for (const parent of plans) {
+  if (parent.kind !== "frame" || !parent.order) continue;
+  const next = [];
+  let changed = false;
+  for (const id of parent.order) {
+    const shell = planOf(id);
+    const n = nodes[id];
+    if (!shell || shell.kind !== "frame" || shell.synthetic || !n || painted(n) || (shell.absoluteChildren && shell.absoluteChildren.length)) {
+      next.push(id);
+      continue;
+    }
+    const kids = (shell.order || []).map(planOf).filter((k) => k && k.kind !== "skip");
+    if (kids.length !== 1 || kids[0].kind !== "text" || !nodes[kids[0].id]) {
+      next.push(id);
+      continue;
+    }
+    const text = kids[0];
+    const S = box(n);
+    const T = box(nodes[text.id]);
+    const extraBottom = (S.y + S.h) - (T.y + T.h);
+    if (Math.abs(S.x - T.x) > EPS || Math.abs(S.y - T.y) > EPS || Math.abs(S.w - T.w) > EPS || extraBottom < -EPS) {
+      next.push(id);
+      continue;
+    }
+    if (parent.direction === "vertical") {
+      const last = parent.order[parent.order.length - 1] === id;
+      if (extraBottom > EPS && !last) {
+        next.push(id);
+        continue;
+      }
+      if (extraBottom > EPS) {
+        const pads = padOf(parent);
+        pads[2] += extraBottom;
+        parent.padding = pads.map((v) => px(v)).join(" ");
+      }
+      markSkip(shell, "text shell");
+      next.push(text.id);
+      changed = true;
+      continue;
+    }
+    if (parent.direction !== "horizontal") {
+      next.push(id);
+      continue;
+    }
+    const places = parent.order.map((cid) => crossPlace(parent, cid === id ? text.id : cid));
+    if (places.some((p) => !p || !p.vertical)) {
+      next.push(id);
+      continue;
+    }
+    const verticals = places.map((p) => p.vertical);
+    const shared = verticals.every((v) => v === verticals[0]) ? verticals[0] : null;
+    if (shared) {
+      parent.alignment = shared;
+      markSkip(shell, "text shell");
+      next.push(text.id);
+      changed = true;
+      continue;
+    }
+    const P = frameBox(parent);
+    if (!P) {
+      next.push(id);
+      continue;
+    }
+    // One stack alignment cannot hold a title at the top and a button at the
+    // bottom. Keep the start children in the row, pin the end children, and
+    // keep the parent height so those pins land on the measured box.
+    parent.alignment = "start";
+    parent.height = px(P.h);
+    const stay = [];
+    parent.order.forEach((cid, i) => {
+      const kept = cid === id ? text.id : cid;
+      if (places[i].vertical === "start") {
+        stay.push(kept);
+        return;
+      }
+      const cb = childBox(kept);
+      if (!cb) {
+        stay.push(kept);
+        return;
+      }
+      (parent.absoluteChildren = parent.absoluteChildren || []).push({
+        id: kept,
+        left: px(cb.x - P.x),
+        top: px(cb.y - P.y),
+        width: px(cb.w),
+        height: px(cb.h),
+      });
+    });
+    markSkip(shell, "text shell");
+    next.length = 0;
+    next.push(...stay);
+    changed = true;
+    break;
+  }
+  if (changed) parent.order = next;
+}
+
+// The component is the painted card. An unpainted digest root around it is not a layer.
+let componentRoot = roots[0] || null;
+for (const rootId of roots) {
+  const root = planOf(rootId);
+  if (!root || root.kind !== "frame" || painted(nodes[rootId])) continue;
+  if (!root.order || root.order.length !== 1) continue;
+  const child = planOf(root.order[0]);
+  if (!child || child.kind !== "frame" || !painted(nodes[child.id])) continue;
+  if (!fillsParent(root, child)) continue;
+  markSkip(root, "unpainted component root");
+  componentRoot = child.id;
+}
+
+function renamePlan(plan) {
+  if (!plan || plan.kind === "skip") return;
+  const n = nodes[plan.id];
+  if (plan.synthetic) {
+    const holdsCard = (id) => {
+      const p = planOf(id);
+      if (!p || p.kind === "skip") return false;
+      if (p.kind === "instance" && p.component === "card") return true;
+      return (p.order || []).some(holdsCard);
+    };
+    plan.name = holdsCard(plan.id) ? `Cards ${plan.id}` : `Row ${plan.id}`;
+    return;
+  }
+  if (!n) return;
+  if (plan.kind === "text" || plan.kind === "leaf" || plan.kind === "instance") {
+    plan.name = layerName(n, plan);
+    return;
+  }
+  const kids = [...(plan.order || []), ...((plan.absoluteChildren || []).map((ch) => ch.id))].map(planOf).filter((k) => k && k.kind !== "skip");
+  const only = kids.length === 1 ? kids[0] : null;
+  const onlyNode = only && nodes[only.id];
+  const holdsCard = (id) => {
+    const p = planOf(id);
+    if (!p || p.kind === "skip") return false;
+    if (p.kind === "instance" && p.component === "card") return true;
+    return (p.order || []).some(holdsCard);
+  };
+  const holdsTitle = (id) => {
+    const p = planOf(id);
+    if (!p || p.kind === "skip") return false;
+    if (p.kind === "text" && nodes[p.id] && /^h[1-6]$/.test(nodes[p.id].tag) && !cardDigest) return true;
+    return (p.order || []).some(holdsTitle);
+  };
+  if (n.tag === "nav") plan.name = `Navigation ${plan.id}`;
+  else if (plan.id === componentRoot && cardDigest) plan.name = `Card ${plan.id}`;
+  else if (only && only.kind === "text" && onlyNode && /^h[1-6]$/.test(onlyNode.tag)) plan.name = `${cardDigest ? "Card title" : "Title"} ${plan.id}`;
+  else if (only && only.kind === "text") plan.name = `${cardDigest ? "Card text" : "Intro"} ${plan.id}`;
+  else if (holdsCard(plan.id) && (plan.order || []).some((id) => {
+    const walk = (cur) => {
+      const p = planOf(cur);
+      if (!p || p.kind === "skip") return false;
+      if (p.kind === "instance" && p.component === "button") return true;
+      return (p.order || []).some(walk);
+    };
+    return walk(id);
+  }) && !holdsTitle(plan.id)) plan.name = `Carousel ${plan.id}`;
+  else if (holdsCard(plan.id) && !holdsTitle(plan.id)) plan.name = `Cards ${plan.id}`;
+  else if (plan.absoluteChildren && plan.absoluteChildren.some((ch) => nodes[ch.id] && nodes[ch.id].tag === "img")) plan.name = `Photo ${plan.id}`;
+  else if (kids.length && kids.every((k) => k.kind === "instance" && k.component === "button")) plan.name = `Controls ${plan.id}`;
+  else if (cardDigest && kids.some((k) => k.kind === "leaf" && nodes[k.id] && nodes[k.id].tag === "svg") && kids.some((k) => k.kind === "text" && nodes[k.id] && /^h[1-6]$/.test(nodes[k.id].tag))) plan.name = `Card header ${plan.id}`;
+  else if (roots.includes(plan.id) || plan.id === componentRoot) plan.name = `Section ${plan.id}`;
+  else if (plan.absoluteChildren && plan.absoluteChildren.length && !(plan.order || []).length) plan.name = `Decoration ${plan.id}`;
+  else if (cardDigest && plan.direction === "horizontal") plan.name = `Card footer ${plan.id}`;
+  else if (plan.layout === "grid" || plan.direction === "horizontal") plan.name = `Row ${plan.id}`;
+  else if (buttonRootName(n)) plan.name = layerName(n, plan);
+  else plan.name = `Content ${plan.id}`;
+}
+function buttonRootName(n) {
+  const own = (d.component && d.component.rootIds) || [];
+  return own.includes(n.id) && (n.role === "control" || n.tag === "button");
+}
+for (const p of plans) renamePlan(p);
+
+const out = { digest: d.component && d.component.id, componentRoot, generatedFrom: "measured geometry (border boxes)", plans };
 const json = JSON.stringify(out, null, 1);
 if (outFile) { mkdirSync(dirname(outFile), { recursive: true }); writeFileSync(outFile, json); }
 else process.stdout.write(json + "\n");

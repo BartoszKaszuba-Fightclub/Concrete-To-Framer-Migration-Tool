@@ -1,0 +1,58 @@
+{
+ "method": "prompt-to-finished minutes in run.md, and createdAt-to-last-endedAt plus cycles in state.json. agentTurns and framerExecs stay null where the file has no such count.",
+ "home": {
+  "build1200": {
+   "file": "Database/digest/nesting/home/1200/default/build/run.md",
+   "wallMinutes": 41,
+   "sections": 11,
+   "agentTurns": null,
+   "framerExecs": null,
+   "missing": [
+    "agentTurns: the run file has no turn count",
+    "framerExecs: the run file does not list exec calls"
+   ]
+  },
+  "breakpoints": {
+   "file": "Database/breakpoints/home/state.json",
+   "rows": 22,
+   "cycles": 46,
+   "wallMinutes": 57,
+   "agentTurns": null,
+   "framerExecs": null,
+   "missing": [
+    "agentTurns: state.json has no turn count",
+    "framerExecs: cycles are fix rounds, not exec calls"
+   ]
+  }
+ },
+ "zeppelinCat": {
+  "build1200": {
+   "file": "docs/component-tests/2026-11-25-three-breakpoints/evidence/full-run-zeppelin/build/run.md",
+   "wallMinutes": 78,
+   "sections": 10,
+   "agentTurns": null,
+   "framerExecs": null,
+   "missing": [
+    "agentTurns: the run file has no turn count",
+    "framerExecs: the run file does not list exec calls"
+   ]
+  },
+  "breakpoints": {
+   "file": "docs/component-tests/2026-11-25-three-breakpoints/evidence/full-run-zeppelin/state.json",
+   "rows": 20,
+   "cycles": 38,
+   "wallMinutes": 35,
+   "agentTurns": null,
+   "framerExecs": null,
+   "missing": [
+    "agentTurns: state.json has no turn count",
+    "framerExecs: cycles are fix rounds, not exec calls"
+   ]
+  }
+ },
+ "largest": {
+  "site": "zeppelin-cat",
+  "phase": "1200 build",
+  "minutes": 78
+ }
+}

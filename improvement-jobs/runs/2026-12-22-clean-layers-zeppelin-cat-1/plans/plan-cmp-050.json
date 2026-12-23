@@ -1,0 +1,87 @@
+{
+ "digest": "cmp-050",
+ "componentRoot": "n-000264",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000263",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000264",
+   "tag": "div",
+   "kind": "frame",
+   "width": "324px",
+   "height": "auto",
+   "notes": [],
+   "padding": "32px 32px 32px 32px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000266",
+    "n-000270"
+   ],
+   "gap": "16px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Card n-000264"
+  },
+  {
+   "id": "n-000265",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000266",
+   "tag": "div",
+   "kind": "frame",
+   "width": "260px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000267",
+    "n-000268"
+   ],
+   "gap": "8px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Card header n-000266"
+  },
+  {
+   "id": "n-000267",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "56px",
+   "height": "56px",
+   "name": "Logo n-000267"
+  },
+  {
+   "id": "n-000268",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 3,
+   "width": "1fr",
+   "name": "Card title n-000268"
+  },
+  {
+   "id": "n-000269",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000270",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr",
+   "name": "Card text n-000270"
+  }
+ ]
+}

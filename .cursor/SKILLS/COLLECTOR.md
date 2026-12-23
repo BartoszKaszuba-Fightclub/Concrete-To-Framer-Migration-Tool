@@ -9,7 +9,7 @@ Capture once. Derive tokens and digests from the files just written. Do not open
 
 ## Inputs
 
-The parent gives you a URL and one width. Default width is 1200. Height is 900. State is `default`.
+The parent gives you a URL and one width. Default width is 1440. Height is 900. State is `default`.
 
 ## Commands
 

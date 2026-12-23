@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, rmdirSync, appendFi
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-const FINAL = ["built", "needs-worker"];
+const FINAL = ["built", "needs-worker", "same"];
 
 function lock(out, fn) {
   const dir = join(out, ".state.lock");
@@ -43,9 +43,14 @@ export function initState(out, { slug, widths, rows }) {
   return lock(out, () => {
     const s = read(out) || { slug, widths, status: "open", createdAt: new Date().toISOString(), rows: {} };
     s.status = "open"; delete s.closedAt; delete s.page;
+    s.widths = widths;
+    const keep = new Set(rows.map((r) => `${r.section}-${r.width}`));
+    for (const k of Object.keys(s.rows)) if (!keep.has(k)) delete s.rows[k];
     for (const r of rows) {
       const key = `${r.section}-${r.width}`, prev = s.rows[key];
-      s.rows[key] = { ...{ status: "pending", cycles: 0 }, ...(prev || {}), section: r.section, width: r.width, name: r.name, script: r.script, liveHeight: r.liveHeight };
+      s.rows[key] = { ...{ status: r.script === "same" ? "same" : "pending", cycles: 0 }, ...(prev || {}), section: r.section, width: r.width, name: r.name, script: r.script, liveHeight: r.liveHeight };
+      if (r.script === "same") { s.rows[key].status = "same"; delete s.rows[key].check; delete s.rows[key].verified; delete s.rows[key].verifiedAt; }
+      else if (prev && prev.status === "same") { s.rows[key].status = "pending"; delete s.rows[key].check; delete s.rows[key].verified; s.rows[key].note = "1920 now differs from 1440: build the Wide replica"; }
       delete s.rows[key].programChanged;
       // A new target (for example the slot space breakpoints.mjs now gives a section) makes the old check
       // and verification worthless: the row is open again and must be re-run.
@@ -53,7 +58,7 @@ export function initState(out, { slug, widths, rows }) {
       // needs-worker row the scripts can now cover.
       const moved = prev && prev.liveHeight != null && r.liveHeight != null && Math.abs(prev.liveHeight - r.liveHeight) > 0.5;
       const reshot = prev && r.codeChanged && prev.status === "needs-worker";
-      if (prev && (moved || r.programChanged || reshot)) {
+      if (r.script !== "same" && prev && (moved || r.programChanged || reshot)) {
         const row = s.rows[key];
         delete row.check; delete row.verified; delete row.verifiedAt; delete row.endedAt; delete row.programChanged;
         row.note = moved ? `live height changed from ${prev.liveHeight} to ${r.liveHeight}: re-run this row`
@@ -115,13 +120,13 @@ function close(out) {
 function show(s) {
   const rows = Object.entries(s.rows);
   const n = (st) => rows.filter(([, r]) => r.status === st).length;
-  console.log(`Run ${s.slug}: ${s.status}. built ${n("built")}, needs-worker ${n("needs-worker")}, building ${n("building")}, pending ${n("pending")}`);
+    console.log(`Run ${s.slug}: ${s.status}. built ${n("built")}, same ${n("same")}, needs-worker ${n("needs-worker")}, building ${n("building")}, pending ${n("pending")}`);
   console.log("row      status        cycles model   check                 verified");
   for (const [k, r] of rows) {
     const c = r.check ? `${r.check.pass ? "PASS" : "FAIL"} ${r.check.framer}/${r.check.live}` : "-";
     console.log(`${k.padEnd(8)} ${String(r.status).padEnd(13)} ${String(r.cycles ?? 0).padEnd(6)} ${String(r.model || "-").padEnd(7)} ${c.padEnd(21)} ${r.verified || "-"}`);
   }
-  console.log(`page     ${s.page ? `${s.page.pass ? "PASS" : "FAIL"}, kept on 1200: ${s.page.kept.length}` : "not checked"}`);
+  console.log(`page     ${s.page ? `${s.page.pass ? "PASS" : "FAIL"}, kept on Desktop: ${s.page.kept.length}` : "not checked"}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

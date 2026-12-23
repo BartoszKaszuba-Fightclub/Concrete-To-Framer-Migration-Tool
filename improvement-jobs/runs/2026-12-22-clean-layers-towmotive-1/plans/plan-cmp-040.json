@@ -1,0 +1,407 @@
+{
+ "digest": "cmp-040",
+ "componentRoot": "n-000284",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000284",
+   "tag": "section",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says",
+    "children sit at different cross-axis offsets (perChildCrossOffset): wrap each child whose offset is not 0 in a frame that fills the cross axis; a positive offset is that frame's leading padding, a negative offset (the child is wider than this box) means the wrapper centres the child and keeps overflow visible"
+   ],
+   "padding": "80px 166px 80px 166px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000291",
+    "n-000298",
+    "n-000427"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000284",
+   "spacers": [
+    {
+     "before": "n-000298",
+     "size": "72px"
+    },
+    {
+     "before": "n-000427",
+     "size": "16px"
+    }
+   ]
+  },
+  {
+   "id": "n-000285",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000286",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000287",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000288",
+   "tag": "section",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000290",
+   "tag": "form",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000291",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 12px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000294",
+    "n-000295"
+   ],
+   "gap": "12px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Row n-000291"
+  },
+  {
+   "id": "n-000292",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000294",
+   "tag": "h3",
+   "kind": "text",
+   "lines": 4,
+   "width": "542px",
+   "name": "Title n-000294"
+  },
+  {
+   "id": "n-000295",
+   "tag": "div",
+   "kind": "frame",
+   "width": "566px",
+   "height": "auto",
+   "notes": [],
+   "padding": "89.47px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000297"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Intro n-000295"
+  },
+  {
+   "id": "n-000296",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000297",
+   "tag": "p",
+   "kind": "text",
+   "lines": 6,
+   "width": "1fr",
+   "name": "Text n-000297"
+  },
+  {
+   "id": "n-000298",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000300",
+    "n-000413"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Carousel n-000298"
+  },
+  {
+   "id": "n-000300",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000301",
+    "n-000315",
+    "n-000329",
+    "n-000343",
+    "n-000357",
+    "n-000371",
+    "n-000385",
+    "n-000399"
+   ],
+   "gap": "29.99px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Cards n-000300"
+  },
+  {
+   "id": "n-000301",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Ebro S800",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Card Ebro S800 n-000301"
+  },
+  {
+   "id": "n-000315",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Ebro S700",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Card Ebro S700 n-000315"
+  },
+  {
+   "id": "n-000329",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "DS 8",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Card DS 8 n-000329"
+  },
+  {
+   "id": "n-000343",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "DFSK E5",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Card DFSK E5 n-000343"
+  },
+  {
+   "id": "n-000357",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Chery Tiggo 8",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Card Chery Tiggo 8 n-000357"
+  },
+  {
+   "id": "n-000371",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Chery Tiggo 7",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Card Chery Tiggo 7 n-000371"
+  },
+  {
+   "id": "n-000385",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Chery Tiggo 4",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Card Chery Tiggo 4 n-000385"
+  },
+  {
+   "id": "n-000399",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Renault 5 E-Tech Electric",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Card Renault 5 E-Tech Electric n-000399"
+  },
+  {
+   "id": "n-000413",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [],
+   "padding": "32px 429px 0px 429px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000415",
+    "n-000417",
+    "n-000424"
+   ],
+   "distribution": "space-between",
+   "alignment": "start",
+   "name": "Row n-000413"
+  },
+  {
+   "id": "n-000414",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000415",
+   "tag": "div",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "12px",
+   "height": "12px",
+   "name": "Button n-000415"
+  },
+  {
+   "id": "n-000417",
+   "tag": "div",
+   "kind": "frame",
+   "width": "74px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 0px 0px 26px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000418",
+    "n-000419",
+    "n-000420",
+    "n-000421",
+    "n-000422",
+    "n-000423"
+   ],
+   "gap": "4px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Controls n-000417"
+  },
+  {
+   "id": "n-000418",
+   "tag": "span",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "10px",
+   "height": "10px",
+   "name": "Button n-000418"
+  },
+  {
+   "id": "n-000419",
+   "tag": "span",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "8px",
+   "height": "8px",
+   "name": "Button n-000419"
+  },
+  {
+   "id": "n-000420",
+   "tag": "span",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "8px",
+   "height": "8px",
+   "name": "Button n-000420"
+  },
+  {
+   "id": "n-000421",
+   "tag": "span",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "8px",
+   "height": "8px",
+   "name": "Button n-000421"
+  },
+  {
+   "id": "n-000422",
+   "tag": "span",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "8px",
+   "height": "8px",
+   "name": "Button n-000422"
+  },
+  {
+   "id": "n-000423",
+   "tag": "span",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "8px",
+   "height": "8px",
+   "name": "Button n-000423"
+  },
+  {
+   "id": "n-000424",
+   "tag": "div",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "12px",
+   "height": "12px",
+   "name": "Button n-000424"
+  },
+  {
+   "id": "n-000426",
+   "tag": "span",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000427",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "Zie het volledige assortiment",
+   "width": "316.64px",
+   "height": "53.38px",
+   "name": "Button Zie het volledige assortiment n-000427"
+  }
+ ]
+}

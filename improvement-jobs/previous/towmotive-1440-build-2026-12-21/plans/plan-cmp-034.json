@@ -1,0 +1,111 @@
+{
+ "digest": "cmp-034",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000090",
+   "tag": "div",
+   "kind": "frame",
+   "width": "538px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000091"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000091",
+   "tag": "div",
+   "kind": "frame",
+   "width": "538px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000092"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000092",
+   "tag": "div",
+   "kind": "frame",
+   "width": "538px",
+   "height": "auto",
+   "notes": [],
+   "padding": "24px 24px 24px 24px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000093",
+    "n-000095"
+   ],
+   "gap": "24px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000093",
+   "tag": "div",
+   "kind": "frame",
+   "width": "490px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000094"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000094",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr"
+  },
+  {
+   "id": "n-000095",
+   "tag": "a",
+   "kind": "frame",
+   "width": "246.95px",
+   "height": "auto",
+   "notes": [],
+   "padding": "17.68px 26px 17.7px 202.95px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000096"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "ownText": {
+    "lines": null,
+    "width": "auto",
+    "note": "this node's own glyphs need a text layer in this frame, next to its element children in source order; the plan's padding and gap came from the element children only, so take the gap between icon and text from the screenshot"
+   }
+  },
+  {
+   "id": "n-000096",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "18px",
+   "height": "18px"
+  }
+ ]
+}

@@ -10,7 +10,7 @@
 //   <out>/page-result.json   result of page-run.js (variants chosen, kept rows, the published branch preview URL)
 //   <out>/page-measure.json  result of page-measure.js, run in its own exec after page-run.js (optional:
 //                            variants and size attributes for the causes)
-//   <out>/state.json, <out>/<w>/NN.json, the live screenshot per width, the 1200 build briefs (Bounds)
+//   <out>/state.json, <out>/<w>/NN.json, the live screenshot per width, the 1440 build briefs (Bounds)
 //
 // Live slot of a section: its content box plus the space above and below it that it owns on the live
 // page (breakpoints.mjs, slotPads: padTop, padBottom). Older NN.json files have no padding: their
@@ -24,7 +24,7 @@
 //             The page picture (<out>/page-W-framer.png) comes from the same preview. No Framer screenshot.
 //   ledger    only when the preview could not be measured (not published, or a section not found): a
 //             built row counts at its checked replica height, a kept row at its
-//             1200 height, stacked in page order. The ledger repeats the section checks, so it cannot
+//             1440 height, stacked in page order. The ledger repeats the section checks, so it cannot
 //             pass a page: it is printed to help, and the page fails as "not measured".
 //
 // Per flow section (sections that overlap the one above on the live page, such as a contact bar, are
@@ -32,7 +32,7 @@
 //   dH    Framer height - live slot height
 //   step  how much further the section starts from the end of the one above than on the live page.
 //         A lost gap shows once, on the section below it, instead of on every section further down.
-//   cause the first that applies: wrong variant; unbuilt (kept on 1200, an expected miss);
+//   cause the first that applies: wrong variant; unbuilt (kept on 1440, an expected miss);
 //         fixed height on the instance or on its band frame; width not the breakpoint width;
 //         renders differently on the page than in its section check; slot space not built (the
 //         replica was checked against the content box only); height differs; space before differs.
@@ -80,9 +80,9 @@ function findResult(raw, test) {
   return null;
 }
 
-// 1200 height per section, from the Bounds line of its build brief.
-function heights1200(repo, slug) {
-  const dir = join(repo, "Database/digest/nesting", slug, "1200/default/build"), out = {};
+// 1440 height per section, from the Bounds line of its build brief.
+function heights1440(repo, slug) {
+  const dir = join(repo, "Database/digest/nesting", slug, "1440/default/build"), out = {};
   if (!existsSync(dir)) return out;
   for (const f of readdirSync(dir).filter((f) => /^\d+-.*\.md$/.test(f) && !f.endsWith(".result.md"))) {
     const m = readFileSync(join(dir, f), "utf8").match(/^Bounds: x [\d.]+ to [\d.]+, y ([\d.]+) to ([\d.]+)/m);
@@ -125,8 +125,8 @@ export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile 
   const res = findResult(readFileSync(file, "utf8"), (o) => o.breakpoints && Array.isArray(o.sections));
   if (!res) { console.error(`no page result (an object with "breakpoints" and "sections") in ${file}`); return 2; }
   const state = JSON.parse(readFileSync(join(out, "state.json"), "utf8"));
-  const widths = (state.widths || Object.keys(res.breakpoints)).map(Number).filter((w) => res.breakpoints[w]);
-  const h1200 = heights1200(repo, slug);
+  const widths = [1920, 1440, 810, 390].filter((w) => res.breakpoints[w] || res.breakpoints[String(w)]);
+  const h1440 = heights1440(repo, slug);
   const fails = [], notes = [], perWidth = {}, records = [];
 
   // page-measure.json (optional): the variant and size attributes of each instance and band frame,
@@ -179,7 +179,7 @@ export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile 
     const mRow = (num) => m && m.sections.find((r) => r.num === num);
     const expected = (num) => {
       const row = state.rows[`${num}-${w}`] || {}, s = res.sections.find((x) => x.num === num);
-      return s && s[w] && s[w].variant !== s.primary && row.check && row.check.framer != null ? row.check.framer : (h1200[num] ?? null);
+      return s && s[w] && s[w].variant !== s.primary && row.check && row.check.framer != null ? row.check.framer : (h1440[num] ?? null);
     };
     let mode = "ledger";
     if (m && flow.every((s) => mRow(s.num) && mRow(s.num).rect)) {
@@ -200,16 +200,17 @@ export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile 
     for (const sl of all) {
       const s = res.sections.find((x) => x.num === sl.num);
       if (!s || !s[w]) continue;
-      const row = state.rows[`${sl.num}-${w}`] || {}, mr = mRow(sl.num);
+      const row = w === 1440 ? { status: "built" } : (state.rows[`${sl.num}-${w}`] || {}), mr = mRow(sl.num);
       const variant = (mr && mr.variant) || s[w].variant, want = s[w].want;
-      const built = row.status === "built";
+      const built = row.status === "built" || row.status === "same";
+      const expectName = w === 1440 || row.status === "same" ? null : ({ 1920: "Wide", 810: "Tablet", 390: "Phone" }[w] || String(w));
       const rec = { num: sl.num, w, row: row.status || "none", variant, want, flow: !sl.absolute,
         live: { top: r2(sl.top), h: r2(sl.h), content: r2(sl.content), padTop: sl.padTop, padBottom: sl.padBottom }, framer: null, dH: null, step: null, cause: null, mode };
       const causes = [];
       if (variant !== want) causes.push(`wrong variant: shows ${variant}, chosen ${want}`);
-      if (built && mr && mr.shows && mr.shows !== String(w)) causes.push(`the published page shows the variant named "${mr.shows}", not the ${w} replica`);
-      if (built && /replicas at|not found/.test(s[w].why || "")) causes.push(`built but kept on 1200 (${s[w].why})`);
-      if (!built) causes.push(`unbuilt: row ${row.status || "none"}, kept on the 1200 variant (expected miss)`);
+      if (built && expectName && mr && mr.shows && mr.shows !== expectName && mr.shows !== String(w)) causes.push(`the published page shows the variant named "${mr.shows}", not the ${expectName} replica`);
+      if (built && row.status !== "same" && /replicas at|not found/.test(s[w].why || "")) causes.push(`built but kept on Desktop (${s[w].why})`);
+      if (!built) causes.push(`unbuilt: row ${row.status || "none"}, kept on the Desktop variant (expected miss)`);
       if (!sl.absolute) {
         const f = fr[sl.num];
         rec.framer = { top: r2(f.top), h: r2(f.h), w: f.w };
@@ -248,7 +249,7 @@ export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile 
     // A section with no live box at this width must not show on Framer.
     for (const s of res.sections.filter((x) => !all.some((a) => a.num === x.num))) {
       const mr = mRow(s.num), h = mr && mr.rect ? mr.rect.height : null;
-      const rec = { num: s.num, w, row: (state.rows[`${s.num}-${w}`] || {}).status || "none", variant: mr ? mr.variant : s[w] && s[w].variant, want: s[w] && s[w].want, flow: false, live: null, framer: h != null ? { h } : null, dH: null, step: null, mode };
+      const rec = { num: s.num, w, row: w === 1440 ? "built" : ((state.rows[`${s.num}-${w}`] || {}).status || "none"), variant: mr ? mr.variant : s[w] && s[w].variant, want: s[w] && s[w].want, flow: false, live: null, framer: h != null ? { h } : null, dH: null, step: null, mode };
       if (h != null && h > tol && !(mr.attrs && mr.attrs.visible === false)) { rec.cause = `no live box at ${w}, but Framer shows it ${r2(h)} px tall`; fails.push(`${s.num}-${w}: ${rec.cause}`); }
       else rec.cause = h == null ? `no live box at ${w}; not measured on Framer` : null;
       records.push(rec);
@@ -257,12 +258,12 @@ export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile 
     const flowSum = r2(flow.reduce((n, s) => n + (fr[s.num].h || 0), 0)), liveSum = r2(flow.reduce((n, s) => n + s.h, 0));
     // The page as a whole: Framer height = live height + what the unbuilt rows are off by.
     if (shot && live) {
-      const owed = records.filter((r) => r.w === w && r.flow && r.row !== "built" && r.dH != null).reduce((n, r) => n + r.dH, 0);
+      const owed = records.filter((r) => r.w === w && r.flow && r.row !== "built" && r.row !== "same" && r.dH != null).reduce((n, r) => n + r.dH, 0);
       const diff = r2(shot.h - live.h - owed);
       if (Math.abs(diff) > flow.length + tol) fails.push(`page ${w}: Framer ${shot.h}, live ${live.h}${owed ? `, unbuilt rows ${r2(owed)}` : ""}: ${diff} px no section explains`);
     }
     perWidth[w] = { breakpoint: res.breakpoints[w], mode, framerHeight: shot ? shot.h : null, breakpointHeight: m && m.rect ? r2(m.rect.height) : null, framerSections: flowSum,
-      liveHeight: live ? live.h : null, liveSlots: liveSum, unbuilt: records.filter((r) => r.w === w && r.row !== "built").map((r) => r.num), compare: null, sectionCompares: [] };
+      liveHeight: live ? live.h : null, liveSlots: liveSum, unbuilt: records.filter((r) => r.w === w && r.row !== "built" && r.row !== "same").map((r) => r.num), compare: null, sectionCompares: [] };
     console.log(`Framer sections add up to ${flowSum}${shot ? ` (screenshot ${shot.h})` : ""}. Live slots add up to ${liveSum}${live ? ` (screenshot ${live.h})` : ""}.`);
     if (live && Math.abs(live.h - liveSum) > flow.length + tol) notes.push(`live slots at ${w} add up to ${liveSum}, the live page is ${live.h}: some space on the live page belongs to no section`);
 
@@ -301,7 +302,7 @@ export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile 
             const rec = records.find((r) => r.w === w && r.num === c.num);
             if (rec) (rec.colour ||= []).push({ where: c.where, live: c.live, framer: c.framer });
             if (d > 48) {
-              const msg = `${c.num}-${w}: the space ${c.where} is rgb(${c.framer.join(",")}) on Framer, rgb(${c.live.join(",")}) live. Set the fill of the replica's primary (FIX "$primary"), or of the 1200 primary when 1200 is wrong too`;
+              const msg = `${c.num}-${w}: the space ${c.where} is rgb(${c.framer.join(",")}) on Framer, rgb(${c.live.join(",")}) live. Set the fill of the replica's primary (FIX "$primary"), or of the 1440 primary when 1440 is wrong too`;
               if (rec && rec.row === "built") { fails.push(msg); rec.cause = [rec.cause, "owned space has the wrong colour"].filter(Boolean).join("; "); } else notes.push(msg);
             }
           }
@@ -323,7 +324,7 @@ export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile 
   }
   if (browser) await browser.close();
   if (res.widened && res.widened.length) console.log(`\nSet to width 100%: ${res.widened.join(", ")}`);
-  if (res.kept && res.kept.length) console.log(`Kept on the 1200 variant: ${res.kept.join(", ")}`);
+  if (res.kept && res.kept.length) console.log(`Kept on the Desktop variant: ${res.kept.join(", ")}`);
   for (const w of widths) { if (perWidth[w].compare) console.log(`Compare image: ${perWidth[w].compare}${(perWidth[w].compareParts || []).length ? `\nIn parts (open these, top to bottom): ${perWidth[w].compareParts.join(", ")}` : ""}`); for (const c of perWidth[w].sectionCompares) console.log(`Section compare: ${c}`); }
   for (const n of notes) console.log(`Note: ${n}`);
   const pass = !fails.length;

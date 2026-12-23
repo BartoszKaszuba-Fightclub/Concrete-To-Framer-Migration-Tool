@@ -1,13 +1,13 @@
 ---
 name: build-in-framer
-description: Builds one captured page in Framer after sections-prompt.md exists. Phase "setup" opens the branch, exports color and text styles, and writes one brief per organism. Phase "assemble" places the built organisms on one page and writes build-report.md. Organism workers run between the two phases. Does not open the source website.
+description: Builds one captured page in Framer after sections-prompt.md exists. Phase "setup" opens the branch, exports color and text styles, and writes one brief per template. Phase "assemble" places the built templates on one page and writes build-report.md. Template workers run between the two phases. Does not open the source website.
 ---
 
 # Build in Framer
 
-You run in two phases. The parent tells you which one. Between them, one organism worker per brief builds the organisms. All state lives in files in the build folder, so a fresh agent can run either phase.
+You run in two phases. The parent tells you which one. Between them, one template worker per brief builds the templates. All state lives in files in the build folder, so a fresh agent can run either phase.
 
-Build from the files the parent names. Read lengths, colours, labels, and hrefs from the digests and the token file. Leave node ids, labels, and pixels from a previous site out of this build. Leave the source website closed. Do not recapture.
+Build from the files the parent names. Read lengths, colours, labels, and hrefs from the digests. Style ids are in `framer-api.md`. Open the token file only for a style id that file does not name. Leave node ids, labels, and pixels from a previous site out of this build. Leave the source website closed. Do not recapture.
 
 ## Paths
 
@@ -44,41 +44,43 @@ Start only after the parent confirms `sections-prompt.md` exists.
 4. Follow part A of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Write each style name and its Framer id in `run.md` under `Styles`.
    Then make the preview page (see "Preview page") and write its id and path in `run.md`.
    Then write `<build>/framer-api.md`: the tool names, the project id, the run branch id, the preview page id and path, the Assets folder ids, and the exact calls that worked for opening the branch, creating a folder reference, and applying a colour style and a text style. Write the session handle of this phase in it too. Workers read it before their first Framer call and use that handle.
-5. Write one brief per organism. See "Briefs" below.
+5. Write one brief per template. See "Briefs" below.
 6. Set `Setup done` and `Status: building` in `run.md`. Return to the parent the list of brief paths, in prompt order, and the session handle. Stop.
 
-Do not build an organism in this phase.
+Do not build a template in this phase.
 
 ## Briefs
 
-One brief per `###` block in `sections-prompt.md`, overlays included. File name `<build>/NN-<kebab name>.md`, where NN is the block order from 01. Use the template at the end of this file.
+One brief per `###` block under Templates, or under Organisms when the prompt still uses that heading, overlays included. File name `<build>/NN-<kebab name>.md`, where NN is the block order from 01. Use the template at the end of this file.
 
-Build roots. A block's `Digests:` line lists every digest inside that band, including digests that sit inside another listed digest. A listed digest is a build root when none of its nodes is a node in another, larger listed digest. A digest can be folded into a parent digest without its root (the parent kept its children but skipped the wrapper); it is still nested. Only build roots become layers. The other listed digests are already inside a root. List them under `Nested` so the worker can see the repeats, and tell it not to build them again.
+Build roots. A block's `Digests:` line lists every digest inside that band, including digests that sit inside another listed digest. A listed digest is a build root when none of its nodes is a node in another, larger listed digest. A digest can be folded into a parent digest without its root (the parent kept its children but skipped the wrapper); it is still nested. Only build roots become layers. The other listed digests are already inside a root. List them under `Nested` so the worker can see the repeats, and tell it not to build them again. When the block has `Build root:`, that structure node is the build root, and the worker plans the clip digest that holds it.
 
 When a block has more than one build root, order them by the y of their root node, then x.
 
+Components first. The template block's `Components:` line names the button, card, and form digests. A button look is one Buttons component. Each card is its own Cards component, named from its title. A form is one Forms component. List each one under `Create` on the earliest brief that contains it, and under `Wait` on every later brief that uses the same button look or the same form. The brief's own template stays in Templates and is assembled from those components.
+
 ## Preview page
 
-Pictures and sizes of Framer work come from the published branch preview, never from a Framer screenshot. See `.cursor/SKILLS/SCREENSHOTS.md`. The preview shows only pages, so setup makes one page for the organism checks:
+Pictures and sizes of Framer work come from the published branch preview, never from a Framer screenshot. See `.cursor/SKILLS/SCREENSHOTS.md`. The preview shows only pages, so setup makes one page for the template checks:
 
 - It is a web page named `agent preview`, at the path `/agent-preview`.
-- Its Desktop breakpoint is 1200 px wide, with layout stack, vertical, height auto.
-- An organism worker places one instance of its own component on it, named `preview NN`, publishes the branch preview, and measures that instance with `scripts/framer/preview.mjs --path /agent-preview --layer "preview NN"`.
+- Its Desktop breakpoint is 1440 px wide, with layout stack, vertical, height auto.
+- A template worker places one instance of its own component on it, named `preview NN`, publishes the branch preview, and measures that instance with `scripts/framer/preview.mjs --path /agent-preview --layer "preview NN"`.
 - Phase "assemble" deletes the page after its check, so it never reaches main.
 
 This page is the one exception to "Do not change routes".
 
-## Organism workers
+## Template workers
 
-The parent starts one worker per brief, with skill `.cursor/SKILLS/BUILDER/ORGANISM.md`. If you were started without a parent that can start workers, and you have a subagent tool yourself, start them. Otherwise run `ORGANISM.md` yourself, one brief at a time, in brief order.
+The parent starts one worker per brief, with skill `.cursor/SKILLS/BUILDER/TEMPLATE.md`. If you were started without a parent that can start workers, and you have a subagent tool yourself, start them. Otherwise run `TEMPLATE.md` yourself, one brief at a time, in brief order.
 
 ## Phase "assemble"
 
 Start when the parent says the workers are done.
 
 1. Read `run.md` and every `<build>/NN-*.result.md`. Open the project on the branch in `run.md`. If a result names a child branch, merge it into the run branch now, as "Framer" says.
-2. A brief with no result file, or a result whose status is not `done`, is built once more now, by you, with `ORGANISM.md`. If it still fails, keep its status and go on. Do not stop the run for one organism.
-3. Follow `.cursor/SKILLS/BUILDER/LAYOUT.md`. Place every organism that has a component. A missing organism leaves its band empty and is a report line.
+2. A brief with no result file, or a result whose status is not `done`, is built once more now, by you, with `TEMPLATE.md`. If it still fails, keep its status and go on. Do not stop the run for one template.
+3. Follow `.cursor/SKILLS/BUILDER/LAYOUT.md`. Place every template that has a component. A missing template leaves its band empty and is a report line.
 4. Check the page in the published branch preview, as `.cursor/SKILLS/SCREENSHOTS.md` says. Run `scripts/framer/publish-preview.js`, then `node scripts/framer/preview.mjs --url <preview url> --path <page path> --width <width> --page --boxes <build>/page-boxes.json --out <build>/page-framer.png --live <the Screenshot path> --live-top 0`. Compare each instance's y and height in the boxes file with the brief's Bounds. Open the compare parts it prints, top to bottom, and compare them with the source band by band. A difference above 4px is fixed once, then recorded. Do not take a Framer screenshot.
    Then delete the preview page `/agent-preview` and the instances on it, and read back that the page is gone.
 5. Set `Finished` and `Status: assembled` in `run.md`. Write `<cap>/build-report.md`. See "Report".
@@ -92,11 +94,11 @@ Use native Framer layers. A code component or override is allowed only for one n
 
 ### Components
 
-Build the components first. A component is one visible part. Put each one in exactly one Assets folder from part A of `TOKENGEN.md`: Buttons, Navigation, Cards, Templates, Forms, or Specials. A page section is assembled from those components and lives in Templates. Do not build a section as loose frames.
+Build the components first. A component is one visible part. Put each one in exactly one Assets folder from part A of `TOKENGEN.md`: Buttons, Navigation, Cards, Templates, Forms, or Specials. A page template is assembled from those components and lives in Templates. Do not build a template as loose frames.
 
 A layer the site shows at one or more widths, or on hover, stays in its component. Hide it at the widths where the site does not show it. Delete a layer the site never shows. A spacer that only holds a gap is deleted. The gap goes on the parent.
 
-Same look is one component. Look is the fill, the text colour, the border, the radius, and the font. Text that changes is a property. A different look is a second component.
+Each card is its own component, named from its title. Write that card's title, text, and image on its layers. A button is one component per look. The label of a button may be a property. A different button look is a second component.
 
 ## Who builds a component
 
@@ -104,7 +106,7 @@ Setup decides this before any worker starts. A component belongs to the earliest
 
 The orchestrator still starts every brief at once. A worker builds the components under its own `Create` first, and writes each Framer id and folder into its result file. It waits only when it is about to place a component from `Wait`, and it waits by reading the owner's result file until `Status` is `done`. It does not look in the Assets panel to see if the other agent has finished. When that status is `failed`, it writes a Missing line and builds the rest of the section.
 
-Build one layer per layout-plan entry that is not `skip`, nested as in the digest and ordered as the plan's `order`. Text wrappers from the plan are extra layers. A spacer whose only job is a gap is not a layer.
+Build one layer per layout-plan entry that is not `skip`. Nest each kept layer under the nearest kept ancestor, in the plan's `order`. A text shell the plan skips is not a layer: the text sits in the parent. A spacer whose only job is a gap is not a layer.
 
 A node whose `styles.fill.backgroundColor` has alpha above 0 is its own frame. Fill it with the colour style named by `tokens[styles.fill.ref].proposal.name` when that name is that colour, including alpha. A transparent fill leaves the frame fill unset. The visible colour is then the nearest ancestor in an open digest that has a non-transparent fill. A `backgroundImage` with status `value` sits on that colour. Paint a band with its own colour token.
 
@@ -118,11 +120,11 @@ An inline link stays inside its text run. It is not its own layer. Box size does
 
 When a digest asset alt or a link destination was edited in the file, use the edited value.
 
-Name every layer with its plan id (for example `n-000582 Intro wrap`; a spacer is `n-000582 spacer`; the text label inside a button or link frame is `n-000582-text`). The breakpoint phase finds layers by these names, so a layer without its plan id cannot get a breakpoint patch. Keep the names when you fix a layer later.
+Name every layer with the plan `name` (for example `Card title n-000268`, `Logo n-000267`, `Cards n-000300`). The capture id stays at the end of the name so a later check can find the layer. Keep the names when you fix a layer later.
 
 No Framer program takes a screenshot (`tree.screenshot`, `api.screenshot`), and no agent uses a Playwright or browser MCP tool for a picture. Pictures and sizes come only from `scripts/framer/preview.mjs` on the published branch preview: `.cursor/SKILLS/SCREENSHOTS.md`. The exec tool puts every Framer screenshot into the agent's context, and an image with extreme dimensions ends the chat.
 
-Do not add the 810 or 390 breakpoint in this skill. The breakpoint phase (`.cursor/SKILLS/BREAKPOINTS.md`) adds them after assembly, on the same branch. It may also add layers that only 810 or 390 needs to an organism's primary, with `visible: false` and named after their capture id. Leave such layers in place. Do not change routes. Do not edit main.
+Do not add the 1920, 810 or 390 breakpoint in this skill. The breakpoint phase (`.cursor/SKILLS/BREAKPOINTS.md`) adds them after assembly, on the same branch. It may also add layers that only 1920, 810 or 390 needs to a template's primary, with `visible: false` and named after their capture id. Leave such layers in place. Do not change routes. Do not edit main.
 
 ## Report
 
@@ -135,7 +137,7 @@ Branch: <name> (<id>)
 Page: <name>
 Breakpoint: <width> x <height>
 Custom code: none | <the one named case>
-Organisms: <placed> of <briefs>
+Templates: <placed> of <briefs>
 Missing:
 - <one line per item from the result files and from assembly>
 Scorecard:
@@ -177,26 +179,27 @@ Notes:
 `<build>/NN-<kebab name>.md`:
 
 ```markdown
-# Brief NN: <organism name>
+# Brief NN: <template name>
 Project: <name>
 Branch: <name> (<id>)
 Role: <role from the prompt>
 Bounds: x <start> to <end>, y <start> to <end>
-Component: <organism name>, in Templates, assembled from the components built first into the folders in TOKENGEN part A
+Component: <template name>, in Templates, assembled from the components built first into the folders in TOKENGEN part A
 Create:
 - <component name>, folder <Buttons | Navigation | Cards | Templates | Forms | Specials>, look: <fill, text colour, border, radius, font>
 Wait:
 - <component name>, owner brief <NN>, result <path to that brief's result file>
 - none, when this brief creates every component it places
-Build roots, in order: <digest id> (<file>), ...
+Build roots, in order: <digest id> (<file>), or the prompt `Build root` node in its clip digest
 Nested, do not build again: <digest ids, or none>
+Components: <copied from the prompt>
 Contains: <copied from the prompt>
-Tokens: Database/digest/tokens/<slug>/<width>/tokens.json
+Tokens: style ids in framer-api.md. Open tokens.json only for a style id that file does not name.
 Digests: <cap>/digests/
 Screenshot: <path>, crop y <start> to <end>
 Missing in the capture: <warnings from the build-root digests and the nested digests, or none>
 Result file: <build>/NN-<kebab name>.result.md
-Skill: .cursor/SKILLS/BUILDER/ORGANISM.md
+Skill: .cursor/SKILLS/BUILDER/TEMPLATE.md
 Constraints: the Constraints section of .cursor/SKILLS/BUILDER/BUILDER.md
 Framer notes: <build>/framer-api.md
 Scratch folder: <scratchpad>/wNN/

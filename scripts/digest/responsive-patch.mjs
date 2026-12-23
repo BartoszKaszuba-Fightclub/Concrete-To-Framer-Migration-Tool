@@ -6,11 +6,11 @@
 // Framer replica variant. A structure difference a replica cannot follow (a moved
 // child, a new wrapper, a text that becomes a frame) blocks only the layers it touches:
 // the section is "partial" and the rest of the edit list still applies. Layers hidden
-// at 1200 that show at this width are listed in "shown" (bp-extra.mjs builds them).
+// at 1440 that show at this width are listed in "shown" (bp-extra.mjs builds them).
 // Nothing here talks to Framer.
 //
 // Usage: node scripts/digest/responsive-patch.mjs
-//   --base-structure <1200 structure.json> --base-digest <1200 digest.json>
+//   --base-structure <1440 structure.json> --base-digest <1440 digest.json>
 //   --target-structure <w structure.json>  --target-digest <w digest.json>
 //   --organism <name> --width <w> [--out patch.json]
 
@@ -70,7 +70,7 @@ for (const [id, n] of Object.entries(bs)) (baseBySelector[n.selector] ||= []).pu
 const b2t = (bid) => { const s = bs[bid] && bs[bid].selector, h = s ? bySelector[s] || [] : []; return h.length === 1 ? h[0] : h.length > 1 ? "ambiguous" : null; };
 const t2b = (tid) => { const s = ts[tid] && ts[tid].selector, h = s ? baseBySelector[s] || [] : []; return h.length === 1 ? h[0] : null; };
 const flat = (p) => (p.rowFrames && p.rowFrames.length ? p.rowFrames.flatMap((r) => r.order || []) : p.order || []);
-// A wrapper the 1200 plan folded away, because it was exactly the size of its only child, can be a
+// A wrapper the 1440 plan folded away, because it was exactly the size of its only child, can be a
 // frame of its own at a narrower width, where its parent is wider and places it (zeppelin-cat footer:
 // 552 > 553 > 554 at every width; at 810 and 390 the parent's padding centres 553). The page is the
 // same, so nothing moves: fold that wrapper at the target width too, and its child takes its place.
@@ -105,12 +105,12 @@ const same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
 // A structure difference blocks only the layers it touches (blocker.layers). The rest of the edit list
 // is still written and applied. Differences a replica can follow become edits:
 //   a layer that is gone or hidden at the target width        -> visible: false
-//   a layer hidden at 1200 that shows at the target width     -> listed in "shown"; bp-extra.mjs builds it hidden
+//   a layer hidden at 1440 that shows at the target width     -> listed in "shown"; bp-extra.mjs builds it hidden
 //   spacers that do not fit the target spacing                -> spacers hidden, the target gap
-//   row frames (wrapped rows at 1200) and one line at target  -> each row turned into the target direction
+//   row frames (wrapped rows at 1440) and one line at target  -> each row turned into the target direction
 //   the same children in another order                        -> $order
 const patches = [], blockers = [], listed = new Set(), live = {}, shown = [], notes = [];
-for (const f of folded) notes.push(`${f}: wrapper folded at target width, as at 1200 (same size as its only child; the parent places the child)`);
+for (const f of folded) notes.push(`${f}: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)`);
 const block = (node, why, layers = [node]) => blockers.push({ node, why, layers });
 for (const [id, p] of Object.entries(bp)) {
   if (p.synthetic) continue; // row frames are handled with their parent
@@ -144,14 +144,14 @@ for (const [id, p] of Object.entries(bp)) {
   if (!layoutSwitch && p.layout !== t.layout) { block(id, `layout changes: ${p.layout} -> ${t.layout}`); keepLayout = false; }
   const rowSet = {};
   if (p.kind === "frame") {
-    // Children: the visible 1200 children against the target children, both as 1200 ids.
+    // Children: the visible 1440 children against the target children, both as 1440 ids.
     const bVis = flat(p).filter((c) => !c.includes("/") && shows(c));
     const tKids = [];
     for (const tc of flat(t)) {
       if (tc.includes("/")) continue;
       const bc = t2b(tc);
-      if (!bc || !bs[bc]) { block(id, `child ${tc} at target width has no element at 1200`); keepLayout = false; continue; }
-      if (!bp[bc] || bp[bc].kind === "skip") continue; // hidden at 1200: an extra layer (bp-extra.mjs)
+      if (!bc || !bs[bc]) { block(id, `child ${tc} at target width has no element at 1440`); keepLayout = false; continue; }
+      if (!bp[bc] || bp[bc].kind === "skip") continue; // hidden at 1440: an extra layer (bp-extra.mjs)
       if (bParent[bc] !== id) { block(bc, `moves from ${bParent[bc] || "outside this digest"} into ${id} at target width`, [bc, id]); keepLayout = false; continue; }
       tKids.push(bc);
     }
@@ -161,7 +161,7 @@ for (const [id, p] of Object.entries(bp)) {
     const bOrder = bVis.filter((c) => tKids.includes(c)), tOrder = tKids.filter((c) => bOrder.includes(c));
     const bRows = p.rowFrames || [], tRows = t.rowFrames || [];
     if (bRows.length && !tRows.length) {
-      // 1200 wrapped the children into row frames; the target has one line. Same children, same order:
+      // 1440 wrapped the children into row frames; the target has one line. Same children, same order:
       // turn every row into the target direction, so the rows read as one column or one row.
       if (keepLayout && t.layout === "stack" && same(bOrder, tOrder)) {
         for (const r of bRows) rowSet[r.id] = t.direction === "vertical" ? { stackDirection: "vertical", gap: t.gap || "0px" } : { width: "auto", gap: t.gap || "0px" };
@@ -210,7 +210,7 @@ for (const [id, p] of Object.entries(bp)) {
         const z = tsp.map((x) => num(x.size)).filter((x) => x != null).sort((a, b) => a - b);
         set.gap = `${z[Math.floor(z.length / 2)]}px`; from.gap = p.gap;
         notes.push(`${id}: spacing differs per child at target width; gap set to the median spacer (${set.gap})`);
-      } else notes.push(`${id}: 1200 spacers hidden, target gap used`);
+      } else notes.push(`${id}: 1440 spacers hidden, target gap used`);
     }
   }
   // Opacity can change per width (a decoration that fades on narrow screens).
@@ -224,18 +224,18 @@ for (const [id, p] of Object.entries(bp)) {
   if (Object.keys(set).length) patches.push({ node: id, selector: sel, tag: p.tag, set, from });
   for (const [rid, s] of Object.entries(rowSet)) patches.push({ node: rid, selector: sel, tag: "row", kind: "row", set: s, from: {} });
 }
-// Target layers with no 1200 element at all: content that only this width has. Only an extra layer
-// in the 1200 build can carry them, and it has no capture id to be found by. Layers hidden at 1200 are not here.
+// Target layers with no 1440 element at all: content that only this width has. Only an extra layer
+// in the 1440 build can carry them, and it has no capture id to be found by. Layers hidden at 1440 are not here.
 for (const tid of Object.keys(tp)) {
   if (listed.has(tid) || tid.includes("/") || tp[tid].kind === "skip") continue;
   const bc = t2b(tid), top = !tReal[tid] || listed.has(tReal[tid]);
   if (bc && bs[bc]) {
-    // In the 1200 page but not built there (display none at 1200, so the digest left it out): an extra layer.
+    // In the 1440 page but not built there (display none at 1440, so the digest left it out): an extra layer.
     if (top && !(bp[bc] && bp[bc].kind !== "skip") && !shown.includes(bc)) shown.push(bc);
     continue;
   }
   if (tReal[tid] && !t2b(tReal[tid])) continue; // report only the topmost one
-  block(tid, "only at target width, no element at 1200", []);
+  block(tid, "only at target width, no element at 1440", []);
 }
 
 // absoluteChildren entries become left/top/width/height on the child itself.

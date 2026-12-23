@@ -24,7 +24,7 @@ A hook blocks Framer programs that screenshot (`scripts/hooks/no-framer-screensh
 
 1. **Put the work on a page.** The preview shows only pages.
    - A breakpoint replica is shown on the page by its run program.
-   - A 1200 organism goes on the preview page (`BUILDER.md`, "Preview page").
+   - A 1440 template goes on the preview page (`BUILDER.md`, "Preview page").
 2. **Publish the branch preview.** Run `scripts/framer/publish-preview.js` with the Framer exec tool, passing the whole file as `program`. A run program and `page-run.js` publish at their end. Either way:
    - Only the branch preview is updated. On main, or with staging or production as the target, nothing is published and the program stops.
    - The result gives the preview URL.

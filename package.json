@@ -6,6 +6,8 @@
   "scripts": {
     "test": "playwright test",
     "extract:generic": "node --import tsx scripts/generic-extractor/cli.ts",
+    "speed:score": "node scripts/speed/score.mjs",
+    "speed:score-test": "node scripts/speed/score.mjs --self-test",
     "poc:scrape": "node --import tsx poc/scrape-hero.ts",
     "poc:rebuild": "node --import tsx poc/rebuild-framer.ts",
     "poc": "npm run poc:scrape && npm run poc:rebuild"

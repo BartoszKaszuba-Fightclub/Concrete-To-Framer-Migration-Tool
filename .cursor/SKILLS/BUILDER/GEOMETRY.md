@@ -2,7 +2,7 @@
 
 ## Description
 
-The organism worker uses this to place its own organism's layers inside its component. Positions and sizes come from the measured geometry, through a layout plan. CSS spacing fields are for checking only.
+The template worker uses this to place its own template's layers inside its component. Positions and sizes come from the measured geometry, through a layout plan. CSS spacing fields are for checking only.
 
 ## Why a plan
 
@@ -22,8 +22,9 @@ Run it once per build root before step 1. Plans are data for later phases, so th
 - `frame`: a container. `layout` is `stack` or `grid`. A stack has `direction`, `padding`, `gap`, `distribution`, `alignment`, `order`, and sometimes `spacers` (when a stack has spacers its gap is 0, so a spacer is the whole space). `rowFrames` lists extra horizontal row frames for wrapping content; build each one as listed. `ownText` means the node's own glyphs need a text layer in this frame next to its element children. A grid has `gridColumnCount`, `gap` as "row column", `order`, and `gridColumnWidth` when every item has the same width. `width` and `height` are the frame's own size (`auto` or px). `absoluteChildren` lists children placed by `left` and `top` inside this frame.
 - `text`: a text layer. `width` is `auto` (hug), `1fr`, or px. `widthNote` says why or what to read from the screenshot. `lines` is the source line count. `wrapper` is present when the text node has its own padding, border, fill, or radius; it gives the wrapper's padding.
 - `leaf`: a box with no children (image, svg, empty shape) at `width` × `height`.
-- `instance`: a button or a card the plan stopped at. Place the component the brief names for that look. Do not build its children as layers. Name the instance with the plan id, a space, and the label, such as `n-000075 Account aanmaken`.
-- `skip`: no layer.
+- `instance`: a button or a card the plan stopped at. Place the component the brief names for that button look or for that card. Do not build its children as layers. Name the instance with the plan `name`, such as `Card Officiële CAT dealer n-000263`.
+- `skip`: no layer. A pass-through wrapper, a folded wrapper, a text column, a text shell, an absolute holder, and an unpainted component root are skip. The kept child takes that place in the parent `order`. A text column is an unpainted frame around one text, on a row or a column. The text keeps its measured width, and the parent takes the inset as padding when every sibling can share one alignment.
+- `componentRoot`: the frame the component starts from. When the digest root is an unpainted wrapper, this is the painted child.
 - `notes`: cases the plan could not express. Do what each note says, and record it under Missing.
 
 ## Steps
@@ -50,8 +51,8 @@ A CSS border sits inside the measured box. Framer draws its border inside the fr
 
 ### Text width
 
-Use the plan's width. The plan hugs single-line inline text and gives block text its column width. Framer's glyphs can measure a little wider than the browser's: when a text layer wraps to more lines than `lines`, set its width to `auto`, keep its alignment through the parent stack, and record it.
+Use the plan's width. The plan hugs single-line inline text and gives block text its column width. Framer's glyphs can measure a little wider than the browser's: when a text layer wraps to more lines than `lines`, set its width to `auto`, keep its alignment through the parent stack, and record it. Keep the plan width when `auto` makes the published text wider than its parent.
 
 ## Goal
 
-Every node on this organism's layer list is a layer in its component, at the place the plan gives it. Frame sizes, padding, gaps, alignment, and text widths are the plan's values, and every note is resolved or recorded.
+Every node on this template's layer list is a layer in its component, at the place the plan gives it. Each layer uses the plan `name`, such as `Section`, `Title`, `Cards`, `Card title`, or `Logo`, with the capture id at the end. Frame sizes, padding, gaps, alignment, and text widths are the plan's values, and every note is resolved or recorded.
