@@ -51,6 +51,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { setPage } from "./bp-state.mjs";
 import { writeParts } from "./bp-parts.mjs";
+import { BROWSER_ARGS } from "../browser-args.mjs";
 
 function size(b) {
   if (b[0] === 0x89 && b[1] === 0x50) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
@@ -154,7 +155,7 @@ export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile 
   const capOfSection = (num, w) => { const f = join(out, String(w), `${num}.json`); if (!existsSync(f)) return null; const e = JSON.parse(readFileSync(f, "utf8")); return [...new Set((e.roots || []).flatMap((r) => [r.baseRoot, ...Object.keys(r.plan || {})]).filter((c) => /^n-\d/.test(c || "")))]; };
   let browser = null;
   const pw = pv.url ? await import("../framer/preview.mjs") : null;
-  if (pv.url) { const { chromium } = await import("playwright"); browser = await chromium.launch(); }
+  if (pv.url) { const { chromium } = await import("playwright"); browser = await chromium.launch({ args: BROWSER_ARGS }); }
 
   for (const w of widths) {
     const { all, flow } = liveSlots(out, w, nums);
@@ -270,7 +271,7 @@ export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile 
     if (img && live) {
       try {
         const { chromium } = await import("playwright");
-        const browser = await chromium.launch();
+        const browser = await chromium.launch({ args: BROWSER_ARGS });
         const mime = img[0] === 0x89 ? "image/png" : "image/jpeg", fsrc = `data:${mime};base64,${img.toString("base64")}`;
         const mark = (side) => flow.map((s) => { const t = side === "l" ? s.top : fr[s.num].top; return `<div style="position:absolute;left:0;right:0;top:${t}px;border-top:2px solid #f0f"><span style="background:#f0f;color:#fff;padding:0 4px">${s.num}${side === "l" && (s.padTop || s.padBottom) ? ` +${s.padTop}/${s.padBottom}` : ""}</span></div>`; }).join("");
         const h = Math.max(live.h, shot.h);

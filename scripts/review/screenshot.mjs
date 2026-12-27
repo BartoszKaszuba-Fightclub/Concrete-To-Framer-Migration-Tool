@@ -14,6 +14,7 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { writeParts, PART } from "../digest/bp-parts.mjs";
 import { openPreview } from "../framer/preview.mjs";
+import { BROWSER_ARGS } from "../browser-args.mjs";
 
 const a = process.argv.slice(2);
 const arg = (k, d = null) => { const i = a.indexOf(`--${k}`); return i >= 0 ? a[i + 1] : d; };
@@ -25,7 +26,7 @@ if (!out || (!url && !file) || (url && file)) {
 
 mkdirSync(dirname(out), { recursive: true });
 const { chromium } = await import("playwright");
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: BROWSER_ARGS });
 try {
   if (file) {
     const buf = readFileSync(file);

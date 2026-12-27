@@ -10,7 +10,11 @@
     "speed:score-test": "node scripts/speed/score.mjs --self-test",
     "poc:scrape": "node --import tsx poc/scrape-hero.ts",
     "poc:rebuild": "node --import tsx poc/rebuild-framer.ts",
-    "poc": "npm run poc:scrape && npm run poc:rebuild"
+    "poc": "npm run poc:scrape && npm run poc:rebuild",
+    "review": "node scripts/review/review.mjs",
+    "review:freeze": "node scripts/review/freeze.mjs",
+    "review:compare": "node scripts/review/compare.mjs",
+    "review:test": "node scripts/review/selftest.mjs"
   },
   "keywords": [],
   "author": "",

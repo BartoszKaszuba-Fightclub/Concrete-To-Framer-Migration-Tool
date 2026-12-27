@@ -1,0 +1,37 @@
+// node cover-debug.mjs <site> <source index>: applies the Part A cover to one text and prints what happens (scratch only)
+import { readFileSync } from "node:fs";
+const [site, sIdx] = process.argv.slice(2);
+const L = "/tmp/claude-1000/s/201658195381/scratchpad/st/scripts/review/lib/";
+const { launch } = await import(L + "browser.mjs"); const { openFrozen, readNodes } = await import(L + "frozen.mjs"); const { collect } = await import(L + "collect.mjs");
+const dir = `/tmp/claude-1000/s/201658195381/scratchpad/st/Database/review/${site}/1440`;
+const source = JSON.parse(readFileSync(dir + "/source.json", "utf8"));
+const browser = await launch();
+const { page } = await openFrozen(browser, dir);
+await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; }" });
+const ids = readNodes(dir);
+const first = await page.evaluate(collect, { ids, mark: true });
+const { match } = await import(L + "match.mjs");
+const m = match(source, first, null);
+const b = m.pairs.find((p) => p.s === Number(sIdx))?.b;
+console.log("build index", b, "item", JSON.stringify({ kind: first.items[b].kind, shown: first.items[b].shown, box: first.items[b].box, text: first.items[b].text?.slice(0, 20) }));
+const info = await page.evaluate((k) => {
+  const el = document.querySelector(`[data-rv-text="${k}"]`);
+  const r = el.getBoundingClientRect();
+  const holder = el.parentElement;
+  const div = document.createElement("div");
+  div.setAttribute("data-selftest", "cover");
+  div.style.cssText = `position:absolute;left:0px;top:0px;width:${r.width}px;height:${r.height}px;background:rgb(255,0,0);z-index:2147483000;pointer-events:none;`;
+  el.appendChild(div);
+  const at = div.getBoundingClientRect();
+  div.style.left = `${r.left - at.left}px`; div.style.top = `${r.top - at.top}px`;
+  const d = div.getBoundingClientRect();
+  return { text: [r.left, r.top, r.width, r.height], cover: [d.left, d.top, d.width, d.height], holderTag: holder.tagName, holderPos: getComputedStyle(holder).position, textPos: getComputedStyle(el).position, textZ: getComputedStyle(el).zIndex, holderCls: holder.className.toString().slice(0, 40) };
+}, b);
+console.log(JSON.stringify(info));
+const got = await page.evaluate(collect, { ids, mark: false });
+const near = got.items.filter((it) => it.box && Math.abs(it.box[0]-info.cover[0])<3 && Math.abs(it.box[1]-info.cover[1])<30);
+console.log("items near the cover", JSON.stringify(near.map((it) => ({ i: it.i, kind: it.kind, shown: it.shown, fill: it.fill, box: it.box, layer: it.layer, fixed: it.fixed, opacity: it.opacity }))));
+console.log("after: shown", got.items[b].shown, "text", got.items[b].text?.slice(0, 20));
+const idx = got.items.findIndex((it) => it.text === first.items[b].text && it.kind === "text");
+console.log("same text found at", idx, got.items[idx]?.shown);
+await browser.close();

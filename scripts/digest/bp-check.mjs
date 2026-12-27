@@ -19,6 +19,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 import { updateRow } from "./bp-state.mjs";
+import { BROWSER_ARGS } from "../browser-args.mjs";
 
 const a = process.argv.slice(2);
 const arg = (k, d = null) => { const i = a.indexOf(`--${k}`); return i >= 0 ? a[i + 1] : d; };
@@ -58,7 +59,7 @@ const top = entry.liveTop != null ? entry.liveTop : Math.min(...entry.roots.filt
 // each block the layer named after its capture id. Sizes are the page's own, in CSS px.
 const { chromium } = await import("playwright");
 const { openPreview, measure, shoot, compare: makeCompare } = await import("../framer/preview.mjs");
-const browser = await chromium.launch();
+const browser = await chromium.launch({ args: BROWSER_ARGS });
 const rows = [];
 let framerShot = null, shown = null;
 const url = res.preview.url.replace(/\/$/, "") + (res.preview.page || "/");

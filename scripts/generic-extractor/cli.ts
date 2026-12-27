@@ -5,6 +5,7 @@ import { chromium } from "@playwright/test"
 import { fetchPageAsset, mediaReferences, saveCaptureAssets } from "./assets.ts"
 import { callBrowser, extract } from "./extract.ts"
 import { DEFAULT_CAPTURE_HEIGHT, DEFAULT_CAPTURE_STATE, selectCaptureWidth } from "./width.ts"
+import { BROWSER_ARGS } from "../browser-args.mjs"
 
 type ConsentFrame = { selector: string; box: { x: number; y: number; width: number; height: number } } | null
 
@@ -45,7 +46,7 @@ const nestingDir = join(o.out, "digest", "nesting", slug, String(selection.selec
 const shotDir = join(o.out, "Screenshots", slug, String(selection.selectedWidth), DEFAULT_CAPTURE_STATE)
 const snapDir = join(o.out, "snapshots", slug, String(selection.selectedWidth), DEFAULT_CAPTURE_STATE)
 
-const browser = await chromium.launch()
+const browser = await chromium.launch({ args: BROWSER_ARGS })
 const page = await browser.newPage({ viewport: { width: selection.selectedWidth, height } })
 
 try {
