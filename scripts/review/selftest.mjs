@@ -7,7 +7,7 @@
 //
 //   --part     data (planted mistakes in the data), silence (nothing is reported when nothing is wrong), scope (a review of one part), native,
 //              pages (mistakes made in real pages), pictures (mistakes in real pictures), review (review.mjs refuses
-//              wrong reviews). Default: all of them.
+//              wrong reviews, and the self-tests of problem, compare, present and record). Default: all of them.
 //   --site     one site: its data sets, pages and pictures. The other parts are left out.
 //   --only     one test of the data part, for example --only "one word changed".
 //   --all      every place in the data part, about three minutes. Without it 15 places per data set get each mistake.
@@ -338,6 +338,86 @@ test({
     }),
   }),
 });
+// ---------------------------------------------------------------- fonts known by their letters
+
+// The font check and the weight check compare the letters of a font file too. These cases give both pages letter rows.
+const OTHER_FONT = "Zyxwv Other";
+const weightStep = (w) => (w < 900 ? w + 100 : w - 100);
+// The letters of one font file: 62 widths and an ink amount, both made from a number. Other numbers give clearly other letters.
+const lettersLike = (n) => ({ widths: Array.from({ length: 62 }, (_, i) => 50 + (i % 7) * 3 + n * 2), ink: 10000 + n * 1000 });
+// A page with the letters of the fonts in rows [family, weight, n]. `near` gives the same letters a little differently
+// (0.3 px wider, 1 % more ink), as another copy of the same font file does.
+const lettersPage = (rows, italic, near = false) => ({
+  letters: rows.map(([family, weight, n]) => {
+    const l = lettersLike(n);
+    return { family, weight, italic, widths: l.widths.map((w) => (near ? w + 0.3 : w)), ink: near ? Math.round(l.ink * 1.01) : l.ink };
+  }),
+});
+// The source and the build of one font case. The source gets the letter rows `src`, the build the rows `bld` and its
+// text the family, weight and fakeBold given (fakeBold is left as it is when not given).
+function fontCase(st, j, { src, bld, family, weight, fakeBold, near = false }) {
+  const italic = st.source.items[j.s].style.italic === true;
+  const source = { ...st.source, page: { ...st.source.page, ...lettersPage(src, italic) } };
+  const edited = editItem(st.build, j.b, (it) => ({
+    ...it, style: { ...it.style, family, weight, weightSeen: weight, ...(fakeBold === undefined ? {} : { fakeBold }) },
+  }));
+  return { source, build: { ...edited, page: { ...edited.page, ...lettersPage(bld, italic, near) } } };
+}
+// A text on both pages with the same family and the same weight a visitor sees.
+const sameFontText = (b, s) => b.kind === "text" && Boolean(b.style) && Boolean(s.style)
+  && b.style.family === s.style.family && b.style.weightSeen === s.style.weightSeen;
+
+test({
+  name: "font under another name", kind: "silent",
+  candidates: (st) => onItems(st, sameFontText),
+  plant: (st, j) => {
+    const { family: F, weightSeen: w } = st.source.items[j.s].style;
+    return fontCase(st, j, { src: [[F, w, 1]], bld: [[OTHER_FONT, w, 1]], family: OTHER_FONT, weight: w, near: true });
+  },
+});
+test({
+  name: "font under another name and number", kind: "silent",
+  candidates: (st) => onItems(st, sameFontText),
+  plant: (st, j) => {
+    const { family: F, weightSeen: w } = st.source.items[j.s].style;
+    return fontCase(st, j, { src: [[F, w, 1]], bld: [[OTHER_FONT, weightStep(w), 1]], family: OTHER_FONT, weight: weightStep(w) });
+  },
+});
+test({
+  name: "other weight under another name", expect: ["font-weight"],
+  candidates: (st) => onItems(st, sameFontText),
+  plant: (st, j) => {
+    const { family: F, weightSeen: w } = st.source.items[j.s].style;
+    return fontCase(st, j, {
+      src: [[F, w, 1], [F, weightStep(w), 2]], bld: [[OTHER_FONT, weightStep(w), 2]], family: OTHER_FONT, weight: weightStep(w),
+    });
+  },
+});
+test({
+  name: "other weight, same number", expect: ["font-weight"],
+  candidates: (st) => onItems(st, sameFontText),
+  plant: (st, j) => {
+    const { family: F, weightSeen: w } = st.source.items[j.s].style;
+    return fontCase(st, j, { src: [[F, w, 1], [F, weightStep(w), 2]], bld: [[OTHER_FONT, w, 2]], family: OTHER_FONT, weight: w });
+  },
+});
+test({
+  name: "another font, letters known", expect: ["font"],
+  candidates: (st) => onItems(st, sameFontText),
+  plant: (st, j) => {
+    const { family: F, weightSeen: w } = st.source.items[j.s].style;
+    return fontCase(st, j, { src: [[F, w, 1]], bld: [[OTHER_FONT, w, 3]], family: OTHER_FONT, weight: w });
+  },
+});
+test({
+  name: "bold made by the browser", expect: ["font-weight"],
+  candidates: (st) => onItems(st, (b, s) => sameFontText(b, s) && s.style.weightSeen >= 600 && s.style.fakeBold !== true && b.style.fakeBold !== true),
+  plant: (st, j) => {
+    const { family: F, weightSeen: w } = st.source.items[j.s].style;
+    return fontCase(st, j, { src: [[F, w, 1]], bld: [[F, w, 2]], family: F, weight: w, fakeBold: true });
+  },
+});
+
 test({
   name: "line height +2", expect: ["line-height"],
   candidates: (st) => onItems(st, (b) => b.kind === "text" && b.style),
@@ -959,8 +1039,10 @@ const MOVE_MEASURES = ["gap", "padding", "order", "overlap", "overflow"];
 function runJob(st, test, job) {
   const planted = test.plant(st, job);
   const build = planted.build;
-  const matched = match(st.source, build, st.scope);
-  const checks = check(st.source, build, matched, st.scope, planted.closeUps ?? {});
+  // A font case also changes the source: its letters are measured in each review (see lettersPage below).
+  const source = planted.source ?? st.source;
+  const matched = match(source, build, st.scope);
+  const checks = check(source, build, matched, st.scope, planted.closeUps ?? {});
   const r = judgeJob(st, test, job, planted, build, matched, checks);
   // The list of checks comes from the source only: a build with a mistake has the same ids, each one once.
   const ids = idProblem(st, checks);
@@ -1272,14 +1354,25 @@ async function reviewPart() {
   } finally {
     await plain.close();
   }
-  try {
-    await promisify(execFile)(process.execPath, [join(HERE, "compare.mjs"), "--self-test"], { timeout: 150000, maxBuffer: 8 * 1024 * 1024 });
-    lines.push("ok    compare.mjs --self-test: exit 0");
-  } catch (error) {
-    failing++;
-    lines.push(`FAIL  compare.mjs --self-test: exit ${error.code ?? "?"}; ${String(error.stderr || error.stdout || error.message).trim().split("\n").slice(-2).join(" | ").slice(0, 160)}`);
+  for (const { ok, line } of await Promise.all(OWN_TESTS.map(ownTest))) {
+    if (!ok) failing++;
+    lines.push(line);
   }
   return { lines, failing };
+}
+
+// The scripts that make the list of a problem, the verdict, the page and the record. Each has a self-test of its own.
+const OWN_TESTS = ["problem.mjs", "compare.mjs", "present.mjs", "record.mjs"];
+
+// Runs the self-test of one script in a process of its own.
+async function ownTest(script) {
+  try {
+    await promisify(execFile)(process.execPath, [join(HERE, script), "--self-test"], { timeout: 150000, maxBuffer: 8 * 1024 * 1024 });
+    return { ok: true, line: `ok    ${script} --self-test: exit 0` };
+  } catch (error) {
+    const last = String(error.stderr || error.stdout || error.message).trim().split("\n").slice(-2).join(" | ").slice(0, 160);
+    return { ok: false, line: `FAIL  ${script} --self-test: exit ${error.code ?? "?"}; ${last}` };
+  }
 }
 
 // ---------------------------------------------------------------- threads

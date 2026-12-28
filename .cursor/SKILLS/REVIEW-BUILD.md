@@ -1,6 +1,6 @@
 ---
 name: review-build
-description: Review a Framer build against its frozen source. Use when components or a page were just built on a branch preview, when someone asks what is wrong or missing in a build, or when a skill or script of the migration tool was changed.
+description: Review a Framer build against its frozen source. Use when components or a page were just built on a branch preview, or when someone asks what is wrong or missing in a build.
 ---
 
 The script measures; you explain. The three scores come only from `scripts/review/review.mjs`. Never type or estimate a score.
@@ -51,7 +51,7 @@ Read all of it: scores, notices, then the problems under "Fix first" (at most 15
 - **N other checks go away with it**: they fail from the same cause and already count in the scores. Repair the problem, review again, then look at the rest.
 - **in the build, but ...**: the part is in Framer, but a visitor does not see it: outside the page, fully see-through, cut off, covered by a thing that is named, draws nothing, its picture file does not load, or it has the same colour as its background. Repair it. Do not build it again.
 - **Because of it N things cannot be seen**: one wrong thing hides others. Repair that one thing. The hidden things are not missing.
-- **Measure** (or Measures, for a missing part): the id, for example `font-weight`. You need it for `--target` when you compare builds.
+- **Measure** (or Measures, for a missing part): the id, for example `font-weight`. You need it for `--measures` when a script must list every place with this problem.
 - **Look in:** the files where this kind of problem usually comes from. **Picture:** open the picture that each of the first five problems names (`<out>/pictures/NN.png`: source left, build right). A link has none, and a layer name or a style cannot be seen in it.
 - **Needs a person**: tell the user. Do not fix it.
 - A missing part plus "on the build but not on the source" in the same section: open the picture. It may be one thing built another way, or a pairing miss. Say which.
@@ -68,23 +68,7 @@ Done when: each problem has such a sentence. Then report to the user: the three 
 
 ## When you changed the tool
 
-1. Before the build, write down the one measure you expect to gain (for example `font-weight`, ids in `scripts/review/lib/measures.mjs`) and its `--in` id (a section, component or family id). Put it in your report.
-2. Build twice per site (publish each, see step 1), with the same scope as the old builds. Review each build as in step 2, with its own `--out`. The old builds are the record: two review folders per site. No record exists yet: if you have none, stop and tell the user.
-3. Compare:
-
-    node scripts/review/compare.mjs --old <old-a>,<old-b> --new <new-a>,<new-b> --target <measure> --in <in-id> --start <first-a>,<first-b> --out <file.md>
-
-   `--start` (the first builds) is optional. Every site needs two reviews in each group.
-4. Read the first line of the output and its "Next step":
-
-| First line | Exit | What to do |
-| --- | --- | --- |
-| KEEP | 0 | Keep the change. |
-| REVERT | 1 | Undo the change that the first reason names. Review again. |
-| NO PROOF | 3 | Look at the lost places first: right in the old builds, wrong in the new. If your change caused one, undo or repair it. If not, build once more and compare with three new builds. |
-| NOT COMPARABLE or crash | 2 or 4 | Fix each problem listed, then run again. A crash: report it. |
-
-5. Put the verdict and the lost places in your report. There is no register file yet.
+Read `.cursor/SKILLS/REVIEW-CHANGE.md`. It holds the loop: the list of a problem, its causes, the passes, the full test and the page that shows the work to the person.
 
 ## When a number looks wrong
 

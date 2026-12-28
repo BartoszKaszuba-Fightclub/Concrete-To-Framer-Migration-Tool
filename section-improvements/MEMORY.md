@@ -5,7 +5,7 @@ Updated 23 Dec 2026, 16:08. Rules, clock, one open bet, and closed tests. The se
 ## Rules
 
 - The job is a section prompt that names every visual band, keeps overlay bars, and lists the cards, buttons, and forms the builder places as components. Both sites finish, on `towmotive` and `zeppelin-cat`, at 1440.
-- Read `.cursor/SKILLS/SECTION-REVIEW.md` before any other work. That file is the loop.
+- Read `.cursor/SKILLS/REVIEW-CHANGE.md` before any other work. Its part `.cursor/SKILLS/SECTION-REVIEW.md` is the section loop.
 - After a change, check the written `sections-prompt.md` on both sites before the change stays. A missing band, a dropped overlay, a digest that is neither listed nor `Unlisted`, or a component the builder needs and the prompt omits means quality went backwards, and the change does not stay.
 - The 23 Dec frozen 1440 captures live in `section-improvements/frozen-2026-12-23/`. Current `Database` 1440 captures are the recapture from later that day.
 - The parent reads this file and writes one open bet. The parent does not start builder or breakpoint workers for a section bet.

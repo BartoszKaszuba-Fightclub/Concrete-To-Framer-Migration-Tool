@@ -145,12 +145,38 @@ export async function collect(args = {}) {
     const seen = list[0].v;
     return { seen, loaded: fs.some((f) => f.status === "loaded" && seen >= f.lo && seen <= f.hi) };
   };
+  // ---- letters: a font is known by the letters it draws, because Framer gives an uploaded font file another name
+  const ABC = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const letterRows = new Map();
+  let ictx = null;
+  const noteLetters = (family, weight, italic) => {
+    const key = [family, weight, italic].join("|");
+    if (letterRows.has(key)) return;
+    letterRows.set(key, null);
+    if (!ictx) { const c = doc.createElement("canvas"); c.width = 2400; c.height = 480; ictx = c.getContext("2d", { willReadFrequently: true }); }
+    const name = `"${family.replace(/["\\]/g, "\\$&")}"`;
+    const widths = (other) => { ictx.font = `${italic ? "italic " : ""}${weight} 100px ${name}, ${other}`; return [...ABC].map((ch) => ictx.measureText(ch).width); };
+    // A letter that the font does not have comes from the other font, so its width changes with that font.
+    const a = widths("monospace"), b = widths("serif");
+    if (a.some((w, i) => w !== b[i])) return;
+    ictx.clearRect(0, 0, 2400, 480);
+    for (let row = 0; row < 3; row++) ictx.fillText(ABC.slice(row * 21, row * 21 + 21), 20, 120 + row * 150);
+    const d = ictx.getImageData(0, 0, 2400, 480).data;
+    let ink = 0;
+    for (let i = 3; i < d.length; i += 4) ink += d[i];
+    letterRows.set(key, { family, weight, italic, widths: a.map(r2), ink: Math.round(ink / 255) });
+  };
   const styleOf = (s, lh, underline) => {
     const fam = firstFamily(s.fontFamily);
     const wanted = num(s.fontWeight);
     const italic = s.fontStyle !== "normal";
     const wo = weightOf(fam, wanted, italic);
     const fake = wanted >= 600 && wo.seen < 600 && s.getPropertyValue("font-synthesis-weight") !== "none";
+    // Only a font file that loaded has letters: the weight the visitor sees, and when the browser makes it bold, the file's own letters.
+    if (wo.loaded === true) {
+      noteLetters(fam, fake ? wanted : wo.seen, italic);
+      if (fake) noteLetters(fam, wo.seen, italic);
+    }
     const fillC = s.webkitTextFillColor;
     const colour = parseColour(fillC && fillC !== s.color ? fillC : s.color);
     return {
@@ -1057,9 +1083,12 @@ export async function collect(args = {}) {
       if (!within) codeParts.add(e.getAttribute("data-framer-name") || cls);
     }
   }
+  // Sorted, so that two runs give the same list. Rows of fonts that no text used are not measured, so they are not here.
+  const letters = [...letterRows.values()].filter((r) => r !== null)
+    .sort((a, b) => (a.family + "|" + a.weight + "|" + a.italic).localeCompare(b.family + "|" + b.weight + "|" + b.italic));
   const page = {
     url: location.href, title: doc.title, width: VW, height: html.scrollHeight, scrollWidth: html.scrollWidth,
-    publishedAt, isFramer, fonts,
+    publishedAt, isFramer, fonts, letters,
     brokenPictures: [...broken].sort(), codeParts: [...codeParts].sort(), notRendered: notRenderedBlocks.size,
   };
   return { page, layers: layerRows, items };

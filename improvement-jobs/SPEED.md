@@ -1,6 +1,6 @@
 # Speed review memory
 
-Updated 22 Dec 2026. Read this before a speed bet. The loop is `.cursor/SKILLS/SPEED-REVIEW.md`. Score with `node scripts/speed/score.mjs`.
+Updated 27 Dec 2026. Read this before a speed bet. The loop is `.cursor/SKILLS/REVIEW-CHANGE.md` with its part `.cursor/SKILLS/SPEED-REVIEW.md`. Score with `node scripts/speed/score.mjs`.
 
 ## Job
 
@@ -18,10 +18,11 @@ Historical, not a 1440 baseline:
 
 - Layout plan about 1 second on the old captures. Closed for speed.
 - `breakpoints.mjs` on `home`: 7.55 seconds.
-- Full builds: home 1200 about 41 minutes, zeppelin-cat 1200 about 78 minutes, home breakpoints 57 minutes, zeppelin-cat breakpoints 35 minutes. Sources: `improvement-jobs/MEMORY.md`, `docs/speed-10x-MEMORY.md`.
+- Full builds: home 1200 about 41 minutes, zeppelin-cat 1200 about 78 minutes, home breakpoints 57 minutes, zeppelin-cat breakpoints 35 minutes. Sources: the saved logs, counted on 17 Dec 2026 (git history of `improvement-jobs/MEMORY.md`, commit `1b0edc2`), and `docs/speed-10x-MEMORY.md`.
+- Record of 27 Dec 2026, four sections of Towmotive at 1440, no page and no breakpoints, Haiku agents on high effort: 14 and 15 minutes from the prompt to the last preview. The setup took 5 and 6 of them.
 - Saved logs do not store `framerExecs` or `publishes`. A new probe writes those counts in `clock.json`.
 
-Speed probes now build one representative organism at 1440. Building workers run as Grok 4.7 high. Breakpoints stay parked until that 1440 organism holds the floor. The 22 Dec full-page clocks below are history. The next bet waits for a new 1440 baseline under that probe.
+Speed probes now build one representative organism at 1440. Building workers run as Haiku agents on high effort. Breakpoints stay parked until that 1440 organism holds the floor. The 22 Dec full-page clocks below are history. The next bet waits for a new 1440 baseline under that probe.
 
 1440 full-page baseline buckets, from the 22 Dec run files. Collect and sections were skipped; the frozen captures were already on disk.
 
@@ -37,7 +38,7 @@ A bucket under 30 seconds is closed. Towmotive assemble is closed. Setup, organi
 
 ## Baseline runs
 
-One-organism 1440 probe, Grok 4.7 high:
+One-organism 1440 probe, Haiku agents on high effort:
 
 - towmotive organisms: missing
 - zeppelin-cat organisms: missing
@@ -61,7 +62,7 @@ Baseline quality misses stay recorded. They are not this session's work. Towmoti
 
 - layout-plan speed
 - `btn` and `card` class stop (`classes` field missing on digest nodes)
-- three-field text-style join
+- three-field text-style join (font, size and weight fit exactly one style for only 48 of 611 texts on home and 26 of 450 on zeppelin-cat)
 - counting turns from logs that do not store turns
 - in-process calls for `layout-plan` and `responsive-patch` (plans matched; the 78 minute line did not move)
 - `build-packet.mjs` as a speed claim without a Framer run
@@ -71,6 +72,10 @@ Baseline quality misses stay recorded. They are not this session's work. Towmoti
 ## Open bucket
 
 **organisms** is the largest open 1440 bucket from the full-page history: 495000 ms on towmotive and 347000 ms on zeppelin-cat. Those clocks do not score the one-organism probe. Measure a new organisms baseline on both sites before the next bet. Breakpoints stay parked.
+
+## Parked
+
+One Framer program that builds the whole page and publishes once, with no workers. Tried on 16 Dec 2026 on Towmotive (`docs/speed-10x-MEMORY.md`): at 1200 all 11 sections were within 4 px of the real height, at 810 7 of 11, at 390 5 of 11. It made plain layers, no components. The time of a whole page was not measured, and Zeppelin Cat was not tried. Its script `compile-organism.mjs` was never committed and is gone.
 
 ## Results
 

@@ -113,6 +113,7 @@ function prepare(source, build, matched, scope, closeUps) {
     isFramer: build.page?.isFramer === true,
     codeParts: build.page?.codeParts ?? [],
     srcWidth: source.page?.width, bldWidth: build.page?.width,
+    srcPage: source.page, bldPage: build.page,
     pairOf: new Map(), pairObj: new Map(), sOfB: new Map(),
     ordered: [], isVisible: new Set(), visBoxes: [], visLeaves: [], allVisLeaves: [],
     sectionItems: new Map(), frameLeaves: new Map(),
@@ -472,11 +473,7 @@ function textChecks(ctx, s) {
   wordsCheck(ctx, s);
   put(ctx, {
     s, measure: "font", deps, expected: st?.family ?? "none",
-    fn: () => {
-      if (!st || !bStyle()) return { ok: null, actual: bStyle()?.family ?? "none", note: "no text style on one side" };
-      const loaded = bStyle().loaded !== false;
-      return { ok: fam(st.family) === fam(bStyle().family) && loaded, actual: bStyle().family + (loaded ? "" : " (file not loaded)") };
-    },
+    fn: () => fontResult(ctx, st, bStyle()),
   });
   put(ctx, {
     s, measure: "font-size", deps, expected: px(st?.size),
@@ -484,11 +481,7 @@ function textChecks(ctx, s) {
   });
   put(ctx, {
     s, measure: "font-weight", deps, expected: String(st?.weightSeen ?? "none"),
-    fn: () => {
-      const result = numberResult(st?.weightSeen, bStyle()?.weightSeen, 0, String);
-      const fake = st?.fakeBold === true && bStyle() && bStyle().fakeBold !== true;
-      return fake ? { ...result, note: "the source font has no bold file, the browser makes it bold" } : result;
-    },
+    fn: () => weightResult(ctx, st, bStyle()),
   });
   // A line height or letter spacing that changed by the same factor as the text size is set as a part of that size.
   const withSize = (field) => (byId) => {
@@ -623,11 +616,7 @@ function fieldChecks(ctx, s) {
   });
   put(ctx, {
     s, measure: "font", deps, expected: st?.family ?? "none",
-    fn: () => {
-      if (!st || !bStyle()) return { ok: null, actual: bStyle()?.family ?? "none", note: "no text style on one side" };
-      const loaded = bStyle().loaded !== false;
-      return { ok: fam(st.family) === fam(bStyle().family) && loaded, actual: bStyle().family + (loaded ? "" : " (file not loaded)") };
-    },
+    fn: () => fontResult(ctx, st, bStyle()),
   });
   put(ctx, {
     s, measure: "font-size", deps, expected: px(st?.size),
@@ -2535,6 +2524,66 @@ function norm(text) {
 
 function fam(text) {
   return String(text ?? "").toLowerCase().replace(/[\s"'\-_]/g, "");
+}
+
+// ---------------------------------------------------------------- fonts: known by their letters
+
+// The same font file gives equal letters under every name. The next weight of a family differs by about 2 px and 10 % ink.
+const LETTER_PX = 0.5;
+const INK_SHARE = 0.02;
+
+const lettersOf = (page, style) => (page?.letters ?? []).find((r) => r.family === style.family && r.weight === style.weightSeen && r.italic === (style.italic === true)) ?? null;
+
+// True or false when both are known, else null.
+function sameLetters(a, b) {
+  if (!a || !b) return null;
+  return a.widths.every((w, i) => Math.abs(w - b.widths[i]) <= LETTER_PX) && Math.abs(a.ink - b.ink) <= INK_SHARE * Math.max(a.ink, b.ink);
+}
+
+// Two families are the same one when their names are the same, or when a weight of one has the letters of a weight of the other.
+export function sameFamily(pageA, familyA, pageB, familyB) {
+  if (fam(familyA) === fam(familyB)) return true;
+  const rows = (page, family) => (page?.letters ?? []).filter((r) => fam(r.family) === fam(family));
+  const b = rows(pageB, familyB);
+  return rows(pageA, familyA).some((x) => b.some((y) => sameLetters(x, y)));
+}
+
+// The font check of a text or a field: the family is the same one, and its file loaded. `st` is the source style, `b` the build style.
+function fontResult(ctx, st, b) {
+  if (!st || !b) return { ok: null, actual: b?.family ?? "none", note: "no text style on one side" };
+  const loaded = b.loaded !== false;
+  const sameName = fam(st.family) === fam(b.family);
+  const sameOne = sameName || sameFamily(ctx.srcPage, st.family, ctx.bldPage, b.family);
+  return {
+    ok: sameOne && loaded,
+    actual: b.family + (loaded ? "" : " (file not loaded)"),
+    ...(!sameName && sameOne ? { note: "another name, the same letters" } : {}),
+  };
+}
+
+// The weight check of a text. Without letters on both sides it is the number, as it always was.
+function weightResult(ctx, st, b) {
+  const result = numberResult(st?.weightSeen, b?.weightSeen, 0, String);
+  const fake = st?.fakeBold === true && b && b.fakeBold !== true;
+  const plain = fake ? { ...result, note: "the source font has no bold file, the browser makes it bold" } : result;
+  if (!st || !b) return plain;
+  const letters = sameLetters(lettersOf(ctx.srcPage, st), lettersOf(ctx.bldPage, b));
+  if (letters === null) return plain;
+  const numbersDiffer = String(st.weightSeen) !== String(b.weightSeen);
+  if (letters === true) {
+    return { ...plain, ok: true, ...(numbersDiffer ? { note: "another number, the same letters" } : {}) };
+  }
+  // Other letters. A number of one font file says nothing about another file: the same family with another name, or the
+  // browser making only one of the two bold, is a mistake even when the numbers are the same.
+  const namesDiffer = fam(st.family) !== fam(b.family);
+  const oneBold = (st.fakeBold === true) !== (b.fakeBold === true);
+  if ((namesDiffer || oneBold) && sameFamily(ctx.srcPage, st.family, ctx.bldPage, b.family)) {
+    const why = oneBold
+      ? (b.fakeBold === true ? "the browser makes this bold, the source has a font file for it" : "the source font has no bold file, the browser makes it bold")
+      : "the same number, but other letters";
+    return { ...plain, ok: false, note: numbersDiffer ? plain.note : why };
+  }
+  return plain;
 }
 
 function short(text, n = 60) {

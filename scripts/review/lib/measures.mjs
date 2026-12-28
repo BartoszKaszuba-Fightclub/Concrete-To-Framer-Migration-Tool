@@ -37,7 +37,7 @@ export const MEASURES = [
   { id: "field-there", group: "missing", m: null, name: "Field is there", question: "Is the form field on the page?", unit: null, tolerance: null, fixIn: [SECTIONS, LAYOUT, BUILDER] },
   { id: "link", group: "missing", m: null, name: "Link", question: "Does the link go to the same address?", unit: null, tolerance: null, fixIn: [TOKENGEN] },
 
-  { id: "font", group: "look", m: "M3", name: "Font", question: "Is the font the same family, and did its file load?", unit: null, tolerance: null, fixIn: [TOKENGEN, CONTENT, TOKENS] },
+  { id: "font", group: "look", m: "M3", name: "Font", question: "Is it the same font, and did its file load?", unit: null, tolerance: null, fixIn: [TOKENGEN, CONTENT, TOKENS] },
   { id: "font-size", group: "look", m: "M4", name: "Font size", question: "Is the text as big as on the source?", unit: "px", tolerance: 0.25, fixIn: [TOKENGEN, CONTENT, TOKENS] },
   { id: "font-weight", group: "look", m: "M5", name: "Font weight", question: "Is the text as bold as on the source?", unit: null, tolerance: null, fixIn: [TOKENGEN, CONTENT, TOKENS] },
   { id: "line-height", group: "look", m: "M6", name: "Line height", question: "Are the lines as far apart as on the source?", unit: "px", tolerance: 0.5, fixIn: [TOKENGEN, CONTENT, TOKENS] },

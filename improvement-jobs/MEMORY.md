@@ -1,62 +1,124 @@
 # Improvement jobs memory
 
-Updated 17 Dec 2026, 12:40. Rules, clock, one open bet, and closed tests.
+Updated 28 December 2026. This file holds the current state of the work on the tool, and every fault that is known. Read it before you choose a change. The goal and its rules are in `docs/improvement-pipeline.md`. The steps of one change are in `.cursor/SKILLS/REVIEW-CHANGE.md`.
 
-## Rules
+## Where we are
 
-- The job is a builder that finishes a page in about ten minutes, with components built, tokens migrated, and breakpoints built, and with no loss of quality. The whole pipeline finishes, on many sites.
-- Read `.cursor/SKILLS/BUILDER/BUILDER.md` before any other work. That file is the rules of the program.
-- After a change, check the picture with the repo scripts before the change stays. Publish the branch preview with `scripts/framer/publish-preview.js`, then run `node scripts/framer/preview.mjs`. That script runs Playwright, measures the published page, and saves the compare images. A section height more than 4px off the live height, lost text, or a new line break means quality went backwards, and the change does not stay.
-- No picture from a Playwright or browser tool, and no `tree.screenshot` or `api.screenshot`. The picture comes only from `preview.mjs`. The steps are in `.cursor/SKILLS/SCREENSHOTS.md`.
-- The parent reads this file and writes one open bet. The bet is one Framer program, one exec, and one publish. The parent does not start organism workers or breakpoint workers. The builder gets one packet and builds that bet.
-- A session is done when this file has the two-sentence result and one open bet. An empty open bet means the session is not done.
-- The builder packet holds the mechanism and the closed mechanism it must not repeat, the files it may change, the commands, the success numbers, and the quality check. Then it stops.
-- The builder does not pick the next bet and does not edit these rules.
-- Test on `home` and `zeppelin-cat`, each hypothesis twice. Write two sentences: what was tested and the success measure, then whether it was achieved, why, and which mechanism is closed.
-- Close the mechanism. The next bet uses the reason and names the closed mechanism it is not.
-- One mechanism gets two runs. A run is one generated Framer program, one exec, and one publish, then `preview.mjs`. Organism workers and breakpoint workers are the minutes. If the first run is not faster, or quality fails, that mechanism is closed. If the first run is faster and quality holds, the second run confirms it and the third run is a different mechanism on the same part. Tokens, components, breakpoints, and Framer turns stay open.
-- No third run on the same mechanism. Close it and write the next mechanism.
-- A step already under 30 seconds is closed for speed work. The next bet measures the largest bucket that has no number, or it can remove at least one minute from a full page.
-- Each open bet names which of components, tokens, and breakpoints it moves.
-- Quality check, from `preview.mjs`: section height within 4px of the live height, the same text, and a different line break written down.
-- The agent makes choices that change with the site's layout, content, or type. A script may run a step that is the same on every site.
-- No script that copies one site's classes, sizes, or structure.
-- A patch stays after the same command passes on both sites, twice.
-- The second time the same blocker appears, write one positive rule here.
-- When a fifth test directory exists, delete all five test directories. Keep the two-sentence results in this file.
-- A speed or quality claim is untested until Framer runs and preview.mjs checks home and zeppelin-cat. Script checks are a prefilter.
-- A missing number is a gap. Record it on the next real run. Do not close the question, and do not write a rule that forbids measuring it.
-- The agent may add facts to memory. It may not add standing rules unless you ask.
-- A script may prepare packets, plans, and patches. Bands, components, content, and repair stay with the agent. A script that decides those must be checked on the published page.
+| Step | State |
+| --- | --- |
+| 1. Review: compare a build with the real website, and say if a change made the tool better | Works in tests with invented builds. In `main` since 28 December 2026: from then on a test is refused when its branch changed the scoring, the frozen copies or the record. `review.mjs` compares a Framer build with a frozen copy of the website. Since 28 December 2026 a problem has a list of all its places, and a change is kept only when all of them are right. One browser test did not run yet, see "Faults in the review" |
+| 2. Record: save the scores of the tool as it is now. This is the benchmark | **Complete, 27 December 2026.** Two builds of Towmotive and two of Zeppelin Cat. Numbers: `review-runs/REGISTER.md` |
+| 3. First problem: repair it in passes, until it is right everywhere on both websites | **We are here.** The list of the first problem is ready: `review-runs/problems/dark-layers/`. No pass has started. The user says when |
+| 4. Loop: an agent repeats step 3 by itself | Not started. It waits until step 3 gave a verdict that a person agrees with |
 
-## Clock
+**Decision of the user, 27 December 2026: no improvement starts before the record is complete.** It is complete now. The first change starts when the user says so.
 
-- Layout plan is about 1 second on `home` and `zeppelin-cat` (test 01). Closed for speed.
-- `breakpoints.mjs` on `home`: 7.55 seconds (`docs/speed-10x-MEMORY.md`).
-- Full builds on record: zeppelin-cat 1200 about 78 minutes, Towmotive breakpoints about 98 minutes. Sources in `docs/speed-10x-MEMORY.md`.
-- Saved logs, counted twice on 17 Dec (test 04): home 1200 is 41 minutes, home breakpoints 57 minutes (22 rows, 46 cycles), zeppelin-cat 1200 is 78 minutes, zeppelin-cat breakpoints 35 minutes (20 rows, 38 cycles). The largest line is zeppelin-cat 1200, 78 minutes. The files have no agent-turn count and no exec count.
-- `compile-organism.mjs --check` on 17 Dec: home 71 ms, 11 sections ok; zeppelin-cat 52 ms, 10 sections ok. Re-run after the section-facts change: home 57 ms, zeppelin-cat 54 ms, same sections ok.
-- Section facts, test 05: home 60,317 bytes from 12,110,179 of digest JSON. Zeppelin-cat 63,321 bytes from 9,993,058. The script finishes in under a second. The section step reads that file and the screenshot.
-- Each breakpoint row program publishes the branch preview before it returns. The worker runs that program on every cycle.
-- The in-process plan and patch match the committed CLIs. They stay. A step of 7.55 seconds is not the 78 minute line.
+**Decision of the user, 27 December 2026: the record moves after every KEEP that the user approves.** Before that, the user sees the change in a fixed form: "Present" in `.cursor/SKILLS/REVIEW-CHANGE.md`.
 
-## Open
+**Decision of the user, 28 December 2026: a problem must be fixed fully, on both websites, before it goes into `main`.** Small passes, one folder per problem, and the suspected cause of what broke: "Fixed fully, in small passes" in `docs/improvement-pipeline.md`.
 
-- One Framer program builds the 1200 page and the 810 and 390 replicas for `home`, then the same for `zeppelin-cat`. It publishes once. No organism worker. No breakpoint worker. No publish inside a per-section row program.
-- This bet moves components, tokens, and breakpoints by putting them in that program. A component master is created there. It is not a later worker phase.
-- Success: wall clock from the start of the exec to the `preview.mjs` result under 8 minutes on each site. Section height within 4px of the live height where the compiler and the patch already agree. A miss that needs a compile-time fix stays a miss and does not go back through a fix cycle. Same text. A different line break is written down.
-- Closed mechanisms this bet must not repeat: layout-plan speed, the `btn` and `card` class stop, the three-field text-style join, counting turns from logs that do not store turns, and in-process calls for `layout-plan` and `responsive-patch`.
+The scores, the scope and the next actions of the record are in `review-runs/record-2026-12-27/NOTES.md`.
 
-## Parked
+## Faults in the tool
 
+Seen in the two Towmotive builds of the record (sections 04, 06, 07 and 09), in the review and in the pictures. Faults 23 and 25 to 31 are seen in the two Zeppelin builds (sections 03 and 06). None is repaired. Possible repairs are in `review-runs/IDEAS.md`, by the numbers used here.
 
+Two groups of faults already have a problem folder, with the list of all places and the suspected causes: the dark layers (1, 2, 3 and 27) in `review-runs/problems/dark-layers/`, and the weights of the bold texts (9, 25 and 26) in `review-runs/problems/bold-texts/`.
 
-## Tests
+**Main cause: a worker does not see all facts.** The digest of one section is 273 to 927 KB, and no agent reads that. Each worker wrote 14 to 25 small scripts to take facts out of it. What a script did not print, the worker did not know. The layout plan (4 to 9 KB) is the one file that every worker reads. It holds sizes, spaces and names. It says nothing about opacity, gradients or `::before` layers.
 
-- Tested `layout-plan.mjs` on every build root of the 1200 capture for home (13 roots, 745 ms then 1020 ms) and zeppelin-cat (20 roots, 1069 ms then 980 ms). The success measure was both sites under 30 seconds on both runs with no failed plan. It was achieved, so layout-plan speed is closed. The ten-minute budget is spent in agent and Framer turns.
-- Tested the `btn` and `card` class stop in `layout-plan.mjs` on those build roots, twice per site. The success measure was at least one instance on both sites. It was not achieved (home 0 of 588 plan entries, zeppelin-cat 0 of 447, both runs), because the digest nodes store no `classes` field. That class stop is closed.
-- Tested a join of each text node to one text style by font family, size, and weight on home (611 nodes, 48 unique, 537 ambiguous, 26 missed, 105 ms then 45 ms) and zeppelin-cat (450 nodes, 26 unique, 360 ambiguous, 64 missed, 69 ms then 36 ms). The success measure was a unique match for at least 80 percent of text nodes on both sites, with the same counts on the second run. The counts matched and the rate was not achieved, so this three-field join is closed.
-- Tested the saved logs twice with `count-turns.mjs`. The outputs matched. The largest line is zeppelin-cat 1200 at 78 minutes. `agentTurns` and `framerExecs` are null, so counting them from these logs is closed.
-- Tested `section-facts.mjs` through `check-facts.mjs` on home and zeppelin-cat, each twice. The success measure is identical facts on both runs, facts under half the digest bytes, and the assignment rule placing every digest on the same organism, or under `Unlisted`, as the current `sections-prompt.md`. Re-checked after the rule change: home 124 of 124 and zeppelin-cat 122 of 122, 0 mismatches (home 60,317 of 12,110,179 bytes, zeppelin-cat 63,321 of 9,993,058). The section step now reads that file. The open bet was left as it stood.
-- Tested the uncommitted in-process `planDigest` and `buildPatch` against the committed CLIs. Plans matched on 13 home roots and 20 zeppelin-cat roots. Patches matched for `clip-01` at 810 and 390 on both sites, and for home `cmp-036` at 810, home `cmp-039` at 390, zeppelin-cat `cmp-030` at 810, and zeppelin-cat `cmp-037` at 390. Adhoc digests matched `cli.ts` for home 810 `n-000003` (39 nodes), home `n-000105` (131076 bytes), and zeppelin-cat `n-000041` (108006 bytes). The change stays. It does not move the 78 minute line.
-- Tested `build-packet.mjs` on home and zeppelin-cat at 1200, each twice. The success measure was identical proofs, every plan id present, the same build roots as the briefs, packet bytes at or under a quarter of the build-root digest, and programs with no publish and no screenshot. It was achieved (home 48,348 of 4,184,901 bytes, 525 plan ids, 115 text styles, 207 of 207 colours; zeppelin-cat 49,261 of 3,142,065 bytes, 408 plan ids, 95 text styles, 148 of 148 colours). The organism worker now runs that one program and does not publish. Assemble publishes once. Framer was not run, so this does not move the minute line. The open bet was left as it stood.
+### Wrong in both builds
+
+The tool causes these.
+
+| No. | Fault | Cause |
+| --- | --- | --- |
+| 1 | Section 04: the black layer (40 %) over the six photos is missing, so the white titles are hard to read. 167 other failed checks only follow from it | It is a `::before` in the digest. Both workers wrote that the digest does not have it |
+| 2 | Section 06: the dark gradient (40 %) over the cards is at 100 % in build 1 and missing in build 2, where 119 other failed checks follow from it | Also a `::before`. Worker 1 saw the gradient, but not its opacity. Build 2 used the card of section 04 again |
+| 3 | Section 09: the radial gradient of the background is missing | Both workers saw it late, wrote it under "Missing" and finished |
+| 4 | Text at 60 % is shown at 100 %: section 09 in both builds, 04 in build 1, 07 in build 2 | It is `layout.opacity` in the digest. The plan does not name it |
+| 5 | Section 07: ten logos are 13 to 17 % too large | The plan gives 56 x 56 and drops the 4 px padding of the image |
+| 6 | 13 layers have a name that says nothing, such as "Text n-000557". Build 1 has 32 more | The plan gives these names |
+| 7 | Section 06: the two arrows of the carousel are 43 % too large | The website draws them with an icon font that Framer does not have. The worker draws the shape and guesses its size |
+| 8 | Section 07: three long titles are cut off at another place | A limit of Framer: it cuts at a whole word, the website at a letter |
+
+### Right in one build, wrong in the other
+
+This is luck: each worker chose by itself.
+
+| No. | Fault | Build | Cause |
+| --- | --- | --- | --- |
+| 9 | Sections 04 and 06: ten card titles have weight 900 instead of 700 | 2 | The digest gives 700 on the `h5` and 900 on the `strong` in it. The website loads no 900, so a visitor sees 700. A repair is ready, not tested: `review-runs/problems/bold-texts/idea-seen-font-weight/` |
+| 10 | Section 07: the heading and the text are left instead of centred | 1 | The capture does not save `text-align`. The worker reads it from the picture |
+| 11 | Section 06: four cards have corners of 0 px and their photos 5 px, instead of 16 px | 1 | Not known |
+| 12 | Section 04: one title does not wrap and pushes the arrow out of the card | 1 | Not known |
+| 13 | Heading levels: one `h2` instead of `h3` in 06, and four `h2` in 09 that are no headings on the website | 1 (06), 2 (09) | Not known |
+| 14 | Section 06: the cards are 359 px wide instead of 349 px | 2 | The setup used the card of section 04 again |
+| 15 | Section 09: two spaces are 9 px too small | 1 | Not known |
+| 16 | No alt text on the 14 photos of 04 and 06, or on the ten logos of 07 | 1 (photos), 2 (logos) | No step checks it, and the review has no measure for it |
+
+### The way of working
+
+| No. | Fault | Cause |
+| --- | --- | --- |
+| 17 | "Status: done" does not mean right. All eight workers wrote `done`, and all eight sections had faults | "Check" in `.cursor/SKILLS/BUILDER/TEMPLATE.md` does not ask for opacity, gradients, layers or the side of a text |
+| 18 | Nobody repairs a fault that a worker reports. In build 2 the worker of 06 wrote that the card of 04 was wrong: "Owner must fix" | "assemble" in `BUILDER.md` builds a brief again only when its status is not `done`. A line under "Missing" goes into the report |
+| 19 | Two setups of the same page choose different components: a new card for section 06, or the card of 04 again | The setup agent decides by its own reading which parts are the same |
+| 20 | Two workers corrected a width by hand: 448 to 472 px and 637 to 661 px | The plan gives the width of the text, not of the box around it |
+| 21 | `BUILDER.md` says that the style ids are in `framer-api.md`. Both setups wrote them in `run.md` | Two places for one fact |
+
+### The capture
+
+| No. | Fault | Cause |
+| --- | --- | --- |
+| 22 | In the tool's own screenshot of Towmotive, three photos of section 06 are missing. The workers compare with this screenshot. The frozen copy of the review has these photos, and the screenshot of Zeppelin Cat is right | `settle` in `scripts/generic-extractor/browser.js` counts a photo that failed to load as ready, and gives no warning |
+| 23 | Zeppelin Cat: about 90 texts with the weights 758 and 668 get no text style. Found in the data | `numericWeight` in `scripts/design-tokens/collect.ts` accepts only round weights. Seen in both Zeppelin builds: the three button texts (758) of section 03 and the title (668) of section 06 have no text style |
+| 24 | The capture does not save which fonts the page really loaded | Needed to repair 9 on a website with its own font files |
+
+### Fonts that a person uploads
+
+Found with a font test on a Framer page, then seen in both Zeppelin builds: all 12 bold texts of sections 03 and 06 are too light.
+
+| No. | Fault | Cause |
+| --- | --- | --- |
+| 25 | A weight that a font does not have becomes the nearest weight, and Framer gives no warning. In the Zeppelin sections 03 and 06, 7 bold texts are regular | `ZTypeVar` has one weight, 400, although its name suggests more. The website lists nine weights for it in a form that browsers ignore, so the browser makes the bold itself. In Framer only a bold mark on the text does that (`bold: true`), and no skill names it |
+| 26 | The bold texts in the font `ZType-Cn` are regular: 5 texts in sections 03 and 06, 31 on the page | The website has one family with three files. Each file has its own family name, and Framer uses that name: `ZType-Cn`, `ZType-CnBold`, `ZType-CnBlack`. The tool asks for the name of the website (`CONTENT-STYLES.md`, step 7), so it finds only the regular file. In build 1 the setup agent saw the two other families and left the choice to a person |
+
+### Seen in the Zeppelin builds
+
+| No. | Fault | Build | Cause |
+| --- | --- | --- | --- |
+| 27 | Section 03: the dark gradient over the three photos is missing, so the white texts are hard to read | Both | Both workers wrote that Framer has no gradient fill. That is wrong: on the trial page Framer accepted a linear and a radial gradient as `fill`, and Towmotive build 1 has one. No skill says how to write it |
+| 28 | Section 06: the four icons are missing. 52 other checks follow from it in each build | Both | The icon is a `<use>` that points to a file outside the page. The capture does not save that file. The frozen copy of the review does show the icons |
+| 29 | Section 03: white strips around the cards | 1 | Framer gives a new component a white fill (#FFFFFF). The website has none there. The worker did not remove it |
+| 30 | 8 more texts of section 03 have no text style | 1 | Not known |
+| 31 | The stripes behind section 06 are a few pixels beside their place | Both | The digest does not give the size and place of the background picture, so the workers estimated it |
+
+Faults 6 (names of layers) and 16 (alt text) are also in both Zeppelin builds.
+
+## Faults in the review
+
+| State | Fault |
+| --- | --- |
+| Repaired, 27 December 2026 | With equal minutes, `compare.mjs --target speed` said "KEEP: speed got better". No verdict was given with this fault |
+| Repaired, 27 December 2026 | `record.mjs` counted a part as right when exactly half of its copies were wrong. `compare.mjs` can count that part as won. Now both count the same |
+| Repaired, 27 December 2026. One browser test did not run yet: `npm run review:test`, part `pages` | The review compared the names of fonts. Framer gives an uploaded font the name and the weight number of its file. So all 21 texts of the Zeppelin sections 03 and 06 would count as wrong, also in a perfect build. Now the review compares the letters that a font draws. In a test with 17 texts and 7 uploaded fonts, 16 answers were wrong before the repair and none after it. The two Towmotive builds keep the same result in each of the 2,040 checks |
+| Open | Two findings on Zeppelin are not clear. "44 % of the picture is covered by the card": on the website the cards cover the same stripes, and the real fault is small (31). "The title is cut off: 92 %": only empty space above the letters is cut, all letters can be seen |
+| Open | Luck is larger than thought. Two builds of the same tool differ in 8.9 % of the places on Towmotive and 8.4 % on Zeppelin. The older estimate was 2.4 % and 1.3 %. What this means for a verdict is in rule 3 of `docs/improvement-pipeline.md` |
+| Repaired, 28 December 2026 | A change that only removes luck (9 to 16) got NO PROOF, because a part that is right in one old build could not be won. Now a problem has a list of spots. Two or more spots that luck made right in one of the two old builds can be proven with two new builds, one such spot with four |
+| Repaired, 28 December 2026 | One repaired place on one website was enough for KEEP |
+| Open | The review does not measure alt text (16), and it does not say clearly that a text is on the wrong side (10) |
+
+Ideas for the open ones are in `review-runs/IDEAS.md`. Only a person decides on the review.
+
+## Speed
+
+Speed comes after accuracy. Clocks, closed ideas and the parked idea of one Framer program for a whole page are in `improvement-jobs/SPEED.md`.
+
+## Rules for this file
+
+- A fault keeps its number. A new fault gets the next number.
+- When a problem is solved and the user approves it, write its folder behind each fault that it repaired. Keep the line.
+- An agent may add facts here. It adds a standing rule only when the user asks for it.
+- A missing number is a gap. Measure it in the next real build. Do not guess it.
+- The rules, tests and numbers of the older loop (until 17 December 2026) are in the git history of this file, commit `1b0edc2`.

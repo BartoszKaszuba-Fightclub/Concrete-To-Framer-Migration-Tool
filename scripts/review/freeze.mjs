@@ -451,7 +451,9 @@ async function build({ browser, site, width, capture, snapshot, partial, structu
       leftover: pix.leftover,
       warnings,
     };
-    const source = { meta, page: got.page, layers: got.layers, items: got.items, frames };
+    // The letters of the fonts are measured again in each review (review.mjs), so they stay out of source.json.
+    const { letters: _measuredAgain, ...sourcePage } = got.page;
+    const source = { meta, page: sourcePage, layers: got.layers, items: got.items, frames };
     writeFileSync(join(partial, "source.png"), orig);
     writeFileSync(join(partial, "source.json"), JSON.stringify(source, null, 1) + "\n");
     writeFileSync(join(partial, "SITE.md"), toSite(source, basename(dirname(partial)))); // the folder name is what --site of review.mjs needs

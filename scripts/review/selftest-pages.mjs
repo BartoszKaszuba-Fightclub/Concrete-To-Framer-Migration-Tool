@@ -193,6 +193,12 @@ function applyPageChange(args) {
     case "icon-colour": set("background-color", args.colour); break;
     case "photo": { const parts = cs.objectPosition.split(" "); parts[0] = "0%"; set("object-position", parts.join(" ")); break; }
     case "shift": set("transform", "translateX(0.5px)"); break;
+    case "font-name": {
+      // The text names the copy of its font file under another family name, drawn at the copy's weight (see installFontCopies).
+      set("font-family", `"${args.family}", ${cs.fontFamily}`);
+      set("font-weight", String(args.weight));
+      break;
+    }
     default: throw new Error(`unknown op ${args.op}`);
   }
   return { old: oldOverride !== undefined ? oldOverride : old };
@@ -264,6 +270,11 @@ function candidate(m, item, ctx) {
       return g !== null && ctx.sOf.has(g.i) && boxAround(ctx.source, ctx.sOf.get(g.i)) === ctx.sOf.get(item.i);
     }
     case "cover": return item.fit === "cover" && item.shown >= 0.98 && item.box[2] >= 200 && item.box[3] >= 150;
+    case "letters": {
+      // A text whose font has its letters measured, that is a font file that loaded.
+      const st = item.style;
+      return Boolean(st) && ctx.letters.some((r) => r.family === st.family && r.weight === st.weightSeen && r.italic === (st.italic === true));
+    }
     default: return true;
   }
 }
@@ -344,6 +355,8 @@ export async function pageMistakes(site, options = {}) {
       const cdp = await page.context().newCDPSession(page);
       const pix = { browser, tmp, n: 0 };
       const first = await page.evaluate(collect, { ids, mark: true });
+      // The letters of the source fonts are measured in the same browser, as review.mjs does; the frozen file stays as it is.
+      source.page.letters = first.page.letters;
       const baseMatch = match(source, first, null);
       const baseChecks = check(source, first, baseMatch, null, {});
       const before = new Map(baseChecks.map((c) => [c.id, c]));
@@ -358,7 +371,7 @@ export async function pageMistakes(site, options = {}) {
       const hashItems = new Set(await page.evaluate(() => [...document.querySelectorAll("[data-rv-text],[data-rv-graphic],[data-rv-box],[data-rv-field]")]
         .filter((e) => e.closest("a")?.getAttribute("href") === "#")
         .map((e) => Number(e.getAttribute("data-rv-text") ?? e.getAttribute("data-rv-graphic") ?? e.getAttribute("data-rv-box") ?? e.getAttribute("data-rv-field")))));
-      const ctx = { source, fonts: first.page.fonts, sOf, items: first.items, hashItems };
+      const ctx = { source, fonts: first.page.fonts, sOf, items: first.items, hashItems, letters: first.page.letters ?? [] };
       for (const m of PAGE_MISTAKES) {
         if (only && m.name !== only) continue;
         const result = await runMistake(m, { page, cdp, ids, source, first, before, bOf, ctx, verbose, site, pix });
@@ -477,7 +490,51 @@ export const PAGE_CHANGES = [
   { name: "white icon on a white button", kind: "box", op: "icon-colour", needs: "icon", named: ["graphic-there"], mayChange: ["fill", "box-there"], pixels: true },
   { name: "photo cut in another way", kind: "graphic", op: "photo", needs: "cover", named: ["close-up"], pixels: true },
   { name: "half a pixel further", op: "shift", harmless: true },
+  { name: "font file under another name and number", kind: "text", op: "font-name", needs: "letters", harmless: true, pixels: true, extra: (item) => fontNameExtra(item) },
 ];
+
+// The copy of a text's font: its family under the copy's name, and the weight the copy is drawn at. A text that the browser
+// makes bold keeps the weight it asks for, so the browser makes the same bold on the copy.
+const fontNameExtra = (item) => ({
+  family: `Zyxwv ${item.style.family}`,
+  weight: item.style.fakeBold === true ? item.style.weight : item.style.weightSeen + 50,
+});
+
+// Gives the fonts of the page a second family name. For every @font-face rule of a family that a text uses, a copy under
+// the name "Zyxwv <family>" with a weight 50 higher (a range stays a range) is added in one style element, so that the
+// same file draws the same letters under another name. Returns the number of rules; 0 when the site has none.
+async function installFontCopies(page, letters) {
+  const families = [...new Set(letters.map((r) => r.family))];
+  const loads = letters.map((r) => ({ family: r.family, weight: r.weight, italic: r.italic === true }));
+  return page.evaluate(async ({ families, loads }) => {
+    document.querySelectorAll('[data-selftest="fonts"]').forEach((node) => node.remove());
+    const wanted = new Set(families);
+    const rules = [];
+    for (const link of document.querySelectorAll('link[rel~="stylesheet"]')) {
+      const text = await (await fetch(link.href)).text();
+      for (const block of text.match(/@font-face\s*\{[^}]*\}/g) ?? []) {
+        const family = (/font-family:\s*([^;]+);/.exec(block)?.[1] ?? "").trim().replace(/^["']+|["']+$/g, "");
+        if (!wanted.has(family)) continue;
+        let rule = block.replace(/font-family:\s*[^;]+;/, `font-family: "Zyxwv ${family}";`);
+        const declared = /font-weight:\s*([^;]+);/.exec(rule);
+        const value = declared ? declared[1].trim() : "normal";
+        const n = value === "normal" ? 400 : value === "bold" ? 700 : /^\d+$/.test(value) ? Number(value) : null;
+        if (n !== null) {
+          rule = declared ? rule.replace(/font-weight:\s*[^;]+;/, `font-weight: ${n + 50};`) : rule.replace("{", `{ font-weight: ${n + 50};`);
+        }
+        // Addresses that are relative to the style sheet become complete, so that the copy finds the same files.
+        rule = rule.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, (all, _quote, address) => (address.startsWith("data:") ? all : `url("${new URL(address, link.href)}")`));
+        rules.push(rule);
+      }
+    }
+    const style = document.createElement("style");
+    style.setAttribute("data-selftest", "fonts");
+    style.textContent = rules.join("\n");
+    document.head.appendChild(style);
+    if (rules.length) await Promise.all(loads.map((l) => document.fonts.load(`${l.italic ? "italic " : ""}${l.weight + 50} 16px "Zyxwv ${l.family}"`)));
+    return rules.length;
+  }, { families, loads });
+}
 
 // A box with a solid fill or a border.
 function framed(item) {
@@ -604,6 +661,8 @@ async function tryHarmless(page, cdp, ids, list, withPixels) {
 // whole page is checked, and no check may fail that did not fail before.
 async function runHarmless(m, { page, cdp, ids, source, first, before, bOf, ctx, site, pix }) {
   const cands = first.items.filter((it) => candidate(m, it, ctx));
+  // Without letters the review cannot see that another font name is the same font, so a missing target is a failure here.
+  if (!cands.length && m.needs === "letters") return { lines: [`FAIL  page ${site} ${m.name}   no text has its letters measured`], failing: 1 };
   if (!cands.length) return { lines: [`none  page ${site} ${m.name}   no target`], failing: 0 };
   const lines = [];
   const used = new Set();
@@ -616,7 +675,12 @@ async function runHarmless(m, { page, cdp, ids, source, first, before, bOf, ctx,
       if (used.has(item)) continue;
       used.add(item);
       s = ctx.sOf.get(item.i);
-      const list = [{ kind: item.kind, index: item.i, region: regionOf(ctx.source, first, bOf, item, s), op: m.op, extra: {} }];
+      const list = [{ kind: item.kind, index: item.i, region: regionOf(ctx.source, first, bOf, item, s), op: m.op, extra: m.extra ? m.extra(item) : {} }];
+      // The copies go in before each target, because restorePageChange takes every helper layer out again.
+      if (m.op === "font-name") {
+        const copies = await installFontCopies(page, first.page.letters ?? []);
+        if (!copies) return { lines: [...lines, `none  page ${site} ${m.name}   no @font-face rule of its fonts on this site`], failing: 0 };
+      }
       const tried = await tryHarmless(page, cdp, ids, list, !!m.pixels);
       if (tried.missing) { lines.push(`FAIL  page ${site} ${m.name}   no element with data-rv-${item.kind}="${item.i}": the change was not made`); problems++; continue; }
       const changed = m.pixels ? tried.stats[0].over / tried.stats[0].total : 0;

@@ -383,6 +383,8 @@ async function main() {
       loadBuild(browser, url, width),
       secondCopyTask,
     ]);
+    // The letters of the source fonts are measured in each review, in the same browser as the build; the frozen files stay as they are.
+    source.page.letters = calibrationLoad.page.letters ?? [];
     const buildPicture = join(out, "build.png");
     let calibration = [];
     if (!buildOne.error) {

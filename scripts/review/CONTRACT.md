@@ -36,11 +36,35 @@ For agents who build or change these scripts. To review a build, read `.cursor/S
 | `lib/report.mjs` | `findings({ source, build, matched, checks })`, `summary({ source, matched, checks, scope })`, `toMarkdown(review)` |
 | `freeze.mjs` | makes the frozen copy of one site |
 | `review.mjs` | reviews one build |
-| `compare.mjs` | says if new builds are better than old ones |
+| `lib/problem.mjs` | the list, the tests and the next step of a problem: `PLACES`, `makeList`, `readProblem`, `openTest`, `beforeOf`, `neededSections`, `spotState`, `statesText`, `nextStep`, `writeBlock`, `saveResult`, `closeTest` and more |
+| `lib/evidence.mjs` | `evidenceOf({ src, section, items, reviewDir })`, `evidenceText(e)`: what a builder's files say about a part |
+| `lib/broken.mjs` | what broke in the new builds, and the text of `BROKEN.md` |
+| `problem.mjs` | makes the list of a problem, starts its passes and full tests, and says the next step; `--self-test` |
+| `compare.mjs` | `--test <folder> [--all]` judges the builds of one test of a problem; `--old <dirs> [--start <dirs>] --new <dirs> --target speed` judges the speed; `judgeTest(testDir, options)`; `--self-test` |
+| `present.mjs` | `--test <folder>`, or the flags of `compare.mjs` for speed with `--run <folder>`: writes `PRESENT.md` and its pictures, for the person who approves; `readApproval(file, dirs, verdict)`; `--self-test` |
+| `record.mjs` | `--test <folder> --approved <page>` moves the record to the builds of a full test, after KEEP and the yes of a person; `--from <dirs>` writes a first record, or the record after a faster tool; `--self-test` |
 | `screenshot.mjs` | pictures of a page: the full page, and parts of at most 1600 px |
 | `selftest.mjs` | breaks pages on purpose and proves the review notices; runs all parts at the same time |
 | `selftest-judge.mjs` | how the self-test judges one planted mistake |
 | `selftest-pages.mjs` | the mistakes in real pages and pictures |
+| `selftest-verdict.mjs` | the self-tests of `judgeTest` and of `compare.mjs --test` |
+| `selftest-builds.mjs` | invented builds in a temporary folder, for the self-tests of `problem`, `compare`, `present` and `record` |
+
+## Problems and tests
+
+`review-runs/README.md` names the files in the folder of a problem. The words:
+
+- **Place**: one measure of one part (`placeKeyOf` in `compare.mjs`). The unit for luck and for losses.
+- **Spot**: one part in one section of one website, with all its copies. The unit of the list. It is right in a build when all its checks in the measures of the problem are `ok: true`; a check that could not be measured is not right.
+- **Test**: one folder of a problem, `pass-<n>` or `full-test-<n>`. A pass is compared with the newest pass that helped, a full test with the record.
+
+Rules for these scripts:
+
+- The list comes from the frozen copies alone, so it is the same for every build. `compare.mjs` makes it again before each verdict, and refuses a list that was changed by hand.
+- Which builds are "before" and which sections a test needs are computed each time. `test.json` is never trusted for it.
+- `record.mjs` writes `closedAt` in the `test.json` of the full test whose builds became the record. The problem stays closed, also after the record moves again.
+- Other data for a self-test goes in through the function argument `places` (and `guard`). There is no flag and no environment variable for it: an agent that can point the judge at other data can fool it.
+- The word list of `--find` has no word for a section, a text, a class or an id. A filter describes a kind of part, not one website.
 
 ## Self-test
 
@@ -100,10 +124,14 @@ The copy never needs the capture again: captures are deleted and renumbered.
 ```js
 page:  { url, title, width, height, scrollWidth, publishedAt, isFramer,
          fonts: [{ family, weight, style, status }], brokenPictures: [url],
+         letters: [{ family, weight, italic, widths: [62 numbers], ink }],
          codeParts: [layer name], notRendered: count }
 layer: { i, parent, name, node, scope, variant, tag, box }
 item:  { i, kind, sub, box, shown, fixed, layer, href, opacity, approx, ...by kind }
 ```
+
+`letters` holds the 62 letters a-z, A-Z and 0-9 of each font that a text uses and whose file loaded, with all 62 letters
+from that font. `source.json` has none: the review measures them again in the frozen copy, so the same browser measures both.
 
 - `box` is `[x, y, width, height]` in page pixels: the part a visitor sees. An ancestor that cuts it off makes it smaller. Then `fullBox` holds the complete size.
 - `kind` is `text`, `graphic`, `box` or `field`.
@@ -294,9 +322,9 @@ Notes for the table:
 | `box-there` | missing | | the visible box, line or background is there | |
 | `field-there` | missing | | the form field is there | |
 | `link` | missing | | the link goes to the same address; also a link on some words of a sentence (check id `<s>\|link\|words`, one check for all its links, `ok` when every source link has a build link on the same words, or a part of them, to the same address) | |
-| `font` | look | M3 | the family is the same and its file loaded | |
+| `font` | look | M3 | the family has the same name or the same letters, and its file loaded | letters: 0.5 px at 100 px, 2 % ink |
 | `font-size` | look | M4 | the size is the same | 0.25 px |
-| `font-weight` | look | M5 | the weight a visitor sees is the same | |
+| `font-weight` | look | M5 | the weight a visitor sees has the same number or the same letters. The letters decide when the same family has another name, or when the browser makes only one of the two bold | letters: 0.5 px at 100 px, 2 % ink |
 | `line-height` | look | M6 | the line height is the same | 0.5 px |
 | `letter-spacing` | look | M7 | the letter spacing is the same | 0.1 px |
 | `text-colour` | look | M11 | every channel, and the alpha times the opacity | 2, 0.02 |

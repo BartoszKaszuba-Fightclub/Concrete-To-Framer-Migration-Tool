@@ -64,6 +64,7 @@ The full table with limits is in `scripts/review/CONTRACT.md`.
 | The measuring itself is wrong | Every review first compares the website with itself. That must give no failed check. If not, the review says it is not valid |
 | The page changes or loads slowly | The build is opened twice. Both must match: the same words, and no box moves more than 0.5 px |
 | The original page is drawn wrong once, for example because an icon font loads too late | Its new picture must be exactly the stored one. If not, the page is opened again. Three different pictures make the review not valid |
+| Framer gives an uploaded font another name and weight number | The review compares the letters that a font draws, not only its name and number |
 | Something is not measured | It is shown as "not measured" and never counts as right |
 | A missing thing makes the list shorter, and so the score higher | The list of checks comes from the website, not from the build. A missing thing fails all its checks |
 | One mistake is counted many times | Checks that fail because of another one point to it. The report shows one problem for them, and the scores still count each check |
@@ -73,11 +74,18 @@ The full table with limits is in `scripts/review/CONTRACT.md`.
 
 ## Better or worse
 
-One review says how good a build is. `scripts/review/compare.mjs` says if a change to the tool made it better: it compares two old builds with two new ones. The rules are in `docs/improvement-pipeline.md`, rule 1.
+One review says how good a build is. Three more scripts say if work on the tool made it better:
+
+1. `scripts/review/problem.mjs` lists every part of both websites that has one problem. It finds them in the frozen copies, so also in sections that nobody built yet.
+2. `scripts/review/compare.mjs` compares the builds from before with the new ones: on that list, and on everything else.
+3. `scripts/review/present.mjs` makes the page that shows the result, with the suspected cause of what broke, to the person who approves it.
+
+The rules are in `docs/improvement-pipeline.md`.
 
 ## What it cannot do
 
 - It works at 1440 px wide. Other widths need a frozen copy at that width first.
+- It does not check the order of the sections on the page. In three of the four builds of the record that order differs from the website, because each worker puts its section on the page when it is ready. This matters when whole pages are reviewed.
 - Things that are in no section of the capture, such as the button of a cookie tool, are not reviewed. `SITE.md` names them.
 - The same picture in another colour counts as the right picture. The close-up check reports the colour.
 - The look of some words inside a sentence (bold, another colour, italic or an underline) has no check of its own. Only the close-up can show it. A link on some words is checked.

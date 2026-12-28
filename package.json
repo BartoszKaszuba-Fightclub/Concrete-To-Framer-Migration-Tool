@@ -13,7 +13,10 @@
     "poc": "npm run poc:scrape && npm run poc:rebuild",
     "review": "node scripts/review/review.mjs",
     "review:freeze": "node scripts/review/freeze.mjs",
+    "review:problem": "node scripts/review/problem.mjs",
     "review:compare": "node scripts/review/compare.mjs",
+    "review:present": "node scripts/review/present.mjs",
+    "review:record": "node scripts/review/record.mjs",
     "review:test": "node scripts/review/selftest.mjs"
   },
   "keywords": [],

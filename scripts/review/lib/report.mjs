@@ -20,6 +20,7 @@
 // Words are plain English. Check ids never appear in the text.
 
 import { MEASURES, GROUPS } from "./measures.mjs";
+import { sameFamily } from "./checks.mjs";
 
 // The names the reader sees for the three groups.
 export const LABEL = { missing: "Complete", look: "Looks the same", edit: "Easy to edit" };
@@ -130,6 +131,7 @@ const TITLE = {
   font: (f) => `The text uses the font ${show(f.actual)} instead of ${show(f.expected)}`,
   "font-size": (f) => `The text size is ${px(f.actual, f.expected)} instead of ${px(f.expected, f.actual)}`,
   "font-weight": (f) => {
+    if (String(f.actual) === String(f.expected)) return `Text has the weight ${show(f.expected)} on both pages, but other letters`;
     const bolder = Number(f.actual) > Number(f.expected);
     return `Text is ${bolder ? "bolder" : "lighter"} than on the source: ${show(f.actual)} instead of ${show(f.expected)}`;
   },
@@ -829,8 +831,8 @@ export function findings({ source, build, matched, checks }) {
       allPlaces,
       measures: [...new Set(g.members.map((c) => c.measure))].sort(),
       fixIn: measureOf(kindOfKey === "section" || kindOfKey === "copy" || kindOfKey === "missing" || kindOfKey === "unseen" ? "text-there" : first.measure).fixIn ?? [],
-      needsPerson: needsPersonOf(first, build),
-      needsWhat: first.measure === "font" && needsPersonOf(first, build) ? "fonts that are not in Framer" : null,
+      needsPerson: needsPersonOf(first, build, source),
+      needsWhat: first.measure === "font" && needsPersonOf(first, build, source) ? "fonts that are not in Framer" : null,
       picture: null,
     });
   }
@@ -1198,12 +1200,15 @@ function coverTitle(g, where, first, source, full) {
   return `${countedWords(items)} ${n === 1 ? "is" : "are"} covered by ${by}${inPlace}: ${lo === hi ? lo : `${lo} to ${hi}`} %`;
 }
 
-// A font the build never loads needs a person to upload it.
-function needsPersonOf(first, build) {
+// A font the build never loads needs a person to upload it. A font that the build loads under another name, with the
+// letters of the source font, is not missing (see checks.mjs, sameFamily).
+function needsPersonOf(first, build, source) {
   if (first.measure !== "font") return null;
   const family = show(first.expected);
   const loaded = (build.page?.fonts ?? []).some((f) => f.family === family && f.status === "loaded");
-  return loaded ? null : `Framer does not load "${family}". If Framer does not offer this font, a person has to upload the font file.`;
+  if (loaded) return null;
+  const sameLetters = (build.page?.letters ?? []).some((r) => sameFamily(source.page, first.expected, build.page, r.family));
+  return sameLetters ? null : `Framer does not load "${family}". If Framer does not offer this font, a person has to upload the font file.`;
 }
 
 // ---------- totals and the tables ----------
