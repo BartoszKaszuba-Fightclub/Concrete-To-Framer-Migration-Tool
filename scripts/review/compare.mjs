@@ -40,6 +40,7 @@ import {
   neededSections,
   openTest,
   readRegister,
+  recordBlock,
   reviewsOf,
   saveResult,
   sameSet,
@@ -88,6 +89,9 @@ const GUARD_PATHS = [
   "docs/improvement-pipeline.md",
   "docs/review-framework.md",
 ];
+const REGISTER = "review-runs/REGISTER.md";
+// The name of the register in a refusal. Only record.mjs writes its record block, and only after the yes of a person.
+const REGISTER_FILE = "review-runs/REGISTER.md (the record block: only record.mjs writes it, after the yes of a person)";
 const FALLBACK_MUST = new Set([
   "text-there",
   "words",
@@ -1369,6 +1373,21 @@ const gitTry = (cwd, args) => {
 };
 const gitLines = (s) => (s ? s.split("\n").filter(Boolean) : []);
 
+// The main the guard compares with: main on GitHub, else the local main. A commit on the local main is not approved by
+// a person. Full names, because a tag named main would win over the branch.
+export const mainRef = (top) =>
+  gitTry(top, ["rev-parse", "--verify", "--quiet", "refs/remotes/origin/main^{commit}"]) === null ? "refs/heads/main" : "refs/remotes/origin/main";
+
+// True when the record block of the register is not the one of the common ancestor. Text outside the block is free.
+// An ancestor without the register has nothing to check.
+function recordChanged(top, base) {
+  const was = gitTry(top, ["show", `${base}:${REGISTER}`]);
+  if (was === null) return false;
+  const now = existsSync(join(top, REGISTER)) ? readFileSync(join(top, REGISTER), "utf8") : "";
+  const block = (text) => recordBlock(text.replace(/\r/g, ""));
+  return block(now) === null || block(now) !== block(was);
+}
+
 // Read-only. Returns { status: "ok" | "refused" | "skipped", files?, note? }. recordDirs are the folders of the builds that
 // are compared with: a branch may add a build there, but may not change or delete one that is on main.
 export function reviewGuard(cwd, recordDirs = []) {
@@ -1376,13 +1395,14 @@ export function reviewGuard(cwd, recordDirs = []) {
   if (gitTry(cwd, ["rev-parse", "--is-inside-work-tree"]) !== "true") return skip("this is not a git repository.");
   // Git reads the paths after -- from the folder it runs in, so every other call runs at the top of the repository.
   const top = gitTry(cwd, ["rev-parse", "--show-toplevel"]);
-  if (gitTry(top, ["rev-parse", "--verify", "--quiet", "main^{commit}"]) === null) {
+  const main = mainRef(top);
+  if (gitTry(top, ["rev-parse", "--verify", "--quiet", `${main}^{commit}`]) === null) {
     return skip("there is no main branch to compare with.");
   }
-  if (!gitTry(top, ["ls-tree", "--name-only", "main", "--", "scripts/review/lib"])) {
+  if (!gitTry(top, ["ls-tree", "--name-only", main, "--", "scripts/review/lib"])) {
     return skip("main has no scripts/review/lib/ yet, so there is no review on main to compare with.");
   }
-  const base = gitTry(top, ["merge-base", "main", "HEAD"]);
+  const base = gitTry(top, ["merge-base", main, "HEAD"]);
   if (!base) return skip("this branch has no common ancestor with main.");
   // Folders outside the repository are left out. The real paths decide, so a link counts as its target.
   const real = (p) => (existsSync(p) ? realpathSync(p) : resolve(p));
@@ -1396,8 +1416,36 @@ export function reviewGuard(cwd, recordDirs = []) {
     ...gitLines(gitTry(top, ["ls-files", "--others", "--exclude-standard", "--", ...guardPaths])),
     ...records.flatMap((r) => gitLines(gitTry(top, ["diff", "--name-only", "--no-renames", "--diff-filter=a", base, "--", r]))),
   ]);
+  if (recordChanged(top, base)) changed.add(REGISTER_FILE);
   if (changed.size) return { status: "refused", files: [...changed].sort(cmp) };
   return { status: "ok" };
+}
+
+const SPEED_VERDICT = "NOT COMPARABLE: --old and --start do not name the builds of the record.";
+const SPEED_NEXT = "Next step: copy these two lines from the record block of review-runs/REGISTER.md into the command.";
+
+// The speed commands: the folders must be the builds of the record, or the page would show KEEP for other builds.
+// The guard answers first. Then --old must name the --old folders of the record, and --start (left out: the --old
+// folders) the --start folders of the record. Read-only. options: places, guard.
+export function speedGuard(oldDirs, startDirs, options = {}) {
+  const places = options.places ?? PLACES;
+  const answer = (options.guard ?? reviewGuard)(HERE, [...oldDirs, ...startDirs].map((d) => resolve(d)));
+  if (answer.status === "refused") return answer;
+  const reg = readRegister(places);
+  if (reg.problems.length) {
+    return { status: "refused", title: "What to fix", verdict: "NOT COMPARABLE: the record block of the register cannot be read.", next: "Next step: fix the record block of the register by hand, then run again.", files: reg.problems };
+  }
+  const old = oldDirs.map((d) => resolve(d));
+  const start = startDirs.length ? startDirs.map((d) => resolve(d)) : old;
+  if (sameSet(old, reg.old) && sameSet(start, reg.start)) return answer;
+  const line = (flag, folders) => `--${flag} ${folders.map((p) => shown(p, places)).join(",")}`;
+  return {
+    status: "refused",
+    title: "The lines to copy",
+    verdict: SPEED_VERDICT,
+    next: SPEED_NEXT,
+    files: [line("old", reg.old), line("start", reg.start)],
+  };
 }
 
 // The measure ids and the must-have ids of lib/measures.mjs, or null when that file is missing.
@@ -1422,7 +1470,7 @@ const TEST_USAGE = "Usage: node scripts/review/compare.mjs --test <problem>/<tes
 const GUARD_VERDICT =
   "NOT COMPARABLE: this branch changes the review itself or the record (files). Only a person can approve that, in a merge of its own.";
 const GUARD_NEXT =
-  "Next step: take the changes to the review files and the record out of this branch, or ask a person to approve them in a merge of their own.";
+  "Next step: take the changes to the review files and the record out of this branch, or ask a person to approve them in a merge of their own. If a person approved and merged them already, push main to GitHub first.";
 const EXIT_OF = { HELPS: EXIT.KEEP, KEEP: EXIT.KEEP, REVERT: EXIT.REVERT, "NO PROOF": EXIT.NO_PROOF, "NOT FIXED": EXIT.NOT_FIXED };
 
 // A report for a test that cannot be judged: NOT COMPARABLE, with what to fix. Its lists stay empty.
@@ -2459,19 +2507,73 @@ async function commandCases(root) {
   const base = ["--old", old.join(","), "--new", neu.join(",")];
   const okGuard = () => ({ status: "ok" });
   const refusing = () => ({ status: "refused", files: ["scripts/review/lib/a.mjs"] });
+  // Loaded here, not at the top: the review code is not needed to judge a command.
+  const { inventedPlaces, inventRegister } = await import("./selftest-builds.mjs");
+  // An invented register: its record block names the --old folders, and --start the start folders (the --old ones when not given).
+  const recordOf = (tag, start = old) => {
+    const places = inventedPlaces(join(root, `reg-${tag}`));
+    inventRegister(places, { old, start });
+    return places;
+  };
+  const same = recordOf("same"); // both lines of the record are the old builds
+  const other = recordOf("other", neu); // the --start line names the new builds
+  const startLine = `--start ${neu.join(",")}`;
+  const oldLine = `--old ${old.join(",")}`;
   const cases = [
     {
       name: "command: --target gap is refused",
       want: 2,
       args: [...base, "--target", "gap"],
       guard: okGuard,
+      places: same,
       expect: (r) => r.err.includes("--target takes only speed."),
+    },
+    {
+      name: "command: --start left out while both lines of the record are equal: KEEP",
+      want: 0,
+      args: [...base, "--target", "speed"],
+      guard: okGuard,
+      places: same,
+      expect: (r) => r.out.startsWith("KEEP:"),
+    },
+    {
+      name: "command: --old and --start as the lines of the record: KEEP",
+      want: 0,
+      args: [...base, "--start", old.join(","), "--target", "speed"],
+      guard: okGuard,
+      places: same,
+      expect: (r) => r.out.startsWith("KEEP:"),
+    },
+    {
+      name: "command: --start left out while the lines of the record differ: exit 2, names the --start line",
+      want: 2,
+      args: [...base, "--target", "speed"],
+      guard: okGuard,
+      places: other,
+      expect: (r) => r.out.includes("NOT COMPARABLE: --old and --start do not name the builds of the record.") && r.out.includes(startLine),
+    },
+    {
+      name: "command: --old names other builds than the record: exit 2, names the --old line",
+      want: 2,
+      args: ["--old", neu.join(","), "--new", old.join(","), "--target", "speed"],
+      guard: okGuard,
+      places: same,
+      expect: (r) => r.out.includes("do not name the builds of the record") && r.out.includes(oldLine),
+    },
+    {
+      name: "command: a refusing guard stops the run, before the record is read",
+      want: 2,
+      args: [...base, "--target", "speed"],
+      guard: refusing,
+      places: other,
+      expect: (r) => r.out.includes("changes the review itself") && !r.out.includes("do not name the builds of the record"),
     },
     {
       name: "command: --target speed is judged (faster: KEEP)",
       want: 0,
       args: [...base, "--target", "speed"],
       guard: okGuard,
+      places: same,
       expect: (r) => r.out.startsWith("KEEP:"),
     },
     {
@@ -2479,6 +2581,7 @@ async function commandCases(root) {
       want: 2,
       args: [...base, "--target", "speed"],
       guard: refusing,
+      places: same,
       expect: (r) => r.out.includes("changes the review itself"),
     },
     {
@@ -2486,12 +2589,13 @@ async function commandCases(root) {
       want: 2,
       args: base,
       guard: okGuard,
+      places: same,
       expect: (r) => r.err.startsWith("Usage:"),
     },
   ];
   let failed = 0;
   for (const c of cases) {
-    const r = await caught(() => main(c.args, { guard: c.guard }));
+    const r = await caught(() => main(c.args, { guard: c.guard, places: c.places }));
     const ok = r.code === c.want && c.expect(r);
     if (!ok) failed++;
     console.log(`${ok ? "ok" : "FAIL"} ${c.name}: exit ${r.code}, want ${c.want}`);
@@ -2595,6 +2699,80 @@ function guardCases(root) {
         const args = ["--old", "no-old", "--new", "no-new", "--target", "speed"];
         const p = spawnSync(process.execPath, [join(dir, "scripts", "review", "compare.mjs"), ...args], { cwd: root, encoding: "utf8" });
         return { status: `exit ${p.status}`, out: `${p.stdout}${p.stderr}` };
+      },
+    },
+  );
+  // The register: its record block may not change on the branch. Text outside the block is free.
+  const REG = "review-runs/REGISTER.md";
+  const register = ({ old = "review-runs/x/towmotive-1/review", minutes = 14, note = "" } = {}) => [
+    "# Register", "", "<!-- record:start -->", "_Written by the test._", "", "```",
+    `--old ${old}`, `--start ${old}`, "```", `Minutes: ${minutes}`, "<!-- record:end -->", note, "",
+  ].join("\n");
+  // A repository whose main holds the register, with the branch made from it.
+  const withRegister = (name, text) => {
+    const dir = repo(name);
+    put(dir, REG, text);
+    commit(dir, "register");
+    branch(dir);
+    return dir;
+  };
+  cases.push(
+    {
+      name: "guard: a changed record block of the register (the --old line) is refused, the register is named", want: "refused", check: has(REGISTER_FILE),
+      run: () => { const dir = withRegister("g-reg-old", register()); put(dir, REG, register({ old: "review-runs/other/review" })); commit(dir, "block"); return reviewGuard(dir); },
+    },
+    {
+      name: "guard: a changed number inside the record block is refused, uncommitted", want: "refused", check: has(REGISTER_FILE),
+      run: () => { const dir = withRegister("g-reg-num", register()); put(dir, REG, register({ minutes: 15 })); return reviewGuard(dir); },
+    },
+    {
+      name: "guard: a note outside the record block is ok", want: "ok", check: () => true,
+      run: () => { const dir = withRegister("g-reg-note", register()); put(dir, REG, register({ note: "A note of the agent, outside the block." })); commit(dir, "note"); return reviewGuard(dir); },
+    },
+    {
+      name: "guard: a deleted register is refused, the register is named", want: "refused", check: has(REGISTER_FILE),
+      run: () => { const dir = withRegister("g-reg-deleted", register()); git2(dir, ["rm", "-q", REG]); commit(dir, "deleted"); return reviewGuard(dir); },
+    },
+    {
+      name: "guard: a register that main does not have yet is ok", want: "ok", check: () => true,
+      run: () => { const dir = repo("g-reg-new"); branch(dir); put(dir, REG, register({ minutes: 9 })); commit(dir, "new register"); return reviewGuard(dir); },
+    },
+    {
+      // The local main is ahead of origin/main: its commit is not approved by a person, so the branch is refused.
+      name: "guard: a review file committed on the local main, while origin/main is older, is refused and named", want: "refused", check: has("scripts/review/lib/a.mjs"),
+      run: () => {
+        const dir = repo("g-local-main");
+        git2(dir, ["update-ref", "refs/remotes/origin/main", "HEAD"]);
+        put(dir, "scripts/review/lib/a.mjs", "export const a = 0;\n");
+        commit(dir, "softer rule on the local main");
+        branch(dir);
+        return reviewGuard(dir);
+      },
+    },
+    {
+      // origin/main is ahead of the local main and holds the change: the branch starts there, so it is ok.
+      name: "guard: origin/main newer than the local main, with its change, and the branch from it is ok", want: "ok", check: () => true,
+      run: () => {
+        const dir = repo("g-origin-new");
+        git2(dir, ["checkout", "-q", "-b", "ahead"]);
+        put(dir, "scripts/review/lib/a.mjs", "export const a = 0;\n");
+        commit(dir, "change approved on GitHub");
+        git2(dir, ["update-ref", "refs/remotes/origin/main", "HEAD"]);
+        git2(dir, ["checkout", "-q", "main"]);
+        git2(dir, ["checkout", "-q", "-b", "feat", "refs/remotes/origin/main"]);
+        return reviewGuard(dir);
+      },
+    },
+    {
+      // A tag named main on the branch's own commit would hide the change, if the guard read the name main.
+      name: "guard: a tag named main on another commit does not change the answer: refused", want: "refused", check: has("scripts/review/lib/a.mjs"),
+      run: () => {
+        const dir = repo("g-tag-main");
+        branch(dir);
+        put(dir, "scripts/review/lib/a.mjs", "export const a = 2;\n");
+        commit(dir, "change");
+        git2(dir, ["tag", "main"]);
+        return reviewGuard(dir);
       },
     },
   );
@@ -3165,11 +3343,11 @@ export async function main(argv, options = {}) {
     return 2;
   }
 
-  const guard = (options.guard ?? reviewGuard)(HERE, [...oldDirs, ...startDirs]);
+  const guard = speedGuard(oldDirs, startDirs, options);
   if (guard.status === "skipped") console.log(`${guard.note}\n`);
   let report;
   if (guard.status === "refused") {
-    report = notComparable(guard.files, "Changed files", GUARD_VERDICT, GUARD_NEXT);
+    report = notComparable(guard.files, guard.title ?? "Changed files", guard.verdict ?? GUARD_VERDICT, guard.next ?? GUARD_NEXT);
   } else {
     report = judge({
       oldItems: oldDirs.map(loadItem),

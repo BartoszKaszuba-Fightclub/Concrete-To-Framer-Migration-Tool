@@ -6,12 +6,12 @@
 //   node scripts/review/present.mjs --self-test
 // Exit 0 = written (or self-test passed); 1 = self-test failed; 2 = bad input, refused or not comparable: nothing is written.
 
-import { readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, lstatSync } from "node:fs";
 import { join, dirname, resolve, relative, isAbsolute, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tmpdir } from "node:os";
 import { execFileSync, spawnSync } from "node:child_process";
-import { loadItem, prepare, judge, judgeTest, reviewGuard, loadCatalogue, whereText, inScope, tally, placeKeyOf } from "./compare.mjs";
+import { loadItem, prepare, judge, judgeTest, speedGuard, mainRef, caught, loadCatalogue, whereText, inScope, tally, placeKeyOf } from "./compare.mjs";
 import { MEASURES } from "./lib/measures.mjs";
 import { answerIn, statesText, isFixed, readRegister, reviewsOf, PLACES, WRITE, notOnListLine, stillWrongLine, changedLines, shown as shownIn, saveResult } from "./lib/problem.mjs";
 import { brokenPlaces, brokenText, brokenFileText, thingName, evidenceLinesOf, sectionNameText, thingsOfSite, brokenEntries, thingOf } from "./lib/broken.mjs";
@@ -727,7 +727,20 @@ export function recOf(dir) {
   return { dir, rev: prepare(item, "new").rev, data: item.data, items: readItems(join(dir, "build.json")) };
 }
 
-// The files of the tool that this branch changes (working tree against the merge-base with main), and the new files.
+// The lines of an untracked path. A link or a folder is never read: git counts a link as one line. A gone path has none.
+function untrackedLines(full) {
+  let st;
+  try {
+    st = lstatSync(full);
+  } catch {
+    return 0;
+  }
+  if (!st.isFile()) return 1;
+  const text = readFileSync(full, "utf8");
+  return text ? text.split("\n").length - (text.endsWith("\n") ? 1 : 0) : 0;
+}
+
+// The files of the tool that this branch changes (working tree against the merge-base with main, the same main as the guard), and the new files.
 function changedFiles() {
   const git = (args) => {
     try {
@@ -736,16 +749,14 @@ function changedFiles() {
       return "";
     }
   };
-  const base = git(["merge-base", "main", "HEAD"]).trim();
+  const base = git(["merge-base", mainRef(REPO), "HEAD"]).trim();
   const files = new Map();
   for (const line of base ? git(["diff", "--no-renames", "--numstat", base]).split("\n") : []) {
     const [add, del, path] = line.split("\t");
     if (path) files.set(path, { path, add: Number(add) || 0, del: Number(del) || 0 });
   }
   for (const path of git(["ls-files", "--others", "--exclude-standard"]).split("\n").filter(Boolean)) {
-    const text = existsSync(join(REPO, path)) ? readFileSync(join(REPO, path), "utf8") : "";
-    const add = text ? text.split("\n").length - (text.endsWith("\n") ? 1 : 0) : 0;
-    if (!files.has(path)) files.set(path, { path, add, del: 0 });
+    if (!files.has(path)) files.set(path, { path, add: untrackedLines(join(REPO, path)), del: 0 });
   }
   return [...files.values()].filter((f) => !f.path.split("/").some((seg) => SKIP.includes(seg)));
 }
@@ -1266,10 +1277,11 @@ export async function main(argv, options = {}) {
     return 2;
   }
   if (o.target !== "speed") return fail([TARGET_RULE]);
-  const guard = options.guard ?? reviewGuard(HERE, [...o.old, ...o.start].map((d) => resolve(d)));
+  const guard = speedGuard(o.old, o.start, { guard: options.guard, places: options.places });
   if (guard.status === "skipped") console.log(`${guard.note}\n`);
   if (guard.status === "refused") {
-    return fail(["This branch changes the review files or the record, so no page is made:", ...guard.files.map((x) => `- ${x}`)]);
+    const head = guard.verdict ?? "This branch changes the review files or the record, so no page is made:";
+    return fail([head, ...guard.files.map((x) => `- ${x}`), ...(guard.next ? [guard.next] : [])]);
   }
   const inIds = o.inIds.length ? o.inIds : null;
   const report = judge({
@@ -2030,6 +2042,18 @@ async function selfTest() {
     partFourCases(dir, check);
     await testPageCases(dir, check);
     check("--target gap is refused by the page", (await main(["--old", "a", "--new", "b", "--target", "gap", "--run", "r"])) === 2);
+    // The speed page: builds other than the record are refused before any page is made (no browser needed for that).
+    const speedPlaces = inventedPlaces(join(dir, "speed-repo"));
+    inventRegister(speedPlaces, { old: [join(dir, "record-1"), join(dir, "record-2")] });
+    const speedRun = join(dir, "speed-run");
+    const speed = await caught(() => main([
+      "--target", "speed", "--old", [join(dir, "other-1"), join(dir, "other-2")].join(","),
+      "--new", join(dir, "record-1"), "--run", speedRun,
+    ], { guard: () => ({ status: "ok" }), places: speedPlaces }));
+    check(
+      "speed page: other builds than the record are refused, with the --old line, and no page is made",
+      speed.code === 2 && speed.err.includes("do not name the builds of the record") && !existsSync(join(speedRun, "PRESENT.md")),
+    );
     percentCases(check);
     wordsCases(check);
     const spotA = { id: "towmotive-04-1", site: "towmotive", section: "04", what: 'background behind "Trekhaken"' };
