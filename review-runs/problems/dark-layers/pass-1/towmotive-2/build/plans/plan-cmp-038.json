@@ -1,0 +1,208 @@
+{
+ "digest": "cmp-038",
+ "componentRoot": "n-000542",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000542",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "padding": "96px 154px 96px 154px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000544",
+    "n-000550",
+    "n-000581"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Section n-000542",
+   "spacers": [
+    {
+     "before": "n-000581",
+     "size": "64px"
+    }
+   ]
+  },
+  {
+   "id": "n-000543",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000544",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 106.34px 64px 106.33px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000547",
+    "n-000549"
+   ],
+   "gap": "40px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000544"
+  },
+  {
+   "id": "n-000545",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000546",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000547",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Title n-000547"
+  },
+  {
+   "id": "n-000549",
+   "tag": "p",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr",
+   "name": "Text n-000549"
+  },
+  {
+   "id": "n-000550",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000551"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Cards n-000550"
+  },
+  {
+   "id": "n-000551",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000552",
+    "n-000559",
+    "n-000566",
+    "n-000573"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Cards n-000551"
+  },
+  {
+   "id": "n-000552",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Alle benodighedenVoor uw montages",
+   "width": "283px",
+   "height": "83.19px",
+   "name": "Card Alle benodighedenVoor uw montages n-000552"
+  },
+  {
+   "id": "n-000559",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Één systeemVoor alle operationele zaken",
+   "width": "283px",
+   "height": "83.19px",
+   "name": "Card Één systeemVoor alle operationele n-000559"
+  },
+  {
+   "id": "n-000566",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "30.000 artikelenUit voorraad leverbaar",
+   "width": "283px",
+   "height": "83.19px",
+   "name": "Card 30.000 artikelenUit voorraad leverbaar n-000566"
+  },
+  {
+   "id": "n-000573",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Voor 15:30 besteldZelfde dag verzonden",
+   "width": "283px",
+   "height": "83.19px",
+   "name": "Card Voor 15:30 besteldZelfde dag n-000573"
+  },
+  {
+   "id": "n-000580",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000581",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 461.11px 0px 461.09px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000583"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Controls n-000581"
+  },
+  {
+   "id": "n-000582",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000583",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "Neem contact op",
+   "width": "209.8px",
+   "height": "53.38px",
+   "name": "Button Neem contact op n-000583"
+  }
+ ]
+}

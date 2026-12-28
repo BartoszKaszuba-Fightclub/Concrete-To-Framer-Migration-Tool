@@ -229,10 +229,109 @@ const clips = (n) => {
   return typeof v === "string" && /hidden|clip/.test(v);
 };
 
+// A ::before or ::after that paints a box is drawn as a layer of its host.
+// It must be absolute or fixed, sized in px, painted by a colour or a gradient,
+// and empty of glyphs. Its place becomes an offset inside the host's border box.
+const PX_VALUE = /^-?\d*\.?\d+px$/;
+const GRADIENT_VALUE = /^(repeating-)?(linear|radial|conic)-gradient\(.*\)$/;
+const LAYER_BLOCKED_TAGS = ["img", "svg", "input", "video", "iframe"];
+const pxField = (f) => (f && (f.status === "value" || f.status === "zero") && PX_VALUE.test(String(f.value).trim()) ? parseFloat(f.value) : null);
+const colourAlpha = (v) => {
+  const m = String(v || "").match(/^rgba?\(([^)]+)\)$/);
+  if (!m) return 0;
+  const parts = m[1].split(",").map((x) => parseFloat(x));
+  return parts.length < 4 ? 1 : parts[3];
+};
+const matrixValues = (v) => {
+  const m = String(v || "").match(/^matrix\(([^)]+)\)$/);
+  if (!m) return null;
+  const parts = m[1].split(",").map((x) => parseFloat(x));
+  return parts.length === 6 && parts.every(Number.isFinite) ? parts : null;
+};
+// effects.transform reads "transform: matrix(...)" when the element has one.
+const transformOf = (n) => {
+  const t = n.effects && n.effects.transform;
+  if (!t || t.status !== "value" || typeof t.value !== "string") return "";
+  return t.value.replace(/^transform:\s*/, "").trim();
+};
+const isContainingBlock = (m) => !!m && ((!!m.layout && !!m.layout.position && m.layout.position !== "static") || (transformOf(m) !== "" && transformOf(m) !== "none"));
+// The element an absolute child is placed in: itself when it is positioned, else the nearest positioned ancestor in the digest.
+function layerContainer(n) {
+  if (isContainingBlock(n)) return n;
+  let cur = n.parentId ? nodes[n.parentId] : null;
+  for (let depth = 0; cur && depth < 50; depth++) {
+    if (isContainingBlock(cur) && hasBox(cur)) return cur;
+    cur = cur.parentId ? nodes[cur.parentId] : null;
+  }
+  return null;
+}
+const drawnCache = new Map();
+function drawnPseudos(n) {
+  if (!drawnCache.has(n.id)) drawnCache.set(n.id, computeDrawnPseudos(n));
+  return drawnCache.get(n.id);
+}
+function computeDrawnPseudos(n) {
+  const els = (n.pseudos && n.pseudos.elements) || {};
+  if (!hasBox(n) || LAYER_BLOCKED_TAGS.includes(n.tag)) return [];
+  const H = box(n);
+  const out = [];
+  for (const name of ["::before", "::after"]) {
+    const p = els[name];
+    if (!p || !["absolute", "fixed"].includes(p.position && p.position.value)) continue;
+    const width = pxField(p.width);
+    const height = pxField(p.height);
+    const left = pxField(p.left);
+    const top = pxField(p.top);
+    if (width === null || height === null || left === null || top === null) continue;
+    if (!(width > 0 && height > 0)) continue;
+    const opacity = num(p.opacity);
+    if (!(opacity > 0)) continue;
+    const bgColour = p.backgroundColor && p.backgroundColor.status === "value" ? p.backgroundColor.value : null;
+    const colour = bgColour && colourAlpha(bgColour) > 0 ? bgColour : null;
+    const bgImage = p.backgroundImage && p.backgroundImage.status === "value" ? String(p.backgroundImage.value).trim() : "";
+    const gradient = GRADIENT_VALUE.test(bgImage) ? bgImage : null;
+    if (!colour && !gradient) continue;
+    if (p.content && p.content.status !== "empty" && !["", "none", '""'].includes(String(p.content.value).trim())) continue;
+    const transform = p.transform && p.transform.status === "value" ? String(p.transform.value).trim() : "none";
+    const notes = [];
+    let dx = 0;
+    let dy = 0;
+    if (transform !== "none" && transform !== "") {
+      const m = matrixValues(transform);
+      if (m && (m[0] === 0 || m[3] === 0)) continue;
+      if (m && m[0] === 1 && m[1] === 0 && m[2] === 0 && m[3] === 1) {
+        dx = m[4];
+        dy = m[5];
+      } else {
+        notes.push(`${name} has transform ${transform}: the plan draws it without that transform; read its angle or scale from the screenshot`);
+      }
+    }
+    const fixed = p.position.value === "fixed";
+    const cb = fixed ? null : layerContainer(n);
+    if (fixed) notes.push(`${name} is position fixed: read its place from the screenshot`);
+    else if (!cb) notes.push(`${name} has no positioned ancestor in this digest: read its place from the screenshot`);
+    const frame = cb || n;
+    const F = box(frame);
+    out.push({
+      name,
+      left: F.x + bw(frame, "Left") + left + dx - H.x,
+      top: F.y + bw(frame, "Top") + top + dy - H.y,
+      width,
+      height,
+      opacity,
+      colour,
+      gradient,
+      notes,
+    });
+  }
+  return out;
+}
+
 // A wrapper that only repeats its child's box adds a layer a designer does not need.
 function isPassThrough(n) {
   const roots = (d.component && d.component.rootIds) || [];
   if (roots.includes(n.id)) return false;
+  if (drawnPseudos(n).length) return false;
   if (hasFill(n) || hasRadius(n) || hasBorder(n) || clips(n)) return false;
   const kids = childIds(n).map((id) => nodes[id]).filter((c) => c && !isInvisible(c));
   if (kids.length !== 1 || isOutOfFlow(kids[0])) return false;
@@ -294,6 +393,7 @@ function layerName(n, plan) {
 // Not a layer: no visible box and nothing inside it.
 function isInvisible(n) {
   if (!hasBox(n)) return true;
+  if (drawnPseudos(n).length) return false;
   const { w, h } = box(n);
   if (w <= 1 && h <= 1) return true;
   if ((w === 0 || h === 0) && !childIds(n).length && !Object.keys((n.pseudos && n.pseudos.elements) || {}).length) return true;
@@ -626,8 +726,13 @@ function padOf(plan) {
   if (!plan.padding) return [0, 0, 0, 0];
   return plan.padding.split(" ").map((v) => parseFloat(v) || 0);
 }
-function painted(n) {
+// Painted by its own box: fill, radius, border, or clipping.
+function paintedSelf(n) {
   return !!(n && (hasFill(n) || hasRadius(n) || hasBorder(n) || clips(n)));
+}
+// Painted also counts a drawn ::before or ::after layer.
+function painted(n) {
+  return paintedSelf(n) || !!(n && drawnPseudos(n).length);
 }
 function fillsParent(parent, child) {
   const P = frameBox(parent);
@@ -948,7 +1053,7 @@ for (const rootId of roots) {
   if (!root || root.kind !== "frame" || painted(nodes[rootId])) continue;
   if (!root.order || root.order.length !== 1) continue;
   const child = planOf(root.order[0]);
-  if (!child || child.kind !== "frame" || !painted(nodes[child.id])) continue;
+  if (!child || child.kind !== "frame" || !paintedSelf(nodes[child.id])) continue;
   if (!fillsParent(root, child)) continue;
   markSkip(root, "unpainted component root");
   componentRoot = child.id;
@@ -1016,6 +1121,55 @@ function buttonRootName(n) {
   return own.includes(n.id) && (n.role === "control" || n.tag === "button");
 }
 for (const p of plans) renamePlan(p);
+
+// Layers come last, so no loop above sees their ids. Each drawn ::before or
+// ::after is a frame of its own, listed in its host's absoluteChildren. Its
+// plan entry follows the host.
+const layerEntries = new Map();
+for (const plan of [...plans]) {
+  if (plan.kind === "skip" || plan.kind === "instance") continue;
+  const n = nodes[plan.id];
+  const layers = n ? drawnPseudos(n) : [];
+  if (!layers.length) continue;
+  const H = box(n);
+  if (plan.kind === "leaf") {
+    plan.kind = "frame";
+    plan.notes = [];
+  }
+  let target = plan;
+  if (plan.kind === "text") {
+    if (!plan.wrapper) plan.wrapper = { padding: "0px 0px 0px 0px", carries: "fill, border, radius, and padding of this node; the text layer inside carries the type" };
+    target = plan.wrapper;
+  }
+  const pictures = (target.absoluteChildren || []).map((ch) => ch.id).filter((id) => nodes[id] && ["img", "picture", "video"].includes(nodes[id].tag));
+  const notes = [];
+  const entries = [];
+  for (const l of layers) {
+    const childId = `${plan.id}${l.name}`;
+    const order = l.name === "::before"
+      ? (pictures.length ? `above ${pictures.join(", ")}, below everything else` : "below every other layer")
+      : "above every other layer";
+    (target.absoluteChildren = target.absoluteChildren || []).push({
+      id: childId, left: px(l.left), top: px(l.top), width: px(l.width), height: px(l.height), order,
+    });
+    const covers = l.left <= 1 && l.top <= 1 && l.left + l.width >= H.w - 1 && l.top + l.height >= H.h - 1;
+    const label = covers ? "Overlay" : (l.width <= 2 || l.height <= 2) ? "Line" : "Shape";
+    const entry = {
+      id: childId, tag: l.name, kind: "layer", name: `${label} ${childId}`, width: px(l.width), height: px(l.height), fill: l.gradient || l.colour,
+    };
+    if (l.gradient && l.colour) entry.backgroundColor = l.colour;
+    if (l.opacity !== 1) entry.opacity = l.opacity;
+    entries.push(entry);
+    notes.push(...l.notes);
+  }
+  if (notes.length) plan.notes = [...(plan.notes || []), ...notes];
+  layerEntries.set(plan.id, entries);
+}
+for (const [hostId, entries] of layerEntries) {
+  const at = plans.findIndex((p) => p.id === hostId);
+  if (at < 0) throw new Error(`layer host ${hostId} is not in the plan`);
+  plans.splice(at + 1, 0, ...entries);
+}
 
 const out = { digest: d.component && d.component.id, componentRoot, generatedFrom: "measured geometry (border boxes)", plans };
 const json = JSON.stringify(out, null, 1);

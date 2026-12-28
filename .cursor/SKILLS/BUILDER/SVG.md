@@ -22,7 +22,7 @@ Read the asset whose `nodeId` is this node and whose kind is `content::before` o
 
 3. Record a custom property that is still in the markup under Missing.
 
-4. Draw a painting `::before` or `::after` that has a fill, a background image, or forms a divider. Also draw a `::before` or `::after` whose `content` status is `value` and whose value is a `url()`. The image is the digest asset on that node whose kind is `content::before` or `content::after`.
+4. Draw a painting `::before` or `::after` that has a fill, a background image, or forms a divider. Also draw a `::before` or `::after` whose `content` status is `value` and whose value is a `url()`. The image is the digest asset on that node whose kind is `content::before` or `content::after`. A `::before` or `::after` with a `layer` entry in the plan is built from that entry (`GEOMETRY.md`); this skill covers the others.
 
 5. Place that pseudo at its measured width and height. Use the asset's natural size when the measured width or height is `auto`.
 

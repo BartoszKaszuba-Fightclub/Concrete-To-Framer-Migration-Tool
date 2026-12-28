@@ -1,0 +1,44 @@
+{
+  "kind": "pass",
+  "n": 1,
+  "step": 1,
+  "cause": "A",
+  "causeText": "The layout plan is the list of layers that a builder makes, and it has no entry for a layer that the browser adds to an element (`::before`, `::after`). So most builders never see it.",
+  "repairs": [
+    "towmotive-04-1",
+    "towmotive-06-1"
+  ],
+  "sections": {
+    "towmotive": [
+      "04",
+      "06",
+      "09"
+    ],
+    "zeppelin-cat": [
+      "02",
+      "03"
+    ]
+  },
+  "startedAt": "2026-12-28T14:41:22.806Z",
+  "approved": null,
+  "result": {
+    "verdict": "HELPS",
+    "exit": 0,
+    "record": [
+      "review-runs/record-2026-12-27/towmotive-1/review",
+      "review-runs/record-2026-12-27/towmotive-2/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-1/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-2/review"
+    ],
+    "builds": [
+      "review-runs/problems/dark-layers/pass-1/towmotive-1/review",
+      "review-runs/problems/dark-layers/pass-1/towmotive-2/review",
+      "review-runs/problems/dark-layers/pass-1/zeppelin-cat-1/review",
+      "review-runs/problems/dark-layers/pass-1/zeppelin-cat-2/review"
+    ],
+    "right": [
+      "towmotive-04-1"
+    ],
+    "at": "2026-12-28T15:23:47.223Z"
+  }
+}

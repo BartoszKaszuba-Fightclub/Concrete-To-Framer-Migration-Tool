@@ -1,0 +1,8 @@
+# pass-1 of dark-layers: cause A
+
+- Cause: The layout plan is the list of layers that a builder makes, and it has no entry for a layer that the browser adds to an element (`::before`, `::after`). So most builders never see it.
+- Repairs: towmotive-04-1, towmotive-06-1
+- Change: The layout plan gets an entry of its own, kind `layer`, for each `::before` and `::after` that paints a colour or gradient and has a measured place. The entry gives the place, fill, opacity, and which layers it lies above and below. The builder also makes a plan of each button and card that it creates, not only of the section: the dark layer is inside the card.
+- Files: `scripts/digest/layout-plan.mjs`, `.cursor/SKILLS/BUILDER/GEOMETRY.md` (what a `layer` entry is, and which digests get a plan), `.cursor/SKILLS/BUILDER/TEMPLATE.md` (step 2: plan the card first), `.cursor/SKILLS/BUILDER/SVG.md` (step 4 points to that entry)
+- Why it takes the cause away: `.cursor/SKILLS/BUILDER/TEMPLATE.md`, step 3, says "The layer list is every plan entry that is not `skip`", and `scripts/digest/layout-plan.mjs:299` was the only line that looked at these layers. The rule to draw them is in `SVG.md`, which a builder opens only when the brief names an svg, icon or logo. The plan of a card was also never made in sections 04 and 06 of the record: `GEOMETRY.md` asks for one "per build root", and the folders `plans/` of both Towmotive builds hold no plan of a card (`cmp-043`, `cmp-062`). With an entry in the plan, and a plan of the card, the layer is on the list that every builder follows.
+- Not tried before: No pass was made before, and the register names no failed idea for these measures.
