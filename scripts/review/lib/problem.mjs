@@ -79,16 +79,22 @@ function folderLine(lines, prefix, places) {
   return line.slice(prefix.length).split(",").map((p) => p.trim()).filter(Boolean).map((p) => resolve(places.repo, p));
 }
 
+// The record block of a register text: from its start marker to its end marker, both included; null when there is none.
+export function recordBlock(text) {
+  const a = text.indexOf(RECORD_START);
+  const b = text.indexOf(RECORD_END);
+  if (a < 0 || b < a) return null;
+  return text.slice(a, b + RECORD_END.length);
+}
+
 // The record block of the register: its --old and --start folders, as absolute paths.
 export function readRegister(places) {
   if (!existsSync(places.register)) {
     return { old: [], start: [], problems: [`The register ${shown(places.register, places)} does not exist.`] };
   }
-  const text = readFileSync(places.register, "utf8");
-  const a = text.indexOf(RECORD_START);
-  const b = text.indexOf(RECORD_END);
-  if (a < 0 || b < a) return { old: [], start: [], problems: ["The register has no record block. Put its markers back by hand."] };
-  const lines = text.slice(a, b).split("\n");
+  const block = recordBlock(readFileSync(places.register, "utf8"));
+  if (block === null) return { old: [], start: [], problems: ["The register has no record block. Put its markers back by hand."] };
+  const lines = block.split("\n");
   const old = folderLine(lines, "--old ", places);
   const start = folderLine(lines, "--start ", places);
   const problems = old === null ? ["The record block of the register has no --old line. Put it back by hand."] : [];

@@ -36,6 +36,9 @@ const KEYS = ["places", "right", "wrong", "differ", "follow"];
 const MUST = new Set(MEASURES.filter((m) => m.group === "missing" || m.id === "native").map((m) => m.id));
 const ORDER = new Map(MEASURES.map((m, i) => [m.id, i]));
 const CATALOGUE = { ids: MEASURES.map((m) => m.id), mustHave: MUST }; // the same as compare.mjs loadCatalogue()
+// The guard of the self-tests that do not test the guard. Their answer must not depend on the branch: a branch that changes
+// the review would otherwise make them fail. The guard has its own cases in compare.mjs.
+const okGuard = () => ({ status: "ok" });
 const TEMPLATE = [
   "# Register", "", "What the tool reaches now, per measure, and what was learned about each measure. Read this before you choose a change.", "", "<block>", "",
   "## Notes per measure", "", "One entry for each measure that a change touched. Add to an entry. Do not delete a line.", "", "<!--",
@@ -242,7 +245,6 @@ async function selfTest() {
   const lines = [];
   const check = (name, cond) => lines.push(`${cond ? "ok  " : "FAIL"}  ${name}`);
   const reg = join(dir, "REGISTER.md"), refused = join(dir, "refused.md");
-  const okGuard = () => ({ status: "ok" });
   const LOST = [false, false, false, false], WON = [true, true, true, true];
   const SLOW = [20, 21], FAST = [12, 13]; // minutes of the two builds of a site, slow and fast
   // Runs main() with the register and the guard of the case. Returns the exit code and what it printed.
@@ -422,7 +424,7 @@ async function moveCases(root, check) {
     return file;
   };
   const refuse = async (label, args, want) => {
-    const r = await caught(() => main(args, { places }));
+    const r = await caught(() => main(args, { places, guard: okGuard }));
     check(`record --test refused: ${label}`, r.code === 2 && r.err.includes(want) && regText() === before);
   };
   // The real command line, with no places given: a test that does not exist is refused with exit 2, and the real register stays as it is.
@@ -438,7 +440,10 @@ async function moveCases(root, check) {
   await refuse("the page is STOPPED", ["--test", keep, "--approved", page("stopped", { verdict: "STOPPED" })], "does not show a KEEP");
   await refuse("a pass", ["--test", pass, "--approved", page("pass", { dirs: builds("pass-1") })], "Only a full test");
   await refuse("a full test that is not KEEP", ["--test", notFixed, "--approved", page("nf", { dirs: builds("full-test-2") })], "NOT FIXED");
-  const r = await caught(() => main(["--test", keep, "--approved", page("yes")], { places }));
+  // The guard refuses the test: nothing moves, and the refusal names the file.
+  const refusedByGuard = await caught(() => main(["--test", keep, "--approved", page("guard")], { places, guard: () => ({ status: "refused", files: ["scripts/review/lib/a.mjs"] }) }));
+  check("record --test with a yes, but the guard refuses: exit 2, names the file, the register does not change", refusedByGuard.code === 2 && refusedByGuard.err.includes("scripts/review/lib/a.mjs") && regText() === before);
+  const r = await caught(() => main(["--test", keep, "--approved", page("yes")], { places, guard: okGuard }));
   const after = regText();
   check("record --test with a yes: exit 0 and the record holds the builds of the test", r.code === 0 && after.includes(`--old ${builds("full-test-1").map((d) => shown(d)).join(",")}`));
   check("record --test: --start stays as it was", after.split("\n").find((l) => l.startsWith("--start ")) === before.split("\n").find((l) => l.startsWith("--start ")));

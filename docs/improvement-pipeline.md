@@ -25,7 +25,7 @@ Components come first, whole pages later. Animations and multi-page sites are ou
 | Review scripts | Measure and score | Accept a number that an agent typed |
 | Bartosz | Sees each change in a fixed form and says yes or no. Approves every change to the goal or the review | |
 
-The improving agent does not edit the review scripts, the frozen copies of the websites, or this goal. Otherwise it could raise its score without improving the tool. `compare.mjs` checks this. It refuses a branch that changes one of them, or a build of the record. The check works from the moment that the review is on `main`.
+The improving agent does not edit the review scripts, the frozen copies of the websites, or this goal. Otherwise it could raise its score without improving the tool. `compare.mjs` checks this. It refuses a branch that changes one of them, a build of the record, or the list of those builds in the register. It compares with `main` on GitHub.
 
 ## Two tracks, never mixed
 
