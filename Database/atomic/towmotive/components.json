@@ -1,0 +1,34 @@
+{
+  "site": "towmotive",
+  "components": [
+    {
+      "name": "Site Navigation",
+      "basis": "Navigation",
+      "folder": "Navigation",
+      "blocks": ["navbar"],
+      "nodeIds": ["n-000003"],
+      "variants": [
+        { "name": "Desktop", "blocks": ["1440"] },
+        { "name": "Wide", "blocks": ["1920"] },
+        { "name": "Tablet", "blocks": ["810"] },
+        { "name": "Phone", "blocks": ["390"] }
+      ],
+      "properties": ["Account label: string", "Account link: link"],
+      "cms": false,
+      "why": "A full-width bar with a logo, a row of links and a button, the same role as Basis Navigation."
+    },
+    {
+      "name": "Primary Button",
+      "basis": "Primary Button",
+      "folder": "Buttons",
+      "blocks": ["account-button"],
+      "nodeIds": ["n-000045"],
+      "variants": [{ "name": "Red", "blocks": ["account-button"] }],
+      "properties": ["Label: string", "Link: link"],
+      "cms": false,
+      "why": "One label in a filled pill with a link. The nav and the hero use the same red button."
+    }
+  ],
+  "layout": [],
+  "minutes": 0
+}

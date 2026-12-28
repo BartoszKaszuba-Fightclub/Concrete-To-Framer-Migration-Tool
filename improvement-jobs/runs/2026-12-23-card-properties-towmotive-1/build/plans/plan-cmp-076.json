@@ -1,0 +1,80 @@
+{
+ "digest": "cmp-076",
+ "componentRoot": "n-000462",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000461",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000462",
+   "tag": "div",
+   "kind": "frame",
+   "width": "259px",
+   "height": "auto",
+   "notes": [],
+   "padding": "8px 24px 8px 8px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000464",
+    "n-000465",
+    "n-000467"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Section n-000462",
+   "spacers": [
+    {
+     "before": "n-000465",
+     "size": "12px"
+    },
+    {
+     "before": "n-000467",
+     "size": "24px"
+    }
+   ]
+  },
+  {
+   "id": "n-000463",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000464",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "56px",
+   "height": "56px",
+   "name": "Image n-000464"
+  },
+  {
+   "id": "n-000465",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "125px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Text n-000465"
+  },
+  {
+   "id": "n-000466",
+   "tag": "a",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000467",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "10px",
+   "height": "16px",
+   "name": "Icon n-000467"
+  }
+ ]
+}

@@ -1,0 +1,843 @@
+{
+ "name": "Hero Slide Card",
+ "basis": "Card",
+ "nodeIds": [
+  "n-000041",
+  "n-000057",
+  "n-000073",
+  "n-000089",
+  "n-000105"
+ ],
+ "note": "box = [x, y, width, height] in px from the top left of the first occurrence. Styles show only what differs from the parent or the default.",
+ "widths": {
+  "390": {
+   "id": "n-000041",
+   "tag": "div",
+   "class": "ccm-block-page-list-page-entry swiper-slide swiper-slide-active",
+   "box": [
+    0,
+    0,
+    304,
+    640
+   ],
+   "style": {
+    "fontFamily": "ZTypeVar, sans-serif",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "lineHeight": "27.9px",
+    "color": "rgb(254, 254, 254)",
+    "margin": "0px 16px 0px 0px"
+   },
+   "size": "fixed/fit",
+   "children": [
+    {
+     "id": "n-000042",
+     "tag": "div",
+     "class": "card card-background card-background--large",
+     "box": [
+      0,
+      0,
+      304,
+      640
+     ],
+     "style": {
+      "color": "rgb(33, 37, 41)",
+      "borderTopLeftRadius": "16px"
+     },
+     "layout": {
+      "flex": "column",
+      "justify": "normal",
+      "align": "normal"
+     },
+     "size": "fill/fill",
+     "children": [
+      {
+       "id": "n-000043",
+       "tag": "picture",
+       "box": [
+        0,
+        0,
+        304,
+        0
+       ],
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000050",
+         "tag": "img",
+         "class": "card-img",
+         "box": [
+          0,
+          0,
+          304,
+          640
+         ],
+         "media": {
+          "kind": "img",
+          "url": "https://www.zeppelin-cat.nl/cdn-cgi/image/width=768,fit=scale-down,quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/9617/9622/2688/Designer_2.png",
+          "file": "Database/digest/nesting/zeppelin-cat/390/default/assets/Designer_2.png"
+         },
+         "size": "fill/fill",
+         "position": "absolute"
+        }
+       ]
+      },
+      {
+       "id": "n-000051",
+       "tag": "div",
+       "class": "card-img-overlay",
+       "box": [
+        0,
+        0,
+        304,
+        640
+       ],
+       "style": {
+        "color": "rgb(254, 254, 254)",
+        "backgroundImage": "linear-gradient(0deg, rgb(0, 0, 0), rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.06))",
+        "borderTopLeftRadius": "16px",
+        "padding": "16px 16px 16px 16px"
+       },
+       "layout": {
+        "flex": "column",
+        "justify": "end",
+        "align": "start",
+        "gap": "24px 24px"
+       },
+       "size": "fill/fill",
+       "children": [
+        {
+         "id": "n-000052",
+         "tag": "h1",
+         "class": "card-title h1",
+         "box": [
+          16,
+          437,
+          260,
+          37
+         ],
+         "text": "Voorraadactie",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "37.27px",
+          "fontWeight": "668",
+          "lineHeight": "37.27px",
+          "textTransform": "uppercase"
+         },
+         "size": "fit/fit"
+        },
+        {
+         "id": "n-000053",
+         "tag": "p",
+         "class": "card-text",
+         "box": [
+          16,
+          498,
+          272,
+          56
+         ],
+         "text": "Direct beschikbare machines, scherpe actieprijzen.",
+         "size": "fit/fit"
+        },
+        {
+         "id": "n-000054",
+         "tag": "a",
+         "class": "btn btn-theme-primary stretched-link",
+         "box": [
+          16,
+          578,
+          183,
+          46
+         ],
+         "href": "https://www.zeppelin-cat.nl/nl/nieuws/gouden-deals",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "758",
+          "lineHeight": "30px",
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgb(255, 204, 0)",
+          "borderTopLeftRadius": "6px"
+         },
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000055",
+           "tag": "span",
+           "class": "btn-inner",
+           "box": [
+            16,
+            578,
+            183,
+            46
+           ],
+           "style": {
+            "borderTopLeftRadius": "6px",
+            "padding": "8px 20px 8px 20px"
+           },
+           "layout": {
+            "flex": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": "8px 8px"
+           },
+           "size": "fill/fit",
+           "children": [
+            {
+             "id": "n-000056",
+             "tag": "span",
+             "box": [
+              36,
+              586,
+              143,
+              30
+             ],
+             "text": "Bekijk de prijslijst",
+             "size": "fill/fit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "810": {
+   "id": "n-000041",
+   "tag": "div",
+   "class": "ccm-block-page-list-page-entry swiper-slide swiper-slide-active",
+   "box": [
+    0,
+    0,
+    609,
+    640
+   ],
+   "style": {
+    "fontFamily": "ZTypeVar, sans-serif",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "lineHeight": "27.9px",
+    "color": "rgb(254, 254, 254)",
+    "margin": "0px 24px 0px 0px"
+   },
+   "size": "fixed/fit",
+   "children": [
+    {
+     "id": "n-000042",
+     "tag": "div",
+     "class": "card card-background card-background--large",
+     "box": [
+      0,
+      0,
+      609,
+      640
+     ],
+     "style": {
+      "color": "rgb(33, 37, 41)",
+      "borderTopLeftRadius": "16px"
+     },
+     "layout": {
+      "flex": "column",
+      "justify": "normal",
+      "align": "normal"
+     },
+     "size": "fill/fill",
+     "children": [
+      {
+       "id": "n-000043",
+       "tag": "picture",
+       "box": [
+        0,
+        0,
+        609,
+        0
+       ],
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000050",
+         "tag": "img",
+         "class": "card-img",
+         "box": [
+          0,
+          0,
+          609,
+          640
+         ],
+         "media": {
+          "kind": "img",
+          "url": "https://www.zeppelin-cat.nl/cdn-cgi/image/width=992,fit=scale-down,quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/9617/9622/2688/Designer_2.png",
+          "file": "Database/digest/nesting/zeppelin-cat/810/default/assets/Designer_2.png"
+         },
+         "size": "fill/fill",
+         "position": "absolute"
+        }
+       ]
+      },
+      {
+       "id": "n-000051",
+       "tag": "div",
+       "class": "card-img-overlay",
+       "box": [
+        0,
+        0,
+        609,
+        640
+       ],
+       "style": {
+        "color": "rgb(254, 254, 254)",
+        "backgroundImage": "linear-gradient(0deg, rgb(0, 0, 0), rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.06))",
+        "borderTopLeftRadius": "16px",
+        "padding": "16px 16px 16px 16px"
+       },
+       "layout": {
+        "flex": "column",
+        "justify": "end",
+        "align": "start",
+        "gap": "24px 24px"
+       },
+       "size": "fill/fill",
+       "children": [
+        {
+         "id": "n-000052",
+         "tag": "h1",
+         "class": "card-title h1",
+         "box": [
+          16,
+          451,
+          356,
+          51
+         ],
+         "text": "Voorraadactie",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "51.13px",
+          "fontWeight": "668",
+          "lineHeight": "51.13px",
+          "textTransform": "uppercase"
+         },
+         "size": "fit/fit"
+        },
+        {
+         "id": "n-000053",
+         "tag": "p",
+         "class": "card-text",
+         "box": [
+          16,
+          526,
+          436,
+          28
+         ],
+         "text": "Direct beschikbare machines, scherpe actieprijzen.",
+         "size": "fit/fit"
+        },
+        {
+         "id": "n-000054",
+         "tag": "a",
+         "class": "btn btn-theme-primary stretched-link",
+         "box": [
+          16,
+          578,
+          183,
+          46
+         ],
+         "href": "https://www.zeppelin-cat.nl/nl/nieuws/gouden-deals",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "758",
+          "lineHeight": "30px",
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgb(255, 204, 0)",
+          "borderTopLeftRadius": "6px"
+         },
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000055",
+           "tag": "span",
+           "class": "btn-inner",
+           "box": [
+            16,
+            578,
+            183,
+            46
+           ],
+           "style": {
+            "borderTopLeftRadius": "6px",
+            "padding": "8px 20px 8px 20px"
+           },
+           "layout": {
+            "flex": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": "8px 8px"
+           },
+           "size": "fill/fit",
+           "children": [
+            {
+             "id": "n-000056",
+             "tag": "span",
+             "box": [
+              36,
+              586,
+              143,
+              30
+             ],
+             "text": "Bekijk de prijslijst",
+             "size": "fill/fit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1440": {
+   "id": "n-000041",
+   "tag": "div",
+   "class": "ccm-block-page-list-page-entry swiper-slide swiper-slide-active",
+   "box": [
+    0,
+    0,
+    991,
+    600
+   ],
+   "style": {
+    "fontFamily": "ZTypeVar, sans-serif",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "lineHeight": "27.9px",
+    "color": "rgb(254, 254, 254)",
+    "margin": "0px 24px 0px 0px"
+   },
+   "size": "fixed/fit",
+   "children": [
+    {
+     "id": "n-000042",
+     "tag": "div",
+     "class": "card card-background card-background--large",
+     "box": [
+      0,
+      0,
+      991,
+      600
+     ],
+     "style": {
+      "color": "rgb(33, 37, 41)",
+      "borderTopLeftRadius": "16px"
+     },
+     "layout": {
+      "flex": "column",
+      "justify": "normal",
+      "align": "normal"
+     },
+     "size": "fill/fill",
+     "children": [
+      {
+       "id": "n-000043",
+       "tag": "picture",
+       "box": [
+        0,
+        0,
+        991,
+        0
+       ],
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000050",
+         "tag": "img",
+         "class": "card-img",
+         "box": [
+          0,
+          0,
+          991,
+          600
+         ],
+         "media": {
+          "kind": "img",
+          "url": "https://www.zeppelin-cat.nl/cdn-cgi/image/width=1600,fit=scale-down,quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/9617/9622/2688/Designer_2.png",
+          "file": "Database/digest/nesting/zeppelin-cat/1440/default/assets/Designer_2.png"
+         },
+         "size": "fill/fill",
+         "position": "absolute"
+        }
+       ]
+      },
+      {
+       "id": "n-000051",
+       "tag": "div",
+       "class": "card-img-overlay",
+       "box": [
+        0,
+        0,
+        991,
+        600
+       ],
+       "style": {
+        "color": "rgb(254, 254, 254)",
+        "backgroundImage": "linear-gradient(0deg, rgb(0, 0, 0), rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.06))",
+        "borderTopLeftRadius": "16px",
+        "padding": "40px 40px 40px 40px"
+       },
+       "layout": {
+        "flex": "column",
+        "justify": "end",
+        "align": "start",
+        "gap": "32px 32px"
+       },
+       "size": "fill/fill",
+       "children": [
+        {
+         "id": "n-000052",
+         "tag": "h1",
+         "class": "card-title h1",
+         "box": [
+          40,
+          358,
+          446,
+          64
+         ],
+         "text": "Voorraadactie",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": "668",
+          "lineHeight": "64px",
+          "textTransform": "uppercase"
+         },
+         "size": "fit/fit"
+        },
+        {
+         "id": "n-000053",
+         "tag": "p",
+         "class": "card-text",
+         "box": [
+          40,
+          454,
+          436,
+          28
+         ],
+         "text": "Direct beschikbare machines, scherpe actieprijzen.",
+         "size": "fit/fit",
+         "maxWidth": "69%"
+        },
+        {
+         "id": "n-000054",
+         "tag": "a",
+         "class": "btn btn-theme-primary stretched-link",
+         "box": [
+          40,
+          514,
+          183,
+          46
+         ],
+         "href": "https://www.zeppelin-cat.nl/nl/nieuws/gouden-deals",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "758",
+          "lineHeight": "30px",
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgb(255, 204, 0)",
+          "borderTopLeftRadius": "6px"
+         },
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000055",
+           "tag": "span",
+           "class": "btn-inner",
+           "box": [
+            40,
+            514,
+            183,
+            46
+           ],
+           "style": {
+            "borderTopLeftRadius": "6px",
+            "padding": "8px 20px 8px 20px"
+           },
+           "layout": {
+            "flex": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": "8px 8px"
+           },
+           "size": "fill/fit",
+           "children": [
+            {
+             "id": "n-000056",
+             "tag": "span",
+             "box": [
+              60,
+              522,
+              143,
+              30
+             ],
+             "text": "Bekijk de prijslijst",
+             "size": "fill/fit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1920": {
+   "id": "n-000041",
+   "tag": "div",
+   "class": "ccm-block-page-list-page-entry swiper-slide swiper-slide-active",
+   "box": [
+    0,
+    0,
+    1409,
+    600
+   ],
+   "style": {
+    "fontFamily": "ZTypeVar, sans-serif",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "lineHeight": "27.9px",
+    "color": "rgb(254, 254, 254)",
+    "margin": "0px 24px 0px 0px"
+   },
+   "size": "fixed/fit",
+   "children": [
+    {
+     "id": "n-000042",
+     "tag": "div",
+     "class": "card card-background card-background--large",
+     "box": [
+      0,
+      0,
+      1409,
+      600
+     ],
+     "style": {
+      "color": "rgb(33, 37, 41)",
+      "borderTopLeftRadius": "16px"
+     },
+     "layout": {
+      "flex": "column",
+      "justify": "normal",
+      "align": "normal"
+     },
+     "size": "fill/fill",
+     "children": [
+      {
+       "id": "n-000043",
+       "tag": "picture",
+       "box": [
+        0,
+        0,
+        1409,
+        0
+       ],
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000050",
+         "tag": "img",
+         "class": "card-img",
+         "box": [
+          0,
+          0,
+          1409,
+          600
+         ],
+         "media": {
+          "kind": "img",
+          "url": "https://www.zeppelin-cat.nl/cdn-cgi/image/quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/9617/9622/2688/Designer_2.png",
+          "file": "Database/digest/nesting/zeppelin-cat/1920/default/assets/Designer_2.png"
+         },
+         "size": "fill/fill",
+         "position": "absolute"
+        }
+       ]
+      },
+      {
+       "id": "n-000051",
+       "tag": "div",
+       "class": "card-img-overlay",
+       "box": [
+        0,
+        0,
+        1409,
+        600
+       ],
+       "style": {
+        "color": "rgb(254, 254, 254)",
+        "backgroundImage": "linear-gradient(0deg, rgb(0, 0, 0), rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.06))",
+        "borderTopLeftRadius": "16px",
+        "padding": "40px 40px 40px 40px"
+       },
+       "layout": {
+        "flex": "column",
+        "justify": "end",
+        "align": "start",
+        "gap": "32px 32px"
+       },
+       "size": "fill/fill",
+       "children": [
+        {
+         "id": "n-000052",
+         "tag": "h1",
+         "class": "card-title h1",
+         "box": [
+          40,
+          358,
+          446,
+          64
+         ],
+         "text": "Voorraadactie",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "64px",
+          "fontWeight": "668",
+          "lineHeight": "64px",
+          "textTransform": "uppercase"
+         },
+         "size": "fit/fit"
+        },
+        {
+         "id": "n-000053",
+         "tag": "p",
+         "class": "card-text",
+         "box": [
+          40,
+          454,
+          436,
+          28
+         ],
+         "text": "Direct beschikbare machines, scherpe actieprijzen.",
+         "size": "fit/fit",
+         "maxWidth": "69%"
+        },
+        {
+         "id": "n-000054",
+         "tag": "a",
+         "class": "btn btn-theme-primary stretched-link",
+         "box": [
+          40,
+          514,
+          183,
+          46
+         ],
+         "href": "https://www.zeppelin-cat.nl/nl/nieuws/gouden-deals",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "758",
+          "lineHeight": "30px",
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgb(255, 204, 0)",
+          "borderTopLeftRadius": "6px"
+         },
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000055",
+           "tag": "span",
+           "class": "btn-inner",
+           "box": [
+            40,
+            514,
+            183,
+            46
+           ],
+           "style": {
+            "borderTopLeftRadius": "6px",
+            "padding": "8px 20px 8px 20px"
+           },
+           "layout": {
+            "flex": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": "8px 8px"
+           },
+           "size": "fill/fit",
+           "children": [
+            {
+             "id": "n-000056",
+             "tag": "span",
+             "box": [
+              60,
+              522,
+              143,
+              30
+             ],
+             "text": "Bekijk de prijslijst",
+             "size": "fill/fit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "occurrences": [
+  {
+   "id": "n-000041",
+   "content": [
+    "Voorraadactie",
+    "Direct beschikbare machines, scherpe actieprijzen.",
+    "link: https://www.zeppelin-cat.nl/nl/nieuws/gouden-deals",
+    "Bekijk de prijslijst"
+   ]
+  },
+  {
+   "id": "n-000057",
+   "content": [
+    "Zeppelin Rental",
+    "Bij Zeppelin Rental huurt u professioneel materieel zolang u het nodig heeft. Flexibel, betrouwbaar en met duidelijke ko",
+    "link: https://www.zeppelin-cat.nl/verhuur",
+    "Bekijk het aanbod"
+   ]
+  },
+  {
+   "id": "n-000073",
+   "content": [
+    "CAT Ambassador Club",
+    "Draag nieuwe klanten aan, ontvang beloningen en word onderdeel van ons exclusieve ambassadeurs netwerk.",
+    "link: https://www.zeppelin-cat.nl/ambassador-club",
+    "Check de voorwaarden"
+   ]
+  },
+  {
+   "id": "n-000089",
+   "content": [
+    "Cat Central nu beschikbaar in Nederland",
+    "Bekijk machinegegevens, ontvang meldingen, raadpleeg technische documentatie, plan onderhoud en bestel onderdelen, allem",
+    "link: https://www.zeppelin-cat.nl/nl/services/CAT-Central",
+    "Meer informatie"
+   ]
+  },
+  {
+   "id": "n-000105",
+   "content": [
+    "Zeppelin Servicebelofte",
+    "Met onze Zeppelin Servicebelofte beschermt u meer dan alleen uw machine. Dankzij snelle beschikbaarheid van onderdelen e",
+    "link: https://www.zeppelin-cat.nl/nl/services/servicebelofte",
+    "Meer informatie"
+   ]
+  }
+ ]
+}

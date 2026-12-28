@@ -1,0 +1,943 @@
+{
+ "name": "News Card",
+ "basis": "Card",
+ "nodeIds": [
+  "n-000186",
+  "n-000199",
+  "n-000212"
+ ],
+ "note": "box = [x, y, width, height] in px from the top left of the first occurrence. Styles show only what differs from the parent or the default.",
+ "widths": {
+  "390": {
+   "id": "n-000186",
+   "tag": "div",
+   "class": "col-12",
+   "box": [
+    0,
+    0,
+    366,
+    650
+   ],
+   "style": {
+    "fontFamily": "ZTypeVar, sans-serif",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "lineHeight": "27.9px",
+    "color": "rgb(254, 254, 254)",
+    "padding": "0px 12px 0px 12px"
+   },
+   "size": "fill/fit",
+   "maxWidth": "100%",
+   "children": [
+    {
+     "id": "n-000187",
+     "tag": "div",
+     "class": "card card-textual card-textual--white",
+     "box": [
+      12,
+      0,
+      342,
+      586
+     ],
+     "style": {
+      "color": "rgb(33, 37, 41)",
+      "borderTopLeftRadius": "12px",
+      "margin": "0px 0px 64px 0px"
+     },
+     "layout": {
+      "flex": "column",
+      "justify": "normal",
+      "align": "normal",
+      "gap": "16px 16px"
+     },
+     "size": "fill/fit",
+     "children": [
+      {
+       "id": "n-000188",
+       "tag": "div",
+       "class": "card-image",
+       "box": [
+        12,
+        0,
+        342,
+        200
+       ],
+       "style": {
+        "borderTopLeftRadius": "8px",
+        "margin": "0px 0px 8px 0px"
+       },
+       "size": "fill/fixed",
+       "children": [
+        {
+         "id": "n-000189",
+         "tag": "picture",
+         "box": [
+          12,
+          86,
+          342,
+          24
+         ],
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000192",
+           "tag": "img",
+           "class": "card-img-top lazy entered",
+           "box": [
+            12,
+            0,
+            342,
+            200
+           ],
+           "media": {
+            "kind": "img",
+            "url": "https://www.zeppelin-cat.nl/cdn-cgi/image/width=576,fit=scale-down,quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/6617/7133/1437/Pon_Equipment_8.webp",
+            "file": "Database/digest/nesting/zeppelin-cat/390/default/assets/Pon_Equipment_8.webp"
+           },
+           "size": "fill/fill"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "n-000193",
+       "tag": "div",
+       "class": "card-body",
+       "box": [
+        12,
+        224,
+        342,
+        362
+       ],
+       "layout": {
+        "flex": "column",
+        "justify": "normal",
+        "align": "normal",
+        "gap": "16px 16px"
+       },
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000194",
+         "tag": "p",
+         "class": "card-title",
+         "box": [
+          12,
+          224,
+          342,
+          25
+         ],
+         "text": "Elektrische machines",
+         "style": {
+          "fontFamily": "ZTypeVar, sans-serif",
+          "fontSize": "24.71px",
+          "fontWeight": "700",
+          "lineHeight": "24.71px",
+          "color": "rgb(254, 254, 254)"
+         },
+         "size": "fill/fit"
+        },
+        {
+         "id": "n-000195",
+         "tag": "p",
+         "class": "card-text",
+         "box": [
+          12,
+          265,
+          342,
+          251
+         ],
+         "text": "Elektrische machines verminderen lokale uitstoot en geluid zonder concessies aan prestaties. Geschikt voor binnenstedelijke projecten, zero-emissiezones en locaties met strenge milieueisen. Wij adviseren over inzet, laadinfrastructuur en energiebehoefte, zodat elektrificatie praktisch uitvoerbaar wordt.",
+         "style": {
+          "fontFamily": "ZTypeVar, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "lineHeight": "27.9px",
+          "color": "rgb(254, 254, 254)"
+         },
+         "size": "fill/fit"
+        },
+        {
+         "id": "n-000196",
+         "tag": "a",
+         "class": "btn btn-theme-primary",
+         "box": [
+          12,
+          540,
+          342,
+          46
+         ],
+         "href": "https://www.zeppelin-cat.nl/nl/duurzame-oplossingen/elektrische-machines",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "758",
+          "lineHeight": "30px",
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgb(255, 204, 0)",
+          "borderTopLeftRadius": "6px",
+          "margin": "8px 0px 0px 0px"
+         },
+         "size": "fill/fit",
+         "children": [
+          {
+           "id": "n-000197",
+           "tag": "span",
+           "class": "btn-inner",
+           "box": [
+            12,
+            540,
+            342,
+            46
+           ],
+           "style": {
+            "borderTopLeftRadius": "6px",
+            "padding": "8px 20px 8px 20px"
+           },
+           "layout": {
+            "flex": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": "8px 8px"
+           },
+           "size": "fill/fit",
+           "children": [
+            {
+             "id": "n-000198",
+             "tag": "span",
+             "box": [
+              71,
+              548,
+              224,
+              30
+             ],
+             "text": "Bekijk elektrische machines",
+             "style": {
+              "fontFamily": "ZType-Cn, sans-serif",
+              "fontSize": "20px",
+              "fontWeight": "758",
+              "lineHeight": "30px",
+              "color": "rgb(11, 11, 11)"
+             },
+             "size": "fit/fit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "810": {
+   "id": "n-000186",
+   "tag": "div",
+   "class": "col-12",
+   "box": [
+    0,
+    0,
+    696,
+    542
+   ],
+   "style": {
+    "fontFamily": "ZTypeVar, sans-serif",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "lineHeight": "27.9px",
+    "color": "rgb(254, 254, 254)",
+    "padding": "0px 12px 0px 12px"
+   },
+   "size": "fill/fit",
+   "maxWidth": "100%",
+   "children": [
+    {
+     "id": "n-000187",
+     "tag": "div",
+     "class": "card card-textual card-textual--white",
+     "box": [
+      12,
+      0,
+      672,
+      478
+     ],
+     "style": {
+      "color": "rgb(33, 37, 41)",
+      "borderTopLeftRadius": "12px",
+      "margin": "0px 0px 64px 0px"
+     },
+     "layout": {
+      "flex": "column",
+      "justify": "normal",
+      "align": "normal",
+      "gap": "16px 16px"
+     },
+     "size": "fill/fit",
+     "children": [
+      {
+       "id": "n-000188",
+       "tag": "div",
+       "class": "card-image",
+       "box": [
+        12,
+        0,
+        672,
+        200
+       ],
+       "style": {
+        "borderTopLeftRadius": "8px",
+        "margin": "0px 0px 8px 0px"
+       },
+       "size": "fill/fixed",
+       "children": [
+        {
+         "id": "n-000189",
+         "tag": "picture",
+         "box": [
+          12,
+          86,
+          672,
+          24
+         ],
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000192",
+           "tag": "img",
+           "class": "card-img-top lazy entered",
+           "box": [
+            12,
+            0,
+            672,
+            200
+           ],
+           "media": {
+            "kind": "img",
+            "url": "https://www.zeppelin-cat.nl/cdn-cgi/image/width=768,fit=scale-down,quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/6617/7133/1437/Pon_Equipment_8.webp",
+            "file": "Database/digest/nesting/zeppelin-cat/810/default/assets/Pon_Equipment_8.webp"
+           },
+           "size": "fill/fill"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "n-000193",
+       "tag": "div",
+       "class": "card-body",
+       "box": [
+        12,
+        224,
+        672,
+        254
+       ],
+       "layout": {
+        "flex": "column",
+        "justify": "normal",
+        "align": "normal",
+        "gap": "16px 16px"
+       },
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000194",
+         "tag": "p",
+         "class": "card-title",
+         "box": [
+          12,
+          224,
+          672,
+          28
+         ],
+         "text": "Elektrische machines",
+         "style": {
+          "fontFamily": "ZTypeVar, sans-serif",
+          "fontSize": "28.49px",
+          "fontWeight": "700",
+          "lineHeight": "28.49px",
+          "color": "rgb(254, 254, 254)"
+         },
+         "size": "fill/fit"
+        },
+        {
+         "id": "n-000195",
+         "tag": "p",
+         "class": "card-text",
+         "box": [
+          12,
+          268,
+          672,
+          139
+         ],
+         "text": "Elektrische machines verminderen lokale uitstoot en geluid zonder concessies aan prestaties. Geschikt voor binnenstedelijke projecten, zero-emissiezones en locaties met strenge milieueisen. Wij adviseren over inzet, laadinfrastructuur en energiebehoefte, zodat elektrificatie praktisch uitvoerbaar wordt.",
+         "style": {
+          "fontFamily": "ZTypeVar, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "lineHeight": "27.9px",
+          "color": "rgb(254, 254, 254)"
+         },
+         "size": "fill/fit"
+        },
+        {
+         "id": "n-000196",
+         "tag": "a",
+         "class": "btn btn-theme-primary",
+         "box": [
+          12,
+          432,
+          672,
+          46
+         ],
+         "href": "https://www.zeppelin-cat.nl/nl/duurzame-oplossingen/elektrische-machines",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "758",
+          "lineHeight": "30px",
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgb(255, 204, 0)",
+          "borderTopLeftRadius": "6px",
+          "margin": "8px 0px 0px 0px"
+         },
+         "size": "fill/fit",
+         "children": [
+          {
+           "id": "n-000197",
+           "tag": "span",
+           "class": "btn-inner",
+           "box": [
+            12,
+            432,
+            672,
+            46
+           ],
+           "style": {
+            "borderTopLeftRadius": "6px",
+            "padding": "8px 20px 8px 20px"
+           },
+           "layout": {
+            "flex": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": "8px 8px"
+           },
+           "size": "fill/fit",
+           "children": [
+            {
+             "id": "n-000198",
+             "tag": "span",
+             "box": [
+              236,
+              440,
+              224,
+              30
+             ],
+             "text": "Bekijk elektrische machines",
+             "style": {
+              "fontFamily": "ZType-Cn, sans-serif",
+              "fontSize": "20px",
+              "fontWeight": "758",
+              "lineHeight": "30px",
+              "color": "rgb(11, 11, 11)"
+             },
+             "size": "fit/fit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1440": {
+   "id": "n-000186",
+   "tag": "div",
+   "class": "col-12",
+   "box": [
+    0,
+    0,
+    930,
+    400
+   ],
+   "style": {
+    "fontFamily": "ZTypeVar, sans-serif",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "lineHeight": "27.9px",
+    "color": "rgb(254, 254, 254)",
+    "padding": "0px 12px 0px 12px"
+   },
+   "size": "fill/fit",
+   "maxWidth": "100%",
+   "children": [
+    {
+     "id": "n-000187",
+     "tag": "div",
+     "class": "card card-textual card-textual--white",
+     "box": [
+      12,
+      0,
+      906,
+      360
+     ],
+     "style": {
+      "color": "rgb(33, 37, 41)",
+      "borderTopLeftRadius": "12px",
+      "padding": "0px 0px 40px 0px",
+      "margin": "0px 0px 40px 0px"
+     },
+     "layout": {
+      "flex": "row",
+      "justify": "normal",
+      "align": "normal",
+      "gap": "24px 24px"
+     },
+     "size": "fill/min",
+     "children": [
+      {
+       "id": "n-000188",
+       "tag": "div",
+       "class": "card-image",
+       "box": [
+        12,
+        0,
+        441,
+        320
+       ],
+       "style": {
+        "borderTopLeftRadius": "8px"
+       },
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000189",
+         "tag": "picture",
+         "box": [
+          12,
+          146,
+          441,
+          24
+         ],
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000192",
+           "tag": "img",
+           "class": "card-img-top lazy entered",
+           "box": [
+            12,
+            0,
+            441,
+            320
+           ],
+           "media": {
+            "kind": "img",
+            "url": "https://www.zeppelin-cat.nl/cdn-cgi/image/width=768,fit=scale-down,quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/6617/7133/1437/Pon_Equipment_8.webp",
+            "file": "Database/digest/nesting/zeppelin-cat/1440/default/assets/Pon_Equipment_8.webp"
+           },
+           "size": "fill/fill"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "n-000193",
+       "tag": "div",
+       "class": "card-body",
+       "box": [
+        477,
+        0,
+        441,
+        320
+       ],
+       "style": {
+        "padding": "12px 0px 0px 0px"
+       },
+       "layout": {
+        "flex": "column",
+        "justify": "normal",
+        "align": "normal",
+        "gap": "16px 16px"
+       },
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000194",
+         "tag": "p",
+         "class": "card-title",
+         "box": [
+          477,
+          12,
+          441,
+          32
+         ],
+         "text": "Elektrische machines",
+         "style": {
+          "fontFamily": "ZTypeVar, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": "700",
+          "lineHeight": "32px",
+          "color": "rgb(254, 254, 254)"
+         },
+         "size": "fill/fit"
+        },
+        {
+         "id": "n-000195",
+         "tag": "p",
+         "class": "card-text",
+         "box": [
+          477,
+          60,
+          441,
+          195
+         ],
+         "text": "Elektrische machines verminderen lokale uitstoot en geluid zonder concessies aan prestaties. Geschikt voor binnenstedelijke projecten, zero-emissiezones en locaties met strenge milieueisen. Wij adviseren over inzet, laadinfrastructuur en energiebehoefte, zodat elektrificatie praktisch uitvoerbaar wordt.",
+         "style": {
+          "fontFamily": "ZTypeVar, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "lineHeight": "27.9px",
+          "color": "rgb(254, 254, 254)"
+         },
+         "size": "fill/fit"
+        },
+        {
+         "id": "n-000196",
+         "tag": "a",
+         "class": "btn btn-theme-primary",
+         "box": [
+          654,
+          274,
+          264,
+          46
+         ],
+         "href": "https://www.zeppelin-cat.nl/nl/duurzame-oplossingen/elektrische-machines",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "758",
+          "lineHeight": "30px",
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgb(255, 204, 0)",
+          "borderTopLeftRadius": "6px",
+          "margin": "2.76562px 0px 0px 0px"
+         },
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000197",
+           "tag": "span",
+           "class": "btn-inner",
+           "box": [
+            654,
+            274,
+            264,
+            46
+           ],
+           "style": {
+            "borderTopLeftRadius": "6px",
+            "padding": "8px 20px 8px 20px"
+           },
+           "layout": {
+            "flex": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": "8px 8px"
+           },
+           "size": "fill/fit",
+           "children": [
+            {
+             "id": "n-000198",
+             "tag": "span",
+             "box": [
+              674,
+              282,
+              224,
+              30
+             ],
+             "text": "Bekijk elektrische machines",
+             "style": {
+              "fontFamily": "ZType-Cn, sans-serif",
+              "fontSize": "20px",
+              "fontWeight": "758",
+              "lineHeight": "30px",
+              "color": "rgb(11, 11, 11)"
+             },
+             "size": "fill/fit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "1920": {
+   "id": "n-000186",
+   "tag": "div",
+   "class": "col-12",
+   "box": [
+    0,
+    0,
+    1313,
+    446
+   ],
+   "style": {
+    "fontFamily": "ZTypeVar, sans-serif",
+    "fontSize": "18px",
+    "fontWeight": "400",
+    "lineHeight": "27.9px",
+    "color": "rgb(254, 254, 254)",
+    "padding": "0px 12px 0px 12px"
+   },
+   "size": "fill/fit",
+   "maxWidth": "100%",
+   "children": [
+    {
+     "id": "n-000187",
+     "tag": "div",
+     "class": "card card-textual card-textual--white",
+     "box": [
+      12,
+      0,
+      1289,
+      406
+     ],
+     "style": {
+      "color": "rgb(33, 37, 41)",
+      "borderTopLeftRadius": "12px",
+      "padding": "0px 0px 40px 0px",
+      "margin": "0px 0px 40px 0px"
+     },
+     "layout": {
+      "flex": "row",
+      "justify": "normal",
+      "align": "normal",
+      "gap": "24px 24px"
+     },
+     "size": "fill/fit",
+     "children": [
+      {
+       "id": "n-000188",
+       "tag": "div",
+       "class": "card-image",
+       "box": [
+        12,
+        0,
+        633,
+        366
+       ],
+       "style": {
+        "borderTopLeftRadius": "8px"
+       },
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000189",
+         "tag": "picture",
+         "box": [
+          12,
+          169,
+          633,
+          24
+         ],
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000192",
+           "tag": "img",
+           "class": "card-img-top lazy entered",
+           "box": [
+            12,
+            0,
+            633,
+            366
+           ],
+           "media": {
+            "kind": "img",
+            "url": "https://www.zeppelin-cat.nl/cdn-cgi/image/width=768,fit=scale-down,quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/6617/7133/1437/Pon_Equipment_8.webp",
+            "file": "Database/digest/nesting/zeppelin-cat/1920/default/assets/Pon_Equipment_8.webp"
+           },
+           "size": "fill/fill"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "n-000193",
+       "tag": "div",
+       "class": "card-body",
+       "box": [
+        669,
+        0,
+        633,
+        366
+       ],
+       "style": {
+        "padding": "12px 0px 0px 0px"
+       },
+       "layout": {
+        "flex": "column",
+        "justify": "normal",
+        "align": "normal",
+        "gap": "16px 16px"
+       },
+       "size": "fill/fit",
+       "children": [
+        {
+         "id": "n-000194",
+         "tag": "p",
+         "class": "card-title",
+         "box": [
+          669,
+          12,
+          633,
+          32
+         ],
+         "text": "Elektrische machines",
+         "style": {
+          "fontFamily": "ZTypeVar, sans-serif",
+          "fontSize": "32px",
+          "fontWeight": "700",
+          "lineHeight": "32px",
+          "color": "rgb(254, 254, 254)"
+         },
+         "size": "fill/fit"
+        },
+        {
+         "id": "n-000195",
+         "tag": "p",
+         "class": "card-text",
+         "box": [
+          669,
+          60,
+          633,
+          139
+         ],
+         "text": "Elektrische machines verminderen lokale uitstoot en geluid zonder concessies aan prestaties. Geschikt voor binnenstedelijke projecten, zero-emissiezones en locaties met strenge milieueisen. Wij adviseren over inzet, laadinfrastructuur en energiebehoefte, zodat elektrificatie praktisch uitvoerbaar wordt.",
+         "style": {
+          "fontFamily": "ZTypeVar, sans-serif",
+          "fontSize": "18px",
+          "fontWeight": "400",
+          "lineHeight": "27.9px",
+          "color": "rgb(254, 254, 254)"
+         },
+         "size": "fill/fit"
+        },
+        {
+         "id": "n-000196",
+         "tag": "a",
+         "class": "btn btn-theme-primary",
+         "box": [
+          1037,
+          320,
+          264,
+          46
+         ],
+         "href": "https://www.zeppelin-cat.nl/nl/duurzame-oplossingen/elektrische-machines",
+         "style": {
+          "fontFamily": "ZType-Cn, sans-serif",
+          "fontSize": "20px",
+          "fontWeight": "758",
+          "lineHeight": "30px",
+          "color": "rgb(11, 11, 11)",
+          "backgroundColor": "rgb(255, 204, 0)",
+          "borderTopLeftRadius": "6px",
+          "margin": "104.672px 0px 0px 0px"
+         },
+         "size": "fit/fit",
+         "children": [
+          {
+           "id": "n-000197",
+           "tag": "span",
+           "class": "btn-inner",
+           "box": [
+            1037,
+            320,
+            264,
+            46
+           ],
+           "style": {
+            "borderTopLeftRadius": "6px",
+            "padding": "8px 20px 8px 20px"
+           },
+           "layout": {
+            "flex": "row",
+            "justify": "center",
+            "align": "center",
+            "gap": "8px 8px"
+           },
+           "size": "fill/fit",
+           "children": [
+            {
+             "id": "n-000198",
+             "tag": "span",
+             "box": [
+              1057,
+              328,
+              224,
+              30
+             ],
+             "text": "Bekijk elektrische machines",
+             "style": {
+              "fontFamily": "ZType-Cn, sans-serif",
+              "fontSize": "20px",
+              "fontWeight": "758",
+              "lineHeight": "30px",
+              "color": "rgb(11, 11, 11)"
+             },
+             "size": "fill/fit"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "occurrences": [
+  {
+   "id": "n-000186",
+   "content": [
+    "Elektrische machines",
+    "Elektrische machines verminderen lokale uitstoot en geluid zonder concessies aan prestaties. Geschikt voor binnenstedelijke projecten, zero-emissiezones en locaties met strenge milieueisen. Wij adviseren over inzet, laadinfrastructuur en energiebehoefte, zodat elektrificatie praktisch uitvoerbaar wordt.",
+    "link: https://www.zeppelin-cat.nl/nl/duurzame-oplossingen/elektrische-machines",
+    "Bekijk elektrische machines"
+   ]
+  },
+  {
+   "id": "n-000199",
+   "content": [
+    "Batterijen en laadoplossingen",
+    "Mobiele energieopslag biedt flexibiliteit bij netcongestie of tijdelijke stroomvoorziening. Onze batterij- en laadsystemen zijn afgestemd op elektrisch materieel én beschikbare netcapaciteit. Van tijdelijke bouwstroom tot geïntegreerde energieoplossingen: wij zorgen voor controle over uw energiegebruik.",
+    "link: https://www.zeppelin-cat.nl/nl/duurzame-oplossingen/batterij-en-laadoplossingen",
+    "Onze batterij en laadoplossingen"
+   ]
+  },
+  {
+   "id": "n-000212",
+   "content": [
+    "Advies en oplossingen voor elektrificatie",
+    "Elektrificatie vraagt om inzicht in energiebehoefte, inzet en netcapaciteit. Zeppelin Equipment adviseert over de juiste combinatie van elektrisch materieel, energieopslag en laadinfrastructuur voor een haalbare en efficiënte bouwplaats.",
+    "link: https://www.zeppelin-cat.nl/nl/duurzame-oplossingen/elektrificatie-op-de-bouwplaats",
+    "Ontdek onze aanpak"
+   ]
+  }
+ ]
+}

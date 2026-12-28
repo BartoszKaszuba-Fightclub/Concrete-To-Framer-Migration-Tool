@@ -1,0 +1,5 @@
+// node sameids.mjs <reviews folder>   two builds of one site must have the same check ids (the list of checks comes from the source only)
+import { readFileSync } from "node:fs"; const dir = process.argv[2]; const J = (n) => JSON.parse(readFileSync(`${dir}/${n}/review.json`)).checks; let bad = 0;
+for (const [a, b, inside] of [["tow-1", "tow-2"], ["zep-1", "zep-2"], ["B", "zep-1", true]]) { const x = J(a), y = J(b), A = new Set(x.map((c) => c.id)), B = new Set(y.map((c) => c.id)); if (A.size !== x.length || B.size !== y.length) { bad++; console.log(`${a}/${b}: an id stands twice`); }
+  const onlyA = [...A].filter((i) => !B.has(i)), onlyB = inside ? [] : [...B].filter((i) => !A.has(i)); bad += onlyA.length + onlyB.length; console.log(`${a} against ${b}: ${A.size} and ${B.size} checks; only in ${a}: ${onlyA.length} ${onlyA.slice(0, 14).join(" ")}; only in ${b}: ${onlyB.length} ${onlyB.slice(0, 14).join(" ")}`); }
+console.log(bad ? `NOT OK: ${bad} ids differ` : "OK: every build of a site has the same checks"); process.exit(bad ? 1 : 0);

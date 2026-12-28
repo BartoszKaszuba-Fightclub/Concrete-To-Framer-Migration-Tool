@@ -1,0 +1,35 @@
+{
+ "organism": "cmp-001",
+ "width": 1920,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000024",
+   "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > div > a > span",
+   "tag": "span",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "83.02px"
+   }
+  }
+ ],
+ "blockers": [],
+ "shown": [],
+ "notes": [],
+ "live": {
+  "n-000023": [
+   83.02,
+   44
+  ],
+  "n-000024": [
+   83.02,
+   44
+  ],
+  "n-000025": [
+   51.02,
+   24
+  ]
+ }
+}

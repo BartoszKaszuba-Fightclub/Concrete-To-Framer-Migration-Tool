@@ -1,0 +1,97 @@
+{
+ "digest": "cmp-077",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000468",
+   "tag": "div",
+   "kind": "frame",
+   "width": "283px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000469"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000469",
+   "tag": "div",
+   "kind": "frame",
+   "width": "259px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 16px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000470"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start"
+  },
+  {
+   "id": "n-000470",
+   "tag": "div",
+   "kind": "frame",
+   "width": "243px",
+   "height": "auto",
+   "notes": [],
+   "padding": "8px 8px 8px 8px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000471",
+    "n-000472",
+    "n-000474"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "spacers": [
+    {
+     "before": "n-000472",
+     "size": "12px"
+    },
+    {
+     "before": "n-000474",
+     "size": "24px"
+    }
+   ],
+   "alignment": "center"
+  },
+  {
+   "id": "n-000471",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "56px",
+   "height": "56px"
+  },
+  {
+   "id": "n-000472",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "125px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop"
+  },
+  {
+   "id": "n-000473",
+   "tag": "a",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000474",
+   "tag": "svg",
+   "kind": "leaf",
+   "width": "10px",
+   "height": "16px"
+  }
+ ]
+}

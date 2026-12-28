@@ -1,0 +1,1296 @@
+{
+ "site": "zeppelin-cat",
+ "generated": "2026-12-10T11:31:10.378Z",
+ "note": "Structure-only proposals. The mapper agent decides.",
+ "blocks": [
+  {
+   "id": "sig-001",
+   "kind": "button",
+   "suggestedFolder": "Buttons",
+   "count": 1,
+   "nodeIds": [
+    "n-000023"
+   ],
+   "size": "83x44",
+   "box": [
+    1175,
+    56,
+    83,
+    44
+   ],
+   "slots": {
+    "layers": 3,
+    "text": 1,
+    "image": 0,
+    "link": 1,
+    "icon": 0
+   },
+   "shape": "T",
+   "sameShape": true,
+   "texts": [
+    "Contact"
+   ],
+   "candidates": [
+    {
+     "name": "Primary Button",
+     "folder": "Buttons",
+     "distance": 1.2,
+     "shape": "F(Icon,F(T),Icon)",
+     "layers": 5,
+     "variants": [
+      "M",
+      "L"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Radius:borderradius",
+      "Click:eventhandler"
+     ]
+    },
+    {
+     "name": "Secondary Button",
+     "folder": "Buttons",
+     "distance": 1.2,
+     "shape": "F(Icon,F(T),Icon)",
+     "layers": 5,
+     "variants": [
+      "M",
+      "M Active",
+      "L",
+      "L Active"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Click:eventhandler",
+      "Radius:borderradius"
+     ]
+    },
+    {
+     "name": "Subtle Button",
+     "folder": "Buttons",
+     "distance": 1.4,
+     "shape": "F(F(Icon,F(T),Icon),F)",
+     "layers": 7,
+     "variants": [
+      "M",
+      "L"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Radius:borderradius"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-002",
+   "kind": "button",
+   "suggestedFolder": "Buttons",
+   "count": 15,
+   "nodeIds": [
+    "n-000054",
+    "n-000070",
+    "n-000086",
+    "n-000102",
+    "n-000118",
+    "n-000149",
+    "n-000161",
+    "n-000173",
+    "n-000196",
+    "n-000209",
+    "n-000222",
+    "n-000243",
+    "n-000311",
+    "n-000478",
+    "n-000523"
+   ],
+   "size": "183x46",
+   "box": [
+    214,
+    702,
+    183,
+    46
+   ],
+   "slots": {
+    "layers": 3,
+    "text": 1,
+    "image": 0,
+    "link": 1,
+    "icon": 0
+   },
+   "shape": "T",
+   "sameShape": true,
+   "texts": [
+    "Bekijk de prijslijst"
+   ],
+   "candidates": [
+    {
+     "name": "Primary Button",
+     "folder": "Buttons",
+     "distance": 1.2,
+     "shape": "F(Icon,F(T),Icon)",
+     "layers": 5,
+     "variants": [
+      "M",
+      "L"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Radius:borderradius",
+      "Click:eventhandler"
+     ]
+    },
+    {
+     "name": "Secondary Button",
+     "folder": "Buttons",
+     "distance": 1.2,
+     "shape": "F(Icon,F(T),Icon)",
+     "layers": 5,
+     "variants": [
+      "M",
+      "M Active",
+      "L",
+      "L Active"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Click:eventhandler",
+      "Radius:borderradius"
+     ]
+    },
+    {
+     "name": "Subtle Button",
+     "folder": "Buttons",
+     "distance": 1.4,
+     "shape": "F(F(Icon,F(T),Icon),F)",
+     "layers": 7,
+     "variants": [
+      "M",
+      "L"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Radius:borderradius"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-003",
+   "kind": "button",
+   "suggestedFolder": "Buttons",
+   "count": 2,
+   "nodeIds": [
+    "n-000126",
+    "n-000129"
+   ],
+   "size": "40x40",
+   "box": [
+    1178,
+    820,
+    40,
+    40
+   ],
+   "slots": {
+    "layers": 3,
+    "text": 0,
+    "image": 0,
+    "link": 1,
+    "icon": 1
+   },
+   "shape": "Icon",
+   "sameShape": true,
+   "texts": [],
+   "candidates": [
+    {
+     "name": "Social Button",
+     "folder": "Buttons",
+     "distance": 1.1,
+     "shape": "F(Icon)",
+     "layers": 2,
+     "variants": [
+      "M",
+      "L"
+     ],
+     "properties": [
+      "Icon:vectorsetitem"
+     ]
+    },
+    {
+     "name": "Primary Button",
+     "folder": "Buttons",
+     "distance": 1.2,
+     "shape": "F(Icon,F(T),Icon)",
+     "layers": 5,
+     "variants": [
+      "M",
+      "L"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Radius:borderradius",
+      "Click:eventhandler"
+     ]
+    },
+    {
+     "name": "Secondary Button",
+     "folder": "Buttons",
+     "distance": 1.2,
+     "shape": "F(Icon,F(T),Icon)",
+     "layers": 5,
+     "variants": [
+      "M",
+      "M Active",
+      "L",
+      "L Active"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Click:eventhandler",
+      "Radius:borderradius"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-004",
+   "kind": "button",
+   "suggestedFolder": "Buttons",
+   "count": 1,
+   "nodeIds": [
+    "n-000342"
+   ],
+   "size": "153x46",
+   "box": [
+    174,
+    7408,
+    153,
+    46
+   ],
+   "slots": {
+    "layers": 3,
+    "text": 1,
+    "image": 0,
+    "link": 1,
+    "icon": 0
+   },
+   "shape": "T",
+   "sameShape": true,
+   "texts": [
+    "Advies nodig?"
+   ],
+   "candidates": [
+    {
+     "name": "Primary Button",
+     "folder": "Buttons",
+     "distance": 1.2,
+     "shape": "F(Icon,F(T),Icon)",
+     "layers": 5,
+     "variants": [
+      "M",
+      "L"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Radius:borderradius",
+      "Click:eventhandler"
+     ]
+    },
+    {
+     "name": "Secondary Button",
+     "folder": "Buttons",
+     "distance": 1.2,
+     "shape": "F(Icon,F(T),Icon)",
+     "layers": 5,
+     "variants": [
+      "M",
+      "M Active",
+      "L",
+      "L Active"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Click:eventhandler",
+      "Radius:borderradius"
+     ]
+    },
+    {
+     "name": "Subtle Button",
+     "folder": "Buttons",
+     "distance": 1.4,
+     "shape": "F(F(Icon,F(T),Icon),F)",
+     "layers": 7,
+     "variants": [
+      "M",
+      "L"
+     ],
+     "properties": [
+      "Title:string",
+      "Link:link",
+      "New Tab:boolean",
+      "Icon Placement:enum",
+      "Icon:vectorsetitem",
+      "Radius:borderradius"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-009",
+   "kind": "card",
+   "suggestedFolder": "Cards",
+   "count": 5,
+   "nodeIds": [
+    "n-000041",
+    "n-000057",
+    "n-000073",
+    "n-000089",
+    "n-000105"
+   ],
+   "size": "991x600",
+   "box": [
+    174,
+    188,
+    991,
+    600
+   ],
+   "slots": {
+    "layers": 9,
+    "text": 3,
+    "image": 1,
+    "link": 1,
+    "icon": 0
+   },
+   "shape": "F(I,F(T,T,T))",
+   "sameShape": true,
+   "texts": [
+    "Voorraadactie",
+    "Direct beschikbare machines, scherpe actieprijzen.",
+    "Bekijk de prijslijst"
+   ],
+   "candidates": [
+    {
+     "name": "Card",
+     "folder": "Cards",
+     "distance": 0.3,
+     "shape": "F(F(I,F),F(F(T,T),F(F(Icon,T))))",
+     "layers": 12,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Image:image",
+      "Badge:string",
+      "Headline:string",
+      "Description:string",
+      "Truncate:number",
+      "Link:link",
+      "New Tab:boolean",
+      "Labels:array"
+     ]
+    },
+    {
+     "name": "Metric Card",
+     "folder": "Cards",
+     "distance": 3.3,
+     "shape": "F(F(T),F(T,I))",
+     "layers": 6,
+     "variants": [
+      "Desktop"
+     ],
+     "properties": [
+      "Label:string",
+      "Value:string",
+      "Badge:string"
+     ]
+    },
+    {
+     "name": "Testimonial Card",
+     "folder": "Cards",
+     "distance": 3.4,
+     "shape": "F(F(F,F(T(TextBlock(TextRun)),T)),F(F,F(T,T)))",
+     "layers": 13,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Logo:image",
+      "Text:string",
+      "Name:string",
+      "Position:string",
+      "Profile Image:image"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-011",
+   "kind": "card",
+   "suggestedFolder": "Cards",
+   "count": 3,
+   "nodeIds": [
+    "n-000140",
+    "n-000152",
+    "n-000164"
+   ],
+   "size": "372x450",
+   "box": [
+    162,
+    1228,
+    372,
+    450
+   ],
+   "slots": {
+    "layers": 9,
+    "text": 3,
+    "image": 1,
+    "link": 1,
+    "icon": 0
+   },
+   "shape": "F(I,F(T,T,T))",
+   "sameShape": true,
+   "texts": [
+    "Graafmachines",
+    "Kracht, precisie en slimme technologie voor elke klus.",
+    "Bekijk graafmachines"
+   ],
+   "candidates": [
+    {
+     "name": "Card",
+     "folder": "Cards",
+     "distance": 0.3,
+     "shape": "F(F(I,F),F(F(T,T),F(F(Icon,T))))",
+     "layers": 12,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Image:image",
+      "Badge:string",
+      "Headline:string",
+      "Description:string",
+      "Truncate:number",
+      "Link:link",
+      "New Tab:boolean",
+      "Labels:array"
+     ]
+    },
+    {
+     "name": "Metric Card",
+     "folder": "Cards",
+     "distance": 3.3,
+     "shape": "F(F(T),F(T,I))",
+     "layers": 6,
+     "variants": [
+      "Desktop"
+     ],
+     "properties": [
+      "Label:string",
+      "Value:string",
+      "Badge:string"
+     ]
+    },
+    {
+     "name": "Testimonial Card",
+     "folder": "Cards",
+     "distance": 3.4,
+     "shape": "F(F(F,F(T(TextBlock(TextRun)),T)),F(F,F(T,T)))",
+     "layers": 13,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Logo:image",
+      "Text:string",
+      "Name:string",
+      "Position:string",
+      "Profile Image:image"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-012",
+   "kind": "card",
+   "suggestedFolder": "Cards",
+   "count": 3,
+   "nodeIds": [
+    "n-000186",
+    "n-000199",
+    "n-000212"
+   ],
+   "size": "930x400",
+   "box": [
+    255,
+    2174,
+    930,
+    400
+   ],
+   "slots": {
+    "layers": 10,
+    "text": 3,
+    "image": 1,
+    "link": 1,
+    "icon": 0
+   },
+   "shape": "F(I,F(T,T,T))",
+   "sameShape": true,
+   "texts": [
+    "Elektrische machines",
+    "Elektrische machines verminderen lokale uitstoot en geluid z",
+    "Bekijk elektrische machines"
+   ],
+   "candidates": [
+    {
+     "name": "Card",
+     "folder": "Cards",
+     "distance": 0.2,
+     "shape": "F(F(I,F),F(F(T,T),F(F(Icon,T))))",
+     "layers": 12,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Image:image",
+      "Badge:string",
+      "Headline:string",
+      "Description:string",
+      "Truncate:number",
+      "Link:link",
+      "New Tab:boolean",
+      "Labels:array"
+     ]
+    },
+    {
+     "name": "Testimonial Card",
+     "folder": "Cards",
+     "distance": 3.3,
+     "shape": "F(F(F,F(T(TextBlock(TextRun)),T)),F(F,F(T,T)))",
+     "layers": 13,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Logo:image",
+      "Text:string",
+      "Name:string",
+      "Position:string",
+      "Profile Image:image"
+     ]
+    },
+    {
+     "name": "Metric Card",
+     "folder": "Cards",
+     "distance": 3.4,
+     "shape": "F(F(T),F(T,I))",
+     "layers": 6,
+     "variants": [
+      "Desktop"
+     ],
+     "properties": [
+      "Label:string",
+      "Value:string",
+      "Badge:string"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-015",
+   "kind": "card",
+   "suggestedFolder": "Cards",
+   "count": 3,
+   "nodeIds": [
+    "n-000253",
+    "n-000256",
+    "n-000259"
+   ],
+   "size": "558x192",
+   "box": [
+    162,
+    4467,
+    558,
+    192
+   ],
+   "slots": {
+    "layers": 3,
+    "text": 1,
+    "image": 0,
+    "link": 0,
+    "icon": 0
+   },
+   "shape": "T",
+   "sameShape": false,
+   "texts": [
+    "Wat vraagt uw bouwplaats vandaag?"
+   ],
+   "candidates": [
+    {
+     "name": "Card",
+     "folder": "Cards",
+     "distance": 5.9,
+     "shape": "F(F(I,F),F(F(T,T),F(F(Icon,T))))",
+     "layers": 12,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Image:image",
+      "Badge:string",
+      "Headline:string",
+      "Description:string",
+      "Truncate:number",
+      "Link:link",
+      "New Tab:boolean",
+      "Labels:array"
+     ]
+    },
+    {
+     "name": "List Item",
+     "folder": "Cards",
+     "distance": 1.1,
+     "shape": "F(F(T,T))",
+     "layers": 4,
+     "variants": [
+      "Desktop"
+     ],
+     "properties": [
+      "Headline:string",
+      "Description:string",
+      "Truncate:number"
+     ]
+    },
+    {
+     "name": "Price Row",
+     "folder": "Cards",
+     "distance": 2.2,
+     "shape": "F(F(T,T),T)",
+     "layers": 5,
+     "variants": [
+      "Desktop"
+     ],
+     "properties": [
+      "Headline:string",
+      "Description:string",
+      "Price:string"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-016",
+   "kind": "card",
+   "suggestedFolder": "Cards",
+   "count": 4,
+   "nodeIds": [
+    "n-000263",
+    "n-000271",
+    "n-000279",
+    "n-000287"
+   ],
+   "size": "324x316",
+   "box": [
+    174,
+    4739,
+    324,
+    316
+   ],
+   "slots": {
+    "layers": 8,
+    "text": 2,
+    "image": 0,
+    "link": 0,
+    "icon": 1
+   },
+   "shape": "F(F(Icon,T),T)",
+   "sameShape": true,
+   "texts": [
+    "Officiële CAT dealer van Nederland",
+    "Directe toegang tot originele CAT machines, onderdelen en ke"
+   ],
+   "candidates": [
+    {
+     "name": "Card",
+     "folder": "Cards",
+     "distance": 5.4,
+     "shape": "F(F(I,F),F(F(T,T),F(F(Icon,T))))",
+     "layers": 12,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Image:image",
+      "Badge:string",
+      "Headline:string",
+      "Description:string",
+      "Truncate:number",
+      "Link:link",
+      "New Tab:boolean",
+      "Labels:array"
+     ]
+    },
+    {
+     "name": "Feature Card",
+     "folder": "Cards",
+     "distance": 1,
+     "shape": "F(F(Icon),F(Icon),F(T,T))",
+     "layers": 8,
+     "variants": [
+      "Desktop"
+     ],
+     "properties": [
+      "Headline:string",
+      "Description:string",
+      "Truncate:number",
+      "Show Icon:boolean",
+      "Icon:vectorsetitem",
+      "Link:link",
+      "New Tab:boolean"
+     ]
+    },
+    {
+     "name": "Row Card",
+     "folder": "Cards",
+     "distance": 1.1,
+     "shape": "F(F(Icon),F(F(Icon),F(T,T)))",
+     "layers": 9,
+     "variants": [
+      "Desktop"
+     ],
+     "properties": [
+      "Headline:string",
+      "Description:string",
+      "Truncate:number",
+      "Show Icon:boolean",
+      "Icon:vectorsetitem",
+      "Link:link",
+      "New Tab:boolean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-017",
+   "kind": "card",
+   "suggestedFolder": "Cards",
+   "count": 3,
+   "nodeIds": [
+    "n-000300",
+    "n-000314",
+    "n-000320"
+   ],
+   "size": "1116x624",
+   "box": [
+    162,
+    5609,
+    1116,
+    624
+   ],
+   "slots": {
+    "layers": 11,
+    "text": 3,
+    "image": 1,
+    "link": 1,
+    "icon": 0
+   },
+   "shape": "F(I,F(T,T,T))",
+   "sameShape": false,
+   "texts": [
+    "Samen vooruit. Kom werken bij Zeppelin Equipment",
+    "Bij Zeppelin Equipment werk je samen met collega’s en klante",
+    "Onze vacatures"
+   ],
+   "candidates": [
+    {
+     "name": "Card",
+     "folder": "Cards",
+     "distance": 0.1,
+     "shape": "F(F(I,F),F(F(T,T),F(F(Icon,T))))",
+     "layers": 12,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Image:image",
+      "Badge:string",
+      "Headline:string",
+      "Description:string",
+      "Truncate:number",
+      "Link:link",
+      "New Tab:boolean",
+      "Labels:array"
+     ]
+    },
+    {
+     "name": "Testimonial Card",
+     "folder": "Cards",
+     "distance": 3.2,
+     "shape": "F(F(F,F(T(TextBlock(TextRun)),T)),F(F,F(T,T)))",
+     "layers": 13,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Logo:image",
+      "Text:string",
+      "Name:string",
+      "Position:string",
+      "Profile Image:image"
+     ]
+    },
+    {
+     "name": "Metric Card",
+     "folder": "Cards",
+     "distance": 3.5,
+     "shape": "F(F(T),F(T,I))",
+     "layers": 6,
+     "variants": [
+      "Desktop"
+     ],
+     "properties": [
+      "Label:string",
+      "Value:string",
+      "Badge:string"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n-000004",
+   "kind": "navigation",
+   "suggestedFolder": "Navigation",
+   "count": 1,
+   "nodeIds": [
+    "n-000004"
+   ],
+   "size": "1440x60",
+   "box": [
+    0,
+    0,
+    1440,
+    0
+   ],
+   "slots": {
+    "layers": 22,
+    "text": 5,
+    "image": 1,
+    "link": 6,
+    "icon": 1
+   },
+   "shape": "F(F(F(Icon),F(T,T,T)),F(I,T))",
+   "sameShape": true,
+   "texts": [
+    "[object Object]  088 - 7377500",
+    "Over ons",
+    "Locaties"
+   ],
+   "candidates": [
+    {
+     "name": "Navigation",
+     "folder": "Navigation",
+     "distance": 9.9,
+     "shape": "F(F(F(F,I),F(I,I,I,I),F(I,I)))",
+     "layers": 13,
+     "variants": [
+      "Desktop",
+      "Mobile Open",
+      "Mobile Closed"
+     ],
+     "properties": []
+    },
+    {
+     "name": "Table of content",
+     "folder": "Navigation",
+     "distance": 3.9,
+     "shape": "F(F(F),F(T),F(T),F(T),F(T),F(T))",
+     "layers": 13,
+     "variants": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "properties": [
+      "Title 1:string",
+      "Link 1:link",
+      "Title 2:string",
+      "Link 2:link",
+      "Title 3:string",
+      "Link 3:link",
+      "Title 4:string",
+      "Link 4:link",
+      "Title 5:string",
+      "Link 5:link"
+     ]
+    },
+    {
+     "name": "Link List",
+     "folder": "Navigation",
+     "distance": 6.3,
+     "shape": "F(F(Icon),F(F(Icon),F(T,T)))",
+     "layers": 9,
+     "variants": [
+      "Default",
+      "Disabled"
+     ],
+     "properties": [
+      "Headline:string",
+      "Description:string",
+      "Truncate:number",
+      "Show Icon:boolean",
+      "Icon:vectorsetitem",
+      "Link:link",
+      "New Tab:boolean"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n-000346",
+   "kind": "footer",
+   "suggestedFolder": "Templates",
+   "count": 1,
+   "nodeIds": [
+    "n-000346"
+   ],
+   "size": "1440x986",
+   "box": [
+    0,
+    7614,
+    1440,
+    986
+   ],
+   "slots": {
+    "layers": 178,
+    "text": 59,
+    "image": 0,
+    "link": 47,
+    "icon": 3
+   },
+   "shape": "F(F(F(T,F(T,T,T,T,T,T,T,T,T,T,T)),F(T,F(T,T,T,T,T)),F(F(T,F(T,T,T)),F(T,F(T,T,T,T,T,T))),F(T,F(T,T,T,T,T,T,T)),F(T,F(T,T,T,T))),F,F(F(F(T,T),T),F(F(T,T),F(T,F),F(T,F(T)),F(T,T))),F,F(F(T,T,T),F(T,T,T),F(Icon,Icon,Icon)))",
+   "sameShape": true,
+   "texts": [
+    "Modellen",
+    "Graafmachines",
+    "Minigravers"
+   ],
+   "candidates": [
+    {
+     "name": "Footer",
+     "folder": "Templates",
+     "distance": 66.8,
+     "shape": "F(F(F(F(F),F(F(F(F),F(T,F)),F(F(T,F),F(T,F)))),F(F(F(I,I,I,I,I,I,I)),F(F(I),F(T(TextBlock)),F(I)))))",
+     "layers": 120,
+     "variants": [
+      "Desktop",
+      "Tablet",
+      "Mobile"
+     ],
+     "properties": []
+    },
+    {
+     "name": "Pricing Card",
+     "folder": "Cards",
+     "distance": 71.1,
+     "shape": "F(F(F(F(F(T,T))),F(F(T,T),F(F(Icon,T))),I,I))",
+     "layers": 17,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Title:string",
+      "Description:string",
+      "Feature List:array",
+      "Price:string",
+      "Price Tagline:string",
+      "Button Title:string",
+      "Button Link:link",
+      "New Tab:boolean"
+     ]
+    },
+    {
+     "name": "Table of content",
+     "folder": "Navigation",
+     "distance": 71.5,
+     "shape": "F(F(F),F(T),F(T),F(T),F(T),F(T))",
+     "layers": 13,
+     "variants": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "properties": [
+      "Title 1:string",
+      "Link 1:link",
+      "Title 2:string",
+      "Link 2:link",
+      "Title 3:string",
+      "Link 3:link",
+      "Title 4:string",
+      "Link 4:link",
+      "Title 5:string",
+      "Link 5:link"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n-000486",
+   "kind": "form",
+   "suggestedFolder": "Forms",
+   "count": 1,
+   "nodeIds": [
+    "n-000486"
+   ],
+   "size": "348x207",
+   "box": [
+    918,
+    8131,
+    348,
+    207
+   ],
+   "slots": {
+    "layers": 20,
+    "text": 8,
+    "image": 0,
+    "link": 1,
+    "icon": 0
+   },
+   "shape": "F(F(T,T),F(T,F),F(T,F(T)),F(T,T))",
+   "sameShape": true,
+   "texts": [
+    "Schrijf je in voor de nieuwsbrief",
+    "Schrijf je in voor de nieuwsbrief",
+    "Email"
+   ],
+   "candidates": [
+    {
+     "name": "Form",
+     "folder": "Forms",
+     "distance": 11.2,
+     "shape": "F(F(F(T(TextBlock(TextRun)),FormPlainTextInput),F(T(TextBlock(TextRun)),FormPlainTextInput),F(T(TextBlock(TextRun)),FormSelect),F(T(TextBlock(TextRun)),FormSelect),F(T(TextBlock(TextRun)),FormPlainTextInput),F(T(TextBlock(TextRun)),FormPlainTextInput),F(I,F(F(FormBooleanInput),T(TextBlock(TextRun,Te",
+     "layers": 42,
+     "variants": [
+      "Default",
+      "Alternative",
+      "Mobile"
+     ],
+     "properties": []
+    },
+    {
+     "name": "Pricing Card",
+     "folder": "Cards",
+     "distance": 3.3,
+     "shape": "F(F(F(F(F(T,T))),F(F(T,T),F(F(Icon,T))),I,I))",
+     "layers": 17,
+     "variants": [
+      "Default",
+      "Elevated"
+     ],
+     "properties": [
+      "Title:string",
+      "Description:string",
+      "Feature List:array",
+      "Price:string",
+      "Price Tagline:string",
+      "Button Title:string",
+      "Button Link:link",
+      "New Tab:boolean"
+     ]
+    },
+    {
+     "name": "Table of content",
+     "folder": "Navigation",
+     "distance": 3.7,
+     "shape": "F(F(F),F(T),F(T),F(T),F(T),F(T))",
+     "layers": 13,
+     "variants": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "properties": [
+      "Title 1:string",
+      "Link 1:link",
+      "Title 2:string",
+      "Link 2:link",
+      "Title 3:string",
+      "Link 3:link",
+      "Title 4:string",
+      "Link 4:link",
+      "Title 5:string",
+      "Link 5:link"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sig-018",
+   "kind": "special",
+   "suggestedFolder": "Specials",
+   "count": 2,
+   "nodeIds": [
+    "n-000321",
+    "n-000326"
+   ],
+   "size": "558x167",
+   "box": [
+    162,
+    6629,
+    558,
+    167
+   ],
+   "slots": {
+    "layers": 5,
+    "text": 2,
+    "image": 0,
+    "link": 0,
+    "icon": 0
+   },
+   "shape": "F(T,T)",
+   "sameShape": false,
+   "texts": [
+    "Onze dienstverlening stopt niet bij levering.",
+    "Wij ondersteunen klanten gedurende de volledige levenscyclus"
+   ],
+   "candidates": [
+    {
+     "name": "Accordeon",
+     "folder": "Specials",
+     "distance": 0.1,
+     "shape": "F(F(T,I),F(T))",
+     "layers": 6,
+     "variants": [
+      "Elevated Open",
+      "Elevated Closed",
+      "Alternative Open",
+      "Alternative Close"
+     ],
+     "properties": [
+      "Headline:string",
+      "Content:richtext"
+     ]
+    },
+    {
+     "name": "Badge",
+     "folder": "Specials",
+     "distance": 2.1,
+     "shape": "F(Icon,F(T))",
+     "layers": 4,
+     "variants": [
+      "M",
+      "S"
+     ],
+     "properties": [
+      "Title:string",
+      "Show Icon:boolean",
+      "Icon:vectorsetitem",
+      "Background:color"
+     ]
+    },
+    {
+     "name": "Logo Ticker",
+     "folder": "Specials",
+     "distance": 2.1,
+     "shape": "F(F(F(I)))",
+     "layers": 4,
+     "variants": [
+      "Default"
+     ],
+     "properties": [
+      "Style:controlReference",
+      "Logo:array"
+     ]
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "n-000032",
+   "size": "1440x1838",
+   "heading": "Voorraadactie"
+  },
+  {
+   "id": "n-000176",
+   "size": "1440x1685",
+   "heading": "Duurzame oplossingen voor de bouwplaats"
+  },
+  {
+   "id": "n-000225",
+   "size": "1440x784",
+   "heading": "Meer inzicht, meer controle"
+  },
+  {
+   "id": "n-000246",
+   "size": "1440x1142",
+   "heading": "Wat vraagt uw bouwplaats vandaag?"
+  },
+  {
+   "id": "n-000296",
+   "size": "1440x1507",
+   "heading": "Samen vooruit. Kom werken bij Zeppelin …"
+  },
+  {
+   "id": "n-000329",
+   "size": "1440x657",
+   "heading": "Uw Bouwplaats, onze oplossing"
+  }
+ ]
+}

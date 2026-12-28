@@ -1,22 +1,22 @@
 #!/usr/bin/env node
-// Extra layers: what 810 or 390 shows in a section that the 1200 build does not have.
+// Extra layers: what 1920, 810 or 390 shows in a section that the 1440 build does not have.
 //
 // A replica cannot add a layer. Framer's answer is a layer in the primary with visible: false,
 // shown on the replica (Framer docs, "Replicas and Breakpoints", "Efficient Replica Use").
-// The page has the same DOM at every width, so such a layer is usually in the 1200 capture
-// too, display none at 1200 or simply left out of the build roots: it has a 1200 capture id.
+// The page has the same DOM at every width, so such a layer is usually in the 1440 capture
+// too, display none at 1440 or simply left out of the build roots: it has a 1440 capture id.
 //
 // Per section this module finds the section scope (the lowest element holding all its build
-// roots and no other section's root), compares it at each width with what the 1200 build has,
+// roots and no other section's root), compares it at each width with what the 1440 build has,
 // and returns one entry per extra layer:
 //   { id, anchor, after, build, show: { <width>: { <capture id>: patch } } }
-// build: a layer tree for the run program to insert into the 1200 primary, hidden.
+// build: a layer tree for the run program to insert into the 1440 primary, hidden.
 // show:  per width, the patches that show and size it on that width's replica.
 //
 // Also: a wrapper around built layers that paints a background (which a replica cannot add as a
 // wrapper) becomes a background layer behind the content ("background": true).
 //
-// Used by breakpoints.mjs: each run program builds these layers into the 1200 primary, hidden, once.
+// Used by breakpoints.mjs: each run program builds these layers into the 1440 primary, hidden, once.
 
 import { readFileSync, mkdirSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -41,7 +41,7 @@ export function adhocDigest(nestDir, nodeId, dir, type = "section") {
 const r2 = (v) => Math.round(v * 100) / 100;
 // A text that is one line on the live page hugs its words (width auto) instead of taking the live px
 // width: Framer's font is often wider (Inter for ZType), and a px width then wraps the label onto a
-// second line (zeppelin-cat footer at 810: "RENTA / L", 24 px per heading, 120 px in all). The 1200
+// second line (zeppelin-cat footer at 810: "RENTA / L", 24 px per heading, 120 px in all). The 1440
 // build does the same for labels that wrapped inside the source glyph widths.
 const oneLine = (N, tid) => {
   const n = N[tid], g = n && n.geometry, ty = n && n.styles && n.styles.typography && n.styles.typography.value;
@@ -64,7 +64,7 @@ export function sectionScope(nodes, rootIds, otherRootIds) {
   return otherRootIds.some(inside) ? null : lca;
 }
 
-// One layer tree from a target-width plan and digest. Names are 1200 capture ids, so the run
+// One layer tree from a target-width plan and digest. Names are 1440 capture ids, so the run
 // program finds each layer by name, as it does for the rest of the build.
 function layerSpec(tid, P, N, nameOf) {
   const p = P[tid], n = N[tid];
@@ -168,7 +168,7 @@ function showPatches(tid, P, N, nameOf, out = {}) {
 
 // sections: [{ num, roots: [digest ids] }]. Returns { [num]: { scope, extras: [...], uncovered: [...] , sectionBox: { <w>: {y, height} } } }.
 export function extraLayers({ nest, slug, widths, sections, cacheDir }) {
-  const baseDir = nest(1200);
+  const baseDir = nest(1440);
   const bs = load(join(baseDir, "structure.json")).nodes;
   const rootOf = (d) => load(join(baseDir, "digests", `${d}.json`)).component.rootIds[0];
   const secRoots = Object.fromEntries(sections.map((s) => [s.num, s.roots.map(rootOf)]));
@@ -185,7 +185,7 @@ export function extraLayers({ nest, slug, widths, sections, cacheDir }) {
     const roots = secRoots[s.num];
     const others = Object.entries(secRoots).filter(([k]) => k !== s.num).flatMap(([, r]) => r);
     const scope = sectionScope(bs, roots, others);
-    // Layers the 1200 build has: every non-skip plan id of the section's digests.
+    // Layers the 1440 build has: every non-skip plan id of the section's digests.
     const built = new Set();
     for (const d of s.roots) for (const p of planOf(join(baseDir, "digests", `${d}.json`))) if (p.kind !== "skip" && !p.synthetic) built.add(p.id);
     const wrapsBuilt = new Set(); for (const b of built) for (const a of ancestors(b)) wrapsBuilt.add(a);

@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { chromium } from "@playwright/test";
+import { BROWSER_ARGS } from "../browser-args.mjs";
 
 const args = process.argv.slice(2);
 const folder = args[0];
@@ -60,7 +61,7 @@ const expected = Object.values(digest.nodes).map((n) => {
 
 // Fresh measurement in the page. Written separately from the collector on purpose.
 async function measureOnce() {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: BROWSER_ARGS });
   const page = await browser.newPage({ viewport });
   await page.goto(url, { waitUntil: "load", timeout: 60000 });
   await page.evaluate(async () => {

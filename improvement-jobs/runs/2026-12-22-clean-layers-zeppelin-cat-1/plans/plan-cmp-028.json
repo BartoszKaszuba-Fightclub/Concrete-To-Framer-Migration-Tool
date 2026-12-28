@@ -1,0 +1,437 @@
+{
+ "digest": "cmp-028",
+ "componentRoot": "n-000246",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000246",
+   "tag": "section",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [
+    "wrapping content: build each entry in rowFrames as a horizontal row frame inside this vertical stack"
+   ],
+   "absoluteChildren": [
+    {
+     "id": "n-000247",
+     "left": "0px",
+     "top": "0px",
+     "width": "1440px",
+     "height": "1142px"
+    }
+   ],
+   "padding": "160px 162px 160px 162px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000252/row1",
+    "n-000252/row2"
+   ],
+   "gap": "80px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000246",
+   "rowFrames": [
+    {
+     "id": "n-000252/row1",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "24px",
+     "distribution": "start",
+     "padding": "0px 12px 0px 12px",
+     "alignment": "start",
+     "order": [
+      "n-000255",
+      "n-000258"
+     ],
+     "geometry": {
+      "x": 162,
+      "y": 4467.23,
+      "width": 1116,
+      "height": 192.0000000000009
+     },
+     "name": "Row n-000252/row1"
+    },
+    {
+     "id": "n-000252/row2",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "vertical",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "24px",
+     "distribution": "start",
+     "padding": "0px 36px 0px 12px",
+     "alignment": "start",
+     "order": [
+      "n-000262/row1",
+      "n-000262/row2"
+     ],
+     "geometry": {
+      "x": 162,
+      "y": 4739.23,
+      "width": 1116,
+      "height": 550
+     },
+     "name": "Cards n-000252/row2",
+     "rowFrames": [
+      {
+       "id": "n-000262/row1",
+       "kind": "frame",
+       "synthetic": true,
+       "layout": "stack",
+       "direction": "horizontal",
+       "width": "1fr (fills the parent)",
+       "height": "auto",
+       "gap": "48px",
+       "distribution": "start",
+       "padding": "0px 0px 0px 0px",
+       "alignment": "start",
+       "order": [
+        "n-000263",
+        "n-000271",
+        "n-000279"
+       ],
+       "geometry": {
+        "x": 174,
+        "y": 4739.23,
+        "width": 1068,
+        "height": 316
+       },
+       "name": "Cards n-000262/row1"
+      },
+      {
+       "id": "n-000262/row2",
+       "kind": "frame",
+       "synthetic": true,
+       "layout": "stack",
+       "direction": "horizontal",
+       "width": "1fr (fills the parent)",
+       "height": "auto",
+       "gap": "0px",
+       "distribution": "start",
+       "padding": "0px 0px 0px 0px",
+       "alignment": "start",
+       "order": [
+        "n-000287"
+       ],
+       "geometry": {
+        "x": 174,
+        "y": 5079.23,
+        "width": 1068,
+        "height": 210
+       },
+       "name": "Cards n-000262/row2"
+      }
+     ],
+     "notes": [
+      "wrapping content: build each entry in rowFrames as a horizontal row frame inside this vertical stack"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n-000247",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "1142px",
+   "notes": [],
+   "absoluteChildren": [
+    {
+     "id": "n-000248",
+     "left": "672px",
+     "top": "0px",
+     "width": "768px",
+     "height": "1142px"
+    }
+   ],
+   "name": "Decoration n-000247"
+  },
+  {
+   "id": "n-000248",
+   "tag": "div",
+   "kind": "leaf",
+   "width": "768px",
+   "height": "1142px",
+   "name": "Shape n-000248"
+  },
+  {
+   "id": "n-000249",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000250",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000251",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000252",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000252/row1",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "24px",
+   "distribution": "start",
+   "padding": "0px 12px 0px 12px",
+   "alignment": "start",
+   "order": [
+    "n-000255",
+    "n-000258"
+   ],
+   "geometry": {
+    "x": 162,
+    "y": 4467.23,
+    "width": 1116,
+    "height": 192.0000000000009
+   },
+   "name": "Row n-000252/row1"
+  },
+  {
+   "id": "n-000252/row2",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "vertical",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "24px",
+   "distribution": "start",
+   "padding": "0px 36px 0px 12px",
+   "alignment": "start",
+   "order": [
+    "n-000262/row1",
+    "n-000262/row2"
+   ],
+   "geometry": {
+    "x": 162,
+    "y": 4739.23,
+    "width": 1116,
+    "height": 550
+   },
+   "name": "Cards n-000252/row2",
+   "rowFrames": [
+    {
+     "id": "n-000262/row1",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "48px",
+     "distribution": "start",
+     "padding": "0px 0px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000263",
+      "n-000271",
+      "n-000279"
+     ],
+     "geometry": {
+      "x": 174,
+      "y": 4739.23,
+      "width": 1068,
+      "height": 316
+     },
+     "name": "Cards n-000262/row1"
+    },
+    {
+     "id": "n-000262/row2",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "0px",
+     "distribution": "start",
+     "padding": "0px 0px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000287"
+     ],
+     "geometry": {
+      "x": 174,
+      "y": 5079.23,
+      "width": 1068,
+      "height": 210
+     },
+     "name": "Cards n-000262/row2"
+    }
+   ],
+   "notes": [
+    "wrapping content: build each entry in rowFrames as a horizontal row frame inside this vertical stack"
+   ]
+  },
+  {
+   "id": "n-000253",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000255",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 3,
+   "width": "534px",
+   "name": "Title n-000255"
+  },
+  {
+   "id": "n-000256",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000258",
+   "tag": "p",
+   "kind": "text",
+   "lines": 4,
+   "width": "534px",
+   "name": "Text n-000258"
+  },
+  {
+   "id": "n-000259",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000260",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000261",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000262",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000262/row1",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "48px",
+   "distribution": "start",
+   "padding": "0px 0px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000263",
+    "n-000271",
+    "n-000279"
+   ],
+   "geometry": {
+    "x": 174,
+    "y": 4739.23,
+    "width": 1068,
+    "height": 316
+   },
+   "name": "Cards n-000262/row1"
+  },
+  {
+   "id": "n-000262/row2",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "0px",
+   "distribution": "start",
+   "padding": "0px 0px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000287"
+   ],
+   "geometry": {
+    "x": 174,
+    "y": 5079.23,
+    "width": 1068,
+    "height": 210
+   },
+   "name": "Cards n-000262/row2"
+  },
+  {
+   "id": "n-000263",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Officiële CAT dealer van Nederland",
+   "width": "324px",
+   "height": "316px",
+   "name": "Card Officiële CAT dealer van n-000263"
+  },
+  {
+   "id": "n-000271",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "100 jaar ervaring",
+   "width": "324px",
+   "height": "316px",
+   "name": "Card 100 jaar ervaring n-000271"
+  },
+  {
+   "id": "n-000279",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "24/7 service & support",
+   "width": "324px",
+   "height": "316px",
+   "name": "Card 24/7 service & support n-000279"
+  },
+  {
+   "id": "n-000287",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Advies op maat",
+   "width": "1068px",
+   "height": "210px",
+   "name": "Card Advies op maat n-000287"
+  },
+  {
+   "id": "n-000295",
+   "tag": "span",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  }
+ ]
+}

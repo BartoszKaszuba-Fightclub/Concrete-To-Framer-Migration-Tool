@@ -1,0 +1,509 @@
+{
+  "site": "zeppelin-cat",
+  "generated": "2026-12-10",
+  "ms": 80,
+  "programs": [
+    {
+      "file": "00-fonts.js",
+      "name": "fonts",
+      "bytes": 21082,
+      "check": "5da64454"
+    },
+    {
+      "file": "01-styles.js",
+      "name": "styles",
+      "bytes": 27458,
+      "check": "ff5c1989"
+    },
+    {
+      "file": "02-button.js",
+      "name": "button",
+      "bytes": 21910,
+      "check": "606a813a"
+    },
+    {
+      "file": "03-part-icon-button.js",
+      "name": "part-icon-button",
+      "bytes": 21862,
+      "check": "09b31b93"
+    },
+    {
+      "file": "04-part-card-009.js",
+      "name": "part-card-009",
+      "bytes": 23390,
+      "check": "e3a6ba6a"
+    },
+    {
+      "file": "05-part-card-011.js",
+      "name": "part-card-011",
+      "bytes": 23351,
+      "check": "ae49793f"
+    },
+    {
+      "file": "06-part-card-012.js",
+      "name": "part-card-012",
+      "bytes": 24355,
+      "check": "407cc70c"
+    },
+    {
+      "file": "07-part-card-016.js",
+      "name": "part-card-016",
+      "bytes": 22904,
+      "check": "8da284d6"
+    },
+    {
+      "file": "08-part-newsletter-form.js",
+      "name": "part-newsletter-form",
+      "bytes": 25452,
+      "check": "a246a4a0"
+    },
+    {
+      "file": "09-header.js",
+      "name": "header",
+      "bytes": 32178,
+      "check": "9657a44b"
+    },
+    {
+      "file": "10-section-1.js",
+      "name": "section-1",
+      "bytes": 29216,
+      "check": "cdc4de8c"
+    },
+    {
+      "file": "11-section-2.js",
+      "name": "section-2",
+      "bytes": 25626,
+      "check": "83ab2cbc"
+    },
+    {
+      "file": "12-section-3.js",
+      "name": "section-3",
+      "bytes": 24261,
+      "check": "c5f2f74d"
+    },
+    {
+      "file": "13-section-4.js",
+      "name": "section-4",
+      "bytes": 24933,
+      "check": "457f2f2f"
+    },
+    {
+      "file": "14-section-5.js",
+      "name": "section-5",
+      "bytes": 25413,
+      "check": "b045029f"
+    },
+    {
+      "file": "15-section-6.js",
+      "name": "section-6",
+      "bytes": 22894,
+      "check": "c1299e99"
+    },
+    {
+      "file": "16-footer.js",
+      "name": "footer",
+      "bytes": 51697,
+      "check": "800fcc86"
+    },
+    {
+      "file": "17-page.js",
+      "name": "page",
+      "bytes": 23332,
+      "check": "eb94249d"
+    },
+    {
+      "file": "18-template.js",
+      "name": "template",
+      "bytes": 23579,
+      "check": "c5396cbf"
+    },
+    {
+      "file": "19-cms.js",
+      "name": "cms",
+      "bytes": 26301,
+      "check": "a4f50c4c"
+    },
+    {
+      "file": "20-cleanup.js",
+      "name": "cleanup",
+      "bytes": 22040,
+      "check": "66d378e7"
+    },
+    {
+      "file": "21-folders.js",
+      "name": "folders",
+      "bytes": 27966,
+      "check": "10fccda6"
+    },
+    {
+      "file": "22-verify.js",
+      "name": "verify",
+      "bytes": 27152,
+      "check": "104f914f"
+    }
+  ],
+  "components": [
+    {
+      "name": "Icon Button",
+      "wide": false,
+      "stats": {
+        "nodes": 3,
+        "frames": 2,
+        "texts": 0,
+        "images": 0,
+        "svgs": 1,
+        "buttons": 0,
+        "instances": 0,
+        "spacers": 0,
+        "lines": 0,
+        "overrides": 4
+      }
+    },
+    {
+      "name": "Card 009",
+      "wide": true,
+      "stats": {
+        "nodes": 8,
+        "frames": 4,
+        "texts": 2,
+        "images": 1,
+        "svgs": 0,
+        "buttons": 1,
+        "instances": 0,
+        "spacers": 0,
+        "lines": 0,
+        "overrides": 16
+      }
+    },
+    {
+      "name": "Card 011",
+      "wide": false,
+      "stats": {
+        "nodes": 8,
+        "frames": 4,
+        "texts": 2,
+        "images": 1,
+        "svgs": 0,
+        "buttons": 1,
+        "instances": 0,
+        "spacers": 0,
+        "lines": 0,
+        "overrides": 14
+      }
+    },
+    {
+      "name": "Card 012",
+      "wide": true,
+      "stats": {
+        "nodes": 10,
+        "frames": 4,
+        "texts": 2,
+        "images": 1,
+        "svgs": 0,
+        "buttons": 1,
+        "instances": 0,
+        "spacers": 2,
+        "lines": 0,
+        "overrides": 28
+      }
+    },
+    {
+      "name": "Card 016",
+      "wide": false,
+      "stats": {
+        "nodes": 7,
+        "frames": 4,
+        "texts": 2,
+        "images": 0,
+        "svgs": 1,
+        "buttons": 0,
+        "instances": 0,
+        "spacers": 0,
+        "lines": 0,
+        "overrides": 6
+      }
+    },
+    {
+      "name": "Newsletter Form",
+      "wide": true,
+      "stats": {
+        "nodes": 18,
+        "frames": 9,
+        "texts": 7,
+        "images": 0,
+        "svgs": 0,
+        "buttons": 0,
+        "instances": 0,
+        "spacers": 2,
+        "lines": 0,
+        "overrides": 17
+      }
+    },
+    {
+      "name": "Header",
+      "kind": "header",
+      "cap": "n-000004",
+      "wide": true,
+      "stats": {
+        "nodes": 27,
+        "frames": 11,
+        "texts": 12,
+        "images": 1,
+        "svgs": 2,
+        "buttons": 1,
+        "instances": 0,
+        "spacers": 0,
+        "lines": 0,
+        "overrides": 64
+      }
+    },
+    {
+      "name": "Section 1 Voorraadactie",
+      "kind": "section",
+      "cap": "n-000032",
+      "wide": true,
+      "stats": {
+        "nodes": 23,
+        "frames": 11,
+        "texts": 2,
+        "images": 0,
+        "svgs": 0,
+        "buttons": 0,
+        "instances": 10,
+        "spacers": 0,
+        "lines": 0,
+        "overrides": 47
+      }
+    },
+    {
+      "name": "Section 2 Duurzame oplossingen voor",
+      "kind": "section",
+      "cap": "n-000176",
+      "wide": true,
+      "stats": {
+        "nodes": 12,
+        "frames": 4,
+        "texts": 2,
+        "images": 0,
+        "svgs": 0,
+        "buttons": 0,
+        "instances": 3,
+        "spacers": 3,
+        "lines": 0,
+        "overrides": 48
+      }
+    },
+    {
+      "name": "Section 3 Meer inzicht meer",
+      "kind": "section",
+      "cap": "n-000225",
+      "wide": true,
+      "stats": {
+        "nodes": 14,
+        "frames": 7,
+        "texts": 3,
+        "images": 1,
+        "svgs": 0,
+        "buttons": 1,
+        "instances": 0,
+        "spacers": 2,
+        "lines": 0,
+        "overrides": 34
+      }
+    },
+    {
+      "name": "Section 4 Wat vraagt uw",
+      "kind": "section",
+      "cap": "n-000246",
+      "wide": true,
+      "stats": {
+        "nodes": 15,
+        "frames": 7,
+        "texts": 2,
+        "images": 0,
+        "svgs": 0,
+        "buttons": 0,
+        "instances": 4,
+        "spacers": 0,
+        "lines": 2,
+        "overrides": 35
+      }
+    },
+    {
+      "name": "Section 5 Samen vooruit Kom",
+      "kind": "section",
+      "cap": "n-000296",
+      "wide": true,
+      "stats": {
+        "nodes": 17,
+        "frames": 6,
+        "texts": 5,
+        "images": 1,
+        "svgs": 0,
+        "buttons": 1,
+        "instances": 0,
+        "spacers": 4,
+        "lines": 0,
+        "overrides": 47
+      }
+    },
+    {
+      "name": "Section 6 Uw Bouwplaats onze",
+      "kind": "section",
+      "cap": "n-000329",
+      "wide": true,
+      "stats": {
+        "nodes": 9,
+        "frames": 6,
+        "texts": 2,
+        "images": 0,
+        "svgs": 0,
+        "buttons": 1,
+        "instances": 0,
+        "spacers": 0,
+        "lines": 0,
+        "overrides": 14
+      }
+    },
+    {
+      "name": "Footer",
+      "kind": "footer",
+      "cap": "n-000346",
+      "wide": true,
+      "stats": {
+        "nodes": 103,
+        "frames": 34,
+        "texts": 56,
+        "images": 0,
+        "svgs": 6,
+        "buttons": 1,
+        "instances": 1,
+        "spacers": 4,
+        "lines": 1,
+        "overrides": 430
+      }
+    }
+  ],
+  "mode": "basis",
+  "plan": "components-plan-basis.json",
+  "estimates": {
+    "Icon Button": {
+      "basis": "Social Button",
+      "basisLayers": 2,
+      "structureLayers": 2,
+      "specLayers": 3,
+      "reused": 2,
+      "added": 1,
+      "removed": 0,
+      "structureTruncated": false
+    },
+    "Card 009": {
+      "basis": "Card",
+      "basisLayers": 12,
+      "structureLayers": 12,
+      "specLayers": 8,
+      "reused": 5,
+      "added": 3,
+      "removed": 7,
+      "structureTruncated": false
+    },
+    "Card 011": {
+      "basis": "Card",
+      "basisLayers": 12,
+      "structureLayers": 12,
+      "specLayers": 8,
+      "reused": 5,
+      "added": 3,
+      "removed": 7,
+      "structureTruncated": false
+    },
+    "Card 012": {
+      "basis": "Card",
+      "basisLayers": 12,
+      "structureLayers": 12,
+      "specLayers": 10,
+      "reused": 5,
+      "added": 5,
+      "removed": 7,
+      "structureTruncated": false
+    },
+    "Card 016": {
+      "basis": "Feature Card",
+      "basisLayers": 8,
+      "structureLayers": 8,
+      "specLayers": 7,
+      "reused": 4,
+      "added": 3,
+      "removed": 4,
+      "structureTruncated": false
+    },
+    "Newsletter Form": {
+      "basis": "Form",
+      "basisLayers": 42,
+      "structureLayers": 26,
+      "specLayers": 18,
+      "reused": 15,
+      "added": 3,
+      "removed": 27,
+      "structureTruncated": true
+    },
+    "Header": {
+      "basis": "Navigation",
+      "basisLayers": 13,
+      "structureLayers": 13,
+      "specLayers": 27,
+      "reused": 4,
+      "added": 23,
+      "removed": 9,
+      "structureTruncated": false
+    },
+    "Footer": {
+      "basis": "Footer",
+      "basisLayers": 120,
+      "structureLayers": 36,
+      "specLayers": 103,
+      "reused": 13,
+      "added": 90,
+      "removed": 107,
+      "structureTruncated": true
+    }
+  },
+  "sectionChecks": {
+    "Section 1 Voorraadactie": {
+      "instances": 10,
+      "inlineRepeated": [],
+      "frames": 11,
+      "ownLeaves": 2
+    },
+    "Section 2 Duurzame oplossingen voor": {
+      "instances": 3,
+      "inlineRepeated": [],
+      "frames": 7,
+      "ownLeaves": 2
+    },
+    "Section 3 Meer inzicht meer": {
+      "instances": 1,
+      "inlineRepeated": [],
+      "frames": 9,
+      "ownLeaves": 4
+    },
+    "Section 4 Wat vraagt uw": {
+      "instances": 4,
+      "inlineRepeated": [],
+      "frames": 9,
+      "ownLeaves": 2
+    },
+    "Section 5 Samen vooruit Kom": {
+      "instances": 1,
+      "inlineRepeated": [],
+      "frames": 10,
+      "ownLeaves": 6
+    },
+    "Section 6 Uw Bouwplaats onze": {
+      "instances": 1,
+      "inlineRepeated": [],
+      "frames": 6,
+      "ownLeaves": 2
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+ "digest": "cmp-069",
+ "componentRoot": "n-000400",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000399",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000400",
+   "tag": "div",
+   "kind": "frame",
+   "width": "349.33px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000405"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Card n-000400",
+   "absoluteChildren": [
+    {
+     "id": "n-000404",
+     "left": "0px",
+     "top": "0px",
+     "width": "349.33px",
+     "height": "320px"
+    }
+   ]
+  },
+  {
+   "id": "n-000401",
+   "tag": "picture",
+   "kind": "skip",
+   "reason": "absolute holder"
+  },
+  {
+   "id": "n-000402",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000403",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000404",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "349.33px",
+   "height": "320px",
+   "name": "Photo n-000404"
+  },
+  {
+   "id": "n-000405",
+   "tag": "div",
+   "kind": "frame",
+   "width": "349.33px",
+   "height": "320px",
+   "notes": [],
+   "padding": "224px 24px 24px 24px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000408"
+   ],
+   "distribution": "space-between",
+   "alignment": "start",
+   "name": "Card footer n-000405",
+   "absoluteChildren": [
+    {
+     "id": "n-000411",
+     "left": "285.33px",
+     "top": "256px",
+     "width": "40px",
+     "height": "40px"
+    }
+   ]
+  },
+  {
+   "id": "n-000406",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000407",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text shell"
+  },
+  {
+   "id": "n-000408",
+   "tag": "h5",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr",
+   "name": "Card title n-000408"
+  },
+  {
+   "id": "n-000410",
+   "tag": "p",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000411",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "40px",
+   "height": "40px",
+   "name": "Button n-000411"
+  }
+ ]
+}

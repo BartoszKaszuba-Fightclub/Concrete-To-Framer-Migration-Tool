@@ -1,0 +1,621 @@
+{
+ "site": "zeppelin-cat",
+ "generated": "2026-12-10",
+ "ms": 9,
+ "collectionLimit": 2,
+ "summary": {
+  "copy-adjust": 3,
+  "new": 13,
+  "inline": 2
+ },
+ "blocks": [
+  {
+   "id": "sig-001",
+   "kind": "button",
+   "folder": "Buttons",
+   "count": 1,
+   "nodeIds": [
+    "n-000023"
+   ],
+   "size": "83x44",
+   "slots": {
+    "text": 1,
+    "image": 0,
+    "link": 1,
+    "icon": 0,
+    "layers": 3
+   },
+   "candidates": [
+    {
+     "id": "z9dmxKTeC",
+     "name": "Primary Button",
+     "score": 1,
+     "layers": 5
+    },
+    {
+     "id": "DQ29DtK3Y",
+     "name": "Secondary Button",
+     "score": 1,
+     "layers": 5
+    },
+    {
+     "id": "VpukmB7a2",
+     "name": "Subtle Button",
+     "score": 1,
+     "layers": 7
+    }
+   ],
+   "decision": "copy-adjust",
+   "component": "Primary Button",
+   "basis": "z9dmxKTeC",
+   "variant": "M",
+   "why": "Same layers as the Basis Primary Button (a frame with one text and optional icons); size, font, radius and fill differ, so the difference is a variant (R1)."
+  },
+  {
+   "id": "sig-002",
+   "kind": "button",
+   "folder": "Buttons",
+   "count": 15,
+   "nodeIds": [
+    "n-000054",
+    "n-000070",
+    "n-000086",
+    "n-000102",
+    "n-000118",
+    "n-000149",
+    "n-000161",
+    "n-000173",
+    "n-000196",
+    "n-000209",
+    "n-000222",
+    "n-000243",
+    "n-000311",
+    "n-000478",
+    "n-000523"
+   ],
+   "size": "183x46",
+   "slots": {
+    "text": 1,
+    "image": 0,
+    "link": 1,
+    "icon": 0,
+    "layers": 3
+   },
+   "candidates": [
+    {
+     "id": "z9dmxKTeC",
+     "name": "Primary Button",
+     "score": 1,
+     "layers": 5
+    },
+    {
+     "id": "DQ29DtK3Y",
+     "name": "Secondary Button",
+     "score": 1,
+     "layers": 5
+    },
+    {
+     "id": "VpukmB7a2",
+     "name": "Subtle Button",
+     "score": 1,
+     "layers": 7
+    }
+   ],
+   "decision": "copy-adjust",
+   "component": "Primary Button",
+   "basis": "z9dmxKTeC",
+   "variant": "L",
+   "why": "Same layers as the Basis Primary Button (a frame with one text and optional icons); size, font, radius and fill differ, so the difference is a variant (R1)."
+  },
+  {
+   "id": "sig-003",
+   "kind": "button",
+   "folder": "Buttons",
+   "count": 2,
+   "nodeIds": [
+    "n-000126",
+    "n-000129"
+   ],
+   "size": "40x40",
+   "slots": {
+    "text": 0,
+    "image": 0,
+    "link": 1,
+    "icon": 1,
+    "layers": 3
+   },
+   "candidates": [
+    {
+     "id": "NWhrdc13P",
+     "name": "Social Button",
+     "score": 1,
+     "layers": 2
+    },
+    {
+     "id": "z9dmxKTeC",
+     "name": "Primary Button",
+     "score": 1,
+     "layers": 5
+    },
+    {
+     "id": "DQ29DtK3Y",
+     "name": "Secondary Button",
+     "score": 1,
+     "layers": 5
+    }
+   ],
+   "decision": "new",
+   "component": "Icon Button",
+   "basis": null,
+   "variant": null,
+   "why": "Only an icon and a 1 px border; the nearest Basis candidate Social Button has another structure, so a new component (R1)."
+  },
+  {
+   "id": "sig-004",
+   "kind": "button",
+   "folder": "Buttons",
+   "count": 1,
+   "nodeIds": [
+    "n-000342"
+   ],
+   "size": "153x46",
+   "slots": {
+    "text": 1,
+    "image": 0,
+    "link": 1,
+    "icon": 0,
+    "layers": 3
+   },
+   "candidates": [
+    {
+     "id": "z9dmxKTeC",
+     "name": "Primary Button",
+     "score": 1,
+     "layers": 5
+    },
+    {
+     "id": "DQ29DtK3Y",
+     "name": "Secondary Button",
+     "score": 1,
+     "layers": 5
+    },
+    {
+     "id": "VpukmB7a2",
+     "name": "Subtle Button",
+     "score": 1,
+     "layers": 7
+    }
+   ],
+   "decision": "copy-adjust",
+   "component": "Primary Button",
+   "basis": "z9dmxKTeC",
+   "variant": "Dark",
+   "why": "Same layers as the Basis Primary Button (a frame with one text and optional icons); size, font, radius and fill differ, so the difference is a variant (R1)."
+  },
+  {
+   "id": "sig-009",
+   "kind": "card",
+   "folder": "Cards",
+   "count": 5,
+   "nodeIds": [
+    "n-000041",
+    "n-000057",
+    "n-000073",
+    "n-000089",
+    "n-000105"
+   ],
+   "size": "991x600",
+   "slots": {
+    "text": 3,
+    "image": 1,
+    "link": 1,
+    "icon": 0,
+    "layers": 16
+   },
+   "candidates": [
+    {
+     "id": "Y0_K4Srz0",
+     "name": "Card",
+     "score": 0,
+     "layers": 12
+    },
+    {
+     "id": "qVcat76DZ",
+     "name": "Testimonial Card",
+     "score": 3,
+     "layers": 13
+    },
+    {
+     "id": "E3FaaZbcQ",
+     "name": "Metric Card",
+     "score": 3,
+     "layers": 6
+    }
+   ],
+   "decision": "new",
+   "component": "Card 009",
+   "why": "Nearest Basis card Card (distance 0) has another layer tree; adding layers means a new component (R1). Variables are named after the Basis Card variables.",
+   "cms": {
+    "collection": "Cards 009",
+    "items": 5,
+    "why": "Repeated, editor-owned content with 4 or more items (R9)"
+   }
+  },
+  {
+   "id": "sig-011",
+   "kind": "card",
+   "folder": "Cards",
+   "count": 3,
+   "nodeIds": [
+    "n-000140",
+    "n-000152",
+    "n-000164"
+   ],
+   "size": "372x450",
+   "slots": {
+    "text": 3,
+    "image": 1,
+    "link": 1,
+    "icon": 0,
+    "layers": 12
+   },
+   "candidates": [
+    {
+     "id": "Y0_K4Srz0",
+     "name": "Card",
+     "score": 0,
+     "layers": 12
+    },
+    {
+     "id": "qVcat76DZ",
+     "name": "Testimonial Card",
+     "score": 3,
+     "layers": 13
+    },
+    {
+     "id": "E3FaaZbcQ",
+     "name": "Metric Card",
+     "score": 3,
+     "layers": 6
+    }
+   ],
+   "decision": "new",
+   "component": "Card 011",
+   "why": "Nearest Basis card Card (distance 0) has another layer tree; adding layers means a new component (R1). Variables are named after the Basis Card variables.",
+   "cms": {
+    "collection": null,
+    "why": "Fewer than 4 items: component properties (R9)"
+   }
+  },
+  {
+   "id": "sig-012",
+   "kind": "card",
+   "folder": "Cards",
+   "count": 3,
+   "nodeIds": [
+    "n-000186",
+    "n-000199",
+    "n-000212"
+   ],
+   "size": "930x400",
+   "slots": {
+    "text": 3,
+    "image": 1,
+    "link": 1,
+    "icon": 0,
+    "layers": 13
+   },
+   "candidates": [
+    {
+     "id": "Y0_K4Srz0",
+     "name": "Card",
+     "score": 0,
+     "layers": 12
+    },
+    {
+     "id": "qVcat76DZ",
+     "name": "Testimonial Card",
+     "score": 3,
+     "layers": 13
+    },
+    {
+     "id": "E3FaaZbcQ",
+     "name": "Metric Card",
+     "score": 3,
+     "layers": 6
+    }
+   ],
+   "decision": "new",
+   "component": "Card 012",
+   "why": "Nearest Basis card Card (distance 0) has another layer tree; adding layers means a new component (R1). Variables are named after the Basis Card variables.",
+   "cms": {
+    "collection": null,
+    "why": "Fewer than 4 items: component properties (R9)"
+   }
+  },
+  {
+   "id": "sig-015",
+   "kind": "card",
+   "folder": null,
+   "count": 3,
+   "nodeIds": [
+    "n-000253",
+    "n-000256",
+    "n-000259"
+   ],
+   "size": "558x192",
+   "slots": {
+    "text": 1,
+    "image": 0,
+    "link": 0,
+    "icon": 0,
+    "layers": 3
+   },
+   "decision": "inline",
+   "why": "The group holds another repeated group, so it is a layout column, not a card: built inline in its section."
+  },
+  {
+   "id": "sig-016",
+   "kind": "card",
+   "folder": "Cards",
+   "count": 4,
+   "nodeIds": [
+    "n-000263",
+    "n-000271",
+    "n-000279",
+    "n-000287"
+   ],
+   "size": "324x316",
+   "slots": {
+    "text": 2,
+    "image": 0,
+    "link": 0,
+    "icon": 1,
+    "layers": 8
+   },
+   "candidates": [
+    {
+     "id": "oIQm0y_j5",
+     "name": "Feature Card",
+     "score": 1,
+     "layers": 8
+    },
+    {
+     "id": "Gk1ZTjnTo",
+     "name": "Row Card",
+     "score": 1,
+     "layers": 9
+    },
+    {
+     "id": "nyKqFIpkt",
+     "name": "List Item",
+     "score": 1,
+     "layers": 4
+    }
+   ],
+   "decision": "new",
+   "component": "Card 016",
+   "why": "Nearest Basis card Feature Card (distance 1) has another layer tree; adding layers means a new component (R1). Variables are named after the Basis Card variables.",
+   "cms": {
+    "collection": "Cards 016",
+    "items": 4,
+    "why": "Repeated, editor-owned content with 4 or more items (R9)"
+   }
+  },
+  {
+   "id": "sig-017",
+   "kind": "card",
+   "folder": null,
+   "count": 3,
+   "nodeIds": [
+    "n-000300",
+    "n-000314",
+    "n-000320"
+   ],
+   "size": "1116x624",
+   "slots": {
+    "text": 3,
+    "image": 1,
+    "link": 1,
+    "icon": 0,
+    "layers": 14
+   },
+   "decision": "inline",
+   "why": "The occurrences have different content slots, so they are not one component: built inline in its section."
+  },
+  {
+   "id": "n-000004",
+   "kind": "header",
+   "folder": "Navigation",
+   "nodeIds": [
+    "n-000004"
+   ],
+   "size": "1440x60",
+   "slots": {
+    "text": 5,
+    "image": 1,
+    "link": 6,
+    "icon": 1,
+    "layers": 22
+   },
+   "candidates": [
+    {
+     "id": "aR5GpkA9R",
+     "name": "Table of content",
+     "score": 3,
+     "layers": 13
+    },
+    {
+     "id": "R0nk1gCoC",
+     "name": "Link List",
+     "score": 5,
+     "layers": 9
+    },
+    {
+     "id": "UF2CHC_Pt",
+     "name": "Nav Card",
+     "score": 5,
+     "layers": 6
+    }
+   ],
+   "nearestBasis": "Navigation",
+   "decision": "new",
+   "component": "Header",
+   "why": "The Basis Navigation (a slot-free shell with nested Nav Links) differs in layer tree; rebuilt from the source as a new component, recorded as a deviation from the plan, which asked to start from the Basis Navigation."
+  },
+  {
+   "id": "n-000346",
+   "kind": "footer",
+   "folder": "Navigation",
+   "nodeIds": [
+    "n-000346"
+   ],
+   "size": "1440x986",
+   "slots": {
+    "text": 59,
+    "image": 0,
+    "link": 47,
+    "icon": 3,
+    "layers": 178
+   },
+   "candidates": [
+    {
+     "id": "tXRw4G_9Z",
+     "name": "Pricing Card",
+     "score": 55,
+     "layers": 17
+    },
+    {
+     "id": "aR5GpkA9R",
+     "name": "Table of content",
+     "score": 55,
+     "layers": 13
+    },
+    {
+     "id": "Gk1ZTjnTo",
+     "name": "Row Card",
+     "score": 57,
+     "layers": 9
+    }
+   ],
+   "nearestBasis": "Footer",
+   "decision": "new",
+   "component": "Footer",
+   "why": "The Basis Footer (a slot-free shell with nested Nav Links) differs in layer tree; rebuilt from the source as a new component, recorded as a deviation from the plan, which asked to start from the Basis Footer."
+  },
+  {
+   "id": "n-000032",
+   "kind": "section",
+   "folder": "Templates",
+   "nodeIds": [
+    "n-000032"
+   ],
+   "size": "1440x1838",
+   "slots": {
+    "text": 26,
+    "image": 8,
+    "link": 10,
+    "icon": 2,
+    "layers": 143
+   },
+   "decision": "new",
+   "component": "Section 1 Voorraadactie",
+   "why": "Page sections are components in Templates, built as Section > Container > Content (R5)."
+  },
+  {
+   "id": "n-000176",
+   "kind": "section",
+   "folder": "Templates",
+   "nodeIds": [
+    "n-000176"
+   ],
+   "size": "1440x1685",
+   "slots": {
+    "text": 11,
+    "image": 3,
+    "link": 3,
+    "icon": 0,
+    "layers": 49
+   },
+   "decision": "new",
+   "component": "Section 2 Duurzame oplossingen voor",
+   "why": "Page sections are components in Templates, built as Section > Container > Content (R5)."
+  },
+  {
+   "id": "n-000225",
+   "kind": "section",
+   "folder": "Templates",
+   "nodeIds": [
+    "n-000225"
+   ],
+   "size": "1440x784",
+   "slots": {
+    "text": 4,
+    "image": 1,
+    "link": 1,
+    "icon": 0,
+    "layers": 21
+   },
+   "decision": "new",
+   "component": "Section 3 Meer inzicht meer",
+   "why": "Page sections are components in Templates, built as Section > Container > Content (R5)."
+  },
+  {
+   "id": "n-000246",
+   "kind": "section",
+   "folder": "Templates",
+   "nodeIds": [
+    "n-000246"
+   ],
+   "size": "1440x1142",
+   "slots": {
+    "text": 10,
+    "image": 0,
+    "link": 0,
+    "icon": 4,
+    "layers": 49
+   },
+   "decision": "new",
+   "component": "Section 4 Wat vraagt uw",
+   "why": "Page sections are components in Templates, built as Section > Container > Content (R5)."
+  },
+  {
+   "id": "n-000296",
+   "kind": "section",
+   "folder": "Templates",
+   "nodeIds": [
+    "n-000296"
+   ],
+   "size": "1440x1507",
+   "slots": {
+    "text": 7,
+    "image": 1,
+    "link": 1,
+    "icon": 0,
+    "layers": 33
+   },
+   "decision": "new",
+   "component": "Section 5 Samen vooruit Kom",
+   "why": "Page sections are components in Templates, built as Section > Container > Content (R5)."
+  },
+  {
+   "id": "n-000329",
+   "kind": "section",
+   "folder": "Templates",
+   "nodeIds": [
+    "n-000329"
+   ],
+   "size": "1440x657",
+   "slots": {
+    "text": 3,
+    "image": 0,
+    "link": 1,
+    "icon": 0,
+    "layers": 17
+   },
+   "decision": "new",
+   "component": "Section 6 Uw Bouwplaats onze",
+   "why": "Page sections are components in Templates, built as Section > Container > Content (R5)."
+  }
+ ]
+}

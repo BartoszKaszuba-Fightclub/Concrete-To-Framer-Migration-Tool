@@ -1,0 +1,21 @@
+{
+ "organism": "cmp-021",
+ "width": 390,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000012",
+   "selector": "html > body > div:nth-of-type(3) > header > div > div > div > ul > li:nth-of-type(1)",
+   "tag": "li",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  }
+ ],
+ "blockers": [],
+ "shown": [],
+ "notes": [],
+ "live": {}
+}

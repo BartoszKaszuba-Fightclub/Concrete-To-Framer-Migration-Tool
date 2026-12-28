@@ -1,0 +1,6 @@
+// node causes.mjs <reviews folder>   table: failed measure <- measure of its first cause, with the number of checks per build and one example
+import { readFileSync } from "node:fs"; const dir = process.argv[2], names = ["A", "B", "tow-1", "tow-2", "zep-1", "zep-2"], t = new Map();
+for (const n of names) { let r; try { r = JSON.parse(readFileSync(`${dir}/${n}/review.json`)); } catch { continue; } const by = new Map(r.checks.map((c) => [c.id, c]));
+  for (const c of r.checks) { if (c.ok !== false || !c.follows) continue; let q = c, k = 0; while (q.follows && by.get(q.follows) && k++ < 30) q = by.get(q.follows);
+    const there = q.actual === "missing" || /-there$/.test(q.measure); if (c.actual === "missing" && there) continue; const key = `${c.measure} <- ${q.measure}${q.s === c.s ? "" : " (other item)"}`; const e = t.get(key) ?? { n: {}, ex: [] }; e.n[n] = (e.n[n] ?? 0) + 1; if (e.ex.length < 2) e.ex.push(`${n} ${c.id} ${c.expected}->${c.actual} by ${q.id}`); t.set(key, e); } }
+for (const [k, e] of [...t].sort((a, b) => a[0].localeCompare(b[0]))) console.log(`${k.padEnd(46)} ${Object.entries(e.n).map(([a, b]) => `${a} ${b}`).join(", ").padEnd(52)} | ${e.ex.join(" ; ").slice(0, 190)}`);

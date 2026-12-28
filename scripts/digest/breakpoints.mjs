@@ -1,18 +1,22 @@
 #!/usr/bin/env node
-// Breakpoint driver: everything for a 810/390 run that does not need Framer.
+// Breakpoint driver: everything for a 1920/810/390 run that does not need Framer.
 //
-//   node scripts/digest/breakpoints.mjs --slug home [--widths 810,390] [--capture] [--url <url>]
+//   node scripts/digest/breakpoints.mjs --slug home [--widths 1920,810,390] [--capture] [--url <url>]
 //
 // 1. --capture: for each width without a capture, run the collector, token and digest commands.
-// 2. Per section of the finished 1200 build (build/NN-*.md and NN-*.result.md) and width:
+// 2. Per section of the finished 1440 build (build/NN-*.md and NN-*.result.md) and width:
 //    run responsive-patch on each build root, write the patch list and the plan tree.
 // 3. Write one Framer program per section and width (<out>/<w>/NN-<w>-run.js). The agent runs it
 //    through the Framer exec tool. A FIX object already in an existing run file is kept.
+//    A 1920 row whose capture matches 1440 (ignoring the root width and height) is `same`: no Wide
+//    replica and no run program. The page uses the Desktop variant at 1920 for that section.
 // 4. Write <out>/summary.md, summary.json and state.json (bp-state.mjs): status per section and width.
+//    Also write <out>/1440/NN.json live slots, so the page check can measure the Laptop breakpoint.
 //
 // Status per section and width: patchable (every layer covered), partial (a structure difference blocks
-// some layers; the rest of the edit list still applies), needs-worker (a build root has no match).
-// Layers that 810 or 390 shows and 1200 lacks are built into the 1200 primary, hidden (bp-extra.mjs).
+// some layers; the rest of the edit list still applies), needs-worker (a build root has no match),
+// same (1920 matches 1440, Desktop is used).
+// Layers that 1920, 810 or 390 shows and 1440 lacks are built into the 1440 primary, hidden (bp-extra.mjs).
 //
 // Nothing here talks to Framer. Default <out>: Database/breakpoints/<slug>.
 
@@ -27,7 +31,9 @@ const a = process.argv.slice(2);
 const arg = (k, d = null) => { const i = a.indexOf(`--${k}`); return i >= 0 ? a[i + 1] : d; };
 const slug = arg("slug");
 if (!slug) { console.error("missing --slug"); process.exit(2); }
-const widths = (arg("widths", "810,390")).split(",").map(Number);
+const BASE = 1440, WIDE = 1920;
+const NAMES = { 1920: "Wide", 810: "Tablet", 390: "Phone" };
+const widths = (arg("widths", "1920,810,390")).split(",").map(Number);
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..", "..");
 const R = (...p) => join(repo, ...p);
@@ -36,8 +42,8 @@ const nest = (w) => join(nestRoot, slug, String(w), "default");
 const out = arg("out") || R("Database/breakpoints", slug);
 const sh = (cmd, args) => execFileSync(cmd, args, { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"], maxBuffer: 1 << 28 });
 
-// 1. captures
-for (const w of widths) {
+// 1. captures. 1440 is the Desktop build; 1920, 810 and 390 are the replica widths.
+for (const w of [BASE, ...widths]) {
   if (existsSync(join(nest(w), "structure.json"))) continue;
   if (!a.includes("--capture")) { console.error(`no capture at ${w}. Run with --capture --url <url>.`); process.exit(2); }
   const url = arg("url"); if (!url) { console.error("--capture needs --url"); process.exit(2); }
@@ -48,8 +54,9 @@ for (const w of widths) {
     "--tokens", R("Database/digest/tokens", slug, String(w), "tokens.json"), "--screenshot", R("Database/Screenshots", slug, String(w), "default/screenshot.png")]);
 }
 
-// 2. sections of the 1200 build
-const base = join(R("Database/digest/nesting"), slug, "1200", "default"), buildDir = join(base, "build");
+// 2. sections of the 1440 build
+const base = join(R("Database/digest/nesting"), slug, String(BASE), "default"), buildDir = join(base, "build");
+if (!existsSync(buildDir)) { console.error(`missing ${buildDir}. Finish the 1440 build first.`); process.exit(2); }
 const sections = readdirSync(buildDir).filter((f) => /^\d+-.*\.md$/.test(f) && !f.endsWith(".result.md")).sort().map((f) => {
   const num = f.slice(0, 2), brief = readFileSync(join(buildDir, f), "utf8");
   const resultFile = f.replace(/\.md$/, ".result.md");
@@ -62,7 +69,7 @@ const sections = readdirSync(buildDir).filter((f) => /^\d+-.*\.md$/.test(f) && !
     roots: [...line.matchAll(/((?:cmp|clip)-\d+) \(/g)].map((m) => m[1]),
     component: (result.match(/^Component: .*\((\w+)\)$/m) || [])[1] || null,
     primary: (result.match(/^Primary variant: (\w+)/m) || [])[1] || null,
-    // The 1200 worker placed the build roots absolute inside the section frame (its result file says so).
+    // The 1440 worker placed the build roots absolute inside the section frame (its result file says so).
     absoluteRoots: (result.match(/^Plan:.*absolute.*$/gim) || []).some((l) => /build roots/i.test(l) || /^Plan: n-\d+, n-\d+/i.test(l)),
   };
 });
@@ -72,11 +79,11 @@ const lines = [], summary = [];
 const left = {};
 const MAX_SHOTS = 8; // blocks the check compares by name, besides the section root
 // the left of a replica: first replica -(w+100), the next one further left, as in run 1 (810 -> -910, 390 -> -1400)
-{ let l = -910; left[widths[0]] = l; for (const w of widths.slice(1)) { l -= w + 100; left[w] = l; } }
+{ let l = -((widths[0] || 1920) + 100); left[widths[0]] = l; for (const w of widths.slice(1)) { l -= w + 100; left[w] = l; } }
 
 const baseStruct = join(base, "structure.json");
 const baseNodes = JSON.parse(readFileSync(baseStruct, "utf8")).nodes;
-// Component ids (cmp-NNN) are renumbered on every capture. Pair a 1200 root with the target digest
+// Component ids (cmp-NNN) are renumbered on every capture. Pair a 1440 root with the target digest
 // whose root has the same selector, never by file name.
 const digestBySelector = (w) => {
   const nodes = JSON.parse(readFileSync(join(nest(w), "structure.json"), "utf8")).nodes, dir = join(nest(w), "digests"), map = {};
@@ -87,16 +94,17 @@ const digestBySelector = (w) => {
   }
   return map;
 };
-// Layers that 810 or 390 shows and the 1200 build lacks. The run program builds them into the
-// 1200 primary with visible: false, and the replica shows them (bp-extra.mjs).
+// Layers that 1920, 810 or 390 shows and the 1440 build lacks. The run program builds them into the
+// 1440 primary with visible: false, and the replica shows them (bp-extra.mjs).
 const extra = extraLayers({ nest, slug, widths, sections: sections.filter((s) => s.roots.length), cacheDir: join(out, "adhoc") });
+const baseLive = {};
 
-// The band of a section with several build roots. The 1200 build placed those roots absolute inside a
-// frame as big as the brief's Bounds. At another width the band is found the way the 1200 bands were
+// The band of a section with several build roots. The 1440 build placed those roots absolute inside a
+// frame as big as the brief's Bounds. At another width the band is found the way the 1440 bands were
 // cut: it starts at the page top or keeps its inset above the content, and it ends where the next
-// band's content starts (same inset as at 1200), or keeps its inset below its own content.
-const structOf = {}; const structAt = (w) => (structOf[w] ||= JSON.parse(readFileSync(w === 1200 ? join(base, "structure.json") : join(nest(w), "structure.json"), "utf8")).nodes);
-const selAt = {}; const toW = (w, bid) => { if (w === 1200) return bid; const m = (selAt[w] ||= (() => { const o = {}; for (const [k, n] of Object.entries(structAt(w))) (o[n.selector] ||= []).push(k); return o; })())[baseNodes[bid] && baseNodes[bid].selector] || []; return m.length === 1 ? m[0] : null; };
+// band's content starts (same inset as at 1440), or keeps its inset below its own content.
+const structOf = {}; const structAt = (w) => (structOf[w] ||= JSON.parse(readFileSync(w === 1440 ? join(base, "structure.json") : join(nest(w), "structure.json"), "utf8")).nodes);
+const selAt = {}; const toW = (w, bid) => { if (w === 1440) return bid; const m = (selAt[w] ||= (() => { const o = {}; for (const [k, n] of Object.entries(structAt(w))) (o[n.selector] ||= []).push(k); return o; })())[baseNodes[bid] && baseNodes[bid].selector] || []; return m.length === 1 ? m[0] : null; };
 const contentBox = (s, w) => {
   const sc = extra[s.num] && extra[s.num].scope, N = structAt(w);
   const ids = sc ? [sc] : s.roots.map((d) => JSON.parse(readFileSync(join(base, "digests", `${d}.json`), "utf8")).component.rootIds[0]);
@@ -106,14 +114,49 @@ const contentBox = (s, w) => {
   return { x, y, bottom: Math.max(...bx.map((b) => b.y + b.height)) };
 };
 const band = (s, w) => {
-  const b = s.bounds, c0 = contentBox(s, 1200), c = contentBox(s, w);
+  const b = s.bounds, c0 = contentBox(s, 1440), c = contentBox(s, w);
   if (!b || !c0 || !c) return null;
   const top = b.y0 <= 0 ? 0 : c.y - (c0.y - b.y0);
   const next = sections.find((o) => o !== s && o.bounds && Math.abs(o.bounds.y0 - b.y1) < 1);
-  const n0 = next && contentBox(next, 1200), n = next && contentBox(next, w);
+  const n0 = next && contentBox(next, 1440), n = next && contentBox(next, w);
   const bottom = n0 && n ? n.y - (n0.y - b.y1) : c.bottom + (b.y1 - c0.bottom);
   return { x: 0, y: Math.round(top * 100) / 100, height: Math.round((bottom - top) * 100) / 100 };
 };
+// Live slots at 1440, for the Laptop page check. No replica and no run program: Desktop is the 1440 build.
+{
+  const w = BASE, wd = join(out, String(w)); mkdirSync(wd, { recursive: true });
+  const items = [];
+  for (const s of sections) {
+    const rows = [];
+    for (const root of s.roots) {
+      const bDigest = join(base, "digests", `${root}.json`);
+      const d = JSON.parse(readFileSync(bDigest, "utf8"));
+      const rid = d.component.rootIds[0], g = d.nodes[rid] && d.nodes[rid].geometry;
+      const plan = Object.fromEntries(planOf(bDigest).filter((x) => x.kind !== "skip").map((x) => [x.id, { k: x.kind, o: x.order || [] }]));
+      rows.push({ root, status: "base", patches: [], blockers: [], shown: [], notes: [], plan, baseRoot: rid, live: g && g.height > 0 ? { y: g.y, height: g.height, x: g.x, width: g.width } : null, liveBoxes: {} });
+    }
+    const box = rows.length > 1 && s.absoluteRoots ? band(s, w) : null;
+    const vis = rows.filter((r) => r.live);
+    const live = box && box.height > 0 ? box.height
+      : vis.length ? Math.round((Math.max(...vis.map((r) => r.live.y + r.live.height)) - Math.min(...vis.map((r) => r.live.y))) * 100) / 100 : null;
+    const top = box ? box.y : vis.length ? Math.min(...vis.map((r) => r.live.y)) : null;
+    baseLive[s.num] = live;
+    items.push({ s, rows, box, top, content: live, entry: { section: s.num, title: s.title, width: w, component: s.component, primary: s.primary, status: "base", liveHeight: live, liveTop: top, patches: 0, extraLayers: [], blockers: [], blocked: [], notes: [] } });
+  }
+  const pads = slotPads(items, w);
+  for (const it of items) {
+    const { s, rows, entry } = it, p = pads[s.num] || { top: 0, bottom: 0 };
+    if (entry.liveHeight != null) {
+      entry.contentTop = entry.liveTop; entry.contentHeight = entry.liveHeight;
+      entry.padTop = p.top; entry.padBottom = p.bottom;
+      if (p.flow === false) entry.absolute = true;
+      if (p.note) entry.notes.push(p.note);
+      entry.liveTop = Math.round((entry.liveTop - p.top) * 100) / 100;
+      entry.liveHeight = Math.round((entry.liveHeight + p.top + p.bottom) * 100) / 100;
+    }
+    writeFileSync(join(wd, `${s.num}.json`), JSON.stringify({ ...entry, roots: rows }, null, 1));
+  }
+}
 for (const w of widths) {
   const wd = join(out, String(w)); mkdirSync(wd, { recursive: true });
   const tStruct = join(nest(w), "structure.json");
@@ -143,10 +186,10 @@ for (const w of widths) {
       const rid = t.component.rootIds[0], g = t.nodes[rid] && t.nodes[rid].geometry;
       rows.push({ root, targetDigest: relative(out, tDigest), status: p.status, patches: p.patches, blockers: p.blockers, shown: p.shown || [], notes: p.notes || [], plan, baseRoot: JSON.parse(readFileSync(bDigest, "utf8")).component.rootIds[0], live: g && g.height > 0 ? { y: g.y, height: g.height, x: g.x, width: g.width } : null, liveBoxes: p.live || {} });
     }
-    // Layers hidden at 1200 that show here must be an extra layer (or inside one), or they block.
+    // Layers hidden at 1440 that show here must be an extra layer (or inside one), or they block.
     const ex = (extra[s.num] || { extras: [] }), exIds = new Set(ex.extras.map((e) => e.id));
     const covered = (id) => { for (let x = id; x; x = baseNodes[x] && baseNodes[x].parentId) if (exIds.has(x)) return true; return false; };
-    for (const r of rows) for (const id of r.shown || []) if (!covered(id)) r.blockers.push({ node: id, why: "hidden at 1200, shown here, and no extra layer could be built for it", layers: [id] });
+    for (const r of rows) for (const id of r.shown || []) if (!covered(id)) r.blockers.push({ node: id, why: "hidden at 1440, shown here, and no extra layer could be built for it", layers: [id] });
     const box = rows.length > 1 && s.absoluteRoots ? band(s, w) : null;
     const vis = rows.filter((r) => r.live);
     const live = box && box.height > 0 ? box.height
@@ -154,7 +197,16 @@ for (const w of widths) {
     // patchable: the edit list covers every layer. partial: some layers are blocked, the rest is patched.
     // needs-worker: a build root has nothing to compare with.
     const blockers = rows.flatMap((r) => r.blockers.map((b) => ({ root: r.root, ...b })));
-    const status = rows.some((r) => r.status === "no-target-digest") ? "needs-worker" : blockers.length ? "partial" : "patchable";
+    let status = rows.some((r) => r.status === "no-target-digest") ? "needs-worker" : blockers.length ? "partial" : "patchable";
+    // Wide only where 1920 differs from 1440, ignoring the root's own width and height (atomic Breakpoints).
+    if (w === WIDE && status === "patchable" && !ex.extras.some((e) => e.show[w])) {
+      const rootOnly = (r) => (r.patches || []).every((p) => {
+        const keys = Object.keys(p.set || {});
+        return p.node === r.baseRoot && keys.every((k) => k === "width" || k === "height");
+      });
+      const sameH = live != null && baseLive[s.num] != null && Math.abs(live - baseLive[s.num]) <= 4;
+      if (rows.every(rootOnly) && sameH) status = "same";
+    }
     const blocked = [...new Set(blockers.flatMap((b) => b.layers || [b.node]))];
     const top = box ? box.y : vis.length ? Math.min(...vis.map((r) => r.live.y)) : null;
     items.push({ s, rows, ex, box, top, content: live, entry: { section: s.num, title: s.title, width: w, component: s.component, primary: s.primary, status, liveHeight: live, liveTop: top,
@@ -180,7 +232,7 @@ for (const w of widths) {
     }
     summary.push(entry);
     writeFileSync(join(wd, `${s.num}.json`), JSON.stringify({ ...entry, roots: rows }, null, 1));
-    if (s.primary) {
+    if (s.primary && entry.status !== "same") {
       // Keep the FIX of an earlier run: a second driver run must not lose an agent's fixes.
       const runFile = join(wd, `${s.num}-${w}-run.js`);
       const prevText = existsSync(runFile) ? readFileSync(runFile, "utf8") : null;
@@ -202,17 +254,17 @@ for (const w of widths) {
 }
 
 // The live space around each section at width w, split between neighbours. Sections run top to
-// bottom in 1200 order. A section whose live box starts inside the one above (an absolute bar such
+// bottom in 1440 order. A section whose live box starts inside the one above (an absolute bar such
 // as a contact strip over the hero) is not in the flow and gets no space. For each gap between two
 // flow sections A and B (live content, or the band of a band section):
-// - B takes up to the space it kept above its content at 1200 (its Bounds top to its content top),
+// - B takes up to the space it kept above its content at 1440 (its Bounds top to its content top),
 // - A takes the rest. A band section's band already ends at the next content minus that inset,
-//   so the rule gives the same split the 1200 bands had.
-// The gap is measured at w, never copied from 1200 (zeppelin-cat: 160 px at 1200, 80 px at 810 and 390).
+//   so the rule gives the same split the 1440 bands had.
+// The gap is measured at w, never copied from 1440 (zeppelin-cat: 160 px at 1440, 80 px at 810 and 390).
 // Space above the first flow section goes to it; the page bottom is not checked here.
 function slotPads(items, w) {
   const out = {};
-  const inset = (s) => { const c0 = contentBox(s, 1200); return s.bounds && c0 ? Math.max(0, c0.y - s.bounds.y0) : 0; };
+  const inset = (s) => { const c0 = contentBox(s, 1440); return s.bounds && c0 ? Math.max(0, c0.y - s.bounds.y0) : 0; };
   const flow = [];
   for (const it of [...items].filter((i) => i.top != null && i.content != null).sort((a, b) => (a.s.bounds ? a.s.bounds.y0 : a.top) - (b.s.bounds ? b.s.bounds.y0 : b.top) || a.top - b.top)) {
     const prev = flow[flow.length - 1];
@@ -236,8 +288,8 @@ function slotPads(items, w) {
     const toB = bIn >= 1 ? Math.min(gap, bIn) : 0;
     out[B.s.num].top = r2(out[B.s.num].top + toB);
     out[A.s.num].bottom = r2(out[A.s.num].bottom + gap - toB);
-    const aIn = A.s.bounds ? (() => { const c0 = contentBox(A.s, 1200); return c0 ? A.s.bounds.y1 - c0.bottom : 0; })() : 0;
-    if (bIn < 1 && aIn < 1 && !A.box) out[A.s.num].note = `space below at ${w} (${r2(gap)} px) given to this section by guess: neither it nor ${B.s.num} kept space there at 1200`;
+    const aIn = A.s.bounds ? (() => { const c0 = contentBox(A.s, 1440); return c0 ? A.s.bounds.y1 - c0.bottom : 0; })() : 0;
+    if (bIn < 1 && aIn < 1 && !A.box) out[A.s.num].note = `space below at ${w} (${r2(gap)} px) given to this section by guess: neither it nor ${B.s.num} kept space there at 1440`;
   }
   return out;
 }
@@ -265,13 +317,13 @@ function shotList(rows, live) {
 }
 
 // Build roots in a stack primary: the stack that places them as on the live page at this width
-// (direction, gap, side padding), with a hugging height. The 1200 primary keeps its fixed 1200 height otherwise.
+// (direction, gap, side padding), with a hugging height. The 1440 primary keeps its fixed 1440 height otherwise.
 function stackOf(rows, w, pad = { top: 0, bottom: 0 }) {
   const b = rows.filter((r) => r.live && r.live.width > 0).map((r) => r.live);
   const r2 = (v) => `${Math.max(0, Math.round(v * 100) / 100)}px`;
   if (!b.length) return null;
   // One build root: the primary hugs it, with the live side offsets (without this, section 07 of
-  // zeppelin-cat kept its 1200 padding of 160 px above and below and a fixed 944 px height).
+  // zeppelin-cat kept its 1440 padding of 160 px above and below and a fixed 944 px height).
   // The top and bottom padding are the section's share of the space between sections (slotPads).
   const tb = [r2(pad.top || 0), r2(pad.bottom || 0)];
   if (b.length === 1) return { padding: `${tb[0]} ${r2(w - b[0].x - b[0].width)} ${tb[1]} ${r2(b[0].x)}`, height: "auto" };
@@ -312,10 +364,10 @@ function program(s, w, rows, ex, box, pad = { top: 0, bottom: 0 }) {
     patch[rows[0].baseRoot] = { ...patch[rows[0].baseRoot], padding: `${f(t + (pad.top || 0))} ${f(r)} ${f(b + (pad.bottom || 0))} ${f(l)}` };
   }
   const data = {
-    primary: s.primary, width: `${w}px`, left: `${left[w]}px`,
+    primary: s.primary, width: `${w}px`, left: `${left[w]}px`, name: NAMES[w] || String(w),
     roots: rows.filter((r) => r.plan).map((r) => ({ capture: r.baseRoot, plan: r.plan })),
     patch,
-    // Layers the 1200 build lacks: built once into the primary, hidden. Each run program checks by name first.
+    // Layers the 1440 build lacks: built once into the primary, hidden. Each run program checks by name first.
     extra: (ex ? ex.extras : []).map((e) => ({ id: e.id, anchor: e.anchor, after: e.after, ...(e.background ? { background: true } : {}), build: e.build })),
     height: box && rows.length > 1 ? `${Math.round(box.height * 100) / 100}px` : null,
     primaryStack: !box ? stackOf(rows, w, pad) : null,
@@ -338,7 +390,7 @@ const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
 // The capture id in a layer name: "n-000123 Title", "cmp-030 n-000041", "n-000252/row1", "n-000123-text".
 const capOf = name => { const m = /(?:^|\\s)(n-\\d+(?:\\/row\\d+)?)(?:([-\\s])(.*))?$/.exec(name || ""); return m ? { cap: m[1], sep: m[2], rest: m[3] } : null }
-// 0. Extra layers: what this width shows and the 1200 build lacks. Built once into the primary with
+// 0. Extra layers: what this width shows and the 1440 build lacks. Built once into the primary with
 // visible: false (Framer: content needed only in a replica goes into the primary, hidden).
 const extraBuilt = [], extraMissing = [], extraRefused = []
 {
@@ -373,11 +425,11 @@ const extraBuilt = [], extraMissing = [], extraRefused = []
 }
 const comp = await tree.getParentNodeFor(DATA.primary)
 const variants = (comp.children || []).map(c => tree.get(id(c))).filter(Boolean)
-// The replica is named "${w}". The page step (bp-page.mjs) links the page to its id, so the id must stay: never delete it.
+// The replica is named DATA.name (Wide, Tablet or Phone). The page step (bp-page.mjs) links the page to its id, so the id must stay: never delete it.
 const others = variants.filter(v => v.id !== DATA.primary && !v.gesture)
-const rep = others.find(v => v.name === "${w}") || others.find(v => v.width === DATA.width)
+const rep = others.find(v => v.name === DATA.name) || others.find(v => v.name === String(parseFloat(DATA.width))) || others.find(v => v.width === DATA.width)
 if (!rep) {
-  tree.createVariant(DATA.primary, "bp-${w}-${s.num}", { gesture: null, name: "${w}", left: DATA.left, width: DATA.width })
+  tree.createVariant(DATA.primary, "bp-${w}-${s.num}", { gesture: null, name: DATA.name, left: DATA.left, width: DATA.width })
   return { created: true, next: "Run this same program again." }
 }
 const REPLICA = rep.id
@@ -457,7 +509,7 @@ const apply = (key, set0) => {
   if (label) { if (!labelOf[pid]) return missing.push(key); return put(key, textId, { ...set, ...font }) }
   if (Object.keys(font).length) put(key + ":font", textId, font)
   if (Object.keys(set).length) put(key, tgt, set)
-  // Two nested layers with one capture id (a wrapper the 1200 worker added, "n-000181" and "n-000181 div"):
+  // Two nested layers with one capture id (a wrapper the 1440 worker added, "n-000181" and "n-000181 div"):
   // the stack settings go to both, so the inner row turns as well.
   const stack = {}; for (const f of ["stackDirection", "gap", "stackAlignment", "stackDistribution"]) if (f in set) stack[f] = set[f]
   if (Object.keys(stack).length) for (const t of twins[pid] || []) put(key + ":twin", REPLICA + t, stack)
@@ -491,9 +543,12 @@ const preview = { width: DATA.width }
     const anc = await tree.getAncestorsFor(inst)
     const pi = anc.findIndex(x => x.type === "WebPageNode")
     if (pi < 1) continue
-    const bp = (anc[pi].children || []).map(c => tree.get(id(c))).find(k => k && k.id !== anc[pi - 1].id && parseFloat(k.width) === bpW)
+    const desk = anc[pi - 1]
+    // Desktop is 1920: the Wide replica is shown on Desktop itself, not on a sibling breakpoint.
+    const bp = parseFloat(desk.width) === bpW ? desk : (anc[pi].children || []).map(c => tree.get(id(c))).find(k => k && k.id !== desk.id && parseFloat(k.width) === bpW)
     if (!bp) { preview.error = "the page has no " + DATA.width + " breakpoint: run page-run.js once (BREAKPOINTS.md, setup), then this program again"; continue }
-    try { tree.patch(bp.id + inst.id, { "$control__variant": REPLICA }); preview.page = anc[pi].path || "/"; preview.instance = bp.id + inst.id } catch (e) { preview.error = "variant on the page: " + String(e && e.message || e) }
+    const node = bp.id === desk.id ? inst.id : bp.id + inst.id
+    try { tree.patch(node, { "$control__variant": REPLICA }); preview.page = anc[pi].path || "/"; preview.instance = node } catch (e) { preview.error = "variant on the page: " + String(e && e.message || e) }
   }
   if (!insts.length) preview.error = "the component is not placed on a page"
   // Publish only the branch preview. On main, or with staging or production as the target, publish nothing.
@@ -514,8 +569,8 @@ return { replica: REPLICA, matched: Object.keys(map).length + "/" + total, byNam
 const md = ["# Breakpoint run summary", "", `Slug: ${slug}. Widths: ${widths.join(", ")}.`, "",
   "| Section | Width | Script status | Patches | Extra layers | Blocked layers | Live height |", "| --- | ---: | --- | ---: | ---: | ---: | ---: |",
   ...summary.map((e) => `| ${e.section} ${e.title} | ${e.width} | ${e.status} | ${e.patches} | ${e.extraLayers.length} | ${e.blocked.length} | ${e.liveHeight ?? "n/a"} |`),
-  "", "patchable: the edit list covers every layer. partial: the blocked layers need a fix, the rest is patched. needs-worker: a build root has nothing to compare with.",
-  "Extra layers are built into the 1200 primary with visible: false by the run program, and shown at this width.",
+  "", "patchable: the edit list covers every layer. partial: the blocked layers need a fix, the rest is patched. needs-worker: a build root has nothing to compare with. same: 1920 matches 1440, the page uses Desktop.",
+  "Extra layers are built into the 1440 primary with visible: false by the run program, and shown at this width.",
   "Blockers, blocked layers and extra layers per section are in `<width>/NN.json`."];
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "summary.md"), md.join("\n"));

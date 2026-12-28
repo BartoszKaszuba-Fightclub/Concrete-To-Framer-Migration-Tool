@@ -1,0 +1,235 @@
+{
+ "section": "08",
+ "title": "Meer dan machines alleen",
+ "width": 1920,
+ "component": "TyQejBWIa",
+ "primary": "VFkRyxX0G",
+ "status": "patchable",
+ "liveHeight": 507.45,
+ "liveTop": 6100.38,
+ "patches": 7,
+ "extraLayers": [],
+ "blockers": [],
+ "blocked": [],
+ "notes": [],
+ "contentTop": 6100.38,
+ "contentHeight": 347.45,
+ "padTop": 0,
+ "padBottom": 160,
+ "roots": [
+  {
+   "root": "cmp-055",
+   "targetDigest": "../../digest/nesting/zeppelin-cat/1920/default/digests/cmp-055.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000314",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2)",
+     "tag": "div",
+     "set": {
+      "width": "1576px"
+     },
+     "from": {
+      "width": "1116px"
+     }
+    },
+    {
+     "node": "n-000315",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(1)",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "558px"
+     }
+    },
+    {
+     "node": "n-000318",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div > p",
+     "tag": "p",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "534px"
+     }
+    },
+    {
+     "node": "n-000319",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(2)",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "558px"
+     }
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000314": {
+     "k": "frame",
+     "o": [
+      "n-000315",
+      "n-000319"
+     ]
+    },
+    "n-000315": {
+     "k": "frame",
+     "o": [
+      "n-000317",
+      "n-000318"
+     ]
+    },
+    "n-000317": {
+     "k": "text",
+     "o": []
+    },
+    "n-000318": {
+     "k": "leaf",
+     "o": []
+    },
+    "n-000319": {
+     "k": "leaf",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000314",
+   "live": {
+    "y": 6100.38,
+    "height": 235.89,
+    "x": 172,
+    "width": 1576
+   },
+   "liveBoxes": {
+    "n-000314": [
+     1576,
+     235.89
+    ],
+    "n-000315": [
+     788,
+     155.89
+    ],
+    "n-000317": [
+     764,
+     128
+    ],
+    "n-000318": [
+     764,
+     27.89
+    ],
+    "n-000319": [
+     788,
+     155.89
+    ]
+   }
+  },
+  {
+   "root": "cmp-056",
+   "targetDigest": "../../digest/nesting/zeppelin-cat/1920/default/digests/cmp-056.json",
+   "status": "patchable",
+   "patches": [
+    {
+     "node": "n-000320",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(3)",
+     "tag": "div",
+     "set": {
+      "width": "1576px"
+     },
+     "from": {
+      "width": "1116px"
+     }
+    },
+    {
+     "node": "n-000321",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(3) > div:nth-of-type(1)",
+     "tag": "div",
+     "set": {
+      "width": "1fr",
+      "padding": "0px 12px 27.89px 12px"
+     },
+     "from": {
+      "width": "558px",
+      "padding": "0px 12px 55.78px 12px"
+     }
+    },
+    {
+     "node": "n-000326",
+     "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(3) > div:nth-of-type(2)",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "558px"
+     }
+    }
+   ],
+   "blockers": [],
+   "shown": [],
+   "notes": [],
+   "plan": {
+    "n-000320": {
+     "k": "frame",
+     "o": [
+      "n-000321",
+      "n-000326"
+     ]
+    },
+    "n-000321": {
+     "k": "frame",
+     "o": [
+      "n-000323"
+     ]
+    },
+    "n-000323": {
+     "k": "text",
+     "o": []
+    },
+    "n-000326": {
+     "k": "frame",
+     "o": [
+      "n-000328"
+     ]
+    },
+    "n-000328": {
+     "k": "text",
+     "o": []
+    }
+   },
+   "baseRoot": "n-000320",
+   "live": {
+    "y": 6336.27,
+    "height": 111.56,
+    "x": 172,
+    "width": 1576
+   },
+   "liveBoxes": {
+    "n-000320": [
+     1576,
+     111.56
+    ],
+    "n-000321": [
+     788,
+     111.56
+    ],
+    "n-000323": [
+     764,
+     83.67
+    ],
+    "n-000326": [
+     788,
+     111.56
+    ],
+    "n-000328": [
+     764,
+     111.56
+    ]
+   }
+  }
+ ]
+}

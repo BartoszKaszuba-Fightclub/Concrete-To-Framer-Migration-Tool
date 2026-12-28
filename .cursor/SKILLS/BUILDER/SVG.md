@@ -2,7 +2,7 @@
 
 ## Description
 
-The organism worker uses this skill when `boundary.kind` is `svg`, or when a node has a painting `::before` or `::after`. It draws that inline SVG and those pseudos from the digest.
+The template worker uses this skill when `boundary.kind` is `svg`, or when a node has a painting `::before` or `::after`. It draws that inline SVG and those pseudos from the digest.
 
 ## Input files
 
@@ -30,7 +30,7 @@ Read the asset whose `nodeId` is this node and whose kind is `content::before` o
 
 7. Keep the parent overflow clip.
 
-   An inline `::before` or `::after` in front of text (an icon or a bullet before list text): when the plan gave the text a `wrapper`, the wrapper's leading padding already holds the icon's space, so place the icon inside the wrapper with `position: absolute` at its measured offset. Without a wrapper, put the icon and the text in a horizontal stack and take the gap from the screenshot. Framer text cannot flow around a box, so wrapped lines start under the text, not under the icon. Record that once per organism.
+   An inline `::before` or `::after` in front of text (an icon or a bullet before list text): when the plan gave the text a `wrapper`, the wrapper's leading padding already holds the icon's space, so place the icon inside the wrapper with `position: absolute` at its measured offset. Without a wrapper, put the icon and the text in a horizontal stack and take the gap from the screenshot. Framer text cannot flow around a box, so wrapped lines start under the text, not under the icon. Record that once per template.
 
    A pseudo whose `content` is a glyph from an icon font that Framer does not have is not drawn. Record it once.
 

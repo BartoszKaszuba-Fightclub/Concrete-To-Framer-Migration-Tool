@@ -1,15 +1,15 @@
 ---
 name: collect-page
-description: Captures one public page at one width, writes the capture files, then writes schema 2.0.0 digests and the design-token file in this repo. Use when asked to collect, capture, digest, or write design tokens for a public page. Does not open Framer and does not define sections.
+description: Captures one public page at one width, writes the capture files, then writes schema 2.0.0 digests and the design-token file in this repo. Use when asked to collect, capture, digest, or write design tokens for a public page. When the parent also asks for a build, the same agent then writes the section prompt. Does not open Framer.
 ---
 
 # Collect a page
 
-Capture once. Derive tokens and digests from the files just written. Do not open Framer. Do not write a section prompt.
+Capture once. Derive tokens and digests from the files just written. Leave Framer closed. When the parent asked for a build, stay in this session and write the section prompt with `.cursor/SKILLS/SECTIONS.md`. When the parent asked only to collect, stop after the digest index.
 
 ## Inputs
 
-The parent gives you a URL and one width. Default width is 1200. Height is 900. State is `default`.
+The parent gives you a URL and one width. Default width is 1440. Height is 900. State is `default`.
 
 ## Commands
 
@@ -46,7 +46,7 @@ The capture writes, inside the capture folder: `structure.json`, `computed.json`
 
 Then the two commands write `Database/digest/tokens/<slug>/<width>/tokens.json` and `Database/digest/nesting/<slug>/<width>/default/digests/index.json`.
 
-`index.json` lists each digest id, type, file name, and root ids. Later agents start there.
+`index.json` lists each digest id, type, file name, and root ids. The section step starts there.
 
 Breakpoint notes on `structure.json` are media queries plus any stylesheet that could not be read. They do not add widths.
 
@@ -56,8 +56,12 @@ Run the token command first, then digest `--all` with `--tokens` pointing at the
 
 ## Done
 
-`npm test` passes, or you report the failing test name. Then report the URL, slug, width, token path, digest index path, screenshot path, digest count, colour count, and text-style count.
+`npm test` passes, or you report the failing test name.
+
+When the parent asked only to collect, report the URL, slug, width, token path, digest index path, screenshot path, digest count, colour count, and text-style count.
+
+When the parent asked for a build, follow `.cursor/SKILLS/SECTIONS.md` next, in this same session, with the slug, width, capture folder, `digests/index.json`, and screenshot path you just wrote. Done when `sections-prompt.md` is on disk and you have returned those collect facts plus the section-prompt path, the page name, and each template’s name and bounds.
 
 ## Forbidden
 
-Framer, a second capture, `sections-prompt.md`, and reading `scripts/generic-extractor/cli.ts` or `scripts/digest/cli.ts` unless a flag in this card fails.
+Framer, a second capture, and reading `scripts/generic-extractor/cli.ts` or `scripts/digest/cli.ts` unless a flag in this card fails. Write `sections-prompt.md` only by following `.cursor/SKILLS/SECTIONS.md`, and only when the parent asked for a build.

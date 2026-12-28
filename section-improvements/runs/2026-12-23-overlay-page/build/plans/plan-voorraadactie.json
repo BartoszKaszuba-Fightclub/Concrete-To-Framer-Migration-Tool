@@ -1,0 +1,226 @@
+{
+ "digest": "voorraad-root",
+ "componentRoot": "n-000032",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000032",
+   "tag": "section",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "188px 174px 978px 174px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000040",
+    "n-000122"
+   ],
+   "gap": "32px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Carousel n-000032"
+  },
+  {
+   "id": "n-000033",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000034",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000035",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000037",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000039",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000040",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1092px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000041",
+    "n-000057",
+    "n-000073",
+    "n-000089",
+    "n-000105"
+   ],
+   "gap": "24px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Cards n-000040"
+  },
+  {
+   "id": "n-000041",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Voorraadactie",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card Voorraadactie n-000041"
+  },
+  {
+   "id": "n-000057",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Zeppelin Rental",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card Zeppelin Rental n-000057"
+  },
+  {
+   "id": "n-000073",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "CAT Ambassador Club",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card CAT Ambassador Club n-000073"
+  },
+  {
+   "id": "n-000089",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Cat Central nu beschikbaar in Nederland",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card Cat Central nu beschikbaar n-000089"
+  },
+  {
+   "id": "n-000105",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Zeppelin Servicebelofte",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card Zeppelin Servicebelofte n-000105"
+  },
+  {
+   "id": "n-000121",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000122",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1116px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000124",
+    "n-000126",
+    "n-000129"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Row n-000122",
+   "spacers": [
+    {
+     "before": "n-000126",
+     "size": "48px"
+    },
+    {
+     "before": "n-000129",
+     "size": "8px"
+    }
+   ]
+  },
+  {
+   "id": "n-000123",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000124",
+   "tag": "div",
+   "kind": "frame",
+   "width": "956px",
+   "height": "7px",
+   "notes": [],
+   "absoluteChildren": [
+    {
+     "id": "n-000125",
+     "left": "0px",
+     "top": "0px",
+     "width": "206.77px",
+     "height": "7px"
+    }
+   ],
+   "name": "Decoration n-000124"
+  },
+  {
+   "id": "n-000125",
+   "tag": "div",
+   "kind": "leaf",
+   "width": "206.77px",
+   "height": "7px",
+   "name": "Shape n-000125"
+  },
+  {
+   "id": "n-000126",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "40px",
+   "height": "40px",
+   "name": "Button n-000126"
+  },
+  {
+   "id": "n-000129",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "40px",
+   "height": "40px",
+   "name": "Button n-000129"
+  },
+  {
+   "id": "n-000132",
+   "tag": "span",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  }
+ ]
+}

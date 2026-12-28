@@ -1,0 +1,229 @@
+diff --git a/scripts/design-tokens/cli.ts b/scripts/design-tokens/cli.ts
+index 8f8f377..f5a66c6 100644
+--- a/scripts/design-tokens/cli.ts
++++ b/scripts/design-tokens/cli.ts
+@@ -3,11 +3,13 @@ import { dirname, join } from "node:path"
+ import { parseArgs } from "node:util"
+ import { collectTokens, type ComputedStyle, type StructureNode } from "./collect.ts"
+ import { TokenValidationError, validateTokens } from "./schema.ts"
++import { applySeenWeights, readSnapshot, snapshotFor } from "./seen-weight.ts"
+ 
+ const USAGE = `node --import tsx scripts/design-tokens/cli.ts --structure <structure.json> --computed <computed.json> [--language nl] [--out <tokens.json>]
+ 
+ Reads one capture and writes a design-token rebuild document.
+ Default output: Database/digest/tokens/<slug>/<width>/tokens.json
++--snapshot <snapshot.html> (default: the capture's snapshot.html) sets each weight to the one a visitor sees.
+ --language is accepted and ignored. Validation failures are printed and no file is written.`
+ 
+ const { values } = parseArgs({
+@@ -16,6 +18,7 @@ const { values } = parseArgs({
+     computed: { type: "string" },
+     language: { type: "string" },
+     out: { type: "string" },
++    snapshot: { type: "string" },
+     help: { type: "boolean", short: "h" },
+   },
+ })
+@@ -46,6 +49,9 @@ const computed = JSON.parse(await readFile(values.computed, "utf8")) as {
+   skipped?: { nodeId?: string; reason?: string }[]
+ }
+ 
++const snapshot = await readSnapshot(values.snapshot ?? snapshotFor(values.structure))
++if (snapshot !== null) applySeenWeights(computed.nodes, snapshot)
++
+ const tokens = collectTokens({ structure, computed, language: values.language ?? "nl" })
+ try {
+   validateTokens(tokens)
+diff --git a/scripts/design-tokens/seen-weight.ts b/scripts/design-tokens/seen-weight.ts
+new file mode 100644
+index 0000000..dc99808
+--- /dev/null
++++ b/scripts/design-tokens/seen-weight.ts
+@@ -0,0 +1,150 @@
++import { readFile } from "node:fs/promises"
++import { join } from "node:path"
++import { pathToFileURL } from "node:url"
++// The weight a visitor sees: Google Fonts links in the page say which weights loaded; CSS Fonts 4 font matching picks the nearest.
++
++export type Range = [low: number, high: number]
++export type FontRanges = Map<string, { normal: Range[]; italic: Range[] }>
++type Props = Record<string, string | undefined>
++type SeenStyle = Props & { pseudos?: Record<string, Props> }
++const FONT_URL = /(?:https?:)?\/\/fonts\.googleapis\.com\/css2?\?[^"'\s<>)]*/g
++const NAMED: Record<string, [number, boolean]> = { regular: [400, false], italic: [400, true], bold: [700, false], bolditalic: [700, true] }
++// Each entry is [low, high, italic].
++function newSpec(spec: string): [number, number, boolean][] {
++  if (!spec.includes("@")) return [[400, 400, false]]
++  const [axisText, tupleText] = spec.split("@")
++  const axes = axisText.split(",")
++  return tupleText.split(";").map((tuple) => {
++    const values = tuple.split(",")
++    const range = axes.includes("wght") ? values[axes.indexOf("wght")] : "400"
++    const [low, high = low] = range.split("..").map(Number)
++    return [low, high, axes.includes("ital") && values[axes.indexOf("ital")] === "1"]
++  })
++}
++function oldSpec(spec: string): [number, number, boolean][] {
++  if (!spec) return [[400, 400, false]]
++  return spec.split(",").flatMap((token): [number, number, boolean][] => {
++    if (Object.hasOwn(NAMED, token)) return [[NAMED[token][0], NAMED[token][0], NAMED[token][1]]]
++    const match = /^(\d{3})(italic|i)?$/.exec(token)
++    return match ? [[Number(match[1]), Number(match[1]), match[2] !== undefined]] : []
++  })
++}
++export function loadedWeights(html: string): FontRanges {
++  const fonts: FontRanges = new Map()
++  for (const match of html.replace(/&amp;/g, "&").matchAll(FONT_URL)) {
++    const url = URL.parse(match[0], "https://fonts.googleapis.com")
++    if (!url) continue
++    const old = url.pathname.endsWith("/css")
++    for (const param of url.searchParams.getAll("family")) {
++      for (const part of old ? param.split("|") : [param]) {
++        const colon = part.indexOf(":")
++        const name = (colon < 0 ? part : part.slice(0, colon)).trim().toLowerCase()
++        if (!name) continue
++        const face = fonts.get(name) ?? { normal: [], italic: [] }
++        fonts.set(name, face)
++        const spec = colon < 0 ? "" : part.slice(colon + 1)
++        for (const [low, high, italic] of old ? oldSpec(spec) : newSpec(spec)) {
++          if (Number.isFinite(low) && Number.isFinite(high)) (italic ? face.italic : face.normal).push([low, high])
++        }
++      }
++    }
++  }
++  return fonts
++}
++export function seenWeight(wanted: number, ranges: Range[]): number {
++  if (!ranges.length || ranges.some(([low, high]) => low <= wanted && wanted <= high)) return wanted
++  const above = (limit: number, max = Infinity) => Math.min(...ranges.map(([low]) => low).filter((low) => low > limit && low <= max), Infinity)
++  const below = (limit: number) => Math.max(...ranges.map(([, high]) => high).filter((high) => high < limit), -Infinity)
++  const nearest = wanted < 400 ? [below(wanted), above(wanted)]
++    : wanted <= 500 ? [above(wanted, 500), below(wanted), above(500)]
++    : [above(wanted), below(wanted)]
++  return nearest.find((weight) => Number.isFinite(weight)) ?? wanted
++}
++function parseWeight(value: string | undefined): number | undefined {
++  const text = value?.trim().toLowerCase()
++  const weight = text === "bold" ? 700 : text === "normal" ? 400 : Number(text)
++  return text && Number.isFinite(weight) ? weight : undefined
++}
++
++function seenStyle(style: Props, fonts: FontRanges): number {
++  const family = style.fontFamily?.split(",")[0]?.trim().replace(/^(["'])(.*)\1$/, "$2").trim().toLowerCase() ?? ""
++  const face = fonts.get(family)
++  const wanted = parseWeight(style.fontWeight)
++  if (!face || wanted === undefined) return 0
++  const italic = (style.fontStyle ?? "normal") !== "normal"
++  const seen = seenWeight(wanted, italic && face.italic.length ? face.italic : face.normal)
++  // At 600 and above the browser makes letters bolder itself when the loaded weight is lighter.
++  if (seen === wanted || (wanted >= 600 && seen < 600)) return 0
++  style.fontWeight = String(seen)
++  return 1
++}
++
++export function applySeenWeights(nodes: Record<string, object> | undefined, html: string): number {
++  if (!nodes) return 0
++  const fonts = loadedWeights(html)
++  return Object.values(nodes).reduce<number>((total, node) => {
++    const style = node as SeenStyle
++    return total + seenStyle(style, fonts) + Object.values(style.pseudos ?? {}).reduce((sum, pseudo) => sum + seenStyle(pseudo, fonts), 0)
++  }, 0)
++}
++
++export function snapshotFor(structurePath: string): string | null {
++  const match = /^(?:(.*)\/)?digest\/nesting\/([^/]+)\/([^/]+)\/([^/]+)\/structure\.json$/.exec(structurePath)
++  if (!match) return null
++  const [, out = "", slug, width, state] = match
++  return join(out, "snapshots", slug, width, state, "snapshot.html")
++}
++
++export async function readSnapshot(path: string | null): Promise<string | null> {
++  if (!path) return null
++  return readFile(path, "utf8").catch((error: NodeJS.ErrnoException) => (error.code === "ENOENT" ? null : Promise.reject(error)))
++}
++
++if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url && process.argv.includes("--self-test")) {
++  const link = (query: string) => `<link href="https://fonts.googleapis.com/${query}" rel="stylesheet">`
++  const faces = (name: string, query: string) => loadedWeights(link(query)).get(name)
++  const nodes = {
++    a: { fontFamily: "'Poppins', sans-serif", fontWeight: "900" },
++    b: { fontFamily: "Poppins", fontWeight: "900", fontStyle: "italic", pseudos: { "::before": { fontFamily: "Poppins", fontWeight: "900" } } },
++    c: { fontFamily: "Roboto", fontWeight: "900" },
++    d: { fontFamily: "Poppins", fontWeight: "400" },
++    e: { fontFamily: "Anton", fontWeight: "700" },
++  }
++  const italic = { f: { fontFamily: "Poppins", fontWeight: "450", fontStyle: "italic" } }
++  const cases: [string, unknown, unknown][] = [
++    ["new form normal", faces("poppins", "css2?family=Poppins:ital,wght@0,400;0,700;1,400&amp;display=swap")?.normal, [[400, 400], [700, 700]]],
++    ["new form italic", faces("poppins", "css2?family=Poppins:ital,wght@0,400;0,700;1,400")?.italic, [[400, 400]]],
++    ["range", faces("inter", "css2?family=Inter:wght@100..900")?.normal, [[100, 900]]],
++    ["no weight axis means 400", faces("anton", "css2?family=Anton&amp;display=swap")?.normal, [[400, 400]]],
++    ["old form normal", faces("open sans", "css?family=Open+Sans:400,700,400italic,700i,bold|Anton%20Pro")?.normal, [[400, 400], [700, 700], [700, 700]]],
++    ["old form italic", faces("open sans", "css?family=Open+Sans:400,700,400italic,700i,bold")?.italic, [[400, 400], [700, 700]]],
++    ["old form %20 name", faces("anton pro", "css?family=Open+Sans:400,700,400italic,700i,bold|Anton%20Pro")?.normal, [[400, 400]]],
++    ["opsz axis", faces("roboto", "css2?family=Roboto:ital,opsz,wght@0,8..144,400;0,8..144,700")?.normal, [[400, 400], [700, 700]]],
++    ["450 nearest above up to 500", seenWeight(450, [[400, 400], [500, 500], [700, 700]]), 500],
++    ["400 nearest above up to 500", seenWeight(400, [[300, 300], [450, 450], [600, 600]]), 450],
++    ["400 falls back below", seenWeight(400, [[300, 300], [600, 600]]), 300],
++    ["450 falls back above 500", seenWeight(450, [[600, 600]]), 600],
++    ["inside range", seenWeight(700, [[400, 400], [700, 700]]), 700],
++    ["below 400 nearest below", seenWeight(350, [[200, 200], [400, 400]]), 200],
++    ["below 400 then above", seenWeight(300, [[400, 400], [500, 500]]), 400],
++    ["above 500 nearest above", seenWeight(900, [[400, 400], [700, 700]]), 700],
++    ["600 nearest above", seenWeight(600, [[400, 400], [700, 700]]), 700],
++    ["above 500 then below", seenWeight(550, [[100, 100], [400, 400]]), 400],
++    ["applied count", applySeenWeights(nodes, link("css2?family=Poppins:wght@400;700&amp;family=Anton")), 3],
++    ["node weight from 900 to 700", nodes.a.fontWeight, "700"],
++    ["italic falls back to normal", nodes.b.fontWeight, "700"],
++    ["pseudo element", nodes.b.pseudos?.["::before"]?.fontWeight, "700"],
++    ["unknown family", nodes.c.fontWeight, "900"],
++    ["bolder letters kept (700 seen 400)", nodes.e.fontWeight, "700"],
++    ["italic ranges used", applySeenWeights(italic, link("css2?family=Poppins:ital,wght@0,400;0,700;1,500")), 1],
++    ["italic weight", italic.f.fontWeight, "500"],
++    ["snapshot path", snapshotFor("Database/digest/nesting/towmotive/1440/default/structure.json"), "Database/snapshots/towmotive/1440/default/snapshot.html"],
++    ["path without digest/nesting", snapshotFor("Database/other/structure.json"), null],
++  ]
++  const failures = cases.filter(([, actual, expected]) => JSON.stringify(actual) !== JSON.stringify(expected))
++  if (failures.length) {
++    for (const [name, actual, expected] of failures) console.error(`${name}: expected ${JSON.stringify(expected)}, got ${JSON.stringify(actual)}`)
++    process.exit(1)
++  }
++  console.log("self-test passed")
++}
+diff --git a/scripts/digest/cli.ts b/scripts/digest/cli.ts
+index 5a79cab..530d57b 100644
+--- a/scripts/digest/cli.ts
++++ b/scripts/digest/cli.ts
+@@ -5,6 +5,7 @@ import { readAssetEvidence } from "../generic-extractor/assets.ts"
+ import { applyTokenNames, generateDigest, type ComputedStyle, type DigestInput, type StructureNode, type TokenNameSource, type Warning } from "./generate.ts"
+ import { planDigestJobs } from "./jobs.ts"
+ import { DigestValidationError, validateDigest } from "./schema.ts"
++import { applySeenWeights, readSnapshot, snapshotFor } from "../design-tokens/seen-weight.ts"
+ 
+ const USAGE = `node --import tsx scripts/digest/cli.ts --structure <structure.json> --computed <computed.json> --component-id <id> --component-type <type> --root <nodeId> --out <digest.json>
+   [--root <nodeId>] [--url <url>] [--final-url <url>] [--language <tag>] [--timestamp <iso>]
+@@ -22,6 +23,7 @@ Does not modify package.json scripts.
+ When assets.json sits beside the structure file, those local paths are recorded as usablePath.
+ --tokens, when the file exists, copies matching token names onto proposal.name. Local token ids stay.
+ Single-mode validation failures are printed and no file is written.
++--snapshot <snapshot.html> (default: the capture's snapshot.html) sets each weight to the one a visitor sees.
+ --all prints the id and errors for a failed digest, still writes the valid ones, and exits 1.`
+ 
+ const { values } = parseArgs({
+@@ -42,6 +44,7 @@ const { values } = parseArgs({
+     viewport: { type: "string" },
+     screenshot: { type: "string" },
+     tokens: { type: "string" },
++    snapshot: { type: "string" },
+     config: { type: "string", multiple: true },
+     help: { type: "boolean", short: "h" },
+   },
+@@ -77,6 +80,8 @@ const computed = JSON.parse(await readFile(computedPath, "utf8")) as {
+   skipped?: { nodeId?: string; reason?: string }[]
+   unresolved?: { nodeId?: string; selector?: string; matches?: number }[]
+ }
++const snapshot = await readSnapshot(values.snapshot ?? snapshotFor(structurePath))
++if (snapshot !== null) applySeenWeights(computed.nodes, snapshot)
+ const viewport = values.viewport ? values.viewport.split("x").map(Number) : undefined
+ const config: Record<string, string | number | boolean> = {}
+ for (const pair of values.config ?? []) {

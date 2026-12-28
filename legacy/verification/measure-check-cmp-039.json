@@ -1,0 +1,33 @@
+{
+  "url": "https://towmotive.com/",
+  "viewport": {
+    "height": 900,
+    "width": 1200
+  },
+  "digest": "cmp-039.json",
+  "measuredAt": "2026-12-01T14:29:10.880Z",
+  "runs": [
+    {
+      "run": 1,
+      "checked": 1408,
+      "matched": 1406,
+      "mismatches": [
+        {
+          "id": "n-000125",
+          "property": "marginRight",
+          "expected": "0px",
+          "measured": "30px",
+          "match": false
+        },
+        {
+          "id": "n-000125",
+          "property": "marginLeft",
+          "expected": "0px",
+          "measured": "30px",
+          "match": false
+        }
+      ]
+    }
+  ],
+  "toleranceBoxPx": 0.5
+}

@@ -1,0 +1,177 @@
+{
+  "name": "dark-layers",
+  "width": 1440,
+  "find": [
+    "box, gradient",
+    "box, see-through, on a picture"
+  ],
+  "measures": [
+    "box-there",
+    "fill",
+    "opacity"
+  ],
+  "record": [
+    "review-runs/record-2026-12-27/towmotive-1/review",
+    "review-runs/record-2026-12-27/towmotive-2/review",
+    "review-runs/record-2026-12-27/zeppelin-cat-1/review",
+    "review-runs/record-2026-12-27/zeppelin-cat-2/review"
+  ],
+  "copies": {
+    "towmotive": "2ca79825",
+    "zeppelin-cat": "6646aa7f"
+  },
+  "spots": [
+    {
+      "id": "towmotive-04-1",
+      "site": "towmotive",
+      "section": "04",
+      "sectionName": "Alle TowMotive producten",
+      "family": "sig-012",
+      "slot": "0:box#1",
+      "what": "background behind \"Trekhaken\"",
+      "items": [
+        63,
+        67,
+        71,
+        75,
+        79,
+        83
+      ],
+      "checks": [
+        "63|box-there|",
+        "63|fill|",
+        "63|opacity|",
+        "67|box-there|",
+        "67|fill|",
+        "67|opacity|",
+        "71|box-there|",
+        "71|fill|",
+        "71|opacity|",
+        "75|box-there|",
+        "75|fill|",
+        "75|opacity|",
+        "79|box-there|",
+        "79|fill|",
+        "79|opacity|",
+        "83|box-there|",
+        "83|fill|",
+        "83|opacity|"
+      ]
+    },
+    {
+      "id": "towmotive-06-1",
+      "site": "towmotive",
+      "section": "06",
+      "sectionName": "Deze nieuwe modellen hebben nu een trekhaak beschikbaar",
+      "family": "sig-016",
+      "slot": "0:box#1",
+      "what": "box of the card \"Volkswagen T-Roc II\"",
+      "items": [
+        110,
+        114,
+        118,
+        122
+      ],
+      "checks": [
+        "110|box-there|",
+        "110|fill|",
+        "110|opacity|",
+        "114|box-there|",
+        "114|fill|",
+        "114|opacity|",
+        "118|box-there|",
+        "118|fill|",
+        "118|opacity|",
+        "122|box-there|",
+        "122|fill|",
+        "122|opacity|"
+      ]
+    },
+    {
+      "id": "towmotive-09-1",
+      "site": "towmotive",
+      "section": "09",
+      "sectionName": "Uw partner in Trekhaken",
+      "family": "sig-010",
+      "slot": ":box#1",
+      "what": "box of the group \"Uw partner in Trekhaken\"",
+      "items": [
+        211
+      ],
+      "checks": [
+        "211|box-there|",
+        "211|fill|",
+        "211|opacity|"
+      ]
+    },
+    {
+      "id": "zeppelin-cat-02-1",
+      "site": "zeppelin-cat",
+      "section": "02",
+      "sectionName": "Voorraadactie",
+      "family": "sig-010",
+      "slot": "0/1:box#1",
+      "what": "box of the card \"VOORRAADACTIE\"",
+      "items": [
+        31,
+        37
+      ],
+      "checks": [
+        "31|box-there|",
+        "31|fill|",
+        "31|opacity|",
+        "37|box-there|",
+        "37|fill|",
+        "37|opacity|"
+      ]
+    },
+    {
+      "id": "zeppelin-cat-03-1",
+      "site": "zeppelin-cat",
+      "section": "03",
+      "sectionName": "Machines die het verschil maken",
+      "family": "sig-012",
+      "slot": "0/1:box#1",
+      "what": "gradient background behind \"Graafmachines\"",
+      "items": [
+        69,
+        75,
+        81
+      ],
+      "checks": [
+        "69|box-there|",
+        "69|fill|",
+        "69|opacity|",
+        "75|box-there|",
+        "75|fill|",
+        "75|opacity|",
+        "81|box-there|",
+        "81|fill|",
+        "81|opacity|"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-28T11:23:43.503Z",
+      "find": [
+        "box, gradient",
+        "box, see-through, on a picture"
+      ],
+      "measures": [
+        "box-there",
+        "fill",
+        "opacity"
+      ],
+      "spots": 5,
+      "added": [
+        "towmotive-04-1",
+        "towmotive-06-1",
+        "towmotive-09-1",
+        "zeppelin-cat-02-1",
+        "zeppelin-cat-03-1"
+      ],
+      "removed": []
+    }
+  ]
+}

@@ -1,0 +1,464 @@
+{
+ "digest": "cmp-041",
+ "componentRoot": "n-000428",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000428",
+   "tag": "section",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "padding": "160px 166px 159.99px 166px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000434",
+    "n-000445",
+    "n-000517"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000428"
+  },
+  {
+   "id": "n-000429",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000430",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000431",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000432",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000433",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000434",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 107.67px 48px 107.67px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000439",
+    "n-000441"
+   ],
+   "gap": "40px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000434"
+  },
+  {
+   "id": "n-000435",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000436",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000437",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000439",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 2,
+   "width": "1fr",
+   "name": "Title n-000439"
+  },
+  {
+   "id": "n-000441",
+   "tag": "p",
+   "kind": "text",
+   "lines": 3,
+   "width": "1fr",
+   "name": "Text n-000441"
+  },
+  {
+   "id": "n-000444",
+   "tag": "form",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000445",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says"
+   ],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000446"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Cards n-000445"
+  },
+  {
+   "id": "n-000446",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1132px",
+   "height": "auto",
+   "notes": [
+    "wrapping content: build each entry in rowFrames as a horizontal row frame inside this vertical stack"
+   ],
+   "padding": "0px 0px 10px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "alignment": "start",
+   "distribution": "start",
+   "gap": "26px",
+   "order": [
+    "n-000446/row1",
+    "n-000446/row2",
+    "n-000446/row3"
+   ],
+   "rowFrames": [
+    {
+     "id": "n-000446/row1",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "0px",
+     "distribution": "start",
+     "padding": "0px 0px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000447",
+      "n-000454",
+      "n-000461",
+      "n-000468"
+     ],
+     "geometry": {
+      "x": 154,
+      "y": 5251.19,
+      "width": 1132,
+      "height": 72
+     },
+     "name": "Cards n-000446/row1"
+    },
+    {
+     "id": "n-000446/row2",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "0px",
+     "distribution": "start",
+     "padding": "0px 0px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000475",
+      "n-000482",
+      "n-000489",
+      "n-000496"
+     ],
+     "geometry": {
+      "x": 154,
+      "y": 5349.19,
+      "width": 1132,
+      "height": 72
+     },
+     "name": "Cards n-000446/row2"
+    },
+    {
+     "id": "n-000446/row3",
+     "kind": "frame",
+     "synthetic": true,
+     "layout": "stack",
+     "direction": "horizontal",
+     "width": "1fr (fills the parent)",
+     "height": "auto",
+     "gap": "0px",
+     "distribution": "center",
+     "padding": "0px 0px 0px 0px",
+     "alignment": "start",
+     "order": [
+      "n-000503",
+      "n-000510"
+     ],
+     "geometry": {
+      "x": 154,
+      "y": 5447.19,
+      "width": 1132,
+      "height": 72
+     },
+     "name": "Cards n-000446/row3"
+    }
+   ],
+   "name": "Cards n-000446"
+  },
+  {
+   "id": "n-000446/row1",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "0px",
+   "distribution": "start",
+   "padding": "0px 0px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000447",
+    "n-000454",
+    "n-000461",
+    "n-000468"
+   ],
+   "geometry": {
+    "x": 154,
+    "y": 5251.19,
+    "width": 1132,
+    "height": 72
+   },
+   "name": "Cards n-000446/row1"
+  },
+  {
+   "id": "n-000446/row2",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "0px",
+   "distribution": "start",
+   "padding": "0px 0px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000475",
+    "n-000482",
+    "n-000489",
+    "n-000496"
+   ],
+   "geometry": {
+    "x": 154,
+    "y": 5349.19,
+    "width": 1132,
+    "height": 72
+   },
+   "name": "Cards n-000446/row2"
+  },
+  {
+   "id": "n-000446/row3",
+   "kind": "frame",
+   "synthetic": true,
+   "layout": "stack",
+   "direction": "horizontal",
+   "width": "1fr (fills the parent)",
+   "height": "auto",
+   "gap": "0px",
+   "distribution": "center",
+   "padding": "0px 0px 0px 0px",
+   "alignment": "start",
+   "order": [
+    "n-000503",
+    "n-000510"
+   ],
+   "geometry": {
+    "x": 154,
+    "y": 5447.19,
+    "width": 1132,
+    "height": 72
+   },
+   "name": "Cards n-000446/row3"
+  },
+  {
+   "id": "n-000447",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Mercedes C-Class EQ",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card Mercedes C-Class EQ n-000447"
+  },
+  {
+   "id": "n-000454",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Alpine A390",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card Alpine A390 n-000454"
+  },
+  {
+   "id": "n-000461",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Rivian R3",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card Rivian R3 n-000461"
+  },
+  {
+   "id": "n-000468",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Volkswagen ID.3 NEO",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card Volkswagen ID.3 NEO n-000468"
+  },
+  {
+   "id": "n-000475",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Dongfeng 007",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card Dongfeng 007 n-000475"
+  },
+  {
+   "id": "n-000482",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Nissan Micra EV",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card Nissan Micra EV n-000482"
+  },
+  {
+   "id": "n-000489",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Zeekr 001",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card Zeekr 001 n-000489"
+  },
+  {
+   "id": "n-000496",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Voyah Courage",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card Voyah Courage n-000496"
+  },
+  {
+   "id": "n-000503",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Lotus Eletre",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card Lotus Eletre n-000503"
+  },
+  {
+   "id": "n-000510",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "DS N°7",
+   "width": "283px",
+   "height": "72px",
+   "name": "Card DS N°7 n-000510"
+  },
+  {
+   "id": "n-000517",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1108px",
+   "height": "auto",
+   "notes": [],
+   "padding": "48px 422.62px 0px 422.61px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000522"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Controls n-000517"
+  },
+  {
+   "id": "n-000518",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000519",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000520",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000521",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000522",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "Bekijk alle Wachtlijsten",
+   "width": "262.77px",
+   "height": "53.38px",
+   "name": "Button Bekijk alle Wachtlijsten n-000522"
+  }
+ ]
+}

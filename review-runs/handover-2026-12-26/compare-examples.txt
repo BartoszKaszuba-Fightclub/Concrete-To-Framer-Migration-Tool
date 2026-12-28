@@ -1,0 +1,44 @@
+=== card titles 900 to 700, --in sig-012 (exit 0)
+KEEP: font-weight got better on towmotive; nothing got worse.
+Next step: keep this change and go on with the next part, without editing the rules or the frozen copy.
+
+Target: font-weight
+  - towmotive (in sig-012): places lost 0, won 1, wrong before 1; luck explains about 0.0 wins. Better.
+
+What got better
+  - e.g. font-weight on towmotive, section 06 "Deze nieuwe modellen hebben nu een...": Volkswagen T-Roc II: was 900, now 700.
+  - e.g. font-weight on towmotive, section 04 "Alle TowMotive producten": Trekhaken: was 900, now 700.
+
+Measures: towmotive
+  Only places that changed in all builds count. Totals also move by luck.
+  Measure      Of  Old right  New right  Lost  Won  Luck  Result
+  -----------  --  ---------  ---------  ----  ---  ----  ------
+  font-weight  39  29 and 29  39 and 39  0     2    0.0   better
+  - The other 32 measures: no place lost or won.
+
+
+=== same, section 04 12 px further apart in both: not KEEP (exit 3)
+NO PROOF: 2 places got worse and luck does not explain it well (about 0.2): padding on towmotive, section 04 "Alle TowMotive producten": Trekhaken; gap on towmotive, section 04 "Alle TowMotive producten": box of the card "Trekhaken".
+Next step: Look at these places. If your change caused one, repair or undo it. If not, build once more and compare with three new builds.
+
+Lost places
+  - padding on towmotive, section 04 "Alle TowMotive producten": Trekhaken. Right in old-1 (fixture), wrong in new-1.
+  - gap on towmotive, section 04 "Alle TowMotive producten": box of the card "Trekhaken". Right in old-1 (fixture), wrong in new-1.
+
+Target: font-weight
+  - towmotive (in sig-012): places lost 0, won 1, wrong before 1; luck explains about 0.0 wins. Better.
+
+What got better
+  - e.g. font-weight on towmotive, section 06 "Deze nieuwe modellen hebben nu een...": Volkswagen T-Roc II: was 900, now 700.
+  - e.g. font-weight on towmotive, section 04 "Alle TowMotive producten": Trekhaken: was 900, now 700.
+
+Measures: towmotive
+  Only places that changed in all builds count. Totals also move by luck.
+  Measure      Of   Old right    New right    Lost  Won  Luck  Result
+  -----------  ---  -----------  -----------  ----  ---  ----  ------
+  font-weight  39   29 and 29    39 and 39    0     2    0.0   better
+  gap          117  103 and 103  91 and 91    1     0    0.0   same
+  padding      163  158 and 158  139 and 139  1     0    0.0   same
+  - The other 30 measures: no place lost or won.
+
+

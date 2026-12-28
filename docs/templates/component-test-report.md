@@ -70,11 +70,11 @@ Show the spread across runs (e.g. min–max or each run), not a single number.
 
 ## 5. Recommendations
 
-| Priority | Finding and evidence | Next change or test | Success measure |
+| Rank | Finding | Recommendation | Evidence |
 | --- | --- | --- | --- |
-| [Must / Should / Could] | [Result and section or evidence link] | [Action] | [How improvement will be measured] |
+| [Must / Should / Could] | [What happened, which means what it implies] | [To prevent that, I recommend to ... A second sentence may say where the result shows up.] | [Section, test or source] |
 
-[If the evidence is insufficient, recommend a follow-up test rather than presenting the change as proven.]
+[When the evidence is thin, the recommendation is a follow-up test.]
 
 ## 6. Conclusion
 

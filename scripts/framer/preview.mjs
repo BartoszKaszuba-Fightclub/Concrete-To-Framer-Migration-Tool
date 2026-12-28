@@ -32,6 +32,7 @@ import { writeFileSync, existsSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import { writeParts } from "../digest/bp-parts.mjs";
+import { BROWSER_ARGS } from "../browser-args.mjs";
 
 // Opens the preview at this width and waits until it is drawn: fonts, hydration, and the
 // effects that only appear when scrolled into view.
@@ -119,7 +120,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (!base || !width || !(arg("layer") || arg("cap") || a.includes("--page"))) { console.error("need --url, --width and one of --layer, --cap, --page"); process.exit(2); }
   const url = base.replace(/\/$/, "") + (arg("path") || "/");
   const { chromium } = await import("playwright");
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: BROWSER_ARGS });
   try {
     const page = await openPreview(browser, url, width);
     const m = await measure(page, { layer: arg("layer"), cap: arg("cap") && arg("cap").split(","), whole: a.includes("--page") });

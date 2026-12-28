@@ -1,0 +1,76 @@
+{
+ "organism": "cmp-055",
+ "width": 1920,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000314",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2)",
+   "tag": "div",
+   "set": {
+    "width": "1576px"
+   },
+   "from": {
+    "width": "1116px"
+   }
+  },
+  {
+   "node": "n-000315",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "558px"
+   }
+  },
+  {
+   "node": "n-000318",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(1) > div > p",
+   "tag": "p",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "534px"
+   }
+  },
+  {
+   "node": "n-000319",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(5) > div > div > div > div:nth-of-type(2) > div:nth-of-type(2)",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "558px"
+   }
+  }
+ ],
+ "blockers": [],
+ "shown": [],
+ "notes": [],
+ "live": {
+  "n-000314": [
+   1576,
+   235.89
+  ],
+  "n-000315": [
+   788,
+   155.89
+  ],
+  "n-000317": [
+   764,
+   128
+  ],
+  "n-000318": [
+   764,
+   27.89
+  ],
+  "n-000319": [
+   788,
+   155.89
+  ]
+ }
+}

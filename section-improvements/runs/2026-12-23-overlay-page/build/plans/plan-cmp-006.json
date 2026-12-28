@@ -1,0 +1,52 @@
+{
+ "digest": "cmp-006",
+ "componentRoot": "n-000118",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000118",
+   "tag": "a",
+   "kind": "frame",
+   "width": "169.69px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000119"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000118"
+  },
+  {
+   "id": "n-000119",
+   "tag": "span",
+   "kind": "frame",
+   "width": "169.69px",
+   "height": "auto",
+   "notes": [],
+   "padding": "8px 20px 8px 20px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000120"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Intro n-000119"
+  },
+  {
+   "id": "n-000120",
+   "tag": "span",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Text n-000120"
+  }
+ ]
+}

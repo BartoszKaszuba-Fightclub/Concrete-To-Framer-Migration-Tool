@@ -6,6 +6,12 @@
         "hooks": [
           { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/no-framer-screenshot.mjs\"" }
         ]
+      },
+      {
+        "matcher": "Bash|Edit|Write|MultiEdit|NotebookEdit|EnterWorktree|mcp__terminal__run_in_terminal|mcp__ccd_session__start_session|mcp__ccd_directory__change_directory",
+        "hooks": [
+          { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/scripts/hooks/only-this-repo.mjs\"", "timeout": 10 }
+        ]
       }
     ]
   }

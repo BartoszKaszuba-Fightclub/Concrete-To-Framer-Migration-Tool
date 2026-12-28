@@ -6,9 +6,18 @@
   "scripts": {
     "test": "playwright test",
     "extract:generic": "node --import tsx scripts/generic-extractor/cli.ts",
+    "speed:score": "node scripts/speed/score.mjs",
+    "speed:score-test": "node scripts/speed/score.mjs --self-test",
     "poc:scrape": "node --import tsx poc/scrape-hero.ts",
     "poc:rebuild": "node --import tsx poc/rebuild-framer.ts",
-    "poc": "npm run poc:scrape && npm run poc:rebuild"
+    "poc": "npm run poc:scrape && npm run poc:rebuild",
+    "review": "node scripts/review/review.mjs",
+    "review:freeze": "node scripts/review/freeze.mjs",
+    "review:problem": "node scripts/review/problem.mjs",
+    "review:compare": "node scripts/review/compare.mjs",
+    "review:present": "node scripts/review/present.mjs",
+    "review:record": "node scripts/review/record.mjs",
+    "review:test": "node scripts/review/selftest.mjs"
   },
   "keywords": [],
   "author": "",

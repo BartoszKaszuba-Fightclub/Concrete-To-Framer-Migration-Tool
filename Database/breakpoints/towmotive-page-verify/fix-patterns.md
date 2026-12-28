@@ -1,0 +1,13 @@
+- A card wider than its padded parent, matching the live overflow: width auto on the parent so the sweep leaves the child, and the live pixel width on the child (08-1920)
+- Heading text whose live line-height is 1.15 times the font size: lineHeight 1.15em on the text layer, because a px line-height from the patch list can leave the block taller (10-1920)
+- A content row wider than its padded parent is swept to fill: reduce the replica's side padding so the live overflow width fits, then restore the row width. (03-1920)
+- A button instance inside a wrapping frame that already fills: width 1fr on the named instance, because the plan-id patch hits the wrapper (08-390)
+- Heading and intro sit in wrap frames that keep 1440 widths: set each wrap and its text to this width's live text width (04-1920)
+- Card grid order differs from 1440: $order on the grid parent with the instance plan ids in live order (04-1920)
+- A missing spacer before a button whose 1440 build used top padding on the button wrapper: set that wrapper padding to the live spacer height (09-390)
+- A live margin above a block that the 1440 build stored as leading padding on that block: move the padding onto the previous sibling so the block height matches live, and keep the sibling at the live content height (06-1920)
+- Checklist text beside a flow icon wraps while live stays one line: reduce the card's side padding so the text keeps the live line. (03-810)
+- A wrapping card row built as two row frames at 1440: at 390 set each row frame to a 2-column grid with the live gap and width 1fr so a 6+2 split becomes four rows of two (05-390)
+- A carousel card whose inner layers live in a nested component: set height on the card instance, because the patch list cannot reach the inner image (06-810)
+- A button instance that keeps its 1440 hug width inside a filled wrap: width 1fr on the named instance.
+- A card instance whose image is a component property, and this width's live capture shows different images than 1440: set that image control on each replica instance to the live image of this width (05-390)

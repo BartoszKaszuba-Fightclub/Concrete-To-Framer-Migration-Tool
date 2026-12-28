@@ -2,19 +2,19 @@
 
 ## Description
 
-The organism worker uses this when placing a digest node on a Framer layer: text, tags, images, borders, and colour from that node, and the preset whose name matches the run.
+The template worker uses this when placing a digest node on a Framer layer: text, tags, images, borders, and colour from that node, and the preset whose name matches the run.
 
 ## Input files
 
-Read the build-root digest files your brief names: `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. Skip the digests the brief lists under Nested. A preset name that matches the run is in `Database/digest/tokens/<slug>/<width>/tokens.json`.
+Read the build-root digest files your brief names: `Database/digest/nesting/<slug>/<width>/default/digests/<file>.json`. Skip the digests the brief lists under Nested. Style ids are in `framer-api.md`. Open `Database/digest/tokens/<slug>/<width>/tokens.json` only for a style id that file does not name.
 
 On each node (`nodes.<id>`), read:
 
 - visible text in `text.exact` and `text.runs`
 - `tag`, and the parent tag on `nodes.<parentId>.tag`
 - `styles.typography.value`: `fontFamily`, `fontSize`, `fontWeight`, `lineHeight`, and the run's letter-spacing
-- the run's colour style: the `textStyles[]` entry in `tokens.json` whose id is the run's `typographyRef`, field `framer.colorStyle`; when there is none, the `colours[]` entry named by the node's `styles.typography.colourRef`
-- `tokens[styles.typography.ref].proposal.name`
+- the run's colour style: the id in `framer-api.md` whose name matches the run; open `tokens.json` only when that name is missing there
+- the text style name in `framer-api.md` that matches the run on font, size, weight, line-height, and colour
 - `styles.shadow.value` when its status is `value` (a CSS box-shadow string)
 - `layout.opacity` when its value is below 1
 - `styles.fill.backgroundColor` and `styles.fill.backgroundImage`

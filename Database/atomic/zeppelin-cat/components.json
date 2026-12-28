@@ -1,0 +1,234 @@
+{
+  "site": "zeppelin-cat",
+  "components": [
+    {
+      "name": "Primary Button",
+      "basis": "Primary Button",
+      "folder": "Buttons",
+      "blocks": [
+        "sig-002",
+        "sig-004",
+        "sig-001"
+      ],
+      "nodeIds": [
+        "n-000054",
+        "n-000070",
+        "n-000086",
+        "n-000102",
+        "n-000118",
+        "n-000149",
+        "n-000161",
+        "n-000173",
+        "n-000196",
+        "n-000209",
+        "n-000222",
+        "n-000243",
+        "n-000311",
+        "n-000478",
+        "n-000523",
+        "n-000342",
+        "n-000023"
+      ],
+      "variants": [
+        {
+          "name": "Large",
+          "blocks": [
+            "sig-002",
+            "sig-004"
+          ]
+        },
+        {
+          "name": "Small",
+          "blocks": [
+            "sig-001"
+          ]
+        }
+      ],
+      "properties": [
+        "Label: string",
+        "Link: link"
+      ],
+      "cms": false,
+      "why": "One text in a filled frame with a link, like Primary Button; the three blocks share that structure and differ only in size (183x46 and 153x46 against 83x44), so they are variants."
+    },
+    {
+      "name": "Social Button",
+      "basis": "Social Button",
+      "folder": "Buttons",
+      "blocks": [
+        "sig-003"
+      ],
+      "nodeIds": [
+        "n-000126",
+        "n-000129"
+      ],
+      "variants": [],
+      "properties": [
+        "Icon: vector",
+        "Link: link"
+      ],
+      "cms": false,
+      "why": "One icon in a 40x40 frame with a link, like Social Button."
+    },
+    {
+      "name": "Card",
+      "basis": "Card",
+      "folder": "Cards",
+      "blocks": [
+        "sig-009",
+        "sig-011",
+        "sig-012",
+        "sig-017"
+      ],
+      "nodeIds": [
+        "n-000041",
+        "n-000057",
+        "n-000073",
+        "n-000089",
+        "n-000105",
+        "n-000140",
+        "n-000152",
+        "n-000164",
+        "n-000186",
+        "n-000199",
+        "n-000212",
+        "n-000300",
+        "n-000314",
+        "n-000320"
+      ],
+      "variants": [
+        {
+          "name": "Overlay Wide",
+          "blocks": [
+            "sig-009"
+          ]
+        },
+        {
+          "name": "Overlay Tall",
+          "blocks": [
+            "sig-011"
+          ]
+        },
+        {
+          "name": "Split",
+          "blocks": [
+            "sig-012",
+            "sig-017"
+          ]
+        }
+      ],
+      "properties": [
+        "Image: image",
+        "Headline: string",
+        "Description: string",
+        "Link: link"
+      ],
+      "cms": true,
+      "why": "Image, then a headline, a description and a link, like Card. Overlay blocks put text over the image, Split blocks put the image beside the text; the layer count differs (9 to 11), so Split is a variant of the same role. Five plus three plus three plus three occurrences give a CMS collection."
+    },
+    {
+      "name": "Feature Card",
+      "basis": "Feature Card",
+      "folder": "Cards",
+      "blocks": [
+        "sig-016"
+      ],
+      "nodeIds": [
+        "n-000263",
+        "n-000271",
+        "n-000279",
+        "n-000287"
+      ],
+      "variants": [],
+      "properties": [
+        "Show Icon: boolean",
+        "Icon: vector",
+        "Headline: string",
+        "Description: string"
+      ],
+      "cms": true,
+      "why": "Icon, then a headline and a description, like Feature Card; four identical occurrences give a CMS collection."
+    },
+    {
+      "name": "Section Heading",
+      "basis": "Tagline",
+      "folder": "Specials",
+      "blocks": [
+        "sig-015"
+      ],
+      "nodeIds": [
+        "n-000253",
+        "n-000256",
+        "n-000259"
+      ],
+      "variants": [
+        {
+          "name": "Large",
+          "blocks": [
+            "sig-015"
+          ]
+        }
+      ],
+      "properties": [
+        "Title: string"
+      ],
+      "cms": false,
+      "why": "One large text line with no other parts, like Tagline; the Card candidate does not match a heading-only block."
+    },
+    {
+      "name": "Site Header",
+      "basis": "Navigation",
+      "folder": "Templates",
+      "blocks": [
+        "n-000004"
+      ],
+      "nodeIds": [
+        "n-000004"
+      ],
+      "variants": [],
+      "properties": [],
+      "cms": false,
+      "why": "Logo, links and a button across the top of the page, like Navigation; a site header, so it sits in Templates."
+    },
+    {
+      "name": "Site Footer",
+      "basis": "Footer",
+      "folder": "Templates",
+      "blocks": [
+        "n-000346"
+      ],
+      "nodeIds": [
+        "n-000346"
+      ],
+      "variants": [],
+      "properties": [],
+      "cms": false,
+      "why": "Columns of links and text with social icons at the bottom, like Footer."
+    },
+    {
+      "name": "Newsletter Form",
+      "basis": "Form",
+      "folder": "Forms",
+      "blocks": [
+        "n-000486"
+      ],
+      "nodeIds": [
+        "n-000486"
+      ],
+      "variants": [],
+      "properties": [
+        "Title: string",
+        "Button Title: string"
+      ],
+      "cms": false,
+      "why": "Labelled text inputs with a submit control, like Form."
+    }
+  ],
+  "layout": [
+    {
+      "block": "sig-018",
+      "why": "Two text layers that form one paragraph with no component role; the section worker sets it with the text styles."
+    }
+  ],
+  "minutes": 1
+}

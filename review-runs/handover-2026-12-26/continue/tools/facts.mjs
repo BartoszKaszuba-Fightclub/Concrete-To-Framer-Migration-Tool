@@ -1,0 +1,23 @@
+// node facts.mjs <site>: counts of the picture candidates and font facts of a frozen copy (scratch only)
+import { readFileSync } from "node:fs";
+const [site] = process.argv.slice(2);
+const L = "/tmp/claude-1000/s/201658195381/scratchpad/st/scripts/review/";
+const { launch } = await import(L + "lib/browser.mjs"); const { openFrozen, readNodes } = await import(L + "lib/frozen.mjs");
+const { collect } = await import(L + "lib/collect.mjs");
+const dir = `/tmp/claude-1000/s/201658195381/scratchpad/st/Database/review/${site}/1440`;
+const source = JSON.parse(readFileSync(dir + "/source.json", "utf8"));
+const browser = await launch();
+const { page } = await openFrozen(browser, dir);
+const t0 = Date.now();
+const got = await page.evaluate(collect, { ids: readNodes(dir), mark: true });
+console.log("collect ms", Date.now() - t0, "items", got.items.length, "page", got.page.width, got.page.height);
+const c = (f) => got.items.filter(f).length;
+console.log("photos", c((i) => i.kind === "graphic" && i.sub === "img" && i.box[2] >= 200 && i.box[3] >= 150 && i.shown >= 0.98));
+console.log("icons", c((i) => i.kind === "graphic" && i.box[2] <= 80 && i.box[3] <= 80 && i.box[2] > 8), "icon img", c((i) => i.kind === "graphic" && i.sub === "img" && i.box[2] <= 80 && i.box[3] <= 80 && i.box[2] > 8), "icon background", c((i) => i.kind === "graphic" && i.sub === "background" && i.box[2] <= 80 && i.box[3] <= 80 && i.box[2] > 8));
+console.log("cards", c((i) => i.kind === "box" && i.box[2] >= 200 && i.box[3] >= 150 && i.fill && i.fill[3] > 0 && !i.line));
+console.log("fonts", JSON.stringify(got.page.fonts));
+const txt = got.items.filter((i) => i.kind === "text").slice(0, 3).map((i) => i.style && { family: i.style.family, w: i.style.weight, seen: i.style.weightSeen, fake: i.style.fakeBold });
+console.log("text styles", JSON.stringify(txt));
+console.log("subs", JSON.stringify([...new Set(got.items.map((i) => i.kind + ":" + i.sub))]));
+const t1 = Date.now(); await page.evaluate(collect, { ids: readNodes(dir), mark: false }); console.log("collect again ms", Date.now() - t1);
+await browser.close();
