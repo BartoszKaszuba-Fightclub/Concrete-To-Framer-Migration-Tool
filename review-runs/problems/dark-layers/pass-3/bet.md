@@ -1,0 +1,8 @@
+# pass-3 of dark-layers: cause C
+
+- Cause: Cards of two sections become one component, because a layer over the photo does not count as a part of the look. So the second section gets the layer of the first one.
+- Repairs: towmotive-06-1, zeppelin-cat-03-1
+- Change: A script compares what is painted inside the cards of a page: fills, gradients, layers of `::before` and `::after`, borders, corners, photos, icons, and the size, weight and colour of the texts. It prints one line per look. The setup agent gives each line a component of its own, with its own name. Cards of two sections share a component only when they are painted the same.
+- Files: `scripts/digest/card-looks.mjs` (new, compares the cards), `.cursor/SKILLS/BUILDER/BUILDER.md` ("Briefs": run it, one component per line; "Components": the brief decides, the second copy of the rule goes)
+- Why it takes the cause away: `.cursor/SKILLS/BUILDER/BUILDER.md:60` defines the look with five values, and the setup agent reads them from the outer box of the card. That box is an empty wrapper on both websites: no fill, no border, radius 0. So all cards of a page look the same to it, and the choice differs from build to build (zeppelin-cat 03: shared in 2 of 3 builds of pass 2). The script reads the parts inside the card, where the look is. On both captures it gives each section its own line: 6 lines for towmotive, 6 for zeppelin-cat.
+- Not tried before: Passes 1 and 2 changed the layout plan, which a worker reads after the components are chosen. No pass changed the choice itself. The register and `improvement-jobs/MEMORY.md` name the fault (2, 14 and 19) and no repair that was tried.

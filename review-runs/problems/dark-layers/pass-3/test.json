@@ -1,0 +1,47 @@
+{
+  "kind": "pass",
+  "n": 3,
+  "step": 3,
+  "cause": "C",
+  "causeText": "Cards of two sections become one component, because a layer over the photo does not count as a part of the look. So the second section gets the layer of the first one.",
+  "repairs": [
+    "towmotive-06-1",
+    "zeppelin-cat-03-1"
+  ],
+  "sections": {
+    "towmotive": [
+      "04",
+      "06",
+      "09"
+    ],
+    "zeppelin-cat": [
+      "02",
+      "03"
+    ]
+  },
+  "startedAt": "2026-12-29T12:02:19.626Z",
+  "approved": null,
+  "result": {
+    "verdict": "HELPS",
+    "exit": 0,
+    "record": [
+      "review-runs/record-2026-12-27/towmotive-1/review",
+      "review-runs/record-2026-12-27/towmotive-2/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-1/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-2/review"
+    ],
+    "builds": [
+      "review-runs/problems/dark-layers/pass-3/towmotive-1/review",
+      "review-runs/problems/dark-layers/pass-3/towmotive-2/review",
+      "review-runs/problems/dark-layers/pass-3/zeppelin-cat-1/review",
+      "review-runs/problems/dark-layers/pass-3/zeppelin-cat-2/review"
+    ],
+    "right": [
+      "towmotive-04-1",
+      "towmotive-06-1",
+      "towmotive-09-1",
+      "zeppelin-cat-03-1"
+    ],
+    "at": "2026-12-29T12:35:34.461Z"
+  }
+}

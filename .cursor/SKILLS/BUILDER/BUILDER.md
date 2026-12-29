@@ -57,7 +57,7 @@ Build roots. A block's `Digests:` line lists every digest inside that band, incl
 
 When a block has more than one build root, order them by the y of their root node, then x.
 
-Components first. The template block's `Components:` line names the button, card, and form digests. A button look is one Buttons component. Cards with the same look are one Cards component. Look is the fill, the text colour, the border, the radius, and the font. Name that component from its role, such as Waitlist Card or Photo Card. Content that changes between instances is a property: logo, image, title, text, and link. A different look is a second component. A form is one Forms component. List each one under `Create` on the earliest brief that contains it, with the source digest ids and the properties, and under `Wait` on every later brief that uses the same button look, the same card look, or the same form. The brief's own template stays in Templates and is assembled from those components.
+Components first. The template block's `Components:` line names the button, card, and form digests. A button look is one Buttons component. Cards with the same look are one Cards component. Look is the fill, the text colour, the border, the radius, and the font. A different look is a second component. The outer box of a card does not show its look, so run `node scripts/digest/card-looks.mjs <cap>`, which compares what is painted inside the cards. Each line it prints gets a component of its own, with its own name. Name a component from its role, such as Waitlist Card or Photo Card. Content that changes between instances is a property: logo, image, title, text, and link. A form is one Forms component. List each one under `Create` on the earliest brief that contains it, with the source digest ids and the properties, and under `Wait` on every later brief that uses the same button look, the same card component, or the same form. The brief's own template stays in Templates and is assembled from those components.
 
 ## Preview page
 
@@ -98,7 +98,7 @@ Build the components first. A component is one visible part. Put each one in exa
 
 A layer the site shows at one or more widths, or on hover, stays in its component. Hide it at the widths where the site does not show it. Delete a layer the site never shows. A spacer that only holds a gap is deleted. The gap goes on the parent.
 
-Same look is one component. Look is the fill, the text colour, the border, the radius, and the font. Text, image, and logo that change between instances are properties. A button is one component per look. The label of a button is a property. A different look is a second component.
+The brief says which buttons and cards share a component. Text, image, and logo that change between instances are properties. The label of a button is a property.
 
 A card or a button keeps the 1440 layout. Give it a Tablet or Phone variant only when that component's own layout changes at that width. Name the variant Tablet or Phone.
 

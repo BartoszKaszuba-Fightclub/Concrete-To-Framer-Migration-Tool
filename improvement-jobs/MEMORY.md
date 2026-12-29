@@ -1,6 +1,6 @@
 # Improvement jobs memory
 
-Updated 28 December 2026. This file holds the current state of the work on the tool, and every fault that is known. Read it before you choose a change. The goal and its rules are in `docs/improvement-pipeline.md`. The steps of one change are in `.cursor/SKILLS/REVIEW-CHANGE.md`.
+Updated 29 December 2026. This file holds the current state of the work on the tool, and every fault that is known. Read it before you choose a change. The goal and its rules are in `docs/improvement-pipeline.md`. The steps of one change are in `.cursor/SKILLS/REVIEW-CHANGE.md`.
 
 ## Where we are
 
@@ -95,6 +95,10 @@ Found with a font test on a Framer page, then seen in both Zeppelin builds: all 
 | 31 | The stripes behind section 06 are a few pixels beside their place | Both | The digest does not give the size and place of the background picture, so the workers estimated it |
 | 32 | Sections 02 and 03: a card with a longer text pushes its button out of the card, and its dark layer grows with it | 2 and 3 of `dark-layers/pass-2` | The plan measures the first card only: 358 px of space above the title, height `auto`. On the website the text stands at the bottom of a card of 600 px. The capture does not save `justify-content` |
 | 33 | The layout plan does not see a plain background colour. Its effect on a build is not measured | Found in the data | `hasFill` in `scripts/digest/layout-plan.mjs` reads `styles.fill.value`. None of the 3,625 parts in both captures has that value: the colour stands in `styles.fill.backgroundColor`. 214 parts have a visible one |
+| 34 | Towmotive, section 06: the two arrows of the carousel are missing | 1 of `dark-layers/pass-3` | The setup agent gave them the component of the red arrow of section 04. The outer box of these buttons is the same, only the icon inside differs. `scripts/digest/card-looks.mjs` compares cards, not buttons |
+| 35 | A size in a card fits the first card only: the title of the Towmotive cards of 04 is 155 px wide in the plan and up to 255 px on the website, the space right of the text in the Zeppelin cards of 02 is 505 px and must be 322 px | All of `dark-layers/pass-3`; most workers corrected it by hand | A component gets the plan of its first card. No step compares it with the other cards |
+| 36 | All cards show the same photo, or none | Zeppelin 02 in 2 of `dark-layers/pass-1`, Towmotive 06 in 2 of `dark-layers/pass-3` | The worker wrote that a component cannot have a photo as a property. Other workers made one. `BUILDER.md` ("Components") and `CONTENT-STYLES.md` (steps 5 and 6) ask for it, but do not say how to make it |
+| 37 | A round `::before` or `::after` layer would be drawn square. Not seen on these two websites | Found in the data | The capture saves no radius for these layers, so the layout plan cannot give one |
 
 Faults 6 (names of layers) and 16 (alt text) are also in both Zeppelin builds.
 
