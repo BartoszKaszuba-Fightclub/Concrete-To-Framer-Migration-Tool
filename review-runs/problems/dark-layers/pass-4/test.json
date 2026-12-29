@@ -1,0 +1,45 @@
+{
+  "kind": "pass",
+  "n": 4,
+  "step": 4,
+  "cause": "D",
+  "causeText": "The layout plan leaves out what makes a layer light or dark, and where the text of a photo card stands. This spot needs both. (1) The website makes four of the five cards darker with the filter `brightness(0.4)`. No plan and no build skill names a filter. The plan gives an `opacity` only for the layers of pass 1. (2) The card has a fixed height with its text at the bottom. The plan writes the free space above the text of the first card as padding, and gives the height as `auto`. So a card with a longer text grows, and its dark layer grows with it.",
+  "repairs": [
+    "zeppelin-cat-02-1"
+  ],
+  "sections": {
+    "towmotive": [
+      "04",
+      "06",
+      "09"
+    ],
+    "zeppelin-cat": [
+      "02",
+      "03"
+    ]
+  },
+  "startedAt": "2026-12-29T12:42:07.834Z",
+  "approved": null,
+  "result": {
+    "verdict": "REVERT",
+    "exit": 1,
+    "record": [
+      "review-runs/record-2026-12-27/towmotive-1/review",
+      "review-runs/record-2026-12-27/towmotive-2/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-1/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-2/review"
+    ],
+    "builds": [
+      "review-runs/problems/dark-layers/pass-4/towmotive-1/review",
+      "review-runs/problems/dark-layers/pass-4/towmotive-2/review",
+      "review-runs/problems/dark-layers/pass-4/zeppelin-cat-1/review",
+      "review-runs/problems/dark-layers/pass-4/zeppelin-cat-2/review"
+    ],
+    "right": [
+      "towmotive-04-1",
+      "towmotive-09-1",
+      "zeppelin-cat-03-1"
+    ],
+    "at": "2026-12-29T15:23:12.342Z"
+  }
+}
