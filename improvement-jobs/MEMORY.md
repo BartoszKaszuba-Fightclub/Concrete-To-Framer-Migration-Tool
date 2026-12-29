@@ -8,7 +8,7 @@ Updated 28 December 2026. This file holds the current state of the work on the t
 | --- | --- |
 | 1. Review: compare a build with the real website, and say if a change made the tool better | Works in tests with invented builds. In `main` since 28 December 2026. A test is refused when its branch changed the scoring, the frozen copies, the record, or the list of its builds in the register. The branch is compared with `main` on GitHub, so push `main` after each merge. `review.mjs` compares a Framer build with a frozen copy of the website. Since 28 December 2026 a problem has a list of all its places, and a change is kept only when all of them are right. One browser test did not run yet, see "Faults in the review" |
 | 2. Record: save the scores of the tool as it is now. This is the benchmark | **Complete, 27 December 2026.** Two builds of Towmotive and two of Zeppelin Cat. Numbers: `review-runs/REGISTER.md` |
-| 3. First problem: repair it in passes, until it is right everywhere on both websites | **We are here.** The list of the first problem is ready: `review-runs/problems/dark-layers/`. No pass has started. The user says when |
+| 3. First problem: repair it in passes, until it is right everywhere on both websites | **We are here.** The list of the first problem is ready: `review-runs/problems/dark-layers/`. The passes run on the branch `fix-dark-layers` since 28 December. The state: `node scripts/review/problem.mjs --name dark-layers` |
 | 4. Loop: an agent repeats step 3 by itself | Not started. It waits until step 3 gave a verdict that a person agrees with |
 
 **Decision of the user, 27 December 2026: no improvement starts before the record is complete.** It is complete now. The first change starts when the user says so.
@@ -93,6 +93,8 @@ Found with a font test on a Framer page, then seen in both Zeppelin builds: all 
 | 29 | Section 03: white strips around the cards | 1 | Framer gives a new component a white fill (#FFFFFF). The website has none there. The worker did not remove it |
 | 30 | 8 more texts of section 03 have no text style | 1 | Not known |
 | 31 | The stripes behind section 06 are a few pixels beside their place | Both | The digest does not give the size and place of the background picture, so the workers estimated it |
+| 32 | Sections 02 and 03: a card with a longer text pushes its button out of the card, and its dark layer grows with it | 2 and 3 of `dark-layers/pass-2` | The plan measures the first card only: 358 px of space above the title, height `auto`. On the website the text stands at the bottom of a card of 600 px. The capture does not save `justify-content` |
+| 33 | The layout plan does not see a plain background colour. Its effect on a build is not measured | Found in the data | `hasFill` in `scripts/digest/layout-plan.mjs` reads `styles.fill.value`. None of the 3,625 parts in both captures has that value: the colour stands in `styles.fill.backgroundColor`. 214 parts have a visible one |
 
 Faults 6 (names of layers) and 16 (alt text) are also in both Zeppelin builds.
 

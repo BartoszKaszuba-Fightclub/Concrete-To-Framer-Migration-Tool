@@ -1,0 +1,8 @@
+# pass-2 of dark-layers: cause B
+
+- Cause: No build skill says how a CSS gradient goes in the `fill` of a frame. So a builder leaves it out, or copies it as it is. A CSS gradient without a direction runs down (180deg), but Framer reads it as up (0deg).
+- Repairs: towmotive-09-1, zeppelin-cat-03-1
+- Change: The layout plan gives each gradient as a ready `fill`, in the one notation that Framer draws right: an angle in degrees, sizes in percent, and the background colour already mixed in. The builder copies it. This holds for a frame, a box without children, the wrapper of a text, and a `layer`.
+- Files: `scripts/digest/layout-plan.mjs` (translates the gradient), `.cursor/SKILLS/BUILDER/GEOMETRY.md` (what `fill` in the plan is), `.cursor/SKILLS/BUILDER/CONTENT-STYLES.md` (a gradient comes from the plan)
+- Why it takes the cause away: `.cursor/SKILLS/BUILDER/CONTENT-STYLES.md` names `backgroundImage` as a value to read, but no step says what to do with it, and the plan of a frame does not show it. On a trial page Framer took every notation without a warning and changed it: no direction became 0deg, `to right` became 0deg, `circle farthest-side` became 50% x 50%, and a colour under the gradient was lost. An angle in degrees and sizes in percent stayed as they were. So a rule in words is not enough: the script must translate.
+- Not tried before: Pass 1 gave the builder the gradient of a `::before` layer as the website writes it. This pass translates it, and also covers a gradient that is the background of the element itself. The register names no failed idea for the measure Fill.

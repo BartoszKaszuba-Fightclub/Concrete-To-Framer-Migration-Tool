@@ -1,0 +1,122 @@
+{
+ "digest": "cmp-048",
+ "componentRoot": "n-000202",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000201",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000202",
+   "tag": "div",
+   "kind": "frame",
+   "width": "358.66px",
+   "height": "auto",
+   "notes": [],
+   "absoluteChildren": [
+    {
+     "id": "n-000203",
+     "left": "0px",
+     "top": "0px",
+     "width": "358.66px",
+     "height": "320px"
+    },
+    {
+     "id": "n-000202::before",
+     "left": "0px",
+     "top": "0px",
+     "width": "358.66px",
+     "height": "320px",
+     "order": "above n-000203, below everything else"
+    }
+   ],
+   "padding": "256px 24.01px 24px 24px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000208",
+    "n-000212"
+   ],
+   "distribution": "space-between",
+   "alignment": "start",
+   "name": "Card n-000202",
+   "gap": "69.46px"
+  },
+  {
+   "id": "n-000202::before",
+   "tag": "::before",
+   "kind": "layer",
+   "name": "Overlay n-000202::before",
+   "width": "358.66px",
+   "height": "320px",
+   "fill": "rgb(0, 0, 0)",
+   "opacity": 0.4
+  },
+  {
+   "id": "n-000203",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "358.66px",
+   "height": "320px",
+   "name": "Photo n-000203"
+  },
+  {
+   "id": "n-000204",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000205",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000206",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000207",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000208",
+   "tag": "h5",
+   "kind": "text",
+   "lines": 1,
+   "width": "202px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Card title n-000208"
+  },
+  {
+   "id": "n-000210",
+   "tag": "p",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000211",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000212",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "40px",
+   "height": "40px",
+   "name": "Button n-000212"
+  }
+ ]
+}

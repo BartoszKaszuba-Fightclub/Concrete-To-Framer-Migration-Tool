@@ -207,7 +207,17 @@ function isMixedText(n) {
   return own;
 }
 
+// The digest stores the fill flat: styles.fill.backgroundColor and styles.fill.backgroundImage, each { status, value }.
+const nodeGradient = (n) => {
+  const bi = n.styles && n.styles.fill && n.styles.fill.backgroundImage;
+  return bi && bi.status === "value" && /-gradient\(/.test(String(bi.value)) ? String(bi.value).trim() : null;
+};
+const nodeUnder = (n) => {
+  const c = n.styles && n.styles.fill && n.styles.fill.backgroundColor;
+  return c && c.status === "value" ? c.value : null;
+};
 const hasFill = (n) => {
+  if (nodeGradient(n)) return true;
   const f = n.styles && n.styles.fill && n.styles.fill.value && n.styles.fill.value.backgroundColor;
   const v = f && f.value;
   if (!v || f.status !== "value") return false;
@@ -228,6 +238,255 @@ const clips = (n) => {
   const v = n.effects && n.effects.clipping && n.effects.clipping.value;
   return typeof v === "string" && /hidden|clip/.test(v);
 };
+
+// A CSS gradient as a Framer fill. Framer ignores the CSS direction, sides,
+// shapes and keyword sizes, so the fill uses only the notation Framer draws
+// right: linear-gradient(<deg>deg, ...) and radial-gradient(<rx>% <ry>% at
+// <x>% <y>%, ...), with every stop place in %. `under` is the colour below
+// the gradient: an opaque one is blended into each stop, which keeps the picture.
+const GRADIENT_FUNCTION = /^(repeating-)?(linear|radial|conic)-gradient\(([\s\S]*)\)$/;
+const RGBA = /^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)$/;
+const STOP = /^(rgba?\([^)]*\))((?:\s+-?[\d.]+(?:%|px)){0,2})$/;
+const ANGLE = /^(-?\d*\.?\d+)(deg|turn|rad|grad)$/;
+const LENGTH = /^-?\d*\.?\d+(px|%)$/;
+const SIDE_DEG = { top: 0, right: 90, bottom: 180, left: 270 };
+const KEYWORD_PCT = { left: "0%", center: "50%", right: "100%", top: "0%", bottom: "100%" };
+const SIZE_KEYWORDS = ["closest-side", "farthest-side", "closest-corner", "farthest-corner"];
+const round2 = (v) => Math.round(v * 100) / 100;
+const normDeg = (x) => ((x % 360) + 360) % 360;
+
+// Splits on commas outside brackets. Returns null when the brackets do not balance.
+function splitOutside(s) {
+  const out = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of s) {
+    if (ch === "(") depth++;
+    else if (ch === ")") depth--;
+    if (depth < 0) return null;
+    if (ch === "," && depth === 0) {
+      out.push(cur.trim());
+      cur = "";
+    } else cur += ch;
+  }
+  if (depth !== 0) return null;
+  out.push(cur.trim());
+  return out;
+}
+
+function parseRgba(text) {
+  const m = String(text || "").trim().match(RGBA);
+  if (!m) return null;
+  return { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] };
+}
+const colourText = (c) => (c.a === 1 ? `rgb(${c.r}, ${c.g}, ${c.b})` : `rgba(${c.r}, ${c.g}, ${c.b}, ${c.a})`);
+
+// "to top", "to left", or "to top right" (either order). Corners follow the CSS rule:
+// the 50% line runs through the two other corners, so the angle depends on the box.
+function sideAngle(words, w, h) {
+  const set = new Set(words);
+  const vertical = ["top", "bottom"].filter((k) => set.has(k));
+  const horizontal = ["left", "right"].filter((k) => set.has(k));
+  if (set.size !== words.length || vertical.length > 1 || horizontal.length > 1 || vertical.length + horizontal.length === 0) return null;
+  if (!horizontal.length) return SIDE_DEG[vertical[0]];
+  if (!vertical.length) return SIDE_DEG[horizontal[0]];
+  const sx = horizontal[0] === "right" ? 1 : -1;
+  const sy = vertical[0] === "top" ? -1 : 1;
+  return normDeg((Math.atan2(sx * h, -sy * w) * 180) / Math.PI);
+}
+
+// A position of a radial gradient ("at ..."): one or two tokens, keywords, px or %.
+function placeOf(tokens) {
+  if (tokens.length === 1) {
+    const t = tokens[0];
+    if (t === "top" || t === "bottom") return { x: "50%", y: KEYWORD_PCT[t] };
+    if (t === "left" || t === "right") return { x: KEYWORD_PCT[t], y: "50%" };
+    if (t === "center") return { x: "50%", y: "50%" };
+    return LENGTH.test(t) ? { x: t, y: "50%" } : null;
+  }
+  if (tokens.length !== 2) return null;
+  let [a, b] = tokens;
+  if (a === "top" || a === "bottom" || b === "left" || b === "right") [a, b] = [b, a];
+  const x = a === "center" ? "50%" : a === "left" || a === "right" ? KEYWORD_PCT[a] : LENGTH.test(a) ? a : null;
+  const y = b === "center" ? "50%" : b === "top" || b === "bottom" ? KEYWORD_PCT[b] : LENGTH.test(b) ? b : null;
+  return x === null || y === null ? null : { x, y };
+}
+const toPx = (tok, size) => (tok.endsWith("%") ? (parseFloat(tok) / 100) * size : parseFloat(tok));
+
+// Returns { fill } in Framer's notation, or { note } when the gradient cannot be written.
+// w, h: the box in px. under: the colour below the gradient (CSS text) or null.
+function framerGradient(css, w, h, under) {
+  const fail = (why) => ({ note: `Gradient "${css}" cannot be written as a Framer fill (${why}). Record it under Missing.` });
+  const value = String(css || "").trim();
+  if (!(w > 0 && h > 0)) return fail("the box has no size");
+  const layers = splitOutside(value);
+  if (!layers || layers.length !== 1) return fail("more than one background layer");
+  const m = value.match(GRADIENT_FUNCTION);
+  if (!m) return fail("not a linear or radial gradient");
+  if (m[1]) return fail("repeating gradient");
+  if (m[2] === "conic") return fail("conic gradient");
+  const kind = m[2];
+  const parts = splitOutside(m[3]);
+  if (!parts) return fail("the brackets do not balance");
+
+  let blend = null;
+  if (under) {
+    const u = parseRgba(under);
+    if (!u) return fail("the colour under it is not in rgb or rgba form");
+    if (u.a === 1) blend = u;
+    else if (u.a !== 0) return fail("the colour under it is partly transparent");
+  }
+
+  // The first part is the direction (linear) or the shape, size and position (radial), unless it is a colour stop.
+  let prelude = null;
+  if (parts.length && !/^rgba?\(/.test(parts[0])) prelude = parts.shift();
+
+  let angle = 180;
+  let rx = 0;
+  let ry = 0;
+  let cx = 0;
+  let cy = 0;
+  let rayLength = 0;
+  let rxPct = 0;
+  let ryPct = 0;
+  let cxPct = 0;
+  let cyPct = 0;
+  if (kind === "linear") {
+    if (prelude !== null) {
+      const a = prelude.match(ANGLE);
+      const words = prelude.split(/\s+/);
+      if (a) {
+        const n = parseFloat(a[1]);
+        const unit = a[2];
+        angle = normDeg(unit === "deg" ? n : unit === "turn" ? n * 360 : unit === "rad" ? (n * 180) / Math.PI : n * 0.9);
+      } else if (words[0] === "to") {
+        const deg = sideAngle(words.slice(1), w, h);
+        if (deg === null) return fail(`cannot read the direction "${prelude}"`);
+        angle = deg;
+      } else return fail(`cannot read "${prelude}" as a direction; colours must be rgb or rgba`);
+    }
+    const th = (angle * Math.PI) / 180;
+    rayLength = Math.abs(w * Math.sin(th)) + Math.abs(h * Math.cos(th));
+  } else {
+    const words = prelude === null ? [] : prelude.split(/\s+/);
+    const at = words.indexOf("at");
+    const shapeWords = at < 0 ? words : words.slice(0, at);
+    const posWords = at < 0 ? [] : words.slice(at + 1);
+    let shape = null;
+    let keyword = null;
+    const lengths = [];
+    for (const t of shapeWords) {
+      if (t === "circle" || t === "ellipse") {
+        if (shape) return fail("two shapes");
+        shape = t;
+      } else if (SIZE_KEYWORDS.includes(t)) {
+        if (keyword) return fail("two size keywords");
+        keyword = t;
+      } else if (LENGTH.test(t)) lengths.push(t);
+      else return fail(`cannot read "${t}" in the shape`);
+    }
+    if (keyword && lengths.length) return fail("a size keyword with lengths");
+    if (lengths.length > 2) return fail("more than two radii");
+    if (!lengths.length) {
+      if (!shape) shape = "ellipse";
+      if (!keyword) keyword = "farthest-corner";
+    } else if (lengths.length === 1) {
+      if (!shape) shape = "circle";
+      if (shape === "ellipse") return fail("an ellipse needs two radii");
+      if (lengths[0].endsWith("%")) return fail("a circle has no percentage radius");
+    } else {
+      if (!shape) shape = "ellipse";
+      if (shape === "circle") return fail("a circle has one radius");
+    }
+
+    const P = posWords.length ? placeOf(posWords) : { x: "50%", y: "50%" };
+    if (!P) return fail(`cannot read the position "${posWords.join(" ")}"`);
+    cx = toPx(P.x, w);
+    cy = toPx(P.y, h);
+    const dxMin = Math.min(cx, w - cx);
+    const dxMax = Math.max(cx, w - cx);
+    const dyMin = Math.min(cy, h - cy);
+    const dyMax = Math.max(cy, h - cy);
+    if (lengths.length) {
+      rx = toPx(lengths[0], w);
+      ry = lengths.length === 2 ? toPx(lengths[1], h) : rx;
+    } else if (shape === "circle") {
+      const r = {
+        "closest-side": Math.min(dxMin, dyMin),
+        "farthest-side": Math.max(dxMax, dyMax),
+        "closest-corner": Math.hypot(dxMin, dyMin),
+        "farthest-corner": Math.hypot(dxMax, dyMax),
+      }[keyword];
+      rx = r;
+      ry = r;
+    } else {
+      // An ellipse keeps the aspect ratio of its side-sized ellipse; a corner sized one is scaled by sqrt(2).
+      const radii = {
+        "closest-side": [dxMin, dyMin],
+        "farthest-side": [dxMax, dyMax],
+        "closest-corner": [Math.SQRT2 * dxMin, Math.SQRT2 * dyMin],
+        "farthest-corner": [Math.SQRT2 * dxMax, Math.SQRT2 * dyMax],
+      }[keyword];
+      [rx, ry] = radii;
+    }
+    if (!(rx > 0 && ry > 0)) return fail("a radius of 0");
+    rayLength = rx;
+    rxPct = round2((rx / w) * 100);
+    ryPct = round2((ry / h) * 100);
+    cxPct = round2((cx / w) * 100);
+    cyPct = round2((cy / h) * 100);
+  }
+
+  if (parts.length < 2) return fail("fewer than two colour stops");
+  // Stops: a place in px is divided by the gradient line (linear) or rx (radial).
+  const seq = [];
+  for (const part of parts) {
+    const sm = part.match(STOP);
+    if (!sm) return fail(`cannot read the colour stop "${part}" (a colour hint is not supported)`);
+    const c = parseRgba(sm[1]);
+    if (!c) return fail(`cannot read the colour "${sm[1]}"`);
+    const places = sm[2].trim() ? sm[2].trim().split(/\s+/) : [];
+    if (!places.length) seq.push({ c, pos: null });
+    for (const tok of places) {
+      const pos = tok.endsWith("px") ? (parseFloat(tok) / rayLength) * 100 : parseFloat(tok);
+      seq.push({ c, pos });
+    }
+  }
+  // CSS fix-up: a missing first or last place is 0% or 100%; a place before the one before it is raised to that one;
+  // places between two known ones are spaced evenly.
+  if (seq[0].pos === null) seq[0].pos = 0;
+  if (seq[seq.length - 1].pos === null) seq[seq.length - 1].pos = 100;
+  let high = -Infinity;
+  for (const s of seq) {
+    if (s.pos === null) continue;
+    s.pos = Math.max(s.pos, high);
+    high = s.pos;
+  }
+  for (let i = 0; i < seq.length; i++) {
+    if (seq[i].pos !== null) continue;
+    let j = i;
+    while (seq[j].pos === null) j++;
+    const a = seq[i - 1].pos;
+    const b = seq[j].pos;
+    const span = j - (i - 1);
+    for (let k = i; k < j; k++) seq[k].pos = a + ((b - a) * (k - (i - 1))) / span;
+    i = j;
+  }
+  if (blend) {
+    for (const s of seq) {
+      const al = s.c.a;
+      s.c = {
+        r: Math.round(blend.r * (1 - al) + s.c.r * al),
+        g: Math.round(blend.g * (1 - al) + s.c.g * al),
+        b: Math.round(blend.b * (1 - al) + s.c.b * al),
+        a: 1,
+      };
+    }
+  }
+  const stopText = seq.map((s) => `${colourText(s.c)} ${round2(s.pos)}%`).join(", ");
+  if (kind === "linear") return { fill: `linear-gradient(${round2(angle)}deg, ${stopText})` };
+  return { fill: `radial-gradient(${rxPct}% ${ryPct}% at ${cxPct}% ${cyPct}%, ${stopText})` };
+}
 
 // A ::before or ::after that paints a box is drawn as a layer of its host.
 // It must be absolute or fixed, sized in px, painted by a colour or a gradient,
@@ -1155,9 +1414,13 @@ for (const plan of [...plans]) {
     const covers = l.left <= 1 && l.top <= 1 && l.left + l.width >= H.w - 1 && l.top + l.height >= H.h - 1;
     const label = covers ? "Overlay" : (l.width <= 2 || l.height <= 2) ? "Line" : "Shape";
     const entry = {
-      id: childId, tag: l.name, kind: "layer", name: `${label} ${childId}`, width: px(l.width), height: px(l.height), fill: l.gradient || l.colour,
+      id: childId, tag: l.name, kind: "layer", name: `${label} ${childId}`, width: px(l.width), height: px(l.height),
     };
-    if (l.gradient && l.colour) entry.backgroundColor = l.colour;
+    if (l.gradient) {
+      const g = framerGradient(l.gradient, l.width, l.height, l.colour);
+      if (g.fill) entry.fill = g.fill;
+      else notes.push(g.note);
+    } else if (l.colour) entry.fill = l.colour;
     if (l.opacity !== 1) entry.opacity = l.opacity;
     entries.push(entry);
     notes.push(...l.notes);
@@ -1169,6 +1432,25 @@ for (const [hostId, entries] of layerEntries) {
   const at = plans.findIndex((p) => p.id === hostId);
   if (at < 0) throw new Error(`layer host ${hostId} is not in the plan`);
   plans.splice(at + 1, 0, ...entries);
+}
+
+// A node's own gradient is the fill of its frame, leaf or text wrapper. Plain colours stay as they are.
+for (const plan of plans) {
+  if (plan.kind !== "frame" && plan.kind !== "leaf" && plan.kind !== "text") continue;
+  const n = nodes[plan.id];
+  const css = n && nodeGradient(n);
+  if (!css) continue;
+  const target = plan.kind === "text" ? plan.wrapper : plan;
+  if (!target) throw new Error(`text ${plan.id} has a gradient but no wrapper`);
+  let g;
+  if (n.layout && n.layout.display === "inline") {
+    g = { note: `Gradient "${css}" is on an inline box, which CSS paints line by line. Record it under Missing.` };
+  } else {
+    const b = box(n);
+    g = framerGradient(css, b.w, b.h, nodeUnder(n));
+  }
+  if (g.fill) target.fill = g.fill;
+  else plan.notes = [...(plan.notes || []), g.note];
 }
 
 const out = { digest: d.component && d.component.id, componentRoot, generatedFrom: "measured geometry (border boxes)", plans };

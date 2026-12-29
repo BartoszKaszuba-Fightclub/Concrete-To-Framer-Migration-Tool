@@ -1,0 +1,47 @@
+{
+  "kind": "pass",
+  "n": 2,
+  "step": 2,
+  "cause": "B",
+  "causeText": "No build skill says how a CSS gradient goes in the `fill` of a frame. So a builder leaves it out, or copies it as it is. A CSS gradient without a direction runs down (180deg), but Framer reads it as up (0deg).",
+  "repairs": [
+    "towmotive-09-1",
+    "zeppelin-cat-03-1"
+  ],
+  "sections": {
+    "towmotive": [
+      "04",
+      "06",
+      "09"
+    ],
+    "zeppelin-cat": [
+      "02",
+      "03"
+    ]
+  },
+  "startedAt": "2026-12-28T15:24:40.890Z",
+  "approved": null,
+  "result": {
+    "verdict": "HELPS",
+    "exit": 0,
+    "record": [
+      "review-runs/record-2026-12-27/towmotive-1/review",
+      "review-runs/record-2026-12-27/towmotive-2/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-1/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-2/review"
+    ],
+    "builds": [
+      "review-runs/problems/dark-layers/pass-2/towmotive-1/review",
+      "review-runs/problems/dark-layers/pass-2/towmotive-2/review",
+      "review-runs/problems/dark-layers/pass-2/towmotive-3/review",
+      "review-runs/problems/dark-layers/pass-2/zeppelin-cat-1/review",
+      "review-runs/problems/dark-layers/pass-2/zeppelin-cat-2/review",
+      "review-runs/problems/dark-layers/pass-2/zeppelin-cat-3/review"
+    ],
+    "right": [
+      "towmotive-04-1",
+      "towmotive-09-1"
+    ],
+    "at": "2026-12-29T11:58:33.284Z"
+  }
+}

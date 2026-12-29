@@ -17,7 +17,7 @@ On each node (`nodes.<id>`), read:
 - the text style name in `framer-api.md` that matches the run on font, size, weight, line-height, and colour
 - `styles.shadow.value` when its status is `value` (a CSS box-shadow string)
 - `layout.opacity` when its value is below 1
-- `styles.fill.backgroundColor` and `styles.fill.backgroundImage`
+- `styles.fill.backgroundColor`
 - the asset whose `nodeId` is this node: `assets[].usablePath`, `assets[].alt`, and `assets[].kind` when that kind is `mask`, `mask::before`, or `mask::after`
 - a side in `styles.border.value` whose width is not `0px`: the width, the style, and the colour token id in `styles.border.colourRefs`
 - a corner in `styles.border.value` whose radius is not `0px`, including a percentage
@@ -55,7 +55,7 @@ A text node with its own fill, border, or radius (a button or a badge whose labe
 
 ### Values Framer cannot bind
 
-Colour inside SVG markup and gradient stops cannot use a colour style. Write the literal colour; it must equal a colour style's value. A shadow has no Framer style: set `boxShadows` from `styles.shadow.value`. Record neither as Missing.
+Colour inside SVG markup cannot use a colour style. Write the literal colour; it must equal a colour style's value. A shadow has no Framer style: set `boxShadows` from `styles.shadow.value`. Record neither as Missing. A gradient comes from the plan's `fill`, not from `styles.fill.backgroundImage`; if the plan has no `fill` for it, its note says to record it under Missing.
 
 ### Borders
 
