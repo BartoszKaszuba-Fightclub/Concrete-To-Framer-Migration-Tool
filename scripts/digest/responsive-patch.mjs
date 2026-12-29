@@ -101,6 +101,12 @@ for (const p of Object.values(bp)) if (!p.synthetic && p.kind === "frame") for (
 for (const t of Object.values(tp)) if (!t.synthetic && t.kind === "frame") for (const c of flat(t)) tReal[c] = t.id;
 const shows = (bid) => { const t = b2t(bid); return !!(t && t !== "ambiguous" && tp[t] && tp[t].kind !== "skip"); };
 const same = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
+// A ::before or ::after layer is named by its host's id and its ending. The host decides whether it shows.
+const LAYER = /::(before|after)$/;
+const isLayer = (id) => LAYER.test(id);
+const hostOfLayer = (id) => id.replace(LAYER, "");
+// A layer's left and top sit in its host's absoluteChildren (a text host keeps them on its wrapper).
+const absOf = (pl) => { const h = pl && pl.kind === "text" && pl.wrapper ? pl.wrapper : pl; return (h && h.absoluteChildren) || []; };
 
 // A structure difference blocks only the layers it touches (blocker.layers). The rest of the edit list
 // is still written and applied. Differences a replica can follow become edits:
@@ -114,6 +120,7 @@ for (const f of folded) notes.push(`${f}: wrapper folded at target width, as at 
 const block = (node, why, layers = [node]) => blockers.push({ node, why, layers });
 for (const [id, p] of Object.entries(bp)) {
   if (p.synthetic) continue; // row frames are handled with their parent
+  if (isLayer(id)) continue; // layers: see the layer loop below
   const sel = bs[id] && bs[id].selector;
   const tid = b2t(id);
   if (p.kind === "skip") { if (shows(id)) shown.push(id); continue; }
@@ -224,10 +231,34 @@ for (const [id, p] of Object.entries(bp)) {
   if (Object.keys(set).length) patches.push({ node: id, selector: sel, tag: p.tag, set, from });
   for (const [rid, s] of Object.entries(rowSet)) patches.push({ node: rid, selector: sel, tag: "row", kind: "row", set: s, from: {} });
 }
+// Layers (::before, ::after). Each 1440 layer is compared with its entry at this width; a layer missing at
+// this width is hidden when its host shows there. A host that is gone or hidden takes its layers with it.
+for (const [id, p] of Object.entries(bp)) {
+  if (!isLayer(id)) continue;
+  const host = hostOfLayer(id), end = id.slice(host.length);
+  if (!shows(host)) continue;
+  const th = b2t(host), tl = th + end, t = tp[tl];
+  if (!t) { patches.push({ node: id, tag: p.tag, kind: "hide", set: { visible: false }, from: {} }); continue; }
+  listed.add(tl);
+  const bA = absOf(bp[host]).find((c) => c.id === id) || {}, tA = absOf(tp[th]).find((c) => c.id === tl) || {};
+  const have = { width: p.width, height: p.height, fill: p.fill ?? "transparent", opacity: p.opacity ?? 1, radius: p.radius ?? "0px", left: bA.left, top: bA.top };
+  const want = { width: t.width, height: t.height, fill: t.fill ?? "transparent", opacity: t.opacity ?? 1, radius: t.radius ?? "0px", left: tA.left, top: tA.top };
+  const set = {}, from = {};
+  for (const k of Object.keys(want)) if (want[k] != null && want[k] !== have[k]) { set[k] = want[k]; from[k] = have[k]; }
+  if (Object.keys(set).length) patches.push({ node: id, tag: p.tag, kind: "layer", set, from });
+}
+// A layer at this width with no 1440 entry: a replica cannot add it. Only a host of the 1440 build is blocked here;
+// a host that only this width shows is built with its layers by bp-extra.mjs.
+for (const [tid, t] of Object.entries(tp)) {
+  if (!isLayer(tid) || t.kind === "skip" || listed.has(tid)) continue;
+  const bh = t2b(hostOfLayer(tid)), bid = bh && bh + tid.slice(hostOfLayer(tid).length);
+  if (bh && bp[bh] && bp[bh].kind !== "skip" && !bp[bid]) block(bid, `${bid} is drawn only at target width; a replica cannot add a layer`, []);
+}
+
 // Target layers with no 1440 element at all: content that only this width has. Only an extra layer
 // in the 1440 build can carry them, and it has no capture id to be found by. Layers hidden at 1440 are not here.
 for (const tid of Object.keys(tp)) {
-  if (listed.has(tid) || tid.includes("/") || tp[tid].kind === "skip") continue;
+  if (listed.has(tid) || isLayer(tid) || tid.includes("/") || tp[tid].kind === "skip") continue;
   const bc = t2b(tid), top = !tReal[tid] || listed.has(tReal[tid]);
   if (bc && bs[bc]) {
     // In the 1440 page but not built there (display none at 1440, so the digest left it out): an extra layer.
@@ -241,6 +272,8 @@ for (const tid of Object.keys(tp)) {
 // absoluteChildren entries become left/top/width/height on the child itself.
 for (const pt of patches.filter((x) => x.kind === "absolute-children")) {
   for (const c of pt.absoluteChildren) {
+    // A layer's left, top, width and height came from its own compare above (same source): no second patch.
+    if (isLayer(c.id)) continue;
     const csel = ts[c.id] && ts[c.id].selector;
     const bid = Object.keys(bs).find((k) => bs[k].selector === csel);
     if (bid) patches.push({ node: bid, selector: csel, tag: bs[bid].tag, set: { left: c.left, top: c.top, width: c.width, height: c.height }, from: {}, note: "absolute child" });

@@ -54,7 +54,8 @@ export async function openPreview(browser, url, width) {
 // not "n-000350-text". Two nested layers with one id (a wrapper): the outer one.
 export async function measure(page, { layer, cap, whole }) {
   return page.evaluate(({ layer, cap, whole }) => {
-    const capOf = (n) => { const m = /(?:^|\s)(n-\d+(?:\/row\d+)?)(?:([-\s])(.*))?$/.exec(n || ""); return m ? { cap: m[1], sep: m[2] } : null; };
+    // A ::before or ::after layer keeps its ending: "Overlay n-000302::before" is "n-000302::before".
+    const capOf = (n) => { const m = /(?:^|\s)(n-\d+(?:\/row\d+)?(?:::(?:before|after))?)(?:([-\s])(.*))?$/.exec(n || ""); return m ? { cap: m[1], sep: m[2] } : null; };
     const shown = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return (r.width > 0 || r.height > 0) && s.display !== "none" && s.visibility !== "hidden"; };
     const named = [...document.querySelectorAll("[data-framer-name]")].filter(shown);
     const isCap = (e, c) => { const x = capOf(e.getAttribute("data-framer-name")); return x && x.cap === c && (!x.sep || x.sep === " "); };

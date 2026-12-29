@@ -389,7 +389,8 @@ const DATA = ${JSON.stringify(data)}
 const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
 // The capture id in a layer name: "n-000123 Title", "cmp-030 n-000041", "n-000252/row1", "n-000123-text".
-const capOf = name => { const m = /(?:^|\\s)(n-\\d+(?:\\/row\\d+)?)(?:([-\\s])(.*))?$/.exec(name || ""); return m ? { cap: m[1], sep: m[2], rest: m[3] } : null }
+// A ::before or ::after layer keeps its ending: "Overlay n-000302::before" is "n-000302::before", never "n-000302".
+const capOf = name => { const m = /(?:^|\\s)(n-\\d+(?:\\/row\\d+)?(?:::(?:before|after))?)(?:([-\\s])(.*))?$/.exec(name || ""); return m ? { cap: m[1], sep: m[2], rest: m[3] } : null }
 // 0. Extra layers: what this width shows and the 1440 build lacks. Built once into the primary with
 // visible: false (Framer: content needed only in a replica goes into the primary, hidden).
 const extraBuilt = [], extraMissing = [], extraRefused = []

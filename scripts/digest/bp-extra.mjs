@@ -26,6 +26,8 @@ import { dirname, join } from "node:path";
 const here = dirname(fileURLToPath(import.meta.url));
 const repo = join(here, "..", "..");
 const load = (f) => JSON.parse(readFileSync(f, "utf8"));
+// A ::before or ::after layer: its id is its host's id and the ending (n-000302::before).
+const LAYER = /::(before|after)$/;
 export const planOf = (file) => JSON.parse(execFileSync("node", [join(here, "layout-plan.mjs"), file], { encoding: "utf8", maxBuffer: 1 << 28 })).plans;
 
 // A digest for any element of a capture, by node id. Cached in dir.
@@ -68,6 +70,16 @@ export function sectionScope(nodes, rootIds, otherRootIds) {
 // program finds each layer by name, as it does for the rest of the build.
 function layerSpec(tid, P, N, nameOf) {
   const p = P[tid], n = N[tid];
+  if (p && p.kind === "layer") {
+    // A drawn ::before or ::after: a frame with its colour, placed by its host (the caller sets position).
+    const name = nameOf(tid);
+    if (!name) return null;
+    const attrs = { name, width: p.width, height: p.height };
+    if (p.fill) attrs.fill = p.fill;
+    if (p.opacity != null) attrs.opacity = p.opacity;
+    if (p.radius) attrs.radius = p.radius;
+    return { type: "FrameNode", attrs };
+  }
   if (!p || p.kind === "skip" || !n) return null;
   const name = nameOf(tid);
   if (!name) return null;
@@ -141,6 +153,20 @@ function layerSpec(tid, P, N, nameOf) {
     const s = layerSpec(ac.id, P, N, nameOf);
     if (s) { Object.assign(s.attrs, { position: "absolute", left: ac.left, top: ac.top, width: ac.width, height: ac.height }); kids.push(s); }
   }
+  // A layer goes where its order says (the first child is the lowest): above the listed pictures and
+  // below the rest (the pictures move down to make room), at the bottom, or at the top.
+  for (const ac of (p.absoluteChildren || []).filter((x) => LAYER.test(x.id) && x.order)) {
+    const at = kids.findIndex((k) => k.attrs.name === nameOf(ac.id));
+    if (at < 0) continue;
+    const [item] = kids.splice(at, 1);
+    if (ac.order === "below every other layer") kids.unshift(item);
+    else if (ac.order === "above every other layer") kids.push(item);
+    else {
+      const picks = ac.order.replace(/^above /, "").replace(/, below everything else$/, "").split(", ").map((x) => nameOf(x));
+      const low = kids.filter((k) => picks.includes(k.attrs.name)), high = kids.filter((k) => !picks.includes(k.attrs.name));
+      kids.splice(0, kids.length, ...low, item, ...high);
+    }
+  }
   return { type: "FrameNode", attrs: frameAttrs, children: kids };
 }
 
@@ -163,6 +189,18 @@ function showPatches(tid, P, N, nameOf, out = {}) {
   if (Object.keys(s).length) out[name] = s;
   const kids = p.rowFrames && p.rowFrames.length ? p.rowFrames.flatMap((r) => r.order || []) : p.order || [];
   for (const c of kids) showPatches(c, P, N, nameOf, out);
+  // Layers are not in p.order: size, place, colour and opacity at this width, from this frame's absoluteChildren.
+  for (const ac of p.absoluteChildren || []) {
+    const L = LAYER.test(ac.id) && P[ac.id], ln = L && nameOf(ac.id);
+    if (ln) out[ln] = { width: ac.width, height: ac.height, left: ac.left, top: ac.top, fill: L.fill || "transparent", opacity: L.opacity ?? 1 };
+  }
+  return out;
+}
+
+// The names of the layers in one built tree.
+function layerNames(spec, out = []) {
+  if (LAYER.test((spec.attrs && spec.attrs.name) || "")) out.push(spec.attrs.name);
+  for (const c of spec.children || []) layerNames(c, out);
   return out;
 }
 
@@ -200,7 +238,8 @@ export function extraLayers({ nest, slug, widths, sections, cacheDir }) {
         const D = load(file), N = D.nodes;
         for (const a of D.assets || []) if (N[a.nodeId] && a.originalUrl) N[a.nodeId].assetUrl = a.originalUrl;
         const P = Object.fromEntries(planOf(file).map((p) => [p.id, p]));
-        const nameOf = (tid) => t2b(w, tid);
+        // A layer is named by its host's 1440 id and the ending: n-000302::before.
+        const nameOf = (tid) => { const h = tid.replace(LAYER, ""), hb = t2b(w, h); return h === tid ? t2b(w, tid) : hb && hb + tid.slice(h.length); };
         const realParent = {}; for (const p of Object.values(P)) if (!p.synthetic && p.kind === "frame") for (const c of (p.rowFrames && p.rowFrames.length ? p.rowFrames.flatMap((r) => r.order || []) : p.order || [])) realParent[c] = p.id;
         for (const p of Object.values(P)) for (const ac of p.absoluteChildren || []) realParent[ac.id] = p.id;
         for (const [tid, p] of Object.entries(P)) {
@@ -239,6 +278,8 @@ export function extraLayers({ nest, slug, widths, sections, cacheDir }) {
         }
       }
     }
+    // A layer the built tree has but a width lacks: hidden there, where the extra's host shows.
+    for (const e of Object.values(extras)) if (e.build) for (const w of Object.keys(e.show)) for (const ln of layerNames(e.build)) e.show[w][ln] ||= { visible: false };
     result[s.num] = { scope, extras: Object.values(extras).filter((e) => e.build), sectionBox };
   }
   return result;

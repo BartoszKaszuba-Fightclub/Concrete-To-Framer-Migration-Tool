@@ -86,3 +86,8 @@ Pass 3, cause C, 29 December 2026 (HELPS):
 - Lost in both builds: the colour style of the dark layer of towmotive 06. Before, the layer was one flat colour, and that colour has a style. A gradient has none, as in pass 2.
 - One build of the two: the arrows of the carousel of towmotive 06 are missing. The setup agent gave them the component of the red arrow of 04, because these buttons differ only in the icon inside them. The script of this pass compares cards, not buttons (fault 34 in `improvement-jobs/MEMORY.md`).
 - One builder's mistakes: all eight cards of towmotive 06, build 2, show the same photo (fault 36), and the carousel of zeppelin-cat 02, build 2, is cut off on the edge of its content instead of the edge of the page.
+
+Side effect of pass 1, repaired between pass 3 and 4, 29 December 2026:
+
+- The scripts for the other screen widths did not know the names of the layers of pass 1 (`n-000302::before`). So such a layer kept its size of 1440 at 1920, 810 and 390, and the report called those sections only partly possible. Now each layer gets its own size, place, colour and opacity per width, and it is hidden only where the website does not draw it.
+- The review looks at 1440 only, so no verdict covers this. It was checked with the captures of all widths, with small cases for each branch of the script, and on a trial page in Framer.
