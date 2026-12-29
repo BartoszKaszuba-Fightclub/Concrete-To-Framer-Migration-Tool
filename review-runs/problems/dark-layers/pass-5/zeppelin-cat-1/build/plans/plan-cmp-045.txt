@@ -1,0 +1,7 @@
+Plan of cmp-045.json: 6 layers, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.
+Photo n-000403 | frame | width 348px | height auto | padding 0px 0px 0px 0px | layout stack | direction vertical | gap 0px | distribution start | alignment start | overflow clip
+  Image n-000407 | leaf | position absolute | left 0px | top 0px | width 348px | height 450px | stands below every other layer
+  Content n-000408 | frame | width 348px | height 450px | padding 24px 32px 24px 32px | layout stack | direction vertical | gap 16px | distribution end | alignment start | fill linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.525) 50%, rgba(0, 0, 0, 0.7) 100%)
+    Text n-000409 | text | lines 1 | width 231px | widthNote block text: text-align is not in the capture, read left, centre, or right from the screenshot crop
+    Text n-000410 | text | lines 2 | width 1fr
+    Button Bekijk graafmachines n-000411 | instance | component button | label Bekijk graafmachines | width 213.36px | height 46px

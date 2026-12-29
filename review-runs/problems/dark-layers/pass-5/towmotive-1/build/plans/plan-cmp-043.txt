@@ -1,0 +1,6 @@
+Plan of cmp-043.json: 5 layers, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.
+Card n-000137 | frame | width 358.66px | height 320px | padding 44px 24.01px 24px 24px | layout stack | direction horizontal | distribution space-between | alignment end | gap 116.24px | overflow clip
+  Photo n-000138 | leaf | position absolute | left 0px | top 0px | width 358.66px | height 320px | stands below every other layer
+  Overlay n-000137::before | layer | position absolute | left 0px | top 0px | width 358.66px | height 320px | stands above n-000138, below everything else | fill rgb(0, 0, 0) | opacity 0.4
+  Card title n-000143 | text | lines 1 | width 155px | widthNote block text: text-align is not in the capture, read left, centre, or right from the screenshot crop | wrapper (padding 0px 0px 8px 0px, carries the distance from this text to the bottom of the row; the text layer inside carries the type)
+  Button n-000147 | instance | component button | label "" | width 40px | height 40px

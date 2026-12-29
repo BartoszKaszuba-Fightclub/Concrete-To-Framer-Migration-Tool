@@ -1,0 +1,13 @@
+Plan of cmp-038.json below n-000542: 12 layers, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.
+Section n-000542 | frame | width 1440px | height auto | padding 96px 154px 96px 154px | layout stack | direction vertical | gap 0px | distribution start | alignment center | spacers 64px before n-000581 | fill radial-gradient(100% 233.39% at 0% 0%, rgb(33, 41, 53) 20%, rgb(0, 0, 0) 100%)
+  Content n-000544 | frame | width 1132px | height auto | padding 0px 106.34px 64px 106.33px | layout stack | direction vertical | gap 40px | distribution start | alignment start
+    Title n-000547 | text | lines 1 | width 1fr | widthNote block text: text-align is not in the capture, read left, centre, or right from the screenshot crop
+    Text n-000549 | text | lines 2 | width 1fr | opacity 0.6
+  Cards n-000550 | frame | width 1108px | height auto | padding 0px 0px 0px 0px | layout stack | direction vertical | gap 0px | distribution start | alignment center | overflow visible
+    Cards n-000551 | frame | width 1132px | height auto | padding 0px 0px 0px 0px | layout stack | direction horizontal | gap 0px | distribution start | alignment start
+      Card Alle benodighedenVoor uw montages n-000552 | instance | component card | label Alle benodighedenVoor uw montages | width 283px | height 83.19px
+      Card Één systeemVoor alle operationele n-000559 | instance | component card | label Één systeemVoor alle operationele zaken | width 283px | height 83.19px
+      Card 30.000 artikelenUit voorraad leverbaar n-000566 | instance | component card | label 30.000 artikelenUit voorraad leverbaar | width 283px | height 83.19px
+      Card Voor 15:30 besteldZelfde dag n-000573 | instance | component card | label Voor 15:30 besteldZelfde dag verzonden | width 283px | height 83.19px
+  Controls n-000581 | frame | width 1132px | height auto | padding 0px 461.11px 0px 461.09px | layout stack | direction vertical | gap 0px | distribution start | alignment start
+    Button Neem contact op n-000583 | instance | component button | label Neem contact op | width 209.8px | height 53.38px

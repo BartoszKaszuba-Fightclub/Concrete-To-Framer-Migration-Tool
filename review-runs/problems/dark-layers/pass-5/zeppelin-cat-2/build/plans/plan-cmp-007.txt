@@ -1,0 +1,5 @@
+Plan of cmp-007.json: 3 layers, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.
+Section n-000388 | frame | width 40px | height auto | padding 1px 0px 0px 1px | layout stack | direction vertical | gap 0px | distribution start | alignment start
+  note: The source has opacity 0.35 on this root. A build root: set opacity 0.35 on the component's root frame. A component under Create: leave it out, each instance carries it.
+  Content n-000389 | frame | width 40px | height auto | padding 10px 10px 10px 10px | layout stack | direction vertical | gap 0px | distribution start | alignment start | overflow clip
+    Icon n-000390 | leaf | width 20px | height 20px

@@ -1,0 +1,213 @@
+{
+ "digest": "clip-02",
+ "componentRoot": "n-000299",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000299",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1092px",
+   "height": "auto",
+   "notes": [],
+   "padding": "80px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000302",
+    "n-000384"
+   ],
+   "gap": "32px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Carousel n-000299",
+   "overflow": "visible"
+  },
+  {
+   "id": "n-000301",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000302",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1092px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000303",
+    "n-000319",
+    "n-000335",
+    "n-000351",
+    "n-000367"
+   ],
+   "gap": "24px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Cards n-000302",
+   "overflow": "visible"
+  },
+  {
+   "id": "n-000303",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Voorraadactie",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card Voorraadactie n-000303"
+  },
+  {
+   "id": "n-000319",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Zeppelin Rental",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card Zeppelin Rental n-000319",
+   "filter": {
+    "brightness": "40%"
+   }
+  },
+  {
+   "id": "n-000335",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "CAT Ambassador Club",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card CAT Ambassador Club n-000335",
+   "filter": {
+    "brightness": "40%"
+   }
+  },
+  {
+   "id": "n-000351",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Cat Central nu beschikbaar in Nederland",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card Cat Central nu beschikbaar n-000351",
+   "filter": {
+    "brightness": "40%"
+   }
+  },
+  {
+   "id": "n-000367",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Zeppelin Servicebelofte",
+   "width": "990.53px",
+   "height": "600px",
+   "name": "Card Zeppelin Servicebelofte n-000367",
+   "filter": {
+    "brightness": "40%"
+   }
+  },
+  {
+   "id": "n-000383",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000384",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1116px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000386",
+    "n-000388",
+    "n-000391"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Row n-000384",
+   "spacers": [
+    {
+     "before": "n-000388",
+     "size": "48px"
+    },
+    {
+     "before": "n-000391",
+     "size": "8px"
+    }
+   ]
+  },
+  {
+   "id": "n-000385",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000386",
+   "tag": "div",
+   "kind": "frame",
+   "width": "956px",
+   "height": "7px",
+   "notes": [],
+   "absoluteChildren": [
+    {
+     "id": "n-000387",
+     "left": "0px",
+     "top": "0px",
+     "width": "206.77px",
+     "height": "7px"
+    }
+   ],
+   "name": "Decoration n-000386"
+  },
+  {
+   "id": "n-000387",
+   "tag": "div",
+   "kind": "leaf",
+   "width": "206.77px",
+   "height": "7px",
+   "name": "Shape n-000387"
+  },
+  {
+   "id": "n-000388",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "40px",
+   "height": "40px",
+   "name": "Button n-000388",
+   "opacity": 0.35
+  },
+  {
+   "id": "n-000391",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "40px",
+   "height": "40px",
+   "name": "Button n-000391"
+  },
+  {
+   "id": "n-000394",
+   "tag": "span",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  }
+ ]
+}

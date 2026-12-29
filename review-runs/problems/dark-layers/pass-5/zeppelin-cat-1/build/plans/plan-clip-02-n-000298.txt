@@ -1,0 +1,14 @@
+Plan of clip-02.json below n-000298: 12 layers, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.
+n-000298 itself is no layer: wrapper-without-effect.
+Carousel n-000299 | frame | width 1092px | height auto | padding 80px 0px 0px 0px | layout stack | direction vertical | gap 32px | distribution start | alignment center | overflow visible
+  Cards n-000302 | frame | width 1092px | height auto | padding 0px 0px 0px 0px | layout stack | direction horizontal | gap 24px | distribution start | alignment start | overflow visible
+    Card Voorraadactie n-000303 | instance | component card | label Voorraadactie | width 990.53px | height 600px
+    Card Zeppelin Rental n-000319 | instance | component card | label Zeppelin Rental | width 990.53px | height 600px | brightness 40%
+    Card CAT Ambassador Club n-000335 | instance | component card | label CAT Ambassador Club | width 990.53px | height 600px | brightness 40%
+    Card Cat Central nu beschikbaar n-000351 | instance | component card | label Cat Central nu beschikbaar in Nederland | width 990.53px | height 600px | brightness 40%
+    Card Zeppelin Servicebelofte n-000367 | instance | component card | label Zeppelin Servicebelofte | width 990.53px | height 600px | brightness 40%
+  Row n-000384 | frame | width 1116px | height auto | padding 0px 12px 0px 12px | layout stack | direction horizontal | gap 0px | distribution start | alignment center | spacers 48px before n-000388, 8px before n-000391
+    Decoration n-000386 | frame | width 956px | height 7px
+      Shape n-000387 | leaf | position absolute | left 0px | top 0px | width 206.77px | height 7px
+    Button n-000388 | instance | component button | label "" | width 40px | height 40px | opacity 0.35
+    Button n-000391 | instance | component button | label "" | width 40px | height 40px

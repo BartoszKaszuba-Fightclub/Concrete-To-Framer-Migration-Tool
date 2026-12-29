@@ -1,0 +1,47 @@
+{
+  "kind": "pass",
+  "n": 5,
+  "step": 5,
+  "cause": "D",
+  "causeText": "The builder never sees what makes this card dark, or where its text stands. This spot needs three repairs in the layout plan. (1) The website makes four of the five cards darker with the filter `brightness(0.4)`. No plan and no build skill names a filter. The plan gives an `opacity` only for the layers of pass 1. (2) The card has a fixed height with its text at the bottom. The plan writes the free space above the text of the first card as padding, and gives the height as `auto`. So a card with a longer text grows, and its dark layer grows with it. (3) The plan is a JSON file, here of 27 KB for several sections together, and it has no entry for the box where this section starts. So a builder prints it with a program of its own, and that program leaves settings out.",
+  "repairs": [
+    "zeppelin-cat-02-1"
+  ],
+  "sections": {
+    "towmotive": [
+      "04",
+      "06",
+      "09"
+    ],
+    "zeppelin-cat": [
+      "02",
+      "03"
+    ]
+  },
+  "startedAt": "2026-12-29T17:02:15.054Z",
+  "approved": null,
+  "result": {
+    "verdict": "REVERT",
+    "exit": 1,
+    "record": [
+      "review-runs/record-2026-12-27/towmotive-1/review",
+      "review-runs/record-2026-12-27/towmotive-2/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-1/review",
+      "review-runs/record-2026-12-27/zeppelin-cat-2/review"
+    ],
+    "builds": [
+      "review-runs/problems/dark-layers/pass-5/towmotive-1/review",
+      "review-runs/problems/dark-layers/pass-5/towmotive-2/review",
+      "review-runs/problems/dark-layers/pass-5/zeppelin-cat-1/review",
+      "review-runs/problems/dark-layers/pass-5/zeppelin-cat-2/review"
+    ],
+    "right": [
+      "towmotive-04-1",
+      "towmotive-06-1",
+      "towmotive-09-1",
+      "zeppelin-cat-02-1",
+      "zeppelin-cat-03-1"
+    ],
+    "at": "2026-12-29T17:35:12.795Z"
+  }
+}

@@ -1,0 +1,7 @@
+Plan of cmp-038.json: 6 layers, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.
+Card n-000304 | frame | width 990.53px | height auto | padding 0px 0px 0px 0px | layout stack | direction vertical | gap 0px | distribution start | alignment start | overflow clip
+  Photo n-000312 | leaf | position absolute | left 0px | top 0px | width 990.53px | height 600px | stands below every other layer
+  Content n-000313 | frame | width 990.53px | height 600px | padding 40px 504.69px 40px 40px | layout stack | direction vertical | gap 32px | distribution end | alignment start | fill linear-gradient(0deg, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0.12) 50%, rgba(0, 0, 0, 0.06) 100%)
+    Card title n-000314 | text | lines 1 | width 1fr | widthNote block text: text-align is not in the capture, read left, centre, or right from the screenshot crop
+    Card text n-000315 | text | lines 1 | width auto | widthNote hug: a fixed single-line width wraps when Framer's glyphs measure wider than the browser's
+    Button Bekijk de prijslijst n-000316 | instance | component button | label Bekijk de prijslijst | width 183.25px | height 46px

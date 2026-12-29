@@ -1,0 +1,27 @@
+Plan of cmp-040.json below n-000284: 25 layers, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.
+Section n-000284 | frame | width 1440px | height auto | padding 80px 166px 80px 166px | layout stack | direction vertical | gap 0px | distribution start | alignment start | spacers 72px before n-000298, 16px before n-000427 | overflow clip
+  note: children sit at different cross-axis offsets (perChildCrossOffset): wrap each child whose offset is not 0 in a frame that fills the cross axis; a positive offset is that frame's leading padding, a negative offset (the child is wider than this box) means the wrapper centres the child and keeps overflow visible
+  Row n-000291 | frame | width 1132px | height auto | padding 0px 12px 0px 12px | layout stack | direction horizontal | gap 24px | distribution start | alignment end
+    Title n-000294 | text | lines 4 | width 542px
+    Text n-000297 | text | lines 6 | width 542px | opacity 0.6
+  Carousel n-000298 | frame | width 1108px | height auto | padding 0px 0px 0px 0px | layout stack | direction vertical | gap 0px | distribution start | alignment start | overflow visible
+    Cards n-000300 | frame | width 1108px | height auto | padding 0px 0px 0px 0px | layout stack | direction horizontal | gap 29.99px | distribution start | alignment start | overflow visible
+      Card Volkswagen T-Roc II n-000301 | instance | component card | label Volkswagen T-Roc II | width 349.33px | height 320px
+      Card Volkswagen ID.Buzz n-000315 | instance | component card | label Volkswagen ID.Buzz | width 349.33px | height 320px
+      Card Volkswagen ID. Polo GTI n-000329 | instance | component card | label Volkswagen ID. Polo GTI | width 349.33px | height 320px
+      Card Nio ES9 n-000343 | instance | component card | label Nio ES9 | width 349.33px | height 320px
+      Card Nio ES6 n-000357 | instance | component card | label Nio ES6 | width 349.33px | height 320px
+      Card MG S9 PHEV n-000371 | instance | component card | label MG S9 PHEV | width 349.33px | height 320px
+      Card MG S6 n-000385 | instance | component card | label MG S6 | width 349.33px | height 320px
+      Card Ebro S800 n-000399 | instance | component card | label Ebro S800 | width 349.33px | height 320px
+    Row n-000413 | frame | width 1108px | height auto | padding 32px 429px 0px 429px | layout stack | direction horizontal | distribution space-between | alignment start
+      Button n-000415 | instance | component button | label "" | width 12px | height 12px | opacity 0.35
+      Controls n-000417 | frame | width 74px | height auto | padding 0px 0px 0px 26px | layout stack | direction horizontal | gap 4px | distribution start | alignment start | overflow clip
+        Button n-000418 | instance | component button | label "" | width 10px | height 10px
+        Button n-000419 | instance | component button | label "" | width 8px | height 8px | opacity 0.2
+        Button n-000420 | instance | component button | label "" | width 8px | height 8px | opacity 0.2
+        Button n-000421 | instance | component button | label "" | width 8px | height 8px | opacity 0.2
+        Button n-000422 | instance | component button | label "" | width 8px | height 8px | opacity 0.2
+        Button n-000423 | instance | component button | label "" | width 8px | height 8px | opacity 0.2
+      Button n-000424 | instance | component button | label "" | width 12px | height 12px
+  Button Zie het volledige assortiment n-000427 | instance | component button | label Zie het volledige assortiment | width 316.64px | height 53.38px

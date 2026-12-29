@@ -1,0 +1,14 @@
+Plan of cmp-039.json: 13 layers, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.
+Section n-000124 | frame | width 1440px | height auto | padding 128px 158px 128px 158px | layout stack | direction vertical | gap 0px | distribution start | alignment start
+  Content n-000127 | frame | width 1124px | height auto | padding 0px 0px 0px 0px | layout stack | direction vertical | gap 0px | distribution start | alignment center | overflow visible
+    Row n-000128 | frame | width 1132px | height auto | padding 0px 0px 52px 0px | layout stack | direction horizontal | gap 0px | distribution start | alignment end
+      Title n-000129 | text | lines 2 | width 448px | wrapper (padding 0px 12px 0px 12px, carries fill, border, radius, and padding of this node; the text layer inside carries the type)
+      Text n-000130 | text | lines 7 | width 637px | wrapper (padding 0px 12px 0px 12px, carries fill, border, radius, and padding of this node; the text layer inside carries the type, opacity 0.6)
+  Cards n-000131 | frame | width 1124px | height auto | padding 0px 8px 0px 8px | layout stack | direction vertical | gap 0px | distribution start | alignment center
+    Cards n-000135 | frame | width 1124px | height auto | padding 0px 0px 10px 0px | layout grid | gridColumnCount 3 | gridColumnWidth 374.66px | gap 18px 0px
+      Card Trekhaken n-000136 | instance | component card | label Trekhaken | width 374.66px | height 320px
+      Card Elektrisch wegdraaibare trekhaken n-000149 | instance | component card | label Elektrisch wegdraaibare trekhaken | width 374.66px | height 320px
+      Card Kabelsets n-000162 | instance | component card | label Kabelsets | width 374.66px | height 320px
+      Card Fietsendragers n-000175 | instance | component card | label Fietsendragers | width 374.66px | height 320px
+      Card Dakdragers n-000188 | instance | component card | label Dakdragers | width 374.66px | height 320px
+      Card Bagageboxen n-000201 | instance | component card | label Bagageboxen | width 374.66px | height 320px

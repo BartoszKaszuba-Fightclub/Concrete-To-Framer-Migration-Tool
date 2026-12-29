@@ -1,0 +1,592 @@
+diff --git a/.cursor/SKILLS/BUILDER/BUILDER.md b/.cursor/SKILLS/BUILDER/BUILDER.md
+index 4df8d74..12b4b39 100644
+--- a/.cursor/SKILLS/BUILDER/BUILDER.md
++++ b/.cursor/SKILLS/BUILDER/BUILDER.md
+@@ -110,13 +110,13 @@ Setup decides this before any worker starts. A component belongs to the earliest
+ 
+ The orchestrator still starts every brief at once. A worker builds the components under its own `Create` first, and writes each Framer id and folder into its result file. It waits only when it is about to place a component from `Wait`, and it waits by reading the owner's result file until `Status` is `done`. It does not look in the Assets panel to see if the other agent has finished. When that status is `failed`, it writes a Missing line and builds the rest of the section.
+ 
+-Build one layer per layout-plan entry that is not `skip`. Nest each kept layer under the nearest kept ancestor, in the plan's `order`. A text shell the plan skips is not a layer: the text sits in the parent. A spacer whose only job is a gap is not a layer.
++Build one layer per line of the layout plan. Nest each layer under the line it is indented under, in the order of the lines. A text shell without a line is not a layer: the text sits in the parent. A spacer whose only job is a gap is not a layer.
+ 
+ A node whose `styles.fill.backgroundColor` has alpha above 0 is its own frame. Fill it with the colour style named by `tokens[styles.fill.ref].proposal.name` when that name is that colour, including alpha. A transparent fill leaves the frame fill unset. The visible colour is then the nearest ancestor in an open digest that has a non-transparent fill. A `backgroundImage` with status `value` sits on that colour. Paint a band with its own colour token.
+ 
+ The 1×1 text node with overflow hidden is not a layer.
+ 
+-Stack direction, padding, gap, alignment, and sizes come from the layout plan in `GEOMETRY.md`, which is computed from measured boxes. Do not derive them from `display`, `flexDirection`, margins, or CSS gap. Set overflow from `effects.clipping`.
++Stack direction, padding, gap, alignment, sizes, `opacity`, filter settings, and `overflow` come from the layout plan in `GEOMETRY.md`, which is computed from measured boxes. Do not derive them from `display`, `flexDirection`, margins, or CSS gap.
+ 
+ A text node whose effects are empty stays under its digest parent. Keep it out of a clipped image.
+ 
+diff --git a/.cursor/SKILLS/BUILDER/CONTENT-STYLES.md b/.cursor/SKILLS/BUILDER/CONTENT-STYLES.md
+index b8b95f7..46da65f 100644
+--- a/.cursor/SKILLS/BUILDER/CONTENT-STYLES.md
++++ b/.cursor/SKILLS/BUILDER/CONTENT-STYLES.md
+@@ -16,7 +16,6 @@ On each node (`nodes.<id>`), read:
+ - the run's colour style: the id in `framer-api.md` whose name matches the run; open `tokens.json` only when that name is missing there
+ - the text style name in `framer-api.md` that matches the run on font, size, weight, line-height, and colour
+ - `styles.shadow.value` when its status is `value` (a CSS box-shadow string)
+-- `layout.opacity` when its value is below 1
+ - `styles.fill.backgroundColor`
+ - the asset whose `nodeId` is this node: `assets[].usablePath`, `assets[].alt`, and `assets[].kind` when that kind is `mask`, `mask::before`, or `mask::after`
+ - a side in `styles.border.value` whose width is not `0px`: the width, the style, and the colour token id in `styles.border.colourRefs`
+@@ -26,7 +25,7 @@ On each node (`nodes.<id>`), read:
+ 
+ 1. Set the layer colour to the Framer color style named by the run's `colorStyle`, including alpha.
+ 2. Border, radius, and shadow use the matching token entries. When every border width is `0px` and a corner is not `0px`, set the frame `radius`. A percentage corner is a pixel radius from that node's geometry. `50%` is half the shorter side. When every side, including a side of `0px`, shares one width, one style, and one colour, set `borderWidth`, `borderStyle`, and `borderColor` to those strings. When the painted sides differ, record each side under Missing in your result file.
+-3. Set the layer's `opacity` from `layout.opacity` when it is below 1. When the plan gave the node a wrapper, the opacity goes on the wrapper. Set `boxShadows` from `styles.shadow.value` when its status is `value`.
++3. Set `opacity`, and a filter setting such as `brightness`, from the layer's line in the plan. Set `boxShadows` from `styles.shadow.value` when its status is `value`.
+ 4. Set `htmlTag` on the frame to the digest node tag when that tag is `header`, `nav`, `main`, `footer`, `section`, `div`, or `button`.
+ 5. Upload each local `usablePath` with Framer `create_upload_url` and set that asset on a frame's image. When the digest asset kind is `mask`, upload that file and set the photo frame's `masks` to one entry: `mask` is the uploaded asset, `maskMode` is `alpha`, and `maskResize` is `cover`.
+ 6. Set `altText` after the image fill is on the layer; Framer rejects it before. Take it from the digest asset `alt` on every image layer that belongs to one image. When several instances share one frame, the alt stays on that instance's image variable. Each photo keeps its image variable and the captured alt. On a variant photo, `altText` is the alt of the slide that variant shows. Copy each `alt-missing` warning into Missing.
+diff --git a/.cursor/SKILLS/BUILDER/GEOMETRY.md b/.cursor/SKILLS/BUILDER/GEOMETRY.md
+index d4fc29e..63d4f7d 100644
+--- a/.cursor/SKILLS/BUILDER/GEOMETRY.md
++++ b/.cursor/SKILLS/BUILDER/GEOMETRY.md
+@@ -14,29 +14,43 @@ The digest stores CSS declarations (margins, padding, gap, flex, box-sizing) and
+ - The layout plan of each build root and of the first source digest of each component under `Create`, written by:
+ 
+ ```bash
+-node scripts/digest/layout-plan.mjs Database/digest/nesting/<slug>/<width>/default/digests/<file>.json --out Database/digest/nesting/<slug>/<width>/default/build/plans/plan-<file>.json
++# a build root
++node scripts/digest/layout-plan.mjs Database/digest/nesting/<slug>/<width>/default/digests/<file>.json --root <build root node id> --out Database/digest/nesting/<slug>/<width>/default/build/plans/plan-<node id>.txt
++# a component under Create
++node scripts/digest/layout-plan.mjs Database/digest/nesting/<slug>/<width>/default/digests/<file>.json --out Database/digest/nesting/<slug>/<width>/default/build/plans/plan-<file>.txt
+ ```
+ 
+-Run it once per build root and once per `Create` component's first source digest, before step 1. Plans are data for later phases, so they go in the build folder in `Database`, never in the scratch folder. If the plan file exists already, read it instead of writing it again. Each plan entry has an `id` and a `kind`:
++Run it once per build root and once per `Create` component's first source digest, before step 1. Plans are data for later phases, so they go in the build folder in `Database`, never in the scratch folder. If the plan file exists already, read it instead of writing it again.
+ 
+-- `frame`: a container. `layout` is `stack` or `grid`. A stack has `direction`, `padding`, `gap`, `distribution`, `alignment`, `order`, and sometimes `spacers` (when a stack has spacers its gap is 0, so a spacer is the whole space). `rowFrames` lists extra horizontal row frames for wrapping content; build each one as listed. `ownText` means the node's own glyphs need a text layer in this frame next to its element children. A grid has `gridColumnCount`, `gap` as "row column", `order`, and `gridColumnWidth` when every item has the same width. `width` and `height` are the frame's own size (`auto` or px). `absoluteChildren` lists children placed by `left` and `top` inside this frame. `fill`, when present, is the frame's gradient in the notation Framer draws right. Set it exactly as written. It already includes the colour under the gradient, so set no other fill.
+-- `text`: a text layer. `width` is `auto` (hug), `1fr`, or px. `widthNote` says why or what to read from the screenshot. `lines` is the source line count. `wrapper` is present when the text node has its own padding, border, fill, or radius, or when it has a `layer`; it gives the wrapper's padding. A wrapper's `fill` follows the `frame` rule.
++## Read the plan
++
++The command writes the plan as text to that file. Read the whole `.txt` file: one line per layer, indented as the layers nest, in drawing order, with every setting of that layer. Build from these lines. A program of your own shows only the fields it asks for, and a setting you do not see is not built. The `.json` beside it is for scripts.
++
++A line reads `name | kind | setting | setting`. A later line lies on top of an earlier line in the same frame. A node without a line gets no layer. The first layer line is the frame the component starts from; when the digest root is an unpainted wrapper, that is its painted child. A line that starts with `note:` is a case the plan could not express: do what it says, and record it under Missing.
++
++The kinds:
++
++- `frame`: a container. `layout` is `stack` or `grid`. A stack has `direction`, `padding`, `gap`, `distribution`, `alignment`, and sometimes `spacers` (a stack with spacers has gap 0, so a spacer is the whole space). A grid has `gridColumnCount`, `gap` as "row column", and `gridColumnWidth` when every item has the same width. `width` and `height` are the frame's own size (`auto` or px). Wrapping content has its row frames as lines of their own under the frame. `ownText` means the frame's own glyphs need a text layer in it, next to the layers under it. `fill` is the frame's gradient in the notation Framer draws right. Set it exactly as written. It already includes the colour under the gradient, so set no other fill.
++- `text`: a text layer. `width` is `auto` (hug), `1fr`, or px. `widthNote` says why or what to read from the screenshot. `lines` is the source line count. `wrapper (...)` means the text needs a frame around it: for its own padding, border, fill, or radius, for a `layer`, or for its distance to the bottom of a row. The settings in the brackets belong to that frame, and its `fill` follows the `frame` rule.
+ - `leaf`: a box with no children (image, svg, empty shape) at `width` × `height`. Its `fill`, when present, follows the `frame` rule.
+-- `layer`: a `::before` or `::after` of the source, drawn as a frame of its own with no children. `fill` is its colour, or its gradient set by the `frame` rule; `opacity` goes on this frame only. The host lists it in `absoluteChildren` (of its `wrapper` for a text), and `order` there says which layers it lies above and below. A Framer frame draws its children in order, so a later child lies on top.
+-- `instance`: a button or a card the plan stopped at. Place the component the brief names for that button look or for that card look. Set the instance properties from that occurrence's digest. Do not build its children as layers. Name the instance with the plan `name`, such as `Card Officiële CAT dealer n-000263`.
+-- `skip`: no layer. A pass-through wrapper, a folded wrapper, a text column, a text shell, an absolute holder, and an unpainted component root are skip. The kept child takes that place in the parent `order`. A text column is an unpainted frame around one text, on a row or a column. The text keeps its measured width, and the parent takes the inset as padding when every sibling can share one alignment.
+-- `componentRoot`: the frame the component starts from. When the digest root is an unpainted wrapper, this is the painted child.
+-- `notes`: cases the plan could not express. Do what each note says, and record it under Missing.
++- `layer`: a `::before` or `::after` of the source, drawn as a frame of its own with no children. `fill` is its colour, or its gradient set by the `frame` rule; `opacity` goes on this frame only. It stands under its host's line (under a text with a `wrapper`, it goes in the wrapper).
++- `instance`: a button or a card the plan stopped at. Place the component the brief names for that button look or for that card look. Set the instance properties from that occurrence's digest. Its children are inside the component. Name the instance with the line's name, such as `Card Officiële CAT dealer n-000263`.
++
++Settings that any line can have:
++
++- `position absolute`, with `left`, `top`, `width`, and `height`: see step 4. `stands` says which layers it lies above and below.
++- `opacity`, and a filter setting such as `brightness` or `blur`: how light or dark that whole layer is. Set each one on that layer exactly as written. For an `instance`, set it on the placed copy, so each copy carries its own.
++- `overflow`: see step 7.
+ 
+ ## Steps
+ 
+ 1. When the brief has more than one build root, sort them by y. A root whose box overlaps an earlier root's box (a control or label laid over a band, such as carousel arrows) is placed with `position: absolute` at its offset from the component's top-left (root x minus Bounds start x, root y minus Bounds start y). The other roots stack vertically: set the space between two of them from the difference of their y values, the component's top padding to the first root's y minus the Bounds start y, and its bottom padding to the Bounds end y minus the bottom of the last stacked root. The component height then equals the Bounds height.
+-2. Build each `frame` with the plan's values exactly: `layout`, `direction`, `padding`, `gap`, `distribution`, `alignment`, `width`, `height`. Add its children in the plan's `order`.
+-3. Do not build a spacer as a layer. A spacer only holds a gap, and the gap belongs on the parent. When every spacer in that list is the same size, add that size to the parent gap. When they differ, add each size as the leading padding of the child named in `before`.
+-4. Place each entry in `absoluteChildren` with `position: absolute` and the plan's `left`, `top`, `width`, and `height`.
+-5. Build each `text` entry at the plan's `width`. When it has a `wrapper`, put the text inside a frame with that padding, give the wrapper the text's place in the parent, and give the text width `1fr` inside it. When `widthNote` asks for text alignment, read left, centre, or right from the screenshot crop.
++2. Build each `frame` with its line's values exactly: `layout`, `direction`, `padding`, `gap`, `distribution`, `alignment`, `width`, `height`. Add its children in the order of the lines under it. A layer is done when every setting in its line is on it.
++3. A spacer holds a gap, and the gap belongs on the parent, so a spacer is not a layer. When every spacer in that list is the same size, add that size to the parent gap. When they differ, add each size as the leading padding of the child named after `before`.
++4. Place each line with `position absolute` with `position: absolute` and its `left`, `top`, `width`, and `height`.
++5. Build each `text` line at its `width`. When it has a `wrapper`, put the text inside a frame with that padding, give the wrapper the text's place in the parent, and give the text width `1fr` inside it. When `widthNote` asks for text alignment, read left, centre, or right from the screenshot crop.
+ 6. Build each `leaf` at its width and height. A photo keeps its height.
+-7. Set overflow from `effects.clipping` on the node. An overflow note does not change that: it only tells you the children reach outside the box in the source too.
++7. Set `overflow` as the line says: `clip` or `visible`. A line without `overflow` needs no setting. A note about children that reach outside the box does not change it.
+ 
+ ## Constraints
+ 
+@@ -56,4 +70,4 @@ Use the plan's width. The plan hugs single-line inline text and gives block text
+ 
+ ## Goal
+ 
+-Every node on this template's layer list is a layer in its component, at the place the plan gives it. Each layer uses the plan `name`, such as `Section`, `Title`, `Cards`, `Card title`, or `Logo`, with the capture id at the end. Frame sizes, padding, gaps, alignment, and text widths are the plan's values, and every note is resolved or recorded.
++Every line of the plan is a layer in this template's component, at its place, with every setting of its line. Each layer uses the line's name, such as `Section`, `Title`, `Cards`, `Card title`, or `Logo`, with the capture id at the end. Every note is resolved or recorded.
+diff --git a/.cursor/SKILLS/BUILDER/SVG.md b/.cursor/SKILLS/BUILDER/SVG.md
+index 080036b..194958e 100644
+--- a/.cursor/SKILLS/BUILDER/SVG.md
++++ b/.cursor/SKILLS/BUILDER/SVG.md
+@@ -22,7 +22,7 @@ Read the asset whose `nodeId` is this node and whose kind is `content::before` o
+ 
+ 3. Record a custom property that is still in the markup under Missing.
+ 
+-4. Draw a painting `::before` or `::after` that has a fill, a background image, or forms a divider. Also draw a `::before` or `::after` whose `content` status is `value` and whose value is a `url()`. The image is the digest asset on that node whose kind is `content::before` or `content::after`. A `::before` or `::after` with a `layer` entry in the plan is built from that entry (`GEOMETRY.md`); this skill covers the others.
++4. Draw a painting `::before` or `::after` that has a fill, a background image, or forms a divider. Also draw a `::before` or `::after` whose `content` status is `value` and whose value is a `url()`. The image is the digest asset on that node whose kind is `content::before` or `content::after`. A `::before` or `::after` with a `layer` line in the plan is built from that line (`GEOMETRY.md`); this skill covers the others.
+ 
+ 5. Place that pseudo at its measured width and height. Use the asset's natural size when the measured width or height is `auto`.
+ 
+diff --git a/.cursor/SKILLS/BUILDER/TEMPLATE.md b/.cursor/SKILLS/BUILDER/TEMPLATE.md
+index b3779f6..e1b762b 100644
+--- a/.cursor/SKILLS/BUILDER/TEMPLATE.md
++++ b/.cursor/SKILLS/BUILDER/TEMPLATE.md
+@@ -8,15 +8,15 @@ Build the components under `Create` first, then the template in Templates, then
+ 
+ Read the brief, `framer-api.md`, `.cursor/SKILLS/SCREENSHOTS.md`, and `.cursor/SKILLS/BUILDER/GEOMETRY.md`. Build each component the brief lists under `Create`. Every other nested digest is already inside a root. Do not build those again as layers.
+ 
+-From each build-root digest and each `Create` digest, read the nodes the layout plan keeps: text, fill, typography, link, image asset, and svg markup. Layout comes from the plan. Open `tokens.json` only for a style id `framer-api.md` does not already name. Open the screenshot crop only when a plan `widthNote` asks for text alignment, or when the compare check shows a miss. Read `.cursor/SKILLS/BUILDER/SVG.md` when the brief `Contains` names an svg, icon, or logo.
++From each build-root digest and each `Create` digest, read the nodes that have a line in the layout plan: text, fill, typography, link, image asset, and svg markup. Layout, `opacity`, filter settings, and `overflow` come from those lines. Open `tokens.json` only for a style id `framer-api.md` does not already name. Open the screenshot crop only when a plan `widthNote` asks for text alignment, or when the compare check shows a miss. Read `.cursor/SKILLS/BUILDER/SVG.md` when the brief `Contains` names an svg, icon, or logo.
+ 
+ ## Steps
+ 
+ Write the result file with `Status: building` and the current time on `Started` before step 1. Read `framer-api.md`, named in the brief, before your first Framer call. Keep temporary files in the scratch folder the brief names; other workers run at the same time. The scratch folder is temporary: never read input data from it, and put nothing there that a later phase needs. Data files go in `Database`.
+ 
+ 1. Use the session handle in `framer-api.md` for every Framer call. Do not open the project. Open your own session only as `BUILDER.md` "Framer" says. If the branch is missing, write status `failed` with that reason and stop.
+-2. Build each component under `Create` first, in the folder the brief names. Same look is one component. Build it from the first source digest. For buttons and cards alike, write that digest's layout plan first (command in `GEOMETRY.md`) and build every entry that is not `skip`, as in step 3. Then bind the properties the brief names, and write the first occurrence's values as the defaults. A button of one look is one component. Write its name, folder, Framer id, and property ids into the result file before you place it. Then create the template with the brief's name in Templates and assemble it from instances. Set each instance's properties from that occurrence's digest. Its width is the Bounds width. For a component under `Wait`, read the owner's result file until `Status` is `done`, then place that id. Do not poll the Assets panel. When that status is `failed`, write a Missing line and assemble the rest. If a component with that name exists from this run, continue in it instead of making a second one.
+-3. Write the layout plan of each build root (command in `GEOMETRY.md`), then follow `.cursor/SKILLS/BUILDER/GEOMETRY.md` for each build root, in brief order. The layer list is every plan entry that is not `skip`. Name each layer with the plan `name`.
++2. Build each component under `Create` first, in the folder the brief names. Same look is one component. Build it from the first source digest. For buttons and cards alike, write that digest's layout plan first (command in `GEOMETRY.md`) and build every line of it, as in step 3. Then bind the properties the brief names, and write the first occurrence's values as the defaults. A button of one look is one component. Write its name, folder, Framer id, and property ids into the result file before you place it. Then create the template with the brief's name in Templates and assemble it from instances. Set each instance's properties from that occurrence's digest. Its width is the Bounds width. For a component under `Wait`, read the owner's result file until `Status` is `done`, then place that id. Do not poll the Assets panel. When that status is `failed`, write a Missing line and assemble the rest. If a component with that name exists from this run, continue in it instead of making a second one.
++3. Write the layout plan of each build root (command in `GEOMETRY.md`), then follow `.cursor/SKILLS/BUILDER/GEOMETRY.md` for each build root, in brief order. The layer list is every line of the plan. Name each layer with its line's name.
+ 4. Follow `.cursor/SKILLS/BUILDER/CONTENT-STYLES.md`. Follow `.cursor/SKILLS/BUILDER/SVG.md` when the brief `Contains` names an svg, icon, or logo.
+ 5. Follow part B of `.cursor/SKILLS/BUILDER/TOKENGEN.md`. Then run `scripts/framer/place-canvas.js` with the Framer exec tool, as the whole `program`. Each variant then sits below the pages, beside the others.
+ 6. Check. See "Check" below.
+@@ -36,7 +36,7 @@ Read back from the published page, do not trust what you sent. `getRect` returns
+ - Component height (the target height the tool prints) against the Bounds height. Record a difference above 4px.
+ - Each text layer's line count (`lines` in the boxes file) against `lines` in the plan. Record each node id that differs under Text wrapping.
+ - Each text layer's font, size, weight, line-height, letter-spacing, and colour against the run. Record each one that differs.
+-- Each frame's padding, gap, and alignment against the plan, and its fill and border against the node. Record each one that differs.
++- Each layer's settings against its line in the plan, `opacity`, `brightness`, and `overflow` included, and its fill and border against the node. Record each one that differs.
+ - A child that leaves its parent's box, or is cut off by it, when the source node is not. Record it under Overflow or Clipping.
+ 
+ Fix a difference once when the fix is inside your component. Then record what is left.
+diff --git a/scripts/digest/layout-plan.mjs b/scripts/digest/layout-plan.mjs
+index 954016d..6c99f06 100644
+--- a/scripts/digest/layout-plan.mjs
++++ b/scripts/digest/layout-plan.mjs
+@@ -7,22 +7,34 @@
+ // Framer stack that reproduces the measured child positions: direction,
+ // padding, gap, spacers, alignment, distribution, and width/height modes.
+ //
+-// Usage: node scripts/digest/layout-plan.mjs <digest.json> [--out plan.json]
++// With --out the plan is written twice: as text, one line per layer, for the
++// person or agent who builds, and as JSON next to it, for scripts. The text is
++// printed too. Without --out only the JSON is printed.
++//
++// Usage: node scripts/digest/layout-plan.mjs <digest.json> [--root <node id>] [--out plan.txt]
+ 
+ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+-import { dirname, join } from "node:path";
++import { basename, dirname, join } from "node:path";
+ 
+ const args = process.argv.slice(2);
+ const file = args[0];
+ if (!file) {
+-  console.error("usage: layout-plan.mjs <digest.json> [--out plan.json]");
++  console.error("usage: layout-plan.mjs <digest.json> [--root <node id>] [--out plan.txt]");
+   process.exit(2);
+ }
+ const outIdx = args.indexOf("--out");
+ const outFile = outIdx >= 0 ? args[outIdx + 1] : null;
++const rootIdx = args.indexOf("--root");
++const onlyBelow = rootIdx >= 0 ? args[rootIdx + 1] : null;
+ 
+ const d = JSON.parse(readFileSync(file, "utf8"));
+ const nodes = d.nodes;
++// A folded node has no record in nodes: the digest keeps only its children.
++const foldedNodes = new Map(((d.provenance && d.provenance.folded) || []).map((f) => [f.sourceId, f]));
++if (rootIdx >= 0 && !nodes[onlyBelow] && !foldedNodes.has(onlyBelow)) {
++  console.error(`layout-plan.mjs: --root ${onlyBelow} is not a node of ${file}`);
++  process.exit(2);
++}
+ // Nested button digests keep role "control" on their own root. Inside a parent
+ // digest that same node is often role "node", so the parent plan reads index.json.
+ const nestedButtonRoots = new Set();
+@@ -586,12 +598,55 @@ function computeDrawnPseudos(n) {
+   return out;
+ }
+ 
++// CSS filter -> Framer setting [name, CSS amount with no effect]. A function Framer has no setting for,
++// or one that repeats, becomes a note: record it under Missing.
++const FRAMER_FILTERS = { brightness: ["brightness", 1], contrast: ["contrast", 1], saturate: ["saturate", 1], grayscale: ["grayscale", 0], sepia: ["sepia", 0], invert: ["invert", 0], "hue-rotate": ["hueRotate", 0], blur: ["blur", 0] };
++function filterOf(n) {
++  const v = n.effects && n.effects.filter && n.effects.filter.status === "value" ? String(n.effects.filter.value) : "";
++  const css = ((v.match(/(?:^|;)\s*filter:\s*([^;]*)/) || [])[1] || "").trim();
++  const fns = [...css.matchAll(/([a-z-]+)\(((?:[^()]|\([^()]*\))*)\)/g)].map((m) => ({ name: m[1], arg: m[2].trim(), text: m[0] }));
++  const names = fns.map((f) => f.name);
++  const settings = {};
++  const problems = [];
++  fns.forEach((f, i) => {
++    if (names.filter((x) => x === f.name).length > 1) {
++      if (names.indexOf(f.name) === i) problems.push(`Filter "${f.text}" comes two times: record it under Missing.`);
++      return;
++    }
++    const spec = FRAMER_FILTERS[f.name];
++    const value = spec && filterValue(f.name, f.arg);
++    if (!value) problems.push(`Filter "${f.text}" has no Framer setting here: record it under Missing.`);
++    else if (value.amount !== spec[1]) settings[spec[0]] = value.text;
++  });
++  return { css, settings, problems };
++}
++// The Framer value of one CSS argument, and its amount for the no-effect check. Null when it is not a plain number.
++function filterValue(name, arg) {
++  const m = arg.match(name === "blur" ? /^(\d*\.?\d+)px$/ : name === "hue-rotate" ? /^(-?\d*\.?\d+)(deg)?$/ : /^(\d*\.?\d+)(%?)$/);
++  if (!m) return null;
++  const x = parseFloat(m[1]);
++  if (name === "blur") return { text: `${round2(x)}px`, amount: x };
++  if (name === "hue-rotate") return { text: `${round2(x)}deg`, amount: x % 360 };
++  const amount = m[2] ? x / 100 : x;
++  return { text: `${round2(amount * 100)}%`, amount };
++}
++// The opacity of a see-through node: a number from 0 up to 1 (not 1), else null.
++const opacityOf = (n) => {
++  const f = n.layout && n.layout.opacity;
++  const v = f && ["value", "zero"].includes(f.status) ? parseFloat(f.value) : NaN;
++  return Number.isFinite(v) && v >= 0 && v < 1 ? v : null;
++};
++const hasFilterOrOpacity = (n) => {
++  const f = filterOf(n);
++  return Object.keys(f.settings).length > 0 || f.problems.length > 0 || opacityOf(n) !== null;
++};
++
+ // A wrapper that only repeats its child's box adds a layer a designer does not need.
+ function isPassThrough(n) {
+   const roots = (d.component && d.component.rootIds) || [];
+   if (roots.includes(n.id)) return false;
+   if (drawnPseudos(n).length) return false;
+-  if (hasFill(n) || hasRadius(n) || hasBorder(n) || clips(n)) return false;
++  if (hasFill(n) || hasRadius(n) || hasBorder(n) || clips(n) || hasFilterOrOpacity(n)) return false;
+   const kids = childIds(n).map((id) => nodes[id]).filter((c) => c && !isInvisible(c));
+   if (kids.length !== 1 || isOutOfFlow(kids[0])) return false;
+   const P = box(n);
+@@ -725,9 +780,6 @@ function planContainer(n) {
+   // Padding is measured from the border box edge. Framer draws borders inside
+   // the frame, so the CSS border width is part of this padding.
+   const pad = [top - P.y, P.x + P.w - right, P.y + P.h - bottom, left - P.x];
+-  if (pad.some((p) => p < -EPS)) {
+-    plan.notes.push("children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says");
+-  }
+   plan.padding = pad.map((p) => px(Math.max(0, p))).join(" ");
+ 
+   const cleanGrid = wrapping && (() => {
+@@ -985,9 +1037,10 @@ function padOf(plan) {
+   if (!plan.padding) return [0, 0, 0, 0];
+   return plan.padding.split(" ").map((v) => parseFloat(v) || 0);
+ }
+-// Painted by its own box: fill, radius, border, or clipping.
++// Painted by its own box: fill, radius, border, clipping, or a filter or opacity.
+ function paintedSelf(n) {
+-  return !!(n && (hasFill(n) || hasRadius(n) || hasBorder(n) || clips(n)));
++  const rootIds = (d.component && d.component.rootIds) || [];
++  return !!(n && (hasFill(n) || hasRadius(n) || hasBorder(n) || clips(n) || (!rootIds.includes(n.id) && hasFilterOrOpacity(n))));
+ }
+ // Painted also counts a drawn ::before or ::after layer.
+ function painted(n) {
+@@ -1400,16 +1453,12 @@ for (const plan of [...plans]) {
+     if (!plan.wrapper) plan.wrapper = { padding: "0px 0px 0px 0px", carries: "fill, border, radius, and padding of this node; the text layer inside carries the type" };
+     target = plan.wrapper;
+   }
+-  const pictures = (target.absoluteChildren || []).map((ch) => ch.id).filter((id) => nodes[id] && ["img", "picture", "video"].includes(nodes[id].tag));
+   const notes = [];
+   const entries = [];
+   for (const l of layers) {
+     const childId = `${plan.id}${l.name}`;
+-    const order = l.name === "::before"
+-      ? (pictures.length ? `above ${pictures.join(", ")}, below everything else` : "below every other layer")
+-      : "above every other layer";
+     (target.absoluteChildren = target.absoluteChildren || []).push({
+-      id: childId, left: px(l.left), top: px(l.top), width: px(l.width), height: px(l.height), order,
++      id: childId, left: px(l.left), top: px(l.top), width: px(l.width), height: px(l.height),
+     });
+     const covers = l.left <= 1 && l.top <= 1 && l.left + l.width >= H.w - 1 && l.top + l.height >= H.h - 1;
+     const label = covers ? "Overlay" : (l.width <= 2 || l.height <= 2) ? "Line" : "Shape";
+@@ -1453,7 +1502,294 @@ for (const plan of plans) {
+   else plan.notes = [...(plan.notes || []), g.note];
+ }
+ 
+-const out = { digest: d.component && d.component.id, componentRoot, generatedFrom: "measured geometry (border boxes)", plans };
++// A filter and an opacity are settings on their entry, or on a text's wrapper. On a digest root they are one note instead.
++for (const plan of plans) {
++  if (!["frame", "leaf", "instance", "text"].includes(plan.kind) || roots.includes(plan.id) || !nodes[plan.id]) continue;
++  const f = filterOf(nodes[plan.id]);
++  const o = opacityOf(nodes[plan.id]);
++  const target = plan.kind === "text" && plan.wrapper ? plan.wrapper : plan;
++  if (o !== null) target.opacity = o;
++  if (Object.keys(f.settings).length) target.filter = f.settings;
++  if (f.problems.length) plan.notes = [...(plan.notes || []), ...f.problems];
++}
++for (const rootId of roots) {
++  const f = nodes[rootId] && filterOf(nodes[rootId]);
++  const o = nodes[rootId] && opacityOf(nodes[rootId]);
++  const target = planById[componentRoot];
++  if (!f || !target) continue;
++  const has = [];
++  const set = [];
++  if (o !== null) {
++    has.push(`opacity ${o}`);
++    set.push(`opacity ${o}`);
++  }
++  if (Object.keys(f.settings).length) {
++    has.push(`filter: ${f.css}`);
++    set.push(...Object.entries(f.settings).map(([k, v]) => `${k} ${v}`));
++  }
++  const lines = has.length
++    ? [`The source has ${has.join(" and ")} on this root. A build root: set ${set.join(", ")} on the component's root frame. A component under Create: leave it out, each instance carries it.`]
++    : [];
++  lines.push(...f.problems);
++  if (lines.length) target.notes = [...(target.notes || []), ...lines];
++}
++
++// Free space above a flex box's content is not padding: a longer text grows the box up. The entry keeps
++// its measured height and its content stands at the end. The chain of folded and pass-through nodes counts too.
++const FOLDED_REASONS = ["folded into parent", "pass-through wrapper", "unpainted component root"];
++const NOT_AT_BOTTOM = "The content stands at the bottom of this box: a longer text grows up, not down.";
++const flowPseudo = (p) => !["absolute", "fixed"].includes(p.position && p.position.value)
++  && !!p.content && p.content.status === "value" && String(p.content.value).trim() !== "none";
++function freeAbove(n) {
++  if (!hasBox(n) || !n.layout || !["flex", "inline-flex"].includes(n.layout.display)) return 0;
++  if (Object.values((n.pseudos && n.pseudos.elements) || {}).some(flowPseudo)) return 0;
++  const kids = childIds(n).map((id) => nodes[id]).filter((c) => c && hasBox(c) && !isOutOfFlow(c) && box(c).h > 0);
++  if (!kids.length) return 0;
++  const P = box(n);
++  const s = sp(n);
++  const above = Math.min(...kids.map((c) => box(c).y - num(sp(c).marginTop))) - (P.y + bw(n, "Top") + num(s.paddingTop));
++  const below = (P.y + P.h - bw(n, "Bottom") - num(s.paddingBottom)) - Math.max(...kids.map((c) => box(c).y + box(c).h + num(sp(c).marginBottom)));
++  return above > EPS && Math.abs(below) <= EPS ? above : 0;
++}
++// A text whose wrapper has no fill and no layer: only then can its wrapper take a bottom padding.
++const plainWrapper = (cp) => !(cp.wrapper && (cp.wrapper.fill || (cp.wrapper.absoluteChildren || []).length));
++// CSS explains a gap d under a child when the bottom margins, paddings and borders from the child up to the
++// chain's last node add up to d. Each node on that walk counts its bottom margin; each parent its padding and border.
++function cssExplains(child, last, d) {
++  let sum = num(sp(child).marginBottom);
++  let cur = child;
++  for (let depth = 0; depth < 50; depth++) {
++    const parent = cur.parentId ? nodes[cur.parentId] : null;
++    if (!parent) return false;
++    if (parent.id === last.id) return Math.abs(sum - d) <= EPS;
++    sum += num(sp(parent).marginBottom) + num(sp(parent).paddingBottom) + bw(parent, "Bottom");
++    cur = parent;
++  }
++  return false;
++}
++for (const entry of plans) {
++  if (entry.kind !== "frame" || entry.layout !== "stack" || !entry.order || !nodes[entry.id]) continue;
++  const chain = [nodes[entry.id]];
++  for (;;) {
++    const last = chain[chain.length - 1];
++    const vis = childIds(last).map((id) => nodes[id]).filter((c) => c && !isInvisible(c) && !isOutOfFlow(c));
++    const e = vis.length === 1 ? planOf(vis[0].id) : null;
++    if (!e || e.kind !== "skip" || !FOLDED_REASONS.includes(e.reason)) break;
++    chain.push(vis[0]);
++  }
++  const free = chain.reduce((sum, n) => sum + freeAbove(n), 0);
++  if (free <= EPS) continue;
++  const P = box(nodes[entry.id]);
++  const pad = padOf(entry);
++  const bottomLine = P.y + P.h - pad[2];
++  const last = chain[chain.length - 1];
++  entry.height = px(P.h);
++  if (entry.direction === "vertical") entry.distribution = "end";
++  else {
++    // d = bottom line less the bottom of the child's box. Every child must be on the line (d = 0), or be a text
++    // that CSS explains (d above 0). Only when all pass is any wrapper written; otherwise the note is the answer.
++    const fixes = [];
++    let exact = true;
++    for (const id of entry.order) {
++      const b = childBox(id);
++      if (!b) { exact = false; break; }
++      const d = bottomLine - (b.y + b.h);
++      if (Math.abs(d) <= EPS) continue;
++      const cp = planOf(id);
++      if (d > EPS && cp && cp.kind === "text" && plainWrapper(cp) && cssExplains(nodes[id], last, d)) fixes.push({ cp, d });
++      else { exact = false; break; }
++    }
++    if (!exact) {
++      entry.notes = [...(entry.notes || []), NOT_AT_BOTTOM];
++      continue;
++    }
++    for (const { cp, d } of fixes) {
++      if (cp.wrapper) {
++        const [t, r, bt, l] = padOf(cp.wrapper);
++        cp.wrapper.padding = [t, r, bt + d, l].map((v) => px(v)).join(" ");
++      } else {
++        cp.wrapper = { padding: [0, 0, d, 0].map((v) => px(v)).join(" "), carries: "the distance from this text to the bottom of the row; the text layer inside carries the type" };
++      }
++    }
++    entry.alignment = "end";
++  }
++  pad[0] = Math.max(0, pad[0] - free);
++  entry.padding = pad.map((v) => px(v)).join(" ");
++}
++
++const absolutesOf = (entry) => [...(entry.absoluteChildren || []), ...((entry.wrapper && entry.wrapper.absoluteChildren) || [])];
++
++// Which of two nodes the browser draws on top: position and z-index decide, then the order in the page.
++function drawnAbove(a, b) {
++  const pathTo = (id) => {
++    const path = [];
++    for (let n = nodes[id]; n; n = nodes[n.parentId]) path.unshift(n);
++    return path;
++  };
++  const A = pathTo(a);
++  const B = pathTo(b);
++  let i = 0;
++  while (i < A.length && i < B.length && A[i] === B[i]) i++;
++  const place = (path) => {
++    let at = { level: -0.5, id: path[0] ? path[0].id : "" }; // content without a position: above a negative z-index, below 0
++    for (const n of path) {
++      const { position = "static", zIndex, opacity } = n.layout || {};
++      const parent = nodes[n.parentId];
++      const movable = position !== "static" || /flex|grid/.test((parent && parent.layout && parent.layout.display) || "");
++      const z = movable && zIndex && Number.isFinite(parseFloat(zIndex.value)) ? parseFloat(zIndex.value) : null;
++      const transform = transformOf(n);
++      const closed = z !== null || ["fixed", "sticky"].includes(position) || (opacity && parseFloat(opacity.value) < 1)
++        || (transform !== "" && transform !== "none") || (n.effects && n.effects.filter && n.effects.filter.status === "value");
++      if (closed) return { level: z || 0, id: n.id }; // everything inside is drawn at this one place
++      if (position !== "static") at = { level: 0, id: n.id };
++    }
++    return at;
++  };
++  const p = place(A.slice(i));
++  const q = place(B.slice(i));
++  return p.level === q.level ? p.id > q.id : p.level > q.level;
++}
++// absoluteChildren stands in drawing order, from back to front: what lies behind the content of the frame, then what
++// lies on top of it. A child behind the content, a ::before and an ::after also say their place in `order`.
++const contentIn = (id) => {
++  const p = planOf(id);
++  if (!p || p.kind === "skip" || p.kind === "layer") return [];
++  const below = [...(p.order || []), ...absolutesOf(p).map((c) => c.id)].flatMap(contentIn);
++  return p.kind === "frame" ? below : [id, ...below];
++};
++const overlap = (a, b) => {
++  const [p, q] = [childBox(a), childBox(b)];
++  return !!p && !!q && p.x + p.w > q.x + EPS && q.x + q.w > p.x + EPS && p.y + p.h > q.y + EPS && q.y + q.h > p.y + EPS;
++};
++const isPicture = (c) => !!nodes[c.id] && ["img", "picture", "video"].includes(nodes[c.id].tag);
++for (const plan of plans) {
++  for (const list of [plan.absoluteChildren, plan.wrapper && plan.wrapper.absoluteChildren]) {
++    if (!list) continue;
++    const content = (plan.kind === "text" ? [plan.id] : (plan.order || []).flatMap(contentIn)).filter((id) => nodes[id]);
++    const before = list.find((c) => c.id.endsWith("::before"));
++    const after = list.find((c) => c.id.endsWith("::after"));
++    const liesBehind = (c) => {
++      const over = content.filter((id) => overlap(c.id, id));
++      if (!over.length) return !!before && isPicture(c);
++      return over.filter((id) => !drawnAbove(c.id, id)).length > over.length / 2;
++    };
++    const own = list.filter((c) => nodes[c.id]).sort((a, b) => (drawnAbove(a.id, b.id) ? 1 : -1));
++    const behind = own.filter(liesBehind);
++    // The capture holds no z-index of a ::before. Where there is a picture behind the content, it covers that picture.
++    if (before) behind.splice(behind.findLastIndex(isPicture) + 1, 0, before);
++    behind.forEach((c, i) => {
++      c.order = i ? `above ${behind.slice(0, i).map((x) => x.id).join(", ")}, below everything else` : "below every other layer";
++    });
++    if (after) after.order = "above every other layer";
++    list.splice(0, list.length, ...behind, ...own.filter((c) => !behind.includes(c)), ...(after ? [after] : []));
++  }
++}
++
++// Overflow is a setting of its frame. "clip": the node cuts its content off at its edge. "visible": something
++// inside stands outside this box, and is seen there. A frame where neither is true gets no overflow.
++function reach(entry, own) {
++  let r = own;
++  const add = (id, b) => {
++    const child = planOf(id);
++    if (!child || !b) return;
++    const c = reach(child, b);
++    r = { x0: Math.min(r.x0, c.x0), y0: Math.min(r.y0, c.y0), x1: Math.max(r.x1, c.x1), y1: Math.max(r.y1, c.y1) };
++  };
++  const edges = (b) => b && { x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h };
++  for (const id of entry.order || []) add(id, edges(childBox(id)));
++  for (const c of absolutesOf(entry)) {
++    const x = own.x0 + parseFloat(c.left);
++    const y = own.y0 + parseFloat(c.top);
++    add(c.id, edges({ x, y, w: parseFloat(c.width), h: parseFloat(c.height) }));
++  }
++  if (entry.kind !== "frame") return r;
++  if (nodes[entry.id] && clips(nodes[entry.id])) {
++    entry.overflow = "clip";
++    return own;
++  }
++  if (r.x0 < own.x0 - EPS || r.y0 < own.y0 - EPS || r.x1 > own.x1 + EPS || r.y1 > own.y1 + EPS) entry.overflow = "visible";
++  return r;
++}
++const inside = new Set(plans.flatMap((p) => [...(p.order || []), ...absolutesOf(p).map((c) => c.id)]));
++const tops = plans.filter((p) => p.kind !== "skip" && !inside.has(p.id));
++for (const top of tops) {
++  const b = childBox(top.id);
++  if (b) reach(top, { x0: b.x, y0: b.y, x1: b.x + b.w, y1: b.y + b.h });
++}
++
++// --root: a clip digest holds several sections, so keep the entries of this one only.
++let kept = plans;
++let heads = tops;
++if (onlyBelow) {
++  heads = [];
++  const nodesBelow = new Set();
++  const walk = (id, headFound) => {
++    nodesBelow.add(id);
++    const p = planOf(id);
++    const head = !headFound && p && p.kind !== "skip";
++    if (head) heads.push(p);
++    const below = nodes[id] ? childIds(nodes[id]) : (foldedNodes.get(id) && foldedNodes.get(id).childSourceIds) || [];
++    for (const c of below) walk(c, headFound || head);
++  };
++  walk(onlyBelow, false);
++  const ids = new Set();
++  const collect = (p) => {
++    ids.add(p.id);
++    for (const id of [...(p.order || []), ...absolutesOf(p).map((c) => c.id)]) if (planOf(id)) collect(planOf(id));
++  };
++  heads.forEach(collect);
++  kept = plans.filter((p) => ids.has(p.id) || (p.kind === "skip" && nodesBelow.has(p.id)));
++  if (!heads.length) {
++    console.error(`layout-plan.mjs: the plan has no layer below ${onlyBelow}`);
++    process.exit(2);
++  }
++}
++
++// The plan as text: one line per layer in drawing order, with every setting of its entry, so nobody needs a program
++// to read it.
++// Only the keys in NOT_A_SETTING are left out: the line shows them in another way (its name, its place in the tree).
++const NOT_A_SETTING = ["id", "tag", "kind", "name", "order", "absoluteChildren", "rowFrames", "synthetic", "geometry", "notes"];
++const say = (v) => {
++  if (Array.isArray(v)) return v.map(say).join("; ");
++  if (v && typeof v === "object") return Object.entries(v).filter(([k]) => k !== "absoluteChildren").map(([k, x]) => `${k} ${say(x)}`).join(", ");
++  return typeof v === "string" && v === "" ? '""' : String(v);
++};
++function settingsOf(entry, place) {
++  const out = place ? Object.entries(place).filter(([k]) => k !== "id" && k !== "order").map(([k, v]) => `${k} ${v}`) : [];
++  if (place) out.unshift("position absolute");
++  if (place && place.order) out.push(`stands ${place.order}`);
++  for (const [k, v] of Object.entries(entry)) {
++    if (NOT_A_SETTING.includes(k) || (place && place[k] !== undefined)) continue;
++    if (k === "filter") out.push(...Object.entries(v).map(([name, amount]) => `${name} ${amount}`));
++    else if (k === "spacers") out.push(`spacers ${v.map((s) => `${s.size} before ${s.before}`).join(", ")}`);
++    else if (v && typeof v === "object") out.push(`${k} (${say(v)})`);
++    else out.push(`${k} ${say(v)}`);
++  }
++  return out;
++}
++function listOf(entry, depth, place) {
++  const pad = "  ".repeat(depth);
++  const out = [`${pad}${[entry.name, entry.kind, ...settingsOf(entry, place)].join(" | ")}`, ...(entry.notes || []).map((note) => `${pad}  note: ${note}`)];
++  const behind = (c) => /below/.test(c.order || "");
++  const rows = [...absolutesOf(entry).filter(behind), ...(entry.order || []), ...absolutesOf(entry).filter((c) => !behind(c))];
++  for (const row of rows) out.push(...(typeof row === "string" ? listOf(planOf(row), depth + 1) : listOf(planOf(row.id), depth + 1, row)));
++  return out;
++}
++
++const out = { digest: d.component && d.component.id, componentRoot: onlyBelow ? heads[0].id : componentRoot, generatedFrom: "measured geometry (border boxes)", plans: kept };
+ const json = JSON.stringify(out, null, 1);
+-if (outFile) { mkdirSync(dirname(outFile), { recursive: true }); writeFileSync(outFile, json); }
+-else process.stdout.write(json + "\n");
++if (outFile) {
++  const base = outFile.replace(/\.(txt|json)$/, "");
++  const count = kept.filter((p) => p.kind !== "skip").length;
++  const own = onlyBelow && planOf(onlyBelow);
++  const text = [
++    `Plan of ${basename(file)}${onlyBelow ? ` below ${onlyBelow}` : ""}: ${count} ${count === 1 ? "layer" : "layers"}, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.`,
++    ...((own ? own.kind === "skip" : foldedNodes.has(onlyBelow)) ? [`${onlyBelow} itself is no layer: ${own ? own.reason : foldedNodes.get(onlyBelow).reason}.`] : []),
++    ...heads.flatMap((p) => listOf(p, 0)),
++  ];
++  mkdirSync(dirname(base), { recursive: true });
++  writeFileSync(`${base}.txt`, `${text.join("\n")}\n`);
++  writeFileSync(`${base}.json`, json);
++  console.log(text.join("\n"));
++  console.log(`These ${text.length} lines are in ${base}.txt`);
++} else process.stdout.write(json + "\n");

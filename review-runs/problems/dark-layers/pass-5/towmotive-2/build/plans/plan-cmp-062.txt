@@ -1,0 +1,7 @@
+Plan of cmp-062.json: 6 layers, one per line, with every setting of the layer. An indented layer stands inside the layer above it. Inside one frame, a later layer lies on top of an earlier one.
+Card n-000302 | frame | width 349.33px | height auto | padding 0px 0px 0px 0px | layout stack | direction vertical | gap 0px | distribution start | alignment start | overflow clip
+  Photo n-000306 | leaf | position absolute | left 0px | top 0px | width 349.33px | height 320px | stands below every other layer
+  Overlay n-000302::before | layer | position absolute | left 0px | top 0px | width 349.33px | height 320px | stands above n-000306, below everything else | fill linear-gradient(0deg, rgb(0, 0, 0) 10%, rgba(0, 0, 0, 0) 100%) | opacity 0.4
+  Card footer n-000307 | frame | width 349.33px | height 320px | padding 24px 24px 24px 24px | layout stack | direction horizontal | distribution space-between | alignment end | gap undefined
+    Card title n-000310 | text | lines 2 | width 1fr | wrapper (padding 0px 0px 8px 0px, carries the distance from this text to the bottom of the row; the text layer inside carries the type)
+    Button n-000313 | instance | position absolute | left 285.33px | top 256px | width 40px | height 40px | component button | label ""
