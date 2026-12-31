@@ -1,74 +1,108 @@
 {
  "section": "01",
- "title": "Contact",
+ "title": "Zeppelin CAT",
  "width": 390,
- "component": "sKSIT6s8X",
- "primary": "QDhXnj8zX",
- "status": "patchable",
- "liveHeight": null,
- "liveTop": null,
- "patches": 4,
- "extraLayers": [
-  "n-000006",
-  "n-000008",
-  "n-000018",
-  "n-000020",
-  "n-000026"
- ],
- "blockers": [],
- "blocked": [],
- "notes": [],
- "roots": [
+ "component": "NTrZyPtmk",
+ "primary": "EBjk3yzzJ",
+ "status": "partial",
+ "liveHeight": 2065.98,
+ "liveTop": 0,
+ "patches": 6,
+ "extraLayers": [],
+ "blockers": [
   {
-   "root": "cmp-001",
-   "targetDigest": "adhoc/390/adhoc-n-000023.json",
-   "status": "patchable",
-   "patches": [
-    {
-     "node": "n-000023",
-     "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > div > a",
-     "tag": "a",
-     "kind": "hide",
-     "set": {
-      "visible": false
-     },
-     "from": {}
-    }
-   ],
-   "blockers": [],
-   "shown": [],
-   "notes": [],
-   "plan": {
-    "n-000023": {
-     "k": "frame",
-     "o": [
-      "n-000024"
-     ]
-    },
-    "n-000024": {
-     "k": "frame",
-     "o": [
-      "n-000025"
-     ]
-    },
-    "n-000025": {
-     "k": "text",
-     "o": []
-    }
-   },
-   "baseRoot": "n-000023",
-   "live": null,
-   "liveBoxes": {}
+   "root": "clip-01",
+   "node": "n-000018",
+   "why": "kind changes: frame -> instance",
+   "layers": [
+    "n-000018"
+   ]
   },
   {
-   "root": "cmp-021",
-   "targetDigest": "adhoc/390/adhoc-n-000012.json",
-   "status": "patchable",
+   "root": "clip-01",
+   "node": "n-000007",
+   "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+   "layers": [
+    "n-000007"
+   ]
+  }
+ ],
+ "blocked": [
+  "n-000018",
+  "n-000007"
+ ],
+ "notes": [
+  "space below at 390 (1965.98 px) given to this section by guess: neither it nor 04 kept space there at 1440"
+ ],
+ "contentTop": 0,
+ "contentHeight": 100,
+ "padTop": 0,
+ "padBottom": 1965.98,
+ "roots": [
+  {
+   "root": "clip-01",
+   "targetDigest": "../../digest/nesting/zeppelin-cat/390/default/digests/clip-01.json",
+   "status": "partial",
    "patches": [
     {
-     "node": "n-000012",
-     "selector": "html > body > div:nth-of-type(3) > header > div > div > div > ul > li:nth-of-type(1)",
-     "tag": "li",
+     "node": "n-000005",
+     "selector": "html > body > div:nth-of-type(3) > header > div",
+     "tag": "div",
+     "set": {
+      "width": "390px"
+     },
+     "from": {
+      "width": "1440px"
+     }
+    },
+    {
+     "node": "n-000006",
+     "selector": "html > body > div:nth-of-type(3) > header > div > div",
+     "tag": "div",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    },
+    {
+     "node": "n-000008",
+     "selector": "html > body > div:nth-of-type(3) > header > div > div > div > div",
+     "tag": "div",
+     "set": {
+      "width": "1fr"
+     },
+     "from": {
+      "width": "122px"
+     }
+    },
+    {
+     "node": "n-000018",
+     "selector": "html > body > div:nth-of-type(3) > header > div > nav",
+     "tag": "nav",
+     "set": {
+      "width": "390px",
+      "height": "60px"
+     },
+     "from": {
+      "width": "1440px",
+      "height": "auto"
+     }
+    },
+    {
+     "node": "n-000021",
+     "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > a > img",
+     "tag": "img",
+     "kind": "hide",
+     "set": {
+      "visible": false
+     },
+     "from": {}
+    },
+    {
+     "node": "n-000022",
+     "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > div",
+     "tag": "div",
      "kind": "hide",
      "set": {
       "visible": false
@@ -76,94 +110,113 @@
      "from": {}
     }
    ],
-   "blockers": [],
-   "shown": [],
+   "blockers": [
+    {
+     "node": "n-000018",
+     "why": "kind changes: frame -> instance",
+     "layers": [
+      "n-000018"
+     ]
+    },
+    {
+     "node": "n-000007",
+     "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+     "layers": [
+      "n-000007"
+     ]
+    }
+   ],
+   "shown": [
+    "n-000007"
+   ],
    "notes": [],
    "plan": {
-    "n-000012": {
+    "n-000005": {
      "k": "frame",
      "o": [
-      "n-000013"
+      "n-000006",
+      "n-000018"
+     ]
+    },
+    "n-000006": {
+     "k": "frame",
+     "o": [
+      "n-000008",
+      "n-000011"
+     ]
+    },
+    "n-000008": {
+     "k": "text",
+     "o": []
+    },
+    "n-000011": {
+     "k": "frame",
+     "o": [
+      "n-000013",
+      "n-000015",
+      "n-000017"
      ]
     },
     "n-000013": {
      "k": "text",
      "o": []
-    }
-   },
-   "baseRoot": "n-000012",
-   "live": null,
-   "liveBoxes": {}
-  },
-  {
-   "root": "cmp-022",
-   "targetDigest": "adhoc/390/adhoc-n-000014.json",
-   "status": "patchable",
-   "patches": [
-    {
-     "node": "n-000014",
-     "selector": "html > body > div:nth-of-type(3) > header > div > div > div > ul > li:nth-of-type(2)",
-     "tag": "li",
-     "kind": "hide",
-     "set": {
-      "visible": false
-     },
-     "from": {}
-    }
-   ],
-   "blockers": [],
-   "shown": [],
-   "notes": [],
-   "plan": {
-    "n-000014": {
-     "k": "frame",
-     "o": [
-      "n-000015"
-     ]
     },
     "n-000015": {
      "k": "text",
      "o": []
-    }
-   },
-   "baseRoot": "n-000014",
-   "live": null,
-   "liveBoxes": {}
-  },
-  {
-   "root": "cmp-023",
-   "targetDigest": "adhoc/390/adhoc-n-000016.json",
-   "status": "patchable",
-   "patches": [
-    {
-     "node": "n-000016",
-     "selector": "html > body > div:nth-of-type(3) > header > div > div > div > ul > li:nth-of-type(3)",
-     "tag": "li",
-     "kind": "hide",
-     "set": {
-      "visible": false
-     },
-     "from": {}
-    }
-   ],
-   "blockers": [],
-   "shown": [],
-   "notes": [],
-   "plan": {
-    "n-000016": {
-     "k": "frame",
-     "o": [
-      "n-000017"
-     ]
     },
     "n-000017": {
      "k": "text",
      "o": []
+    },
+    "n-000018": {
+     "k": "frame",
+     "o": [
+      "n-000021",
+      "n-000022"
+     ]
+    },
+    "n-000021": {
+     "k": "leaf",
+     "o": []
+    },
+    "n-000022": {
+     "k": "frame",
+     "o": [
+      "n-000053",
+      "n-000061"
+     ]
+    },
+    "n-000053": {
+     "k": "instance",
+     "o": []
+    },
+    "n-000061": {
+     "k": "frame",
+     "o": []
     }
    },
-   "baseRoot": "n-000016",
-   "live": null,
-   "liveBoxes": {}
+   "baseRoot": "n-000005",
+   "live": {
+    "y": 0,
+    "height": 100,
+    "x": 0,
+    "width": 390
+   },
+   "liveBoxes": {
+    "n-000005": [
+     390,
+     100
+    ],
+    "n-000008": [
+     121.59,
+     24.8
+    ],
+    "n-000018": [
+     390,
+     60
+    ]
+   }
   }
  ]
 }

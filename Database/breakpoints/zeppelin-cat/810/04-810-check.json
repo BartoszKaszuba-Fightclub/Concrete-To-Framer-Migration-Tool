@@ -1,8 +1,8 @@
 {
  "section": "04",
  "width": 810,
- "at": "2026-12-22T13:34:43.989Z",
- "pass": true,
+ "at": "2026-12-31T14:28:09.522Z",
+ "pass": false,
  "tolerance": 4,
  "slot": {
   "top": 2037.92,
@@ -11,7 +11,11 @@
   "padTop": 0,
   "padBottom": 0
  },
- "fixFirst": [],
+ "fixFirst": [
+  "n-000448",
+  "n-000461",
+  "n-000474"
+ ],
  "rows": [
   {
    "pid": "root",
@@ -21,26 +25,13 @@
    ],
    "framer": [
     810,
-    1947.83
+    1602.91
    ],
-   "dh": 0.31,
+   "dh": -344.61,
    "dw": 0
   },
   {
-   "pid": "n-000180",
-   "live": [
-    696,
-    1867.52
-   ],
-   "framer": [
-    696,
-    1867.83
-   ],
-   "dh": 0.31,
-   "dw": 0
-  },
-  {
-   "pid": "n-000181",
+   "pid": "n-000443",
    "live": [
     696,
     309.59
@@ -53,86 +44,47 @@
    "dw": 0
   },
   {
-   "pid": "n-000187",
+   "pid": "n-000448",
    "live": [
-    672,
-    477.94
+    696,
+    541.94
    ],
    "framer": [
-    672,
-    478.02
+    696,
+    424
    ],
-   "dh": 0.08,
+   "dh": -117.94,
    "dw": 0
   },
   {
-   "pid": "n-000200",
+   "pid": "n-000461",
    "live": [
-    672,
-    477.94
+    696,
+    541.94
    ],
    "framer": [
-    672,
-    478.02
+    696,
+    429.22
    ],
-   "dh": 0.08,
+   "dh": -112.72,
    "dw": 0
   },
   {
-   "pid": "n-000213",
+   "pid": "n-000474",
    "live": [
-    672,
+    696,
     450.05
    ],
    "framer": [
-    672,
-    450.11
+    696,
+    360
    ],
-   "dh": 0.06,
-   "dw": 0
-  },
-  {
-   "pid": "n-000192",
-   "live": [
-    672,
-    200
-   ],
-   "framer": [
-    672,
-    200
-   ],
-   "dh": 0,
-   "dw": 0
-  },
-  {
-   "pid": "n-000193",
-   "live": [
-    672,
-    253.94
-   ],
-   "framer": [
-    672,
-    254.02
-   ],
-   "dh": 0.08,
-   "dw": 0
-  },
-  {
-   "pid": "n-000205",
-   "live": [
-    672,
-    200
-   ],
-   "framer": [
-    672,
-    200
-   ],
-   "dh": 0,
+   "dh": -90.05,
    "dw": 0
   }
  ],
- "preview": "https://enchanting-whoever-200188--speed-baseline-zeppelin-ca-gpnalbaq5.framer.app/",
- "shown": null,
+ "preview": "https://enchanting-whoever-200188--zeppelin-cat-1440-utl9dhi26.framer.app/",
+ "shown": "Tablet",
  "framerImage": "Database/breakpoints/zeppelin-cat/810/04-810-framer.png",
  "compare": "Database/breakpoints/zeppelin-cat/810/04-810-compare.png",
  "compareParts": [

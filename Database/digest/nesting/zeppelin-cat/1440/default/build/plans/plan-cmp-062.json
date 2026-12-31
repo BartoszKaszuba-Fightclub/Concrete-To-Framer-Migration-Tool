@@ -1,0 +1,132 @@
+{
+ "digest": "cmp-062",
+ "componentRoot": "n-000562",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000562",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1116px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000569",
+    "n-000563"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Card n-000562"
+  },
+  {
+   "id": "n-000563",
+   "tag": "div",
+   "kind": "frame",
+   "width": "558px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 12px 0px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000568"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000563"
+  },
+  {
+   "id": "n-000564",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000566",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000567",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000568",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "534px",
+   "height": "624px",
+   "name": "Photo n-000568"
+  },
+  {
+   "id": "n-000569",
+   "tag": "div",
+   "kind": "frame",
+   "width": "558px",
+   "height": "auto",
+   "notes": [],
+   "padding": "21.38px 12px 21.39px 12px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000570",
+    "n-000572",
+    "n-000573"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "spacers": [
+    {
+     "before": "n-000572",
+     "size": "40px"
+    },
+    {
+     "before": "n-000573",
+     "size": "44px"
+    }
+   ],
+   "alignment": "start",
+   "name": "Content n-000569"
+  },
+  {
+   "id": "n-000570",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 4,
+   "width": "1fr",
+   "name": "Card title n-000570"
+  },
+  {
+   "id": "n-000571",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000572",
+   "tag": "p",
+   "kind": "text",
+   "lines": 7,
+   "width": "1fr",
+   "name": "Card text n-000572"
+  },
+  {
+   "id": "n-000573",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "Onze vacatures",
+   "width": "162.8px",
+   "height": "46px",
+   "name": "Button Onze vacatures n-000573"
+  }
+ ]
+}

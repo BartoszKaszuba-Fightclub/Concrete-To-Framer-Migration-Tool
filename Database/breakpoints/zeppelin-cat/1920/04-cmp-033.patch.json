@@ -1,0 +1,175 @@
+{
+ "organism": "cmp-033",
+ "width": 1920,
+ "status": "partial",
+ "patches": [
+  {
+   "node": "n-000438",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(2)",
+   "tag": "section",
+   "set": {
+    "width": "1920px",
+    "padding": "0px 303.34px 160px 303.33px"
+   },
+   "from": {
+    "width": "1440px",
+    "padding": "0px 255px 160px 255px"
+   }
+  },
+  {
+   "node": "n-000443",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(2) > div > div > div > div > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "1fr",
+    "padding": "0px 12.02px 0px 12px"
+   },
+   "from": {
+    "width": "930px",
+    "padding": "0px 24px 0px 24px"
+   }
+  },
+  {
+   "node": "n-000445",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(2) > div > div > div > div > div:nth-of-type(1) > div:nth-of-type(1) > h2",
+   "tag": "h2",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "429px"
+   }
+  },
+  {
+   "node": "n-000447",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(2) > div > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > p",
+   "tag": "p",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "429px"
+   }
+  },
+  {
+   "node": "n-000448",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(2) > div > div > div > div > div:nth-of-type(2)",
+   "tag": "div",
+   "set": {
+    "width": "1313.33px",
+    "height": "auto"
+   },
+   "from": {
+    "width": "930px",
+    "height": "400px"
+   }
+  },
+  {
+   "node": "n-000461",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(2) > div > div > div > div > div:nth-of-type(3)",
+   "tag": "div",
+   "set": {
+    "width": "1313.33px",
+    "height": "auto"
+   },
+   "from": {
+    "width": "930px",
+    "height": "429.23px"
+   }
+  },
+  {
+   "node": "n-000474",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(2) > div > div > div > div > div:nth-of-type(4)",
+   "tag": "div",
+   "set": {
+    "width": "1313.33px",
+    "height": "auto"
+   },
+   "from": {
+    "width": "930px",
+    "height": "360px"
+   }
+  }
+ ],
+ "blockers": [
+  {
+   "node": "n-000445",
+   "why": "moves out of n-000443 at target width",
+   "layers": [
+    "n-000445",
+    "n-000443"
+   ]
+  },
+  {
+   "node": "n-000447",
+   "why": "moves out of n-000443 at target width",
+   "layers": [
+    "n-000447",
+    "n-000443"
+   ]
+  },
+  {
+   "node": "n-000448",
+   "why": "kind changes: instance -> frame",
+   "layers": [
+    "n-000448"
+   ]
+  },
+  {
+   "node": "n-000461",
+   "why": "kind changes: instance -> frame",
+   "layers": [
+    "n-000461"
+   ]
+  },
+  {
+   "node": "n-000474",
+   "why": "kind changes: instance -> frame",
+   "layers": [
+    "n-000474"
+   ]
+  }
+ ],
+ "shown": [
+  "n-000444",
+  "n-000446",
+  "n-000449",
+  "n-000462",
+  "n-000475"
+ ],
+ "notes": [
+  "n-000450: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+  "n-000463: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+  "n-000476: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)"
+ ],
+ "live": {
+  "n-000438": [
+   1920,
+   1690.38
+  ],
+  "n-000443": [
+   1313.33,
+   192
+  ],
+  "n-000445": [
+   620.66,
+   192
+  ],
+  "n-000447": [
+   620.66,
+   167.34
+  ],
+  "n-000448": [
+   1313.33,
+   446.13
+  ],
+  "n-000461": [
+   1313.33,
+   446.13
+  ],
+  "n-000474": [
+   1313.33,
+   366.13
+  ]
+ }
+}

@@ -1,0 +1,192 @@
+{
+ "organism": "cmp-037",
+ "width": 810,
+ "status": "partial",
+ "patches": [
+  {
+   "node": "n-000591",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(6)",
+   "tag": "section",
+   "set": {
+    "width": "810px",
+    "padding": "80px 69px 112px 69px"
+   },
+   "from": {
+    "width": "1440px",
+    "padding": "160px 162px 160px 162px"
+   }
+  },
+  {
+   "node": "n-000592",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(6) > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "810px",
+    "height": "475.81px",
+    "left": "0px",
+    "top": "0px"
+   },
+   "from": {
+    "width": "1440px",
+    "height": "657.45px"
+   }
+  },
+  {
+   "node": "n-000593",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(6) > div:nth-of-type(1) > div",
+   "tag": "div",
+   "set": {
+    "width": "560px",
+    "height": "475.81px",
+    "opacity": 0.21,
+    "left": "250px",
+    "top": "0px"
+   },
+   "from": {
+    "width": "768px",
+    "height": "657.45px",
+    "opacity": 1
+   }
+  },
+  {
+   "node": "n-000598",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(6) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1)",
+   "tag": "div",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  },
+  {
+   "node": "n-000600",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(6) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div:nth-of-type(1) > h2",
+   "tag": "h2",
+   "set": {
+    "fontSize": "51.13px",
+    "lineHeight": "51.13px"
+   },
+   "from": {
+    "fontSize": "64px",
+    "lineHeight": "64px"
+   }
+  },
+  {
+   "node": "n-000601",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(6) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div:nth-of-type(1) > p:nth-of-type(1)",
+   "tag": "p",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "534px"
+   }
+  },
+  {
+   "node": "n-000603",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(6) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2)",
+   "tag": "div",
+   "set": {
+    "width": "1fr",
+    "padding": "0px 518.72px 0px 0px"
+   },
+   "from": {
+    "width": "534px",
+    "padding": "0px 380.72px 0px 0px"
+   }
+  },
+  {
+   "node": "n-000604",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(6) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div:nth-of-type(2) > a",
+   "tag": "a",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "153.28px"
+   }
+  },
+  {
+   "node": "n-000607",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(6) > div:nth-of-type(2) > div > div > div > div:nth-of-type(2)",
+   "tag": "div",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  }
+ ],
+ "blockers": [
+  {
+   "node": "n-000600",
+   "why": "moves from n-000598 into n-000591 at target width",
+   "layers": [
+    "n-000600",
+    "n-000591"
+   ]
+  },
+  {
+   "node": "n-000601",
+   "why": "moves from n-000598 into n-000591 at target width",
+   "layers": [
+    "n-000601",
+    "n-000591"
+   ]
+  },
+  {
+   "node": "n-000602",
+   "why": "moves from n-000598 into n-000591 at target width",
+   "layers": [
+    "n-000602",
+    "n-000591"
+   ]
+  },
+  {
+   "node": "n-000603",
+   "why": "moves from n-000598 into n-000591 at target width",
+   "layers": [
+    "n-000603",
+    "n-000591"
+   ]
+  }
+ ],
+ "shown": [],
+ "notes": [
+  "n-000591: 1440 spacers hidden, target gap used"
+ ],
+ "live": {
+  "n-000591": [
+   810,
+   475.81
+  ],
+  "n-000592": [
+   810,
+   475.81
+  ],
+  "n-000593": [
+   560,
+   475.81
+  ],
+  "n-000600": [
+   672,
+   102.25
+  ],
+  "n-000601": [
+   672,
+   27.89
+  ],
+  "n-000602": [
+   672,
+   83.67
+  ],
+  "n-000603": [
+   672,
+   46
+  ],
+  "n-000604": [
+   153.28,
+   46
+  ]
+ }
+}

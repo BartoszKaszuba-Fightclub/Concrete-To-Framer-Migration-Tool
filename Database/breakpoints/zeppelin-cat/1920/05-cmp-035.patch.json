@@ -1,0 +1,79 @@
+{
+ "organism": "cmp-035",
+ "width": 1920,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000487",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(3)",
+   "tag": "section",
+   "set": {
+    "width": "1920px",
+    "padding": "0px 172px 160px 172px",
+    "stackDirection": "horizontal"
+   },
+   "from": {
+    "width": "1440px",
+    "padding": "0px 150px 0px 150px",
+    "stackDirection": "vertical"
+   }
+  },
+  {
+   "node": "n-000488",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(3) > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "1920px",
+    "left": "0px",
+    "top": "0px",
+    "height": "784px"
+   },
+   "from": {
+    "width": "1440px"
+   }
+  },
+  {
+   "node": "n-000490",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(3) > div:nth-of-type(2)",
+   "tag": "div",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  },
+  {
+   "node": "n-000489",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(3) > div:nth-of-type(1) > div",
+   "tag": "div",
+   "set": {
+    "left": "1152px",
+    "top": "0px",
+    "width": "768px",
+    "height": "784px"
+   },
+   "from": {},
+   "note": "absolute child"
+  }
+ ],
+ "blockers": [],
+ "shown": [
+  "n-000494",
+  "n-000500"
+ ],
+ "notes": [],
+ "live": {
+  "n-000487": [
+   1920,
+   784
+  ],
+  "n-000488": [
+   1920,
+   784
+  ],
+  "n-000489": [
+   768,
+   784
+  ]
+ }
+}

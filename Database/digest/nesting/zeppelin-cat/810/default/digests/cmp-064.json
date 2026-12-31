@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-064",
     "rootIds": [
-      "n-000349"
+      "n-000611"
     ],
     "type": "molecule"
   },
@@ -34,40 +34,40 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000350"
+        "n-000612"
       ],
-      "id": "n-000349",
+      "id": "n-000611",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000351"
+        "n-000613"
       ],
-      "id": "n-000350",
+      "id": "n-000612",
       "order": 0,
-      "parentId": "n-000349"
+      "parentId": "n-000611"
     },
     {
       "childIds": [
-        "n-000352",
-        "n-000353"
+        "n-000614",
+        "n-000615"
       ],
-      "id": "n-000351",
+      "id": "n-000613",
       "order": 0,
-      "parentId": "n-000350"
+      "parentId": "n-000612"
     },
     {
       "childIds": [],
-      "id": "n-000352",
+      "id": "n-000614",
       "order": 0,
-      "parentId": "n-000351"
+      "parentId": "n-000613"
     },
     {
       "childIds": [],
-      "id": "n-000353",
+      "id": "n-000615",
       "order": 1,
-      "parentId": "n-000351"
+      "parentId": "n-000613"
     }
   ],
   "idStability": "capture-local",
@@ -79,7 +79,7 @@
         "status": "value"
       },
       "label": "Graafmachines",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -88,7 +88,7 @@
         "status": "value"
       },
       "label": "Minigravers",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -97,7 +97,7 @@
         "status": "value"
       },
       "label": "Bulldozers",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -106,7 +106,7 @@
         "status": "value"
       },
       "label": "Wielladers",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -115,7 +115,7 @@
         "status": "value"
       },
       "label": "Overslag machines",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -124,7 +124,7 @@
         "status": "value"
       },
       "label": "Asfalt machines",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -133,7 +133,7 @@
         "status": "value"
       },
       "label": "Schrankladers",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -142,7 +142,7 @@
         "status": "value"
       },
       "label": "Walsen",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -151,7 +151,7 @@
         "status": "value"
       },
       "label": "Elektrische machines",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -160,7 +160,7 @@
         "status": "value"
       },
       "label": "Komptech",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -169,7 +169,7 @@
         "status": "value"
       },
       "label": "McCloskey",
-      "nodeId": "n-000350"
+      "nodeId": "n-000612"
     },
     {
       "destination": {
@@ -178,14 +178,14 @@
         "status": "value"
       },
       "label": "Modellen",
-      "nodeId": "n-000351"
+      "nodeId": "n-000613"
     }
   ],
   "nodes": {
-    "n-000349": {
+    "n-000611": {
       "assetIds": [],
       "children": [
-        "n-000350"
+        "n-000612"
       ],
       "effects": {
         "status": "empty"
@@ -197,7 +197,7 @@
         "x": 57,
         "y": 7490.92
       },
-      "id": "n-000349",
+      "id": "n-000611",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -219,7 +219,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000349",
+      "sourceId": "n-000611",
       "styles": {
         "border": {
           "colourRefs": {
@@ -403,17 +403,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000352",
+            "nodeId": "n-000614",
             "text": "Modellen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000350": {
+    "n-000612": {
       "assetIds": [],
       "children": [
-        "n-000351"
+        "n-000613"
       ],
       "effects": {
         "status": "empty"
@@ -425,7 +425,7 @@
         "x": 69,
         "y": 7490.92
       },
-      "id": "n-000350",
+      "id": "n-000612",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -442,12 +442,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000349",
+      "parentId": "n-000611",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000350",
+      "sourceId": "n-000612",
       "styles": {
         "border": {
           "colourRefs": {
@@ -631,18 +631,18 @@
         },
         "runs": [
           {
-            "nodeId": "n-000352",
+            "nodeId": "n-000614",
             "text": "Modellen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000351": {
+    "n-000613": {
       "assetIds": [],
       "children": [
-        "n-000352",
-        "n-000353"
+        "n-000614",
+        "n-000615"
       ],
       "effects": {
         "status": "empty"
@@ -654,7 +654,7 @@
         "x": 69,
         "y": 7502.92
       },
-      "id": "n-000351",
+      "id": "n-000613",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -671,12 +671,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000350",
+      "parentId": "n-000612",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000351",
+      "sourceId": "n-000613",
       "styles": {
         "border": {
           "colourRefs": {
@@ -860,14 +860,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000352",
+            "nodeId": "n-000614",
             "text": "Modellen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000352": {
+    "n-000614": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -880,7 +880,7 @@
         "x": 69,
         "y": 7502.92
       },
-      "id": "n-000352",
+      "id": "n-000614",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -897,12 +897,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000351",
+      "parentId": "n-000613",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000352",
+      "sourceId": "n-000614",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1086,14 +1086,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000352",
+            "nodeId": "n-000614",
             "text": "Modellen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000353": {
+    "n-000615": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1110,7 +1110,7 @@
         "x": 731,
         "y": 7506.92
       },
-      "id": "n-000353",
+      "id": "n-000615",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1127,7 +1127,7 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000351",
+      "parentId": "n-000613",
       "pseudos": {
         "elements": {
           "::before": {
@@ -1180,7 +1180,7 @@
         "status": "value"
       },
       "role": "node",
-      "sourceId": "n-000353",
+      "sourceId": "n-000615",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1371,110 +1371,110 @@
     "omitted": [
       {
         "reason": "display-none",
-        "sourceId": "n-000354"
+        "sourceId": "n-000616"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000355"
+        "sourceId": "n-000617"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000356"
+        "sourceId": "n-000618"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000357"
+        "sourceId": "n-000619"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000358"
+        "sourceId": "n-000620"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000359"
+        "sourceId": "n-000621"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000360"
+        "sourceId": "n-000622"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000361"
+        "sourceId": "n-000623"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000362"
+        "sourceId": "n-000624"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000363"
+        "sourceId": "n-000625"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000364"
+        "sourceId": "n-000626"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000365"
+        "sourceId": "n-000627"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000366"
+        "sourceId": "n-000628"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000367"
+        "sourceId": "n-000629"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000368"
+        "sourceId": "n-000630"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000369"
+        "sourceId": "n-000631"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000370"
+        "sourceId": "n-000632"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000371"
+        "sourceId": "n-000633"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000372"
+        "sourceId": "n-000634"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000373"
+        "sourceId": "n-000635"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000374"
+        "sourceId": "n-000636"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000375"
+        "sourceId": "n-000637"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000376"
+        "sourceId": "n-000638"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000377"
+        "sourceId": "n-000639"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000378"
+        "sourceId": "n-000640"
       }
     ],
     "roots": [
       {
-        "nodeId": "n-000349",
+        "nodeId": "n-000611",
         "sourceIds": [
-          "n-000349"
+          "n-000611"
         ]
       }
     ]
@@ -1628,7 +1628,7 @@
       "id": "typography.0003",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

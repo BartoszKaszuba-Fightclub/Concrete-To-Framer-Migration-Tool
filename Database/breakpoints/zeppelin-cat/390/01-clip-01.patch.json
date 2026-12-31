@@ -1,0 +1,99 @@
+{
+ "organism": "clip-01",
+ "width": 390,
+ "status": "partial",
+ "patches": [
+  {
+   "node": "n-000005",
+   "selector": "html > body > div:nth-of-type(3) > header > div",
+   "tag": "div",
+   "set": {
+    "width": "390px"
+   },
+   "from": {
+    "width": "1440px"
+   }
+  },
+  {
+   "node": "n-000006",
+   "selector": "html > body > div:nth-of-type(3) > header > div > div",
+   "tag": "div",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  },
+  {
+   "node": "n-000008",
+   "selector": "html > body > div:nth-of-type(3) > header > div > div > div > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "122px"
+   }
+  },
+  {
+   "node": "n-000018",
+   "selector": "html > body > div:nth-of-type(3) > header > div > nav",
+   "tag": "nav",
+   "set": {
+    "width": "390px",
+    "height": "60px"
+   },
+   "from": {
+    "width": "1440px",
+    "height": "auto"
+   }
+  },
+  {
+   "node": "n-000021",
+   "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > a > img",
+   "tag": "img",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  },
+  {
+   "node": "n-000022",
+   "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > div",
+   "tag": "div",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  }
+ ],
+ "blockers": [
+  {
+   "node": "n-000018",
+   "why": "kind changes: frame -> instance",
+   "layers": [
+    "n-000018"
+   ]
+  }
+ ],
+ "shown": [
+  "n-000007"
+ ],
+ "notes": [],
+ "live": {
+  "n-000005": [
+   390,
+   100
+  ],
+  "n-000008": [
+   121.59,
+   24.8
+  ],
+  "n-000018": [
+   390,
+   60
+  ]
+ }
+}

@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-075",
     "rootIds": [
-      "n-000541"
+      "n-000803"
     ],
     "type": "molecule"
   },
@@ -34,71 +34,71 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000543"
+        "n-000805"
       ],
-      "id": "n-000541",
+      "id": "n-000803",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000544"
+        "n-000806"
       ],
-      "id": "n-000543",
+      "id": "n-000805",
       "order": 0,
-      "parentId": "n-000541"
+      "parentId": "n-000803"
     },
     {
       "childIds": [
-        "n-000545",
-        "n-000547",
-        "n-000549"
+        "n-000807",
+        "n-000809",
+        "n-000811"
       ],
-      "id": "n-000544",
+      "id": "n-000806",
       "order": 0,
-      "parentId": "n-000543"
+      "parentId": "n-000805"
     },
     {
       "childIds": [
-        "n-000546"
+        "n-000808"
       ],
-      "id": "n-000545",
+      "id": "n-000807",
       "order": 0,
-      "parentId": "n-000544"
+      "parentId": "n-000806"
     },
     {
       "childIds": [],
-      "id": "n-000546",
+      "id": "n-000808",
       "order": 0,
-      "parentId": "n-000545"
+      "parentId": "n-000807"
     },
     {
       "childIds": [
-        "n-000548"
+        "n-000810"
       ],
-      "id": "n-000547",
+      "id": "n-000809",
       "order": 1,
-      "parentId": "n-000544"
+      "parentId": "n-000806"
     },
     {
       "childIds": [],
-      "id": "n-000548",
+      "id": "n-000810",
       "order": 0,
-      "parentId": "n-000547"
+      "parentId": "n-000809"
     },
     {
       "childIds": [
-        "n-000550"
+        "n-000812"
       ],
-      "id": "n-000549",
+      "id": "n-000811",
       "order": 2,
-      "parentId": "n-000544"
+      "parentId": "n-000806"
     },
     {
       "childIds": [],
-      "id": "n-000550",
+      "id": "n-000812",
       "order": 0,
-      "parentId": "n-000549"
+      "parentId": "n-000811"
     }
   ],
   "idStability": "capture-local",
@@ -110,7 +110,7 @@
         "status": "value"
       },
       "label": "Zeppelin Power Netherlands",
-      "nodeId": "n-000546"
+      "nodeId": "n-000808"
     },
     {
       "destination": {
@@ -119,7 +119,7 @@
         "status": "value"
       },
       "label": "Zeppelin Equipment Norway",
-      "nodeId": "n-000548"
+      "nodeId": "n-000810"
     },
     {
       "destination": {
@@ -128,14 +128,14 @@
         "status": "value"
       },
       "label": "Zeppelin Power Norway",
-      "nodeId": "n-000550"
+      "nodeId": "n-000812"
     }
   ],
   "nodes": {
-    "n-000541": {
+    "n-000803": {
       "assetIds": [],
       "children": [
-        "n-000543"
+        "n-000805"
       ],
       "effects": {
         "status": "empty"
@@ -147,7 +147,7 @@
         "x": 57,
         "y": 8337.61
       },
-      "id": "n-000541",
+      "id": "n-000803",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -169,7 +169,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000541",
+      "sourceId": "n-000803",
       "styles": {
         "border": {
           "colourRefs": {
@@ -353,27 +353,27 @@
         },
         "runs": [
           {
-            "nodeId": "n-000546",
+            "nodeId": "n-000808",
             "text": "Zeppelin Power Netherlands",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000548",
+            "nodeId": "n-000810",
             "text": "Zeppelin Equipment Norway",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000550",
+            "nodeId": "n-000812",
             "text": "Zeppelin Power Norway",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000543": {
+    "n-000805": {
       "assetIds": [],
       "children": [
-        "n-000544"
+        "n-000806"
       ],
       "effects": {
         "status": "empty"
@@ -385,7 +385,7 @@
         "x": 69,
         "y": 8337.61
       },
-      "id": "n-000543",
+      "id": "n-000805",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -402,12 +402,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000541",
+      "parentId": "n-000803",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000543",
+      "sourceId": "n-000805",
       "styles": {
         "border": {
           "colourRefs": {
@@ -591,29 +591,29 @@
         },
         "runs": [
           {
-            "nodeId": "n-000546",
+            "nodeId": "n-000808",
             "text": "Zeppelin Power Netherlands",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000548",
+            "nodeId": "n-000810",
             "text": "Zeppelin Equipment Norway",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000550",
+            "nodeId": "n-000812",
             "text": "Zeppelin Power Norway",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000544": {
+    "n-000806": {
       "assetIds": [],
       "children": [
-        "n-000545",
-        "n-000547",
-        "n-000549"
+        "n-000807",
+        "n-000809",
+        "n-000811"
       ],
       "effects": {
         "status": "empty"
@@ -625,7 +625,7 @@
         "x": 69,
         "y": 8337.61
       },
-      "id": "n-000544",
+      "id": "n-000806",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -642,12 +642,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000543",
+      "parentId": "n-000805",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000544",
+      "sourceId": "n-000806",
       "styles": {
         "border": {
           "colourRefs": {
@@ -829,27 +829,27 @@
         },
         "runs": [
           {
-            "nodeId": "n-000546",
+            "nodeId": "n-000808",
             "text": "Zeppelin Power Netherlands",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000548",
+            "nodeId": "n-000810",
             "text": "Zeppelin Equipment Norway",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000550",
+            "nodeId": "n-000812",
             "text": "Zeppelin Power Norway",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000545": {
+    "n-000807": {
       "assetIds": [],
       "children": [
-        "n-000546"
+        "n-000808"
       ],
       "effects": {
         "status": "empty"
@@ -861,7 +861,7 @@
         "x": 100.09,
         "y": 8337.61
       },
-      "id": "n-000545",
+      "id": "n-000807",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -878,12 +878,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000544",
+      "parentId": "n-000806",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000545",
+      "sourceId": "n-000807",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1064,14 +1064,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000546",
+            "nodeId": "n-000808",
             "text": "Zeppelin Power Netherlands",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000546": {
+    "n-000808": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1084,7 +1084,7 @@
         "x": 100.09,
         "y": 8337.61
       },
-      "id": "n-000546",
+      "id": "n-000808",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1101,12 +1101,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000545",
+      "parentId": "n-000807",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000546",
+      "sourceId": "n-000808",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1289,17 +1289,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000546",
+            "nodeId": "n-000808",
             "text": "Zeppelin Power Netherlands",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000547": {
+    "n-000809": {
       "assetIds": [],
       "children": [
-        "n-000548"
+        "n-000810"
       ],
       "effects": {
         "status": "empty"
@@ -1311,7 +1311,7 @@
         "x": 320.64,
         "y": 8337.61
       },
-      "id": "n-000547",
+      "id": "n-000809",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -1328,12 +1328,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000544",
+      "parentId": "n-000806",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000547",
+      "sourceId": "n-000809",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1514,14 +1514,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000548",
+            "nodeId": "n-000810",
             "text": "Zeppelin Equipment Norway",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000548": {
+    "n-000810": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1534,7 +1534,7 @@
         "x": 320.64,
         "y": 8337.61
       },
-      "id": "n-000548",
+      "id": "n-000810",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1551,12 +1551,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000547",
+      "parentId": "n-000809",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000548",
+      "sourceId": "n-000810",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1739,17 +1739,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000548",
+            "nodeId": "n-000810",
             "text": "Zeppelin Equipment Norway",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000549": {
+    "n-000811": {
       "assetIds": [],
       "children": [
-        "n-000550"
+        "n-000812"
       ],
       "effects": {
         "status": "empty"
@@ -1761,7 +1761,7 @@
         "x": 540.17,
         "y": 8337.61
       },
-      "id": "n-000549",
+      "id": "n-000811",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -1778,12 +1778,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000544",
+      "parentId": "n-000806",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000549",
+      "sourceId": "n-000811",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1964,14 +1964,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000550",
+            "nodeId": "n-000812",
             "text": "Zeppelin Power Norway",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000550": {
+    "n-000812": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1984,7 +1984,7 @@
         "x": 540.17,
         "y": 8337.61
       },
-      "id": "n-000550",
+      "id": "n-000812",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -2001,12 +2001,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000549",
+      "parentId": "n-000811",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000550",
+      "sourceId": "n-000812",
       "styles": {
         "border": {
           "colourRefs": {
@@ -2189,7 +2189,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000550",
+            "nodeId": "n-000812",
             "text": "Zeppelin Power Norway",
             "typographyRef": "typography.0002"
           }
@@ -2201,18 +2201,18 @@
     "folded": [
       {
         "childSourceIds": [
-          "n-000543"
+          "n-000805"
         ],
         "reason": "wrapper-without-effect",
-        "sourceId": "n-000542"
+        "sourceId": "n-000804"
       }
     ],
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000541",
+        "nodeId": "n-000803",
         "sourceIds": [
-          "n-000541"
+          "n-000803"
         ]
       }
     ]
@@ -2366,7 +2366,7 @@
       "id": "typography.0003",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

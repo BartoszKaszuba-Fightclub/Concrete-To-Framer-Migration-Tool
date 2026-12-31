@@ -1,0 +1,118 @@
+{
+ "organism": "clip-01",
+ "width": 810,
+ "status": "partial",
+ "patches": [
+  {
+   "node": "n-000005",
+   "selector": "html > body > div:nth-of-type(3) > header > div",
+   "tag": "div",
+   "set": {
+    "width": "810px"
+   },
+   "from": {
+    "width": "1440px"
+   }
+  },
+  {
+   "node": "n-000006",
+   "selector": "html > body > div:nth-of-type(3) > header > div > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr",
+    "padding": "7.59px 627.41px 7.61px 61px",
+    "gap": "0px",
+    "stackDirection": "vertical"
+   },
+   "from": {
+    "width": "1440px",
+    "padding": "11.59px 166px 11.61px 166px",
+    "gap": "739.44px",
+    "stackDirection": "horizontal"
+   }
+  },
+  {
+   "node": "n-000008",
+   "selector": "html > body > div:nth-of-type(3) > header > div > div > div > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "122px"
+   }
+  },
+  {
+   "node": "n-000011",
+   "selector": "html > body > div:nth-of-type(3) > header > div > div > div > ul",
+   "tag": "ul",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  },
+  {
+   "node": "n-000018",
+   "selector": "html > body > div:nth-of-type(3) > header > div > nav",
+   "tag": "nav",
+   "set": {
+    "width": "810px",
+    "height": "60px"
+   },
+   "from": {
+    "width": "1440px",
+    "height": "auto"
+   }
+  },
+  {
+   "node": "n-000021",
+   "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > a > img",
+   "tag": "img",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  },
+  {
+   "node": "n-000022",
+   "selector": "html > body > div:nth-of-type(3) > header > div > nav > div > div",
+   "tag": "div",
+   "kind": "hide",
+   "set": {
+    "visible": false
+   },
+   "from": {}
+  }
+ ],
+ "blockers": [
+  {
+   "node": "n-000018",
+   "why": "kind changes: frame -> instance",
+   "layers": [
+    "n-000018"
+   ]
+  }
+ ],
+ "shown": [],
+ "notes": [],
+ "live": {
+  "n-000005": [
+   810,
+   100
+  ],
+  "n-000006": [
+   810,
+   40
+  ],
+  "n-000008": [
+   121.59,
+   24.8
+  ],
+  "n-000018": [
+   810,
+   60
+  ]
+ }
+}

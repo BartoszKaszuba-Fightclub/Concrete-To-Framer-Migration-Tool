@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-050",
     "rootIds": [
-      "n-000253"
+      "n-000515"
     ],
     "type": "molecule"
   },
@@ -34,26 +34,26 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000255"
+        "n-000517"
       ],
-      "id": "n-000253",
+      "id": "n-000515",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000255",
+      "id": "n-000517",
       "order": 0,
-      "parentId": "n-000253"
+      "parentId": "n-000515"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000253": {
+    "n-000515": {
       "assetIds": [],
       "children": [
-        "n-000255"
+        "n-000517"
       ],
       "effects": {
         "status": "empty"
@@ -65,7 +65,7 @@
         "x": 12,
         "y": 5434.8
       },
-      "id": "n-000253",
+      "id": "n-000515",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -87,7 +87,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000253",
+      "sourceId": "n-000515",
       "styles": {
         "border": {
           "colourRefs": {
@@ -271,14 +271,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000255",
+            "nodeId": "n-000517",
             "text": " Wat vraagt uw bouwplaats vandaag? ",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000255": {
+    "n-000517": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -291,7 +291,7 @@
         "x": 24,
         "y": 5434.8
       },
-      "id": "n-000255",
+      "id": "n-000517",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -308,12 +308,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000253",
+      "parentId": "n-000515",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000255",
+      "sourceId": "n-000517",
       "styles": {
         "border": {
           "colourRefs": {
@@ -497,7 +497,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000255",
+            "nodeId": "n-000517",
             "text": " Wat vraagt uw bouwplaats vandaag? ",
             "typographyRef": "typography.0001"
           }
@@ -509,18 +509,18 @@
     "folded": [
       {
         "childSourceIds": [
-          "n-000255"
+          "n-000517"
         ],
         "reason": "wrapper-without-effect",
-        "sourceId": "n-000254"
+        "sourceId": "n-000516"
       }
     ],
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000253",
+        "nodeId": "n-000515",
         "sourceIds": [
-          "n-000253"
+          "n-000515"
         ]
       }
     ]
@@ -592,7 +592,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

@@ -1,0 +1,63 @@
+{
+ "digest": "cmp-032",
+ "componentRoot": "n-000071",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000070",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000071",
+   "tag": "div",
+   "kind": "frame",
+   "width": "538px",
+   "height": "auto",
+   "notes": [],
+   "padding": "24px 24px 50px 24px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000074",
+    "n-000075"
+   ],
+   "gap": "24px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000071"
+  },
+  {
+   "id": "n-000072",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000073",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000074",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Text n-000074"
+  },
+  {
+   "id": "n-000075",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "Account aanmaken",
+   "width": "234px",
+   "height": "53.38px",
+   "name": "Button Account aanmaken n-000075"
+  }
+ ]
+}

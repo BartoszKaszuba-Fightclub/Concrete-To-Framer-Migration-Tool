@@ -8,25 +8,8 @@
 //   Keys "n-000123:text" patch the text label inside a button frame. Keys "name:Background" patch a layer that has no plan id, by its layer name.
 //   { $order: ["n-000069", "n-000070"] } puts the children of that layer in this order (a replica may reorder, never move to another parent).
 const FIX = {
-  // seeded from 810
-  "name:Machines die het verschil maken": { stackDirection: "vertical", gap: "0px", padding: "0px 12px 58px 12px" },
-  "n-000134": { width: "1fr", stackDirection: "vertical", gap: "0px" },
-  "n-000135": { width: "1fr", padding: "0px" },
-  "n-000136": { width: "1fr", fontSize: "37.27px", lineHeight: "37.27px" },
-  "n-000137": { width: "1fr", padding: "0px 12px 16px 12px" },
-  "n-000138": { width: "1fr", fontSize: "18px", lineHeight: "27.9px" },
-  "n-000139": { width: "1fr", stackDirection: "vertical", gap: "24px" },
-  "n-000146": { padding: "129.3px 16px 16px 16px" },
-  "n-000147": { width: "auto" },
-  "n-000149": { width: "auto" },
-  "n-000158": { padding: "129.3px 16px 16px 16px" },
-  "n-000159": { width: "auto" },
-  "n-000161": { width: "auto" },
-  "n-000170": { padding: "129.3px 16px 16px 16px" },
-  "n-000171": { width: "auto" },
-  "n-000173": { width: "auto" },
 }
-const DATA = {"primary":"WC4V_hkxc","width":"390px","left":"-3420px","name":"Phone","roots":[{"capture":"n-000140","plan":{"n-000140":{"k":"frame","o":["n-000141"]},"n-000141":{"k":"frame","o":["n-000142","n-000146"]},"n-000142":{"k":"frame","o":[]},"n-000145":{"k":"leaf","o":[]},"n-000146":{"k":"frame","o":["n-000147","n-000148","n-000149"]},"n-000147":{"k":"text","o":[]},"n-000148":{"k":"text","o":[]},"n-000149":{"k":"frame","o":["n-000150"]},"n-000150":{"k":"frame","o":["n-000151"]},"n-000151":{"k":"text","o":[]}}},{"capture":"n-000152","plan":{"n-000152":{"k":"frame","o":["n-000153"]},"n-000153":{"k":"frame","o":["n-000154","n-000158"]},"n-000154":{"k":"frame","o":[]},"n-000157":{"k":"leaf","o":[]},"n-000158":{"k":"frame","o":["n-000159","n-000160","n-000161"]},"n-000159":{"k":"text","o":[]},"n-000160":{"k":"text","o":[]},"n-000161":{"k":"frame","o":["n-000162"]},"n-000162":{"k":"frame","o":["n-000163"]},"n-000163":{"k":"text","o":[]}}},{"capture":"n-000164","plan":{"n-000164":{"k":"frame","o":["n-000165"]},"n-000165":{"k":"frame","o":["n-000166","n-000170"]},"n-000166":{"k":"frame","o":[]},"n-000169":{"k":"leaf","o":[]},"n-000170":{"k":"frame","o":["n-000171","n-000172","n-000173"]},"n-000171":{"k":"text","o":[]},"n-000172":{"k":"text","o":[]},"n-000173":{"k":"frame","o":["n-000174"]},"n-000174":{"k":"frame","o":["n-000175"]},"n-000175":{"k":"text","o":[]}}}],"patch":{"n-000140":{"width":"366px"},"n-000141":{"width":"1fr"},"n-000142":{"width":"1fr"},"n-000145":{"width":"342px","height":"240px","left":"0px","top":"0px"},"n-000146":{"width":"1fr","padding":"129.3px 112.64px 16px 16px","gap":"24px"},"n-000147":{"width":"179px","fontSize":"24.71px","lineHeight":"24.71px"},"n-000148":{"visible":false},"n-000149":{"width":"1fr"},"n-000150":{"width":"1fr"},"n-000152":{"width":"366px"},"n-000153":{"width":"1fr"},"n-000154":{"width":"1fr"},"n-000157":{"width":"342px","height":"240px","left":"0px","top":"0px"},"n-000158":{"width":"1fr","padding":"129.3px 149.83px 16px 16px","gap":"24px"},"n-000159":{"width":"124px","fontSize":"24.71px","lineHeight":"24.71px"},"n-000160":{"visible":false},"n-000161":{"width":"1fr"},"n-000162":{"width":"1fr"},"n-000164":{"width":"366px"},"n-000165":{"width":"1fr"},"n-000166":{"width":"1fr"},"n-000169":{"width":"342px","height":"240px","left":"0px","top":"0px"},"n-000170":{"width":"1fr","padding":"129.3px 149.03px 16px 16px","gap":"24px"},"n-000171":{"width":"123px","fontSize":"24.71px","lineHeight":"24.71px"},"n-000172":{"visible":false},"n-000173":{"width":"1fr"},"n-000174":{"width":"1fr"}},"extra":[],"height":null,"primaryStack":{"stackDirection":"vertical","gap":"24px","padding":"208px 12px 80px 12px","height":"auto"},"owns":true,"shots":["n-000141","n-000153","n-000165","n-000142","n-000146","n-000154","n-000158","n-000166"]}
+const DATA = {"primary":"TsjyqRx6x","width":"390px","left":"-3420px","name":"Phone","roots":[],"patch":{},"extra":[],"height":null,"primaryStack":null,"owns":false,"shots":[]}
 const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
 // The capture id in a layer name: "n-000123 Title", "cmp-030 n-000041", "n-000252/row1", "n-000123-text".

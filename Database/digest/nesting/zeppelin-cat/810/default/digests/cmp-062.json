@@ -11,7 +11,7 @@
         "status": "value",
         "value": "778"
       },
-      "nodeId": "n-000331",
+      "nodeId": "n-000593",
       "originalUrl": "https://www.zeppelin-cat.nl/packages/enorm_blackbox/themes/enorm/dist/images/container-decoration-black-Bphc4Ant.svg",
       "usablePath": {
         "status": "value",
@@ -39,7 +39,7 @@
   "component": {
     "id": "cmp-062",
     "rootIds": [
-      "n-000330"
+      "n-000592"
     ],
     "type": "molecule"
   },
@@ -53,26 +53,26 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000331"
+        "n-000593"
       ],
-      "id": "n-000330",
+      "id": "n-000592",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000331",
+      "id": "n-000593",
       "order": 0,
-      "parentId": "n-000330"
+      "parentId": "n-000592"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000330": {
+    "n-000592": {
       "assetIds": [],
       "children": [
-        "n-000331"
+        "n-000593"
       ],
       "effects": {
         "status": "empty"
@@ -84,7 +84,7 @@
         "x": 0,
         "y": 6967.11
       },
-      "id": "n-000330",
+      "id": "n-000592",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -106,7 +106,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000330",
+      "sourceId": "n-000592",
       "styles": {
         "border": {
           "colourRefs": {
@@ -291,7 +291,7 @@
         "runs": []
       }
     },
-    "n-000331": {
+    "n-000593": {
       "assetIds": [
         "asset.0001"
       ],
@@ -306,7 +306,7 @@
         "x": 250,
         "y": 6967.11
       },
-      "id": "n-000331",
+      "id": "n-000593",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -323,12 +323,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000330",
+      "parentId": "n-000592",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000331",
+      "sourceId": "n-000593",
       "styles": {
         "border": {
           "colourRefs": {
@@ -519,9 +519,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000330",
+        "nodeId": "n-000592",
         "sourceIds": [
-          "n-000330"
+          "n-000592"
         ]
       }
     ]
@@ -573,7 +573,7 @@
       "id": "typography.0001",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

@@ -9,12 +9,10 @@
 //   { $order: ["n-000069", "n-000070"] } puts the children of that layer in this order (a replica may reorder, never move to another parent).
 const FIX = {
   // seeded from 810
-  "n-000309": { padding: "0px 0px 0px 0px" },
-  "n-000311": { padding: "0px 0px 0px 0px", width: "1fr" },
-  "name:n-000311 Onze vacatures": { width: "1fr" },
-  "n-000308": { fontName: "Oswald", fontWeight: 700, fontSize: "37.27px", lineHeight: "37.27px" }
+  "n-000558": { padding: "80px 12px 80px 12px" },
+  "n-000562": { width: "1fr", height: "auto", stackDirection: "vertical" }
 }
-const DATA = {"primary":"lGXSX1exU","width":"390px","left":"-3420px","name":"Phone","roots":[{"capture":"n-000300","plan":{"n-000300":{"k":"frame","o":["n-000307","n-000301"]},"n-000301":{"k":"frame","o":["n-000302"]},"n-000302":{"k":"frame","o":["n-000306"]},"n-000306":{"k":"leaf","o":[]},"n-000307":{"k":"frame","o":["n-000308","n-000309","n-000311"]},"n-000308":{"k":"text","o":[]},"n-000309":{"k":"frame","o":["n-000310"]},"n-000310":{"k":"text","o":[]},"n-000311":{"k":"frame","o":["n-000312"]},"n-000312":{"k":"frame","o":["n-000313"]},"n-000313":{"k":"text","o":[]}}}],"patch":{"n-000300":{"width":"366px","stackDirection":"vertical"},"n-000301":{"width":"1fr"},"n-000302":{"width":"1fr"},"n-000306":{"width":"1fr","height":"272px"},"spacer:n-000309":{"visible":false},"spacer:n-000311":{"visible":false},"n-000307":{"width":"1fr","padding":"0px 12px 32px 12px","gap":"31.99px"},"n-000308":{"fontSize":"37.27px","lineHeight":"37.27px"},"n-000309":{"width":"1fr"},"n-000311":{"width":"1fr"},"n-000312":{"width":"1fr","padding":"8px 109.61px 8px 109.59px"}},"extra":[],"height":null,"primaryStack":{"padding":"80px 12px 80px 12px","height":"auto"},"owns":true,"shots":["n-000307","n-000306"]}
+const DATA = {"primary":"jUK08sgmA","width":"390px","left":"-3420px","name":"Phone","roots":[],"patch":{},"extra":[],"height":null,"primaryStack":null,"owns":false,"shots":[]}
 const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
 // The capture id in a layer name: "n-000123 Title", "cmp-030 n-000041", "n-000252/row1", "n-000123-text".

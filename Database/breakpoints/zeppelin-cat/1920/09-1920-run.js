@@ -8,12 +8,12 @@
 //   Keys "n-000123:text" patch the text label inside a button frame. Keys "name:Background" patch a layer that has no plan id, by its layer name.
 //   { $order: ["n-000069", "n-000070"] } puts the children of that layer in this order (a replica may reorder, never move to another parent).
 const FIX = {
-  "n-000336": { width: "788px", height: "309.56px" },
-  "n-000345": { width: "788px" },
-  "n-000338": { width: "764px" },
-  "n-000340": { width: "640px" }
+  "n-000598": { width: "788px" },
+  "n-000607": { width: "788px" },
+  "n-000603": { padding: "24px 610.72px 0px 0px" },
+  "n-000600": { width: "560px" }
 }
-const DATA = {"primary":"GHEDmPegX","width":"1920px","left":"-2020px","name":"Wide","roots":[{"capture":"n-000329","plan":{"n-000329":{"k":"frame","o":["n-000332"]},"n-000330":{"k":"frame","o":[]},"n-000331":{"k":"leaf","o":[]},"n-000332":{"k":"frame","o":["n-000333"]},"n-000333":{"k":"frame","o":["n-000334"]},"n-000334":{"k":"frame","o":["n-000335"]},"n-000335":{"k":"frame","o":["n-000336","n-000345"]},"n-000336":{"k":"frame","o":["n-000338","n-000339","n-000340","n-000341"]},"n-000338":{"k":"text","o":[]},"n-000339":{"k":"leaf","o":[]},"n-000340":{"k":"text","o":[]},"n-000341":{"k":"frame","o":["n-000342"]},"n-000342":{"k":"frame","o":["n-000343"]},"n-000343":{"k":"frame","o":["n-000344"]},"n-000344":{"k":"text","o":[]},"n-000345":{"k":"leaf","o":[]}}}],"patch":{"n-000329":{"width":"1920px","padding":"0px 160px 0px 160px"},"n-000330":{"width":"1920px","height":"629.56px","left":"0px","top":"0px"},"n-000331":{"height":"629.56px","left":"1152px","top":"0px","width":"768px"},"n-000332":{"width":"1fr"},"n-000333":{"width":"1fr"},"n-000334":{"width":"1fr"},"n-000335":{"width":"1fr"},"n-000336":{"width":"1fr"},"n-000339":{"width":"1fr"},"n-000341":{"width":"1fr","padding":"0px 610.72px 0px 0px"},"n-000342":{"width":"1fr"},"n-000343":{"width":"1fr"},"n-000345":{"width":"1fr","height":"309.56px"}},"extra":[],"height":null,"primaryStack":{"padding":"0px 0px 0px 0px","height":"auto"},"owns":false,"shots":["n-000335","n-000336","n-000345","n-000339"]}
+const DATA = {"primary":"MqFsHo7Ws","width":"1920px","left":"-2020px","name":"Wide","roots":[{"capture":"n-000591","plan":{"n-000591":{"k":"frame","o":["n-000598","n-000607"]},"n-000592":{"k":"frame","o":[]},"n-000593":{"k":"leaf","o":[]},"n-000598":{"k":"frame","o":["n-000600","n-000601","n-000602","n-000603"]},"n-000600":{"k":"text","o":[]},"n-000601":{"k":"leaf","o":[]},"n-000602":{"k":"text","o":[]},"n-000603":{"k":"frame","o":["n-000604"]},"n-000604":{"k":"instance","o":[]},"n-000607":{"k":"leaf","o":[]}}}],"patch":{"n-000591":{"width":"1920px","padding":"160px 172px 160px 172px"},"n-000592":{"width":"1920px","height":"629.56px","left":"0px","top":"0px"},"n-000593":{"height":"629.56px","left":"1152px","top":"0px","width":"768px"},"n-000598":{"width":"1fr"},"n-000601":{"width":"1fr"},"n-000603":{"width":"1fr","padding":"0px 610.72px 0px 0px"},"n-000604":{"width":"1fr"},"n-000607":{"width":"1fr","height":"309.56px"}},"extra":[],"height":null,"primaryStack":{"padding":"0px 0px 0px 0px","height":"auto"},"owns":false,"shots":["n-000598","n-000607","n-000601","n-000604"]}
 const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
 // The capture id in a layer name: "n-000123 Title", "cmp-030 n-000041", "n-000252/row1", "n-000123-text".

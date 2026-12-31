@@ -1,33 +1,37 @@
 {
  "pass": false,
  "complete": false,
- "at": "2026-12-22T13:45:50.256Z",
+ "at": "2026-12-31T14:40:55.340Z",
  "page": "augiA20Il",
  "breakpoints": {
-  "390": "SYPzTdppS",
-  "810": "ij7ikLeks",
-  "1440": "xTlseWFdd",
+  "390": "KOw6QL8Qk",
+  "810": "uPGh_rQ99",
+  "1440": "JJYMIpnc7",
   "1920": "WQLkyLRf1"
  },
  "tolerance": 4,
  "widths": {
   "390": {
-   "breakpoint": "SYPzTdppS",
+   "breakpoint": "KOw6QL8Qk",
    "mode": "measured",
-   "framerHeight": 8717,
-   "breakpointHeight": 8717,
-   "framerSections": 8717.12,
+   "framerHeight": 8706,
+   "breakpointHeight": 8706,
+   "framerSections": 6032.01,
    "liveHeight": 9645,
    "liveSlots": 9644.99,
    "unbuilt": [
+    "01",
     "04",
-    "07",
+    "05",
+    "06",
     "10",
-    "01"
+    "02",
+    "03",
+    "07"
    ],
    "compare": "Database/breakpoints/zeppelin-cat/page-390-compare.png",
    "sectionCompares": [
-    "Database/breakpoints/zeppelin-cat/page-390-02-compare.png"
+    "Database/breakpoints/zeppelin-cat/page-390-08-compare.png"
    ],
    "compareParts": [
     "Database/breakpoints/zeppelin-cat/page-390-compare-part1.png",
@@ -40,22 +44,26 @@
    ]
   },
   "810": {
-   "breakpoint": "ij7ikLeks",
+   "breakpoint": "uPGh_rQ99",
    "mode": "measured",
-   "framerHeight": 8267,
-   "breakpointHeight": 8267,
-   "framerSections": 8266.84,
+   "framerHeight": 8807,
+   "breakpointHeight": 8807,
+   "framerSections": 6132.43,
    "liveHeight": 8462,
    "liveSlots": 8461.61,
    "unbuilt": [
+    "01",
     "04",
-    "07",
+    "05",
     "10",
-    "01"
+    "02",
+    "03",
+    "07"
    ],
    "compare": "Database/breakpoints/zeppelin-cat/page-810-compare.png",
    "sectionCompares": [
-    "Database/breakpoints/zeppelin-cat/page-810-02-compare.png"
+    "Database/breakpoints/zeppelin-cat/page-810-06-compare.png",
+    "Database/breakpoints/zeppelin-cat/page-810-08-compare.png"
    ],
    "compareParts": [
     "Database/breakpoints/zeppelin-cat/page-810-compare-part1.png",
@@ -67,24 +75,26 @@
    ]
   },
   "1440": {
-   "breakpoint": "xTlseWFdd",
+   "breakpoint": "JJYMIpnc7",
    "mode": "measured",
-   "framerHeight": 8858,
-   "breakpointHeight": 8858,
-   "framerSections": 8965.68,
+   "framerHeight": 8600,
+   "breakpointHeight": 8600,
+   "framerSections": 5926.11,
    "liveHeight": 8600,
    "liveSlots": 8599.92,
    "unbuilt": [],
    "compare": "Database/breakpoints/zeppelin-cat/page-1440-compare.png",
    "sectionCompares": [
     "Database/breakpoints/zeppelin-cat/page-1440-01-compare.png",
-    "Database/breakpoints/zeppelin-cat/page-1440-02-compare.png",
-    "Database/breakpoints/zeppelin-cat/page-1440-03-compare.png",
-    "Database/breakpoints/zeppelin-cat/page-1440-05-compare.png",
+    "Database/breakpoints/zeppelin-cat/page-1440-01-compare-part1.png",
+    "Database/breakpoints/zeppelin-cat/page-1440-01-compare-part2.png",
+    "Database/breakpoints/zeppelin-cat/page-1440-04-compare.png",
+    "Database/breakpoints/zeppelin-cat/page-1440-04-compare-part1.png",
+    "Database/breakpoints/zeppelin-cat/page-1440-04-compare-part2.png",
     "Database/breakpoints/zeppelin-cat/page-1440-06-compare.png",
-    "Database/breakpoints/zeppelin-cat/page-1440-07-compare.png",
-    "Database/breakpoints/zeppelin-cat/page-1440-08-compare.png",
-    "Database/breakpoints/zeppelin-cat/page-1440-10-compare.png"
+    "Database/breakpoints/zeppelin-cat/page-1440-06-compare-part1.png",
+    "Database/breakpoints/zeppelin-cat/page-1440-06-compare-part2.png",
+    "Database/breakpoints/zeppelin-cat/page-1440-08-compare.png"
    ],
    "compareParts": [
     "Database/breakpoints/zeppelin-cat/page-1440-compare-part1.png",
@@ -100,16 +110,22 @@
    "mode": "measured",
    "framerHeight": 8600,
    "breakpointHeight": 8600,
-   "framerSections": 8314.48,
+   "framerSections": 8146.08,
    "liveHeight": 8151,
    "liveSlots": 8150.77,
    "unbuilt": [
-    "01",
-    "10"
+    "04",
+    "05",
+    "02",
+    "03",
+    "07"
    ],
    "compare": "Database/breakpoints/zeppelin-cat/page-1920-compare.png",
    "sectionCompares": [
-    "Database/breakpoints/zeppelin-cat/page-1920-02-compare.png"
+    "Database/breakpoints/zeppelin-cat/page-1920-06-compare.png",
+    "Database/breakpoints/zeppelin-cat/page-1920-06-compare-part1.png",
+    "Database/breakpoints/zeppelin-cat/page-1920-06-compare-part2.png",
+    "Database/breakpoints/zeppelin-cat/page-1920-08-compare.png"
    ],
    "compareParts": [
     "Database/breakpoints/zeppelin-cat/page-1920-compare-part1.png",
@@ -125,131 +141,27 @@
   {
    "num": "01",
    "w": 1920,
-   "row": "needs-worker",
-   "variant": "QDhXnj8zX",
-   "want": "QDhXnj8zX",
-   "flow": true,
-   "live": {
-    "top": 0,
-    "h": 100,
-    "content": 88,
-    "padTop": 12,
-    "padBottom": 0
-   },
-   "framer": {
-    "top": 0,
-    "h": 108,
-    "w": 1920
-   },
-   "dH": 8,
-   "step": 0,
-   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
-   "mode": "measured",
-   "colour": [
-    {
-     "where": "above",
-     "live": [
-      59,
-      59,
-      59
-     ],
-     "framer": [
-      11,
-      11,
-      11
-     ]
-    }
-   ]
-  },
-  {
-   "num": "02",
-   "w": 1920,
    "row": "built",
-   "variant": "yeob1LzQd",
-   "want": "yeob1LzQd",
+   "variant": "VfGfKhCPk",
+   "want": "VfGfKhCPk",
    "flow": true,
    "live": {
-    "top": 100,
-    "h": 920,
-    "content": 600,
-    "padTop": 88,
-    "padBottom": 232
+    "top": 0,
+    "h": 1838,
+    "content": 108,
+    "padTop": 0,
+    "padBottom": 1730
    },
    "framer": {
     "top": 0,
-    "h": 920,
+    "h": 1837.98,
     "w": 1920
    },
-   "dH": 0,
-   "step": -108,
-   "cause": "space before differs by -108 px.",
-   "mode": "measured",
-   "colour": [
-    {
-     "where": "above",
-     "live": [
-      16,
-      16,
-      16
-     ],
-     "framer": [
-      13,
-      13,
-      13
-     ]
-    },
-    {
-     "where": "below",
-     "live": [
-      11,
-      11,
-      11
-     ],
-     "framer": [
-      11,
-      11,
-      11
-     ]
-    }
-   ]
-  },
-  {
-   "num": "03",
-   "w": 1920,
-   "row": "built",
-   "variant": "ZZdArYKr7",
-   "want": "ZZdArYKr7",
-   "flow": true,
-   "live": {
-    "top": 1020,
-    "h": 818,
-    "content": 450,
-    "padTop": 208,
-    "padBottom": 160
-   },
-   "framer": {
-    "top": 920,
-    "h": 818.06,
-    "w": 1920
-   },
-   "dH": 0.06,
+   "dH": -0.02,
    "step": 0,
    "cause": null,
    "mode": "measured",
    "colour": [
-    {
-     "where": "above",
-     "live": [
-      34,
-      34,
-      34
-     ],
-     "framer": [
-      29,
-      29,
-      29
-     ]
-    },
     {
      "where": "below",
      "live": [
@@ -268,9 +180,9 @@
   {
    "num": "04",
    "w": 1920,
-   "row": "built",
-   "variant": "Pt3h0p7ic",
-   "want": "Pt3h0p7ic",
+   "row": "needs-worker",
+   "variant": "ym5yQIFp_",
+   "want": "ym5yQIFp_",
    "flow": true,
    "live": {
     "top": 1838,
@@ -280,21 +192,21 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 1738.06,
-    "h": 1690.67,
+    "top": 1838.05,
+    "h": 1685.22,
     "w": 1920
    },
-   "dH": 0.29,
-   "step": 0,
-   "cause": null,
+   "dH": -5.16,
+   "step": 0.07,
+   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
    "mode": "measured"
   },
   {
    "num": "05",
    "w": 1920,
-   "row": "built",
-   "variant": "UX4SDudkL",
-   "want": "UX4SDudkL",
+   "row": "needs-worker",
+   "variant": "k_5yiQYhE",
+   "want": "k_5yiQYhE",
    "flow": true,
    "live": {
     "top": 3528.38,
@@ -304,65 +216,41 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 3428.73,
-    "h": 784.05,
+    "top": 3523.27,
+    "h": 784.09,
     "w": 1920
    },
-   "dH": 0.05,
+   "dH": 0.09,
    "step": 0,
-   "cause": null,
+   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
    "mode": "measured"
   },
   {
    "num": "06",
    "w": 1920,
    "row": "built",
-   "variant": "Mn6LkUzXb",
-   "want": "Mn6LkUzXb",
+   "variant": "YXxye0q2q",
+   "want": "YXxye0q2q",
    "flow": true,
    "live": {
     "top": 4312.38,
-    "h": 844,
+    "h": 1787.76,
     "content": 844,
     "padTop": 0,
-    "padBottom": 0
+    "padBottom": 943.76
    },
    "framer": {
-    "top": 4212.78,
-    "h": 844,
+    "top": 4307.36,
+    "h": 1787.75,
     "w": 1920
    },
-   "dH": 0,
+   "dH": -0.01,
    "step": 0,
-   "cause": null,
-   "mode": "measured"
-  },
-  {
-   "num": "07",
-   "w": 1920,
-   "row": "built",
-   "variant": "Ijq32kYuZ",
-   "want": "Ijq32kYuZ",
-   "flow": true,
-   "live": {
-    "top": 5156.38,
-    "h": 944,
-    "content": 624,
-    "padTop": 160,
-    "padBottom": 160
-   },
-   "framer": {
-    "top": 5056.78,
-    "h": 944.05,
-    "w": 1920
-   },
-   "dH": 0.05,
-   "step": 0,
-   "cause": null,
+   "cause": "owned space has the wrong colour",
    "mode": "measured",
    "colour": [
     {
-     "where": "above",
+     "where": "below",
      "live": [
       254,
       254,
@@ -370,8 +258,47 @@
      ],
      "framer": [
       255,
-      255,
-      255
+      204,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "num": "08",
+   "w": 1920,
+   "row": "built",
+   "variant": "DseyKR7fn",
+   "want": "DseyKR7fn",
+   "flow": true,
+   "live": {
+    "top": 6100.14,
+    "h": 507.69,
+    "content": 111.56,
+    "padTop": 236.13,
+    "padBottom": 160
+   },
+   "framer": {
+    "top": 7039.11,
+    "h": 507.63,
+    "w": 1920
+   },
+   "dH": -0.06,
+   "step": 944,
+   "cause": "space before differs by 944 px.",
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "above",
+     "live": [
+      242,
+      242,
+      242
+     ],
+     "framer": [
+      246,
+      246,
+      246
      ]
     },
     {
@@ -382,48 +309,9 @@
       254
      ],
      "framer": [
-      255,
-      255,
-      255
-     ]
-    }
-   ]
-  },
-  {
-   "num": "08",
-   "w": 1920,
-   "row": "built",
-   "variant": "rtKB7Cz9g",
-   "want": "rtKB7Cz9g",
-   "flow": true,
-   "live": {
-    "top": 6100.38,
-    "h": 507.45,
-    "content": 347.45,
-    "padTop": 0,
-    "padBottom": 160
-   },
-   "framer": {
-    "top": 6000.83,
-    "h": 507.63,
-    "w": 1920
-   },
-   "dH": 0.18,
-   "step": 0,
-   "cause": null,
-   "mode": "measured",
-   "colour": [
-    {
-     "where": "below",
-     "live": [
       254,
       254,
       254
-     ],
-     "framer": [
-      255,
-      255,
-      255
      ]
     }
    ]
@@ -432,8 +320,8 @@
    "num": "09",
    "w": 1920,
    "row": "built",
-   "variant": "z4CZUnHIy",
-   "want": "z4CZUnHIy",
+   "variant": "hMS6jSLIR",
+   "want": "hMS6jSLIR",
    "flow": true,
    "live": {
     "top": 6607.83,
@@ -443,7 +331,7 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 6508.45,
+    "top": 7546.73,
     "h": 630,
     "w": 1920
    },
@@ -455,9 +343,9 @@
   {
    "num": "10",
    "w": 1920,
-   "row": "needs-worker",
-   "variant": "a3E_DHgNJ",
-   "want": "a3E_DHgNJ",
+   "row": "built",
+   "variant": "AVcVncTsU",
+   "want": "AVcVncTsU",
    "flow": true,
    "live": {
     "top": 7237.39,
@@ -467,91 +355,81 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 7138.45,
-    "h": 1068.02,
+    "top": 8176.73,
+    "h": 913.41,
     "w": 1920
    },
-   "dH": 154.64,
+   "dH": 0.03,
    "step": 0,
-   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+   "cause": null,
    "mode": "measured"
+  },
+  {
+   "num": "02",
+   "w": 1920,
+   "row": "needs-worker",
+   "variant": "eTteCqRbH",
+   "want": "eTteCqRbH",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "mode": "measured",
+   "cause": "no live box at 1920; not measured on Framer"
+  },
+  {
+   "num": "03",
+   "w": 1920,
+   "row": "needs-worker",
+   "variant": "TsjyqRx6x",
+   "want": "TsjyqRx6x",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "mode": "measured",
+   "cause": "no live box at 1920; not measured on Framer"
+  },
+  {
+   "num": "07",
+   "w": 1920,
+   "row": "needs-worker",
+   "variant": "jUK08sgmA",
+   "want": "jUK08sgmA",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "mode": "measured",
+   "cause": "no live box at 1920; not measured on Framer"
   },
   {
    "num": "01",
    "w": 1440,
    "row": "built",
-   "variant": "QDhXnj8zX",
-   "want": "QDhXnj8zX",
+   "variant": "EBjk3yzzJ",
+   "want": "EBjk3yzzJ",
    "flow": true,
    "live": {
     "top": 0,
-    "h": 100,
-    "content": 88,
-    "padTop": 12,
-    "padBottom": 0
+    "h": 1838,
+    "content": 108,
+    "padTop": 0,
+    "padBottom": 1730
    },
    "framer": {
     "top": 0,
-    "h": 108,
+    "h": 107.98,
     "w": 1440
    },
-   "dH": 8,
+   "dH": -1730.02,
    "step": 0,
-   "cause": "height differs from the live slot by 8",
+   "cause": "height differs from the live slot by -1730.02; owned space has the wrong colour",
    "mode": "measured",
    "colour": [
-    {
-     "where": "above",
-     "live": [
-      59,
-      59,
-      59
-     ],
-     "framer": [
-      11,
-      11,
-      11
-     ]
-    }
-   ]
-  },
-  {
-   "num": "02",
-   "w": 1440,
-   "row": "built",
-   "variant": "PIEOONdwV",
-   "want": "PIEOONdwV",
-   "flow": true,
-   "live": {
-    "top": 100,
-    "h": 920,
-    "content": 600,
-    "padTop": 88,
-    "padBottom": 232
-   },
-   "framer": {
-    "top": 0,
-    "h": 1020,
-    "w": 1440
-   },
-   "dH": 100,
-   "step": -108,
-   "cause": "height differs from the live slot by 100; space before differs by -108 px.",
-   "mode": "measured",
-   "colour": [
-    {
-     "where": "above",
-     "live": [
-      16,
-      16,
-      16
-     ],
-     "framer": [
-      14,
-      14,
-      14
-     ]
-    },
     {
      "where": "below",
      "live": [
@@ -560,61 +438,9 @@
       11
      ],
      "framer": [
-      11,
-      11,
-      11
-     ]
-    }
-   ]
-  },
-  {
-   "num": "03",
-   "w": 1440,
-   "row": "built",
-   "variant": "WC4V_hkxc",
-   "want": "WC4V_hkxc",
-   "flow": true,
-   "live": {
-    "top": 1020,
-    "h": 818,
-    "content": 450,
-    "padTop": 208,
-    "padBottom": 160
-   },
-   "framer": {
-    "top": 1020,
-    "h": 882.05,
-    "w": 1440
-   },
-   "dH": 64.05,
-   "step": 0,
-   "cause": "height differs from the live slot by 64.05",
-   "mode": "measured",
-   "colour": [
-    {
-     "where": "above",
-     "live": [
-      44,
-      44,
-      44
-     ],
-     "framer": [
-      32,
-      32,
-      32
-     ]
-    },
-    {
-     "where": "below",
-     "live": [
-      11,
-      11,
-      11
-     ],
-     "framer": [
-      11,
-      11,
-      11
+      62,
+      58,
+      41
      ]
     }
    ]
@@ -623,8 +449,8 @@
    "num": "04",
    "w": 1440,
    "row": "built",
-   "variant": "AweLUhyKs",
-   "want": "AweLUhyKs",
+   "variant": "ym5yQIFp_",
+   "want": "ym5yQIFp_",
    "flow": true,
    "live": {
     "top": 1838,
@@ -634,21 +460,21 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 1902.05,
-    "h": 1685.64,
+    "top": 1838.05,
+    "h": 1685.22,
     "w": 1440
    },
-   "dH": 0.41,
-   "step": 0,
-   "cause": null,
+   "dH": -0.01,
+   "step": 1730.07,
+   "cause": "space before differs by 1730.07 px.",
    "mode": "measured"
   },
   {
    "num": "05",
    "w": 1440,
    "row": "built",
-   "variant": "LxPmeShJ0",
-   "want": "LxPmeShJ0",
+   "variant": "k_5yiQYhE",
+   "want": "k_5yiQYhE",
    "flow": true,
    "live": {
     "top": 3523.23,
@@ -658,74 +484,89 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 3587.69,
-    "h": 848.09,
+    "top": 3523.27,
+    "h": 784.09,
     "w": 1440
    },
-   "dH": 64.09,
+   "dH": 0.09,
    "step": 0,
-   "cause": "height differs from the live slot by 64.09",
+   "cause": null,
    "mode": "measured"
   },
   {
    "num": "06",
    "w": 1440,
    "row": "built",
-   "variant": "ycYA3E3yT",
-   "want": "ycYA3E3yT",
+   "variant": "rljRKQkgY",
+   "want": "rljRKQkgY",
    "flow": true,
    "live": {
     "top": 4307.23,
-    "h": 1142,
+    "h": 2085.77,
     "content": 1142,
     "padTop": 0,
-    "padBottom": 0
+    "padBottom": 943.77
    },
    "framer": {
-    "top": 4435.78,
-    "h": 1061.63,
+    "top": 4307.36,
+    "h": 1142,
     "w": 1440
    },
-   "dH": -80.37,
+   "dH": -943.77,
    "step": 0,
-   "cause": "height differs from the live slot by -80.37",
-   "mode": "measured"
-  },
-  {
-   "num": "07",
-   "w": 1440,
-   "row": "built",
-   "variant": "lGXSX1exU",
-   "want": "lGXSX1exU",
-   "flow": true,
-   "live": {
-    "top": 5449.23,
-    "h": 944,
-    "content": 624,
-    "padTop": 160,
-    "padBottom": 160
-   },
-   "framer": {
-    "top": 5497.41,
-    "h": 1008.08,
-    "w": 1440
-   },
-   "dH": 64.08,
-   "step": 0,
-   "cause": "height differs from the live slot by 64.08",
+   "cause": "height differs from the live slot by -943.77; owned space has the wrong colour",
    "mode": "measured",
    "colour": [
     {
-     "where": "above",
+     "where": "below",
      "live": [
       254,
       254,
       254
      ],
      "framer": [
-      255,
-      255,
-      255
+      164,
+      134,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "num": "08",
+   "w": 1440,
+   "row": "built",
+   "variant": "ItWIJ01XL",
+   "want": "ItWIJ01XL",
+   "flow": true,
+   "live": {
+    "top": 6393,
+    "h": 563.47,
+    "content": 167.34,
+    "padTop": 236.13,
+    "padBottom": 160
+   },
+   "framer": {
+    "top": 6393.36,
+    "h": 563.17,
+    "w": 1440
+   },
+   "dH": -0.3,
+   "step": 944,
+   "cause": "space before differs by 944 px.",
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "above",
+     "live": [
+      237,
+      238,
+      238
+     ],
+     "framer": [
+      231,
+      232,
+      232
      ]
     },
     {
@@ -736,48 +577,9 @@
       254
      ],
      "framer": [
-      255,
-      255,
-      255
-     ]
-    }
-   ]
-  },
-  {
-   "num": "08",
-   "w": 1440,
-   "row": "built",
-   "variant": "VFkRyxX0G",
-   "want": "VFkRyxX0G",
-   "flow": true,
-   "live": {
-    "top": 6393.23,
-    "h": 563.24,
-    "content": 403.24,
-    "padTop": 0,
-    "padBottom": 160
-   },
-   "framer": {
-    "top": 6505.48,
-    "h": 627.17,
-    "w": 1440
-   },
-   "dH": 63.93,
-   "step": -0.01,
-   "cause": "height differs from the live slot by 63.93",
-   "mode": "measured",
-   "colour": [
-    {
-     "where": "below",
-     "live": [
       254,
       254,
       254
-     ],
-     "framer": [
-      255,
-      255,
-      255
      ]
     }
    ]
@@ -786,8 +588,8 @@
    "num": "09",
    "w": 1440,
    "row": "built",
-   "variant": "GHEDmPegX",
-   "want": "GHEDmPegX",
+   "variant": "MqFsHo7Ws",
+   "want": "MqFsHo7Ws",
    "flow": true,
    "live": {
     "top": 6956.47,
@@ -797,12 +599,12 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 7132.66,
-    "h": 657,
+    "top": 6956.53,
+    "h": 657.63,
     "w": 1440
    },
-   "dH": -0.45,
-   "step": 0.01,
+   "dH": 0.18,
+   "step": 0,
    "cause": null,
    "mode": "measured"
   },
@@ -810,8 +612,8 @@
    "num": "10",
    "w": 1440,
    "row": "built",
-   "variant": "a3E_DHgNJ",
-   "want": "a3E_DHgNJ",
+   "variant": "Ozc_D4ntq",
+   "want": "Ozc_D4ntq",
    "flow": true,
    "live": {
     "top": 7613.92,
@@ -821,104 +623,81 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 7789.66,
-    "h": 1068.02,
+    "top": 7614.16,
+    "h": 986.02,
     "w": 1440
    },
-   "dH": 82.02,
+   "dH": 0.02,
    "step": 0,
-   "cause": "height differs from the live slot by 82.02",
+   "cause": null,
    "mode": "measured"
   },
   {
    "num": "02",
-   "w": 810,
+   "w": 1440,
    "row": "built",
-   "variant": "rV_e_lkSQ",
-   "want": "rV_e_lkSQ",
-   "flow": true,
-   "live": {
-    "top": 0,
-    "h": 981.92,
-    "content": 640,
-    "padTop": 148,
-    "padBottom": 193.92
-   },
-   "framer": {
-    "top": 0,
-    "h": 981.91,
-    "w": 810
-   },
-   "dH": -0.01,
-   "step": 0,
-   "cause": "owned space has the wrong colour",
+   "variant": "eTteCqRbH",
+   "want": "eTteCqRbH",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
    "mode": "measured",
-   "colour": [
-    {
-     "where": "above",
-     "live": [
-      62,
-      62,
-      61
-     ],
-     "framer": [
-      16,
-      16,
-      16
-     ]
-    },
-    {
-     "where": "below",
-     "live": [
-      60,
-      60,
-      60
-     ],
-     "framer": [
-      11,
-      11,
-      11
-     ]
-    }
-   ]
+   "cause": "no live box at 1440; not measured on Framer"
   },
   {
    "num": "03",
-   "w": 810,
+   "w": 1440,
    "row": "built",
-   "variant": "RCq7mbaMd",
-   "want": "RCq7mbaMd",
+   "variant": "TsjyqRx6x",
+   "want": "TsjyqRx6x",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "mode": "measured",
+   "cause": "no live box at 1440; not measured on Framer"
+  },
+  {
+   "num": "07",
+   "w": 1440,
+   "row": "built",
+   "variant": "jUK08sgmA",
+   "want": "jUK08sgmA",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "mode": "measured",
+   "cause": "no live box at 1440; not measured on Framer"
+  },
+  {
+   "num": "01",
+   "w": 810,
+   "row": "needs-worker",
+   "variant": "EBjk3yzzJ",
+   "want": "EBjk3yzzJ",
    "flow": true,
    "live": {
-    "top": 981.92,
-    "h": 1056,
-    "content": 768,
-    "padTop": 208,
-    "padBottom": 80
+    "top": 0,
+    "h": 2037.92,
+    "content": 100,
+    "padTop": 0,
+    "padBottom": 1937.92
    },
    "framer": {
-    "top": 981.91,
-    "h": 1056,
+    "top": 0,
+    "h": 107.98,
     "w": 810
    },
-   "dH": 0,
+   "dH": -1929.94,
    "step": 0,
-   "cause": null,
+   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
    "mode": "measured",
    "colour": [
-    {
-     "where": "above",
-     "live": [
-      50,
-      50,
-      50
-     ],
-     "framer": [
-      46,
-      46,
-      46
-     ]
-    },
     {
      "where": "below",
      "live": [
@@ -927,9 +706,9 @@
       11
      ],
      "framer": [
-      11,
-      11,
-      11
+      60,
+      56,
+      43
      ]
     }
    ]
@@ -938,8 +717,8 @@
    "num": "04",
    "w": 810,
    "row": "needs-worker",
-   "variant": "AweLUhyKs",
-   "want": "AweLUhyKs",
+   "variant": "ym5yQIFp_",
+   "want": "ym5yQIFp_",
    "flow": true,
    "live": {
     "top": 2037.92,
@@ -949,21 +728,21 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 2037.91,
-    "h": 1685.64,
+    "top": 1838.05,
+    "h": 1685.22,
     "w": 810
    },
-   "dH": -261.88,
-   "step": 0,
-   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+   "dH": -262.3,
+   "step": 1730.07,
+   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss); space before differs by 1730.07 px.",
    "mode": "measured"
   },
   {
    "num": "05",
    "w": 810,
-   "row": "built",
-   "variant": "b08Zkj2C3",
-   "want": "b08Zkj2C3",
+   "row": "needs-worker",
+   "variant": "k_5yiQYhE",
+   "want": "k_5yiQYhE",
    "flow": true,
    "live": {
     "top": 3985.44,
@@ -973,74 +752,89 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 3723.55,
-    "h": 888.53,
+    "top": 3523.27,
+    "h": 784.09,
     "w": 810
    },
-   "dH": 0.06,
+   "dH": -104.38,
    "step": 0,
-   "cause": null,
+   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
    "mode": "measured"
   },
   {
    "num": "06",
    "w": 810,
    "row": "built",
-   "variant": "xU0gHViLk",
-   "want": "xU0gHViLk",
+   "variant": "ydAUrTpdy",
+   "want": "ydAUrTpdy",
    "flow": true,
    "live": {
     "top": 4873.91,
-    "h": 616.23,
+    "h": 1521.94,
     "content": 616.23,
     "padTop": 0,
-    "padBottom": 0
+    "padBottom": 905.71
    },
    "framer": {
-    "top": 4612.08,
-    "h": 616.28,
+    "top": 4307.36,
+    "h": 1521.67,
     "w": 810
    },
-   "dH": 0.05,
+   "dH": -0.27,
    "step": 0,
-   "cause": null,
-   "mode": "measured"
+   "cause": "owned space has the wrong colour",
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "below",
+     "live": [
+      207,
+      188,
+      159
+     ],
+     "framer": [
+      255,
+      204,
+      0
+     ]
+    }
+   ]
   },
   {
-   "num": "07",
+   "num": "08",
    "w": 810,
-   "row": "needs-worker",
-   "variant": "lGXSX1exU",
-   "want": "lGXSX1exU",
+   "row": "built",
+   "variant": "pKJh1MwGU",
+   "want": "pKJh1MwGU",
    "flow": true,
    "live": {
-    "top": 5490.14,
-    "h": 990.83,
-    "content": 830.83,
-    "padTop": 80,
+    "top": 6395.85,
+    "h": 571.26,
+    "content": 255.13,
+    "padTop": 236.13,
     "padBottom": 80
    },
    "framer": {
-    "top": 5228.36,
-    "h": 1008.08,
+    "top": 6773.03,
+    "h": 571.48,
     "w": 810
    },
-   "dH": 17.25,
-   "step": 0,
-   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+   "dH": 0.22,
+   "step": 944,
+   "cause": "space before differs by 944 px.",
    "mode": "measured",
    "colour": [
     {
      "where": "above",
      "live": [
+      247,
+      245,
+      241
+     ],
+     "framer": [
       254,
       254,
       254
-     ],
-     "framer": [
-      255,
-      255,
-      255
      ]
     },
     {
@@ -1051,48 +845,9 @@
       254
      ],
      "framer": [
-      255,
-      255,
-      255
-     ]
-    }
-   ]
-  },
-  {
-   "num": "08",
-   "w": 810,
-   "row": "built",
-   "variant": "g8OOXBQm0",
-   "want": "g8OOXBQm0",
-   "flow": true,
-   "live": {
-    "top": 6480.97,
-    "h": 486.14,
-    "content": 406.14,
-    "padTop": 0,
-    "padBottom": 80
-   },
-   "framer": {
-    "top": 6236.44,
-    "h": 486.38,
-    "w": 810
-   },
-   "dH": 0.24,
-   "step": 0,
-   "cause": null,
-   "mode": "measured",
-   "colour": [
-    {
-     "where": "below",
-     "live": [
       254,
       254,
       254
-     ],
-     "framer": [
-      255,
-      255,
-      255
      ]
     }
    ]
@@ -1101,8 +856,8 @@
    "num": "09",
    "w": 810,
    "row": "built",
-   "variant": "Qfcx1ijyd",
-   "want": "Qfcx1ijyd",
+   "variant": "vWeq9sqOo",
+   "want": "vWeq9sqOo",
    "flow": true,
    "live": {
     "top": 6967.11,
@@ -1112,12 +867,12 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 6722.81,
-    "h": 476,
+    "top": 7344.52,
+    "h": 475.97,
     "w": 810
    },
-   "dH": 0.19,
-   "step": -0.01,
+   "dH": 0.16,
+   "step": 0.01,
    "cause": null,
    "mode": "measured"
   },
@@ -1125,8 +880,8 @@
    "num": "10",
    "w": 810,
    "row": "needs-worker",
-   "variant": "a3E_DHgNJ",
-   "want": "a3E_DHgNJ",
+   "variant": "Ozc_D4ntq",
+   "want": "Ozc_D4ntq",
    "flow": true,
    "live": {
     "top": 7442.92,
@@ -1136,119 +891,81 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 7198.81,
-    "h": 1068.02,
+    "top": 7820.48,
+    "h": 986.02,
     "w": 810
    },
-   "dH": 49.33,
-   "step": 0,
+   "dH": -32.67,
+   "step": -0.01,
    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
    "mode": "measured"
   },
   {
-   "num": "01",
+   "num": "02",
    "w": 810,
    "row": "needs-worker",
-   "want": "QDhXnj8zX",
+   "variant": "eTteCqRbH",
+   "want": "eTteCqRbH",
    "flow": false,
    "live": null,
-   "framer": {
-    "h": 108
-   },
+   "framer": null,
    "dH": null,
    "step": null,
    "mode": "measured",
-   "cause": "no live box at 810, but Framer shows it 108 px tall"
-  },
-  {
-   "num": "02",
-   "w": 390,
-   "row": "built",
-   "variant": "LAD8zldDl",
-   "want": "LAD8zldDl",
-   "flow": true,
-   "live": {
-    "top": 0,
-    "h": 1009.98,
-    "content": 640,
-    "padTop": 148,
-    "padBottom": 221.98
-   },
-   "framer": {
-    "top": 0,
-    "h": 1009.97,
-    "w": 390
-   },
-   "dH": -0.01,
-   "step": 0,
-   "cause": "owned space has the wrong colour",
-   "mode": "measured",
-   "colour": [
-    {
-     "where": "above",
-     "live": [
-      65,
-      65,
-      64
-     ],
-     "framer": [
-      18,
-      18,
-      18
-     ]
-    },
-    {
-     "where": "below",
-     "live": [
-      78,
-      78,
-      78
-     ],
-     "framer": [
-      11,
-      11,
-      11
-     ]
-    }
-   ]
+   "cause": "no live box at 810; not measured on Framer"
   },
   {
    "num": "03",
+   "w": 810,
+   "row": "needs-worker",
+   "variant": "TsjyqRx6x",
+   "want": "TsjyqRx6x",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "mode": "measured",
+   "cause": "no live box at 810; not measured on Framer"
+  },
+  {
+   "num": "07",
+   "w": 810,
+   "row": "needs-worker",
+   "variant": "jUK08sgmA",
+   "want": "jUK08sgmA",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "mode": "measured",
+   "cause": "no live box at 810; not measured on Framer"
+  },
+  {
+   "num": "01",
    "w": 390,
-   "row": "built",
-   "variant": "lzDKw4eeK",
-   "want": "lzDKw4eeK",
+   "row": "needs-worker",
+   "variant": "EBjk3yzzJ",
+   "want": "EBjk3yzzJ",
    "flow": true,
    "live": {
-    "top": 1009.98,
-    "h": 1056,
-    "content": 768,
-    "padTop": 208,
-    "padBottom": 80
+    "top": 0,
+    "h": 2065.98,
+    "content": 100,
+    "padTop": 0,
+    "padBottom": 1965.98
    },
    "framer": {
-    "top": 1009.97,
-    "h": 1056.06,
+    "top": 0,
+    "h": 107.98,
     "w": 390
    },
-   "dH": 0.06,
+   "dH": -1958,
    "step": 0,
-   "cause": null,
+   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
    "mode": "measured",
    "colour": [
-    {
-     "where": "above",
-     "live": [
-      14,
-      14,
-      14
-     ],
-     "framer": [
-      56,
-      56,
-      56
-     ]
-    },
     {
      "where": "below",
      "live": [
@@ -1257,9 +974,9 @@
       11
      ],
      "framer": [
-      11,
-      11,
-      11
+      74,
+      66,
+      38
      ]
     }
    ]
@@ -1268,8 +985,8 @@
    "num": "04",
    "w": 390,
    "row": "needs-worker",
-   "variant": "AweLUhyKs",
-   "want": "AweLUhyKs",
+   "variant": "ym5yQIFp_",
+   "want": "ym5yQIFp_",
    "flow": true,
    "live": {
     "top": 2065.98,
@@ -1279,21 +996,21 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 2066.03,
-    "h": 1685.64,
+    "top": 1838.05,
+    "h": 1685.22,
     "w": 390
    },
-   "dH": -755.74,
-   "step": 0,
-   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+   "dH": -756.16,
+   "step": 1730.07,
+   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss); space before differs by 1730.07 px.",
    "mode": "measured"
   },
   {
    "num": "05",
    "w": 390,
-   "row": "built",
-   "variant": "IZNhsI9gA",
-   "want": "IZNhsI9gA",
+   "row": "needs-worker",
+   "variant": "k_5yiQYhE",
+   "want": "k_5yiQYhE",
    "flow": true,
    "live": {
     "top": 4507.36,
@@ -1303,61 +1020,76 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 3751.67,
-    "h": 847.59,
+    "top": 3523.27,
+    "h": 784.09,
     "w": 390
    },
-   "dH": 0.15,
+   "dH": -63.35,
    "step": 0,
-   "cause": null,
+   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
    "mode": "measured"
   },
   {
    "num": "06",
    "w": 390,
-   "row": "built",
-   "variant": "fTVX1GJlu",
-   "want": "fTVX1GJlu",
+   "row": "needs-worker",
+   "variant": "rljRKQkgY",
+   "want": "rljRKQkgY",
    "flow": true,
    "live": {
     "top": 5354.8,
-    "h": 776.67,
+    "h": 1679.66,
     "content": 776.67,
     "padTop": 0,
-    "padBottom": 0
+    "padBottom": 902.99
    },
    "framer": {
-    "top": 4599.27,
-    "h": 776.73,
+    "top": 4307.36,
+    "h": 1142,
     "w": 390
    },
-   "dH": 0.06,
-   "step": 0.01,
-   "cause": null,
-   "mode": "measured"
+   "dH": -537.66,
+   "step": 0,
+   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+   "mode": "measured",
+   "colour": [
+    {
+     "where": "below",
+     "live": [
+      228,
+      217,
+      200
+     ],
+     "framer": [
+      255,
+      204,
+      0
+     ]
+    }
+   ]
   },
   {
-   "num": "07",
+   "num": "08",
    "w": 390,
-   "row": "needs-worker",
-   "variant": "lGXSX1exU",
-   "want": "lGXSX1exU",
+   "row": "built",
+   "variant": "gBsKVW8rw",
+   "want": "gBsKVW8rw",
    "flow": true,
    "live": {
-    "top": 6131.47,
-    "h": 964.7,
-    "content": 804.7,
-    "padTop": 80,
+    "top": 7034.46,
+    "h": 794.38,
+    "content": 478.25,
+    "padTop": 236.13,
     "padBottom": 80
    },
    "framer": {
-    "top": 5376,
-    "h": 1008.08,
+    "top": 6393.36,
+    "h": 794.73,
     "w": 390
    },
-   "dH": 43.38,
-   "step": 0,
-   "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
+   "dH": 0.35,
+   "step": 944,
+   "cause": "space before differs by 944 px.",
    "mode": "measured",
    "colour": [
     {
@@ -1368,9 +1100,9 @@
       254
      ],
      "framer": [
-      255,
-      255,
-      255
+      254,
+      254,
+      254
      ]
     },
     {
@@ -1381,48 +1113,9 @@
       254
      ],
      "framer": [
-      255,
-      255,
-      255
-     ]
-    }
-   ]
-  },
-  {
-   "num": "08",
-   "w": 390,
-   "row": "built",
-   "variant": "a_7zWgBzc",
-   "want": "a_7zWgBzc",
-   "flow": true,
-   "live": {
-    "top": 7096.17,
-    "h": 732.67,
-    "content": 652.67,
-    "padTop": 0,
-    "padBottom": 80
-   },
-   "framer": {
-    "top": 6384.08,
-    "h": 733.03,
-    "w": 390
-   },
-   "dH": 0.36,
-   "step": 0,
-   "cause": null,
-   "mode": "measured",
-   "colour": [
-    {
-     "where": "below",
-     "live": [
       254,
       254,
       254
-     ],
-     "framer": [
-      255,
-      255,
-      255
      ]
     }
    ]
@@ -1431,8 +1124,8 @@
    "num": "09",
    "w": 390,
    "row": "built",
-   "variant": "qbmgkzBy7",
-   "want": "qbmgkzBy7",
+   "variant": "OS7BtXd2K",
+   "want": "OS7BtXd2K",
    "flow": true,
    "live": {
     "top": 7828.84,
@@ -1442,11 +1135,11 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 7117.11,
-    "h": 532,
+    "top": 7188.09,
+    "h": 531.97,
     "w": 390
    },
-   "dH": 0.23,
+   "dH": 0.2,
    "step": 0,
    "cause": null,
    "mode": "measured"
@@ -1455,8 +1148,8 @@
    "num": "10",
    "w": 390,
    "row": "needs-worker",
-   "variant": "a3E_DHgNJ",
-   "want": "a3E_DHgNJ",
+   "variant": "Ozc_D4ntq",
+   "want": "Ozc_D4ntq",
    "flow": true,
    "live": {
     "top": 8360.61,
@@ -1466,62 +1159,106 @@
     "padBottom": 0
    },
    "framer": {
-    "top": 7649.11,
-    "h": 1068.02,
+    "top": 7720.06,
+    "h": 986.02,
     "w": 390
    },
-   "dH": -216.36,
+   "dH": -298.36,
    "step": 0,
    "cause": "unbuilt: row needs-worker, kept on the Desktop variant (expected miss)",
    "mode": "measured"
   },
   {
-   "num": "01",
+   "num": "02",
    "w": 390,
    "row": "needs-worker",
-   "want": "QDhXnj8zX",
+   "variant": "eTteCqRbH",
+   "want": "eTteCqRbH",
    "flow": false,
    "live": null,
-   "framer": {
-    "h": 108
-   },
+   "framer": null,
    "dH": null,
    "step": null,
    "mode": "measured",
-   "cause": "no live box at 390, but Framer shows it 108 px tall"
+   "cause": "no live box at 390; not measured on Framer"
+  },
+  {
+   "num": "03",
+   "w": 390,
+   "row": "needs-worker",
+   "variant": "TsjyqRx6x",
+   "want": "TsjyqRx6x",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "mode": "measured",
+   "cause": "no live box at 390; not measured on Framer"
+  },
+  {
+   "num": "07",
+   "w": 390,
+   "row": "needs-worker",
+   "variant": "jUK08sgmA",
+   "want": "jUK08sgmA",
+   "flow": false,
+   "live": null,
+   "framer": null,
+   "dH": null,
+   "step": null,
+   "mode": "measured",
+   "cause": "no live box at 390; not measured on Framer"
   }
  ],
  "kept": [
-  "01-1920 (row needs-worker)",
   "01-810 (row needs-worker)",
   "01-390 (row needs-worker)",
+  "02-1920 (row needs-worker)",
+  "02-810 (row needs-worker)",
+  "02-390 (row needs-worker)",
+  "03-1920 (row needs-worker)",
+  "03-810 (row needs-worker)",
+  "03-390 (row needs-worker)",
+  "04-1920 (row needs-worker)",
   "04-810 (row needs-worker)",
   "04-390 (row needs-worker)",
+  "05-1920 (row needs-worker)",
+  "05-810 (row needs-worker)",
+  "05-390 (row needs-worker)",
+  "06-390 (row needs-worker)",
+  "07-1920 (row needs-worker)",
   "07-810 (row needs-worker)",
   "07-390 (row needs-worker)",
-  "10-1920 (row needs-worker)",
   "10-810 (row needs-worker)",
   "10-390 (row needs-worker)"
  ],
  "widened": [],
  "fails": [
-  "page 1920: the sections add up to 8314.48, the page is 8600. A band frame, another layer or a section with no live box adds 285.52 px",
-  "02-1920: space before differs by -108 px.",
-  "page 1920: Framer 8600, live 8151, unbuilt rows 162.64: 286.36 px no section explains",
-  "page 1440: the sections add up to 8965.68, the page is 8858. A band frame, another layer or a section with no live box adds -107.68 px",
-  "01-1440: height differs from the live slot by 8",
-  "02-1440: height differs from the live slot by 100; space before differs by -108 px.",
-  "03-1440: height differs from the live slot by 64.05",
-  "05-1440: height differs from the live slot by 64.09",
-  "06-1440: height differs from the live slot by -80.37",
-  "07-1440: height differs from the live slot by 64.08",
-  "08-1440: height differs from the live slot by 63.93",
-  "10-1440: height differs from the live slot by 82.02",
-  "page 1440: Framer 8858, live 8600: 258 px no section explains",
-  "01-810: no live box at 810, but Framer shows it 108 px tall",
-  "02-810: the space below is rgb(11,11,11) on Framer, rgb(60,60,60) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1440 primary when 1440 is wrong too",
-  "01-390: no live box at 390, but Framer shows it 108 px tall",
-  "02-390: the space below is rgb(11,11,11) on Framer, rgb(78,78,78) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1440 primary when 1440 is wrong too"
+  "page 1920: the sections add up to 8146.08, the page is 8600. A band frame, another layer or a section with no live box adds 453.92 px",
+  "08-1920: space before differs by 944 px.",
+  "page 1920: Framer 8600, live 8151, unbuilt rows -5.07: 454.07 px no section explains",
+  "06-1920: the space below is rgb(255,204,0) on Framer, rgb(254,254,254) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1440 primary when 1440 is wrong too",
+  "page 1440: the sections add up to 5926.11, the page is 8600. A band frame, another layer or a section with no live box adds 2673.89 px",
+  "01-1440: height differs from the live slot by -1730.02",
+  "04-1440: space before differs by 1730.07 px.",
+  "06-1440: height differs from the live slot by -943.77",
+  "08-1440: space before differs by 944 px.",
+  "01-1440: the space below is rgb(62,58,41) on Framer, rgb(11,11,11) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1440 primary when 1440 is wrong too",
+  "06-1440: the space below is rgb(164,134,15) on Framer, rgb(254,254,254) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1440 primary when 1440 is wrong too",
+  "page 810: the sections add up to 6132.43, the page is 8807. A band frame, another layer or a section with no live box adds 2674.57 px",
+  "08-810: space before differs by 944 px.",
+  "page 810: Framer 8807, live 8462, unbuilt rows -2329.29: 2674.29 px no section explains",
+  "06-810: the space below is rgb(255,204,0) on Framer, rgb(207,188,159) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1440 primary when 1440 is wrong too",
+  "page 390: the sections add up to 6032.01, the page is 8706. A band frame, another layer or a section with no live box adds 2673.99 px",
+  "08-390: space before differs by 944 px.",
+  "page 390: Framer 8706, live 9645, unbuilt rows -3613.53: 2674.53 px no section explains"
  ],
- "notes": []
+ "notes": [
+  "04-810 (unbuilt): space before differs by 1730.07 px.",
+  "01-810: the space below is rgb(60,56,43) on Framer, rgb(11,11,11) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1440 primary when 1440 is wrong too",
+  "04-390 (unbuilt): space before differs by 1730.07 px.",
+  "01-390: the space below is rgb(74,66,38) on Framer, rgb(11,11,11) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1440 primary when 1440 is wrong too",
+  "06-390: the space below is rgb(255,204,0) on Framer, rgb(228,217,200) live. Set the fill of the replica's primary (FIX \"$primary\"), or of the 1440 primary when 1440 is wrong too"
+ ]
 }

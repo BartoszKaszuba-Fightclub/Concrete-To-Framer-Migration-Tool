@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-001",
     "rootIds": [
-      "n-000026"
+      "n-000056"
     ],
     "type": "button"
   },
@@ -38,7 +38,7 @@
       "occurrences": [
         {
           "labels": [],
-          "nodeId": "n-000026",
+          "nodeId": "n-000056",
           "spacingRef": "spacing.0001"
         }
       ],
@@ -59,34 +59,34 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000027"
+        "n-000057"
       ],
-      "id": "n-000026",
+      "id": "n-000056",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000028"
+        "n-000058"
       ],
-      "id": "n-000027",
+      "id": "n-000057",
       "order": 0,
-      "parentId": "n-000026"
+      "parentId": "n-000056"
     },
     {
       "childIds": [],
-      "id": "n-000028",
+      "id": "n-000058",
       "order": 0,
-      "parentId": "n-000027"
+      "parentId": "n-000057"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000026": {
+    "n-000056": {
       "assetIds": [],
       "children": [
-        "n-000027"
+        "n-000057"
       ],
       "effects": {
         "status": "empty"
@@ -98,10 +98,10 @@
         "x": 334,
         "y": 50
       },
-      "id": "n-000026",
+      "id": "n-000056",
       "labelNodes": [
         {
-          "nodeId": "n-000026",
+          "nodeId": "n-000056",
           "text": {
             "status": "empty",
             "value": ""
@@ -130,7 +130,7 @@
         "status": "empty"
       },
       "role": "control",
-      "sourceId": "n-000026",
+      "sourceId": "n-000056",
       "styles": {
         "border": {
           "colourRefs": {
@@ -315,10 +315,10 @@
         "runs": []
       }
     },
-    "n-000027": {
+    "n-000057": {
       "assetIds": [],
       "children": [
-        "n-000028"
+        "n-000058"
       ],
       "effects": {
         "status": "empty"
@@ -330,7 +330,7 @@
         "x": 343.13,
         "y": 60.22
       },
-      "id": "n-000027",
+      "id": "n-000057",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -347,12 +347,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000026",
+      "parentId": "n-000056",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000027",
+      "sourceId": "n-000057",
       "styles": {
         "border": {
           "colourRefs": {
@@ -537,7 +537,7 @@
         "runs": []
       }
     },
-    "n-000028": {
+    "n-000058": {
       "assetIds": [],
       "boundary": {
         "kind": "svg",
@@ -565,7 +565,7 @@
         "x": 343.13,
         "y": 60.22
       },
-      "id": "n-000028",
+      "id": "n-000058",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -582,12 +582,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000027",
+      "parentId": "n-000057",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000028",
+      "sourceId": "n-000058",
       "styles": {
         "border": {
           "colourRefs": {
@@ -778,18 +778,18 @@
     "omitted": [
       {
         "reason": "display-none",
-        "sourceId": "n-000029"
+        "sourceId": "n-000059"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000030"
+        "sourceId": "n-000060"
       }
     ],
     "roots": [
       {
-        "nodeId": "n-000026",
+        "nodeId": "n-000056",
         "sourceIds": [
-          "n-000026"
+          "n-000056"
         ]
       }
     ]

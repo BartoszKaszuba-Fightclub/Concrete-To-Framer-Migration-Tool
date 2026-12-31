@@ -1,0 +1,70 @@
+{
+ "digest": "cmp-035",
+ "componentRoot": "n-000487",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000487",
+   "tag": "section",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [],
+   "absoluteChildren": [
+    {
+     "id": "n-000488",
+     "left": "0px",
+     "top": "0px",
+     "width": "1440px",
+     "height": "784px"
+    }
+   ],
+   "padding": "0px 150px 0px 150px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000490"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Cards n-000487"
+  },
+  {
+   "id": "n-000488",
+   "tag": "div",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "784px",
+   "notes": [],
+   "absoluteChildren": [
+    {
+     "id": "n-000489",
+     "left": "672px",
+     "top": "0px",
+     "width": "768px",
+     "height": "784px"
+    }
+   ],
+   "name": "Decoration n-000488"
+  },
+  {
+   "id": "n-000489",
+   "tag": "div",
+   "kind": "leaf",
+   "width": "768px",
+   "height": "784px",
+   "name": "Shape n-000489"
+  },
+  {
+   "id": "n-000490",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Meer inzicht, meer controle",
+   "width": "1140px",
+   "height": "784px",
+   "name": "Card Meer inzicht, meer controle n-000490"
+  }
+ ]
+}

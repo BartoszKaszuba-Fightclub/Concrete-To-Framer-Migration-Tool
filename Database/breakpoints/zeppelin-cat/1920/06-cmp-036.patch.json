@@ -1,0 +1,198 @@
+{
+ "organism": "cmp-036",
+ "width": 1920,
+ "status": "partial",
+ "patches": [
+  {
+   "node": "n-000508",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4)",
+   "tag": "section",
+   "set": {
+    "width": "1920px",
+    "padding": "160px 172px 160px 172px"
+   },
+   "from": {
+    "width": "1440px",
+    "padding": "160px 162px 160px 162px"
+   }
+  },
+  {
+   "node": "n-000509",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "1920px",
+    "height": "844px",
+    "left": "0px",
+    "top": "0px"
+   },
+   "from": {
+    "width": "1440px",
+    "height": "1142px"
+   }
+  },
+  {
+   "node": "n-000510",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div:nth-of-type(1) > div",
+   "tag": "div",
+   "set": {
+    "height": "844px",
+    "left": "1152px",
+    "top": "0px",
+    "width": "768px"
+   },
+   "from": {
+    "height": "1142px"
+   }
+  },
+  {
+   "node": "n-000517",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div:nth-of-type(2) > div > div > div > div:nth-of-type(1) > div > h2",
+   "tag": "h2",
+   "set": {
+    "width": "764px"
+   },
+   "from": {
+    "width": "534px"
+   }
+  },
+  {
+   "node": "n-000520",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div:nth-of-type(2) > div > div > div > div:nth-of-type(2) > div > p",
+   "tag": "p",
+   "set": {
+    "width": "764px"
+   },
+   "from": {
+    "width": "534px"
+   }
+  },
+  {
+   "node": "n-000525",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div:nth-of-type(2) > div > div > div > div:nth-of-type(3) > div > div > div > div:nth-of-type(1)",
+   "tag": "div",
+   "set": {
+    "width": "346px"
+   },
+   "from": {
+    "width": "324px"
+   }
+  },
+  {
+   "node": "n-000533",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div:nth-of-type(2) > div > div > div > div:nth-of-type(3) > div > div > div > div:nth-of-type(2)",
+   "tag": "div",
+   "set": {
+    "width": "346px"
+   },
+   "from": {
+    "width": "324px"
+   }
+  },
+  {
+   "node": "n-000541",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div:nth-of-type(2) > div > div > div > div:nth-of-type(3) > div > div > div > div:nth-of-type(3)",
+   "tag": "div",
+   "set": {
+    "width": "346px"
+   },
+   "from": {
+    "width": "324px"
+   }
+  },
+  {
+   "node": "n-000549",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(4) > div:nth-of-type(2) > div > div > div > div:nth-of-type(3) > div > div > div > div:nth-of-type(4)",
+   "tag": "div",
+   "set": {
+    "width": "346px",
+    "height": "316px"
+   },
+   "from": {
+    "width": "1068px",
+    "height": "210px"
+   }
+  }
+ ],
+ "blockers": [
+  {
+   "node": "n-000525",
+   "why": "moves from outside this digest into n-000508 at target width",
+   "layers": [
+    "n-000525",
+    "n-000508"
+   ]
+  },
+  {
+   "node": "n-000533",
+   "why": "moves from outside this digest into n-000508 at target width",
+   "layers": [
+    "n-000533",
+    "n-000508"
+   ]
+  },
+  {
+   "node": "n-000541",
+   "why": "moves from outside this digest into n-000508 at target width",
+   "layers": [
+    "n-000541",
+    "n-000508"
+   ]
+  },
+  {
+   "node": "n-000549",
+   "why": "moves from outside this digest into n-000508 at target width",
+   "layers": [
+    "n-000549",
+    "n-000508"
+   ]
+  },
+  {
+   "node": "n-000508",
+   "why": "wrapper row frames group other children at target width",
+   "layers": [
+    "n-000508"
+   ]
+  }
+ ],
+ "shown": [],
+ "notes": [],
+ "live": {
+  "n-000508": [
+   1920,
+   844
+  ],
+  "n-000509": [
+   1920,
+   844
+  ],
+  "n-000510": [
+   768,
+   844
+  ],
+  "n-000517": [
+   764,
+   128
+  ],
+  "n-000520": [
+   764,
+   83.67
+  ],
+  "n-000525": [
+   346,
+   316
+  ],
+  "n-000533": [
+   346,
+   316
+  ],
+  "n-000541": [
+   346,
+   316
+  ],
+  "n-000549": [
+   346,
+   316
+  ]
+ }
+}

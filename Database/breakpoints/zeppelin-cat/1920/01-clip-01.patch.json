@@ -1,0 +1,101 @@
+{
+ "organism": "clip-01",
+ "width": 1920,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000005",
+   "selector": "html > body > div:nth-of-type(3) > header > div",
+   "tag": "div",
+   "set": {
+    "width": "1920px"
+   },
+   "from": {
+    "width": "1440px"
+   }
+  },
+  {
+   "node": "n-000006",
+   "selector": "html > body > div:nth-of-type(3) > header > div > div",
+   "tag": "div",
+   "set": {
+    "width": "1fr",
+    "padding": "11.59px 176px 11.61px 176px",
+    "gap": "1199.44px"
+   },
+   "from": {
+    "width": "1440px",
+    "padding": "11.59px 166px 11.61px 166px",
+    "gap": "739.44px"
+   }
+  },
+  {
+   "node": "n-000018",
+   "selector": "html > body > div:nth-of-type(3) > header > div > nav",
+   "tag": "nav",
+   "set": {
+    "width": "1fr",
+    "padding": "8px 176px 8px 176px",
+    "gap": "1333.03px"
+   },
+   "from": {
+    "width": "1440px",
+    "padding": "8px 166px 8px 166px",
+    "gap": "873.03px"
+   }
+  }
+ ],
+ "blockers": [],
+ "shown": [],
+ "notes": [],
+ "live": {
+  "n-000005": [
+   1920,
+   108
+  ],
+  "n-000006": [
+   1920,
+   48
+  ],
+  "n-000008": [
+   121.59,
+   24.8
+  ],
+  "n-000011": [
+   246.97,
+   24
+  ],
+  "n-000013": [
+   84.66,
+   24
+  ],
+  "n-000015": [
+   81.77,
+   24
+  ],
+  "n-000017": [
+   75.2,
+   24
+  ],
+  "n-000018": [
+   1920,
+   60
+  ],
+  "n-000021": [
+   135.95,
+   36
+  ],
+  "n-000022": [
+   99.02,
+   44
+  ],
+  "n-000053": [
+   83.02,
+   44
+  ],
+  "n-000061": [
+   0,
+   44
+  ]
+ }
+}

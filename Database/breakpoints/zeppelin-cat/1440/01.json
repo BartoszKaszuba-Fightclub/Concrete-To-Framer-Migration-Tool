@@ -1,137 +1,103 @@
 {
  "section": "01",
- "title": "Contact",
+ "title": "Zeppelin CAT",
  "width": 1440,
- "component": "sKSIT6s8X",
- "primary": "QDhXnj8zX",
+ "component": "NTrZyPtmk",
+ "primary": "EBjk3yzzJ",
  "status": "base",
- "liveHeight": 100,
+ "liveHeight": 1838,
  "liveTop": 0,
  "patches": 0,
  "extraLayers": [],
  "blockers": [],
  "blocked": [],
- "notes": [],
- "contentTop": 12,
- "contentHeight": 88,
- "padTop": 12,
- "padBottom": 0,
+ "notes": [
+  "space below at 1440 (1730 px) given to this section by guess: neither it nor 04 kept space there at 1440"
+ ],
+ "contentTop": 0,
+ "contentHeight": 108,
+ "padTop": 0,
+ "padBottom": 1730,
  "roots": [
   {
-   "root": "cmp-001",
+   "root": "clip-01",
    "status": "base",
    "patches": [],
    "blockers": [],
    "shown": [],
    "notes": [],
    "plan": {
-    "n-000023": {
+    "n-000005": {
      "k": "frame",
      "o": [
-      "n-000024"
+      "n-000006",
+      "n-000018"
      ]
     },
-    "n-000024": {
+    "n-000006": {
      "k": "frame",
      "o": [
-      "n-000025"
+      "n-000008",
+      "n-000011"
      ]
     },
-    "n-000025": {
+    "n-000008": {
      "k": "text",
      "o": []
-    }
-   },
-   "baseRoot": "n-000023",
-   "live": {
-    "y": 56,
-    "height": 44,
-    "x": 1174.98,
-    "width": 83.02
-   },
-   "liveBoxes": {}
-  },
-  {
-   "root": "cmp-021",
-   "status": "base",
-   "patches": [],
-   "blockers": [],
-   "shown": [],
-   "notes": [],
-   "plan": {
-    "n-000012": {
+    },
+    "n-000011": {
      "k": "frame",
      "o": [
-      "n-000013"
+      "n-000013",
+      "n-000015",
+      "n-000017"
      ]
     },
     "n-000013": {
      "k": "text",
      "o": []
-    }
-   },
-   "baseRoot": "n-000012",
-   "live": {
-    "y": 12,
-    "height": 24,
-    "x": 1027.03,
-    "width": 87.33
-   },
-   "liveBoxes": {}
-  },
-  {
-   "root": "cmp-022",
-   "status": "base",
-   "patches": [],
-   "blockers": [],
-   "shown": [],
-   "notes": [],
-   "plan": {
-    "n-000014": {
-     "k": "frame",
-     "o": [
-      "n-000015"
-     ]
     },
     "n-000015": {
      "k": "text",
      "o": []
-    }
-   },
-   "baseRoot": "n-000014",
-   "live": {
-    "y": 12,
-    "height": 24,
-    "x": 1114.36,
-    "width": 84.44
-   },
-   "liveBoxes": {}
-  },
-  {
-   "root": "cmp-023",
-   "status": "base",
-   "patches": [],
-   "blockers": [],
-   "shown": [],
-   "notes": [],
-   "plan": {
-    "n-000016": {
-     "k": "frame",
-     "o": [
-      "n-000017"
-     ]
     },
     "n-000017": {
      "k": "text",
      "o": []
+    },
+    "n-000018": {
+     "k": "frame",
+     "o": [
+      "n-000021",
+      "n-000022"
+     ]
+    },
+    "n-000021": {
+     "k": "leaf",
+     "o": []
+    },
+    "n-000022": {
+     "k": "frame",
+     "o": [
+      "n-000053",
+      "n-000061"
+     ]
+    },
+    "n-000053": {
+     "k": "instance",
+     "o": []
+    },
+    "n-000061": {
+     "k": "frame",
+     "o": []
     }
    },
-   "baseRoot": "n-000016",
+   "baseRoot": "n-000005",
    "live": {
-    "y": 12,
-    "height": 24,
-    "x": 1198.8,
-    "width": 75.2
+    "y": 0,
+    "height": 108,
+    "x": 0,
+    "width": 1440
    },
    "liveBoxes": {}
   }

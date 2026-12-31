@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-070",
     "rootIds": [
-      "n-000472"
+      "n-000734"
     ],
     "type": "molecule"
   },
@@ -40,7 +40,7 @@
           "labels": [
             "Neem contact op"
           ],
-          "nodeId": "n-000478",
+          "nodeId": "n-000740",
           "spacingRef": "spacing.0004"
         }
       ],
@@ -61,63 +61,63 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000473"
+        "n-000735"
       ],
-      "id": "n-000472",
+      "id": "n-000734",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000475",
-        "n-000476",
-        "n-000477"
+        "n-000737",
+        "n-000738",
+        "n-000739"
       ],
-      "id": "n-000473",
+      "id": "n-000735",
       "order": 0,
-      "parentId": "n-000472"
+      "parentId": "n-000734"
     },
     {
       "childIds": [],
-      "id": "n-000475",
+      "id": "n-000737",
       "order": 0,
-      "parentId": "n-000473"
+      "parentId": "n-000735"
     },
     {
       "childIds": [],
-      "id": "n-000476",
+      "id": "n-000738",
       "order": 1,
-      "parentId": "n-000473"
+      "parentId": "n-000735"
     },
     {
       "childIds": [
-        "n-000478"
+        "n-000740"
       ],
-      "id": "n-000477",
+      "id": "n-000739",
       "order": 2,
-      "parentId": "n-000473"
+      "parentId": "n-000735"
     },
     {
       "childIds": [
-        "n-000479"
+        "n-000741"
       ],
-      "id": "n-000478",
+      "id": "n-000740",
       "order": 0,
-      "parentId": "n-000477"
+      "parentId": "n-000739"
     },
     {
       "childIds": [
-        "n-000480"
+        "n-000742"
       ],
-      "id": "n-000479",
+      "id": "n-000741",
       "order": 0,
-      "parentId": "n-000478"
+      "parentId": "n-000740"
     },
     {
       "childIds": [],
-      "id": "n-000480",
+      "id": "n-000742",
       "order": 0,
-      "parentId": "n-000479"
+      "parentId": "n-000741"
     }
   ],
   "idStability": "capture-local",
@@ -129,14 +129,14 @@
         "status": "value"
       },
       "label": "Neem contact op",
-      "nodeId": "n-000478"
+      "nodeId": "n-000740"
     }
   ],
   "nodes": {
-    "n-000472": {
+    "n-000734": {
       "assetIds": [],
       "children": [
-        "n-000473"
+        "n-000735"
       ],
       "effects": {
         "status": "empty"
@@ -148,7 +148,7 @@
         "x": 57,
         "y": 7825.92
       },
-      "id": "n-000472",
+      "id": "n-000734",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -170,7 +170,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000472",
+      "sourceId": "n-000734",
       "styles": {
         "border": {
           "colourRefs": {
@@ -354,29 +354,29 @@
         },
         "runs": [
           {
-            "nodeId": "n-000475",
+            "nodeId": "n-000737",
             "text": "Zeppelin Equipment",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000476",
+            "nodeId": "n-000738",
             "text": "Zeppelin Equipment ondersteunt bouwplaatsen met betrouwbare machines, service en praktische oplossingen. Met kennis van techniek en de praktijk van het werkveld.",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000480",
+            "nodeId": "n-000742",
             "text": "Neem contact op",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000473": {
+    "n-000735": {
       "assetIds": [],
       "children": [
-        "n-000475",
-        "n-000476",
-        "n-000477"
+        "n-000737",
+        "n-000738",
+        "n-000739"
       ],
       "effects": {
         "status": "empty"
@@ -388,7 +388,7 @@
         "x": 69,
         "y": 7825.92
       },
-      "id": "n-000473",
+      "id": "n-000735",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -405,12 +405,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000472",
+      "parentId": "n-000734",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000473",
+      "sourceId": "n-000735",
       "styles": {
         "border": {
           "colourRefs": {
@@ -594,24 +594,24 @@
         },
         "runs": [
           {
-            "nodeId": "n-000475",
+            "nodeId": "n-000737",
             "text": "Zeppelin Equipment",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000476",
+            "nodeId": "n-000738",
             "text": "Zeppelin Equipment ondersteunt bouwplaatsen met betrouwbare machines, service en praktische oplossingen. Met kennis van techniek en de praktijk van het werkveld.",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000480",
+            "nodeId": "n-000742",
             "text": "Neem contact op",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000475": {
+    "n-000737": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -624,7 +624,7 @@
         "x": 69,
         "y": 7825.92
       },
-      "id": "n-000475",
+      "id": "n-000737",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -641,12 +641,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000473",
+      "parentId": "n-000735",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000475",
+      "sourceId": "n-000737",
       "styles": {
         "border": {
           "colourRefs": {
@@ -830,14 +830,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000475",
+            "nodeId": "n-000737",
             "text": "Zeppelin Equipment",
             "typographyRef": "typography.0003"
           }
         ]
       }
     },
-    "n-000476": {
+    "n-000738": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -850,7 +850,7 @@
         "x": 69,
         "y": 7857.92
       },
-      "id": "n-000476",
+      "id": "n-000738",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -867,12 +867,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000473",
+      "parentId": "n-000735",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000476",
+      "sourceId": "n-000738",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1056,17 +1056,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000476",
+            "nodeId": "n-000738",
             "text": "Zeppelin Equipment ondersteunt bouwplaatsen met betrouwbare machines, service en praktische oplossingen. Met kennis van techniek en de praktijk van het werkveld.",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000477": {
+    "n-000739": {
       "assetIds": [],
       "children": [
-        "n-000478"
+        "n-000740"
       ],
       "effects": {
         "status": "empty"
@@ -1078,7 +1078,7 @@
         "x": 69,
         "y": 7925.92
       },
-      "id": "n-000477",
+      "id": "n-000739",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -1095,12 +1095,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000473",
+      "parentId": "n-000735",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000477",
+      "sourceId": "n-000739",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1282,17 +1282,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000480",
+            "nodeId": "n-000742",
             "text": "Neem contact op",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000478": {
+    "n-000740": {
       "assetIds": [],
       "children": [
-        "n-000479"
+        "n-000741"
       ],
       "effects": {
         "status": "empty"
@@ -1304,10 +1304,10 @@
         "x": 69,
         "y": 7925.92
       },
-      "id": "n-000478",
+      "id": "n-000740",
       "labelNodes": [
         {
-          "nodeId": "n-000480",
+          "nodeId": "n-000742",
           "text": {
             "status": "value",
             "value": "Neem contact op"
@@ -1331,12 +1331,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000477",
+      "parentId": "n-000739",
       "pseudos": {
         "status": "empty"
       },
       "role": "control",
-      "sourceId": "n-000478",
+      "sourceId": "n-000740",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1520,17 +1520,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000480",
+            "nodeId": "n-000742",
             "text": "Neem contact op",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000479": {
+    "n-000741": {
       "assetIds": [],
       "children": [
-        "n-000480"
+        "n-000742"
       ],
       "effects": {
         "clipping": {
@@ -1546,7 +1546,7 @@
         "x": 69,
         "y": 7925.92
       },
-      "id": "n-000479",
+      "id": "n-000741",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -1563,12 +1563,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000478",
+      "parentId": "n-000740",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000479",
+      "sourceId": "n-000741",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1750,14 +1750,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000480",
+            "nodeId": "n-000742",
             "text": "Neem contact op",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000480": {
+    "n-000742": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1770,7 +1770,7 @@
         "x": 337.61,
         "y": 7933.92
       },
-      "id": "n-000480",
+      "id": "n-000742",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1787,12 +1787,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000479",
+      "parentId": "n-000741",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000480",
+      "sourceId": "n-000742",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1976,7 +1976,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000480",
+            "nodeId": "n-000742",
             "text": "Neem contact op",
             "typographyRef": "typography.0001"
           }
@@ -1988,19 +1988,19 @@
     "folded": [
       {
         "childSourceIds": [
-          "n-000475",
-          "n-000476"
+          "n-000737",
+          "n-000738"
         ],
         "reason": "wrapper-without-effect",
-        "sourceId": "n-000474"
+        "sourceId": "n-000736"
       }
     ],
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000472",
+        "nodeId": "n-000734",
         "sourceIds": [
-          "n-000472"
+          "n-000734"
         ]
       }
     ]
@@ -2246,7 +2246,7 @@
       "id": "typography.0004",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

@@ -8,11 +8,14 @@
 //   Keys "n-000123:text" patch the text label inside a button frame. Keys "name:Background" patch a layer that has no plan id, by its layer name.
 //   { $order: ["n-000069", "n-000070"] } puts the children of that layer in this order (a replica may reorder, never move to another parent).
 const FIX = {
-  "n-000317": { width: "1fr" },
-  "n-000315": { width: "788px" },
-  "n-000319": { width: "788px" }
+  "name:Meer dan machines alleen": { padding: "0px 172px 160px 172px" },
+  "n-000576": { width: "1576px" },
+  "n-000577": { width: "788px" },
+  "n-000580": { width: "764px" },
+  "n-000581": { width: "788px" },
+  "n-000579": { fontSize: "64px", lineHeight: "64px", fontWeight: 700, textTransform: "uppercase", width: "500px" }
 }
-const DATA = {"primary":"VFkRyxX0G","width":"1920px","left":"-2020px","name":"Wide","roots":[{"capture":"n-000314","plan":{"n-000314":{"k":"frame","o":["n-000315","n-000319"]},"n-000315":{"k":"frame","o":["n-000317","n-000318"]},"n-000317":{"k":"text","o":[]},"n-000318":{"k":"leaf","o":[]},"n-000319":{"k":"leaf","o":[]}}},{"capture":"n-000320","plan":{"n-000320":{"k":"frame","o":["n-000321","n-000326"]},"n-000321":{"k":"frame","o":["n-000323"]},"n-000323":{"k":"text","o":[]},"n-000326":{"k":"frame","o":["n-000328"]},"n-000328":{"k":"text","o":[]}}}],"patch":{"n-000314":{"width":"1576px"},"n-000315":{"width":"1fr"},"n-000318":{"width":"1fr"},"n-000319":{"width":"1fr"},"n-000320":{"width":"1576px"},"n-000321":{"width":"1fr","padding":"0px 12px 27.89px 12px"},"n-000326":{"width":"1fr"}},"extra":[],"height":null,"primaryStack":{"stackDirection":"vertical","gap":"0px","padding":"0px 172px 160px 172px","height":"auto"},"owns":true,"shots":["n-000315","n-000319","n-000318"]}
+const DATA = {"primary":"ItWIJ01XL","width":"1920px","left":"-2020px","name":"Wide","roots":[{"capture":"n-000582","plan":{"n-000582":{"k":"frame","o":["n-000585","n-000590"]},"n-000585":{"k":"text","o":[]},"n-000590":{"k":"text","o":[]}}}],"patch":{"n-000582":{"width":"1576px"},"n-000585":{"width":"1fr"},"n-000590":{"width":"1fr"}},"extra":[],"height":null,"primaryStack":{"padding":"236.13px 172px 160px 172px","height":"auto"},"owns":true,"shots":[]}
 const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
 // The capture id in a layer name: "n-000123 Title", "cmp-030 n-000041", "n-000252/row1", "n-000123-text".

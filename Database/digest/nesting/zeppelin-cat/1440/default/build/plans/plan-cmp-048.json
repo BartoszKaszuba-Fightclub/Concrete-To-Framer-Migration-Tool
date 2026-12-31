@@ -1,0 +1,132 @@
+{
+ "digest": "cmp-048",
+ "componentRoot": "n-000449",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000448",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000449",
+   "tag": "div",
+   "kind": "frame",
+   "width": "906px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 40px 0px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000450",
+    "n-000455"
+   ],
+   "distribution": "space-between",
+   "alignment": "start",
+   "name": "Section n-000449"
+  },
+  {
+   "id": "n-000450",
+   "tag": "div",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000454"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Content n-000450"
+  },
+  {
+   "id": "n-000451",
+   "tag": "picture",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000452",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000453",
+   "tag": "source",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000454",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "441px",
+   "height": "320px",
+   "name": "Image n-000454"
+  },
+  {
+   "id": "n-000455",
+   "tag": "div",
+   "kind": "frame",
+   "width": "441px",
+   "height": "auto",
+   "notes": [],
+   "padding": "12px 0px 0px 0px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000456",
+    "n-000457",
+    "n-000458"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "spacers": [
+    {
+     "before": "n-000457",
+     "size": "16px"
+    },
+    {
+     "before": "n-000458",
+     "size": "18.77px"
+    }
+   ],
+   "alignment": "end",
+   "name": "Content n-000455"
+  },
+  {
+   "id": "n-000456",
+   "tag": "p",
+   "kind": "text",
+   "lines": 1,
+   "width": "1fr",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Text n-000456"
+  },
+  {
+   "id": "n-000457",
+   "tag": "p",
+   "kind": "text",
+   "lines": 7,
+   "width": "1fr",
+   "name": "Text n-000457"
+  },
+  {
+   "id": "n-000458",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "Bekijk elektrische machines",
+   "width": "264.3px",
+   "height": "46px",
+   "name": "Button Bekijk elektrische machines n-000458"
+  }
+ ]
+}

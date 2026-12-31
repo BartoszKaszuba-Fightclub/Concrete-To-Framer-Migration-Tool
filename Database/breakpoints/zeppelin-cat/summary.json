@@ -1,81 +1,144 @@
 [
  {
   "section": "01",
-  "title": "Contact",
+  "title": "Zeppelin CAT",
   "width": 1920,
-  "component": "sKSIT6s8X",
-  "primary": "QDhXnj8zX",
+  "component": "NTrZyPtmk",
+  "primary": "EBjk3yzzJ",
   "status": "patchable",
-  "liveHeight": 100,
+  "liveHeight": 1838,
   "liveTop": 0,
-  "patches": 1,
-  "extraLayers": [
-   "n-000006",
-   "n-000008",
-   "n-000018",
-   "n-000020"
-  ],
+  "patches": 3,
+  "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [],
-  "contentTop": 12,
-  "contentHeight": 88,
-  "padTop": 12,
-  "padBottom": 0
+  "notes": [
+   "space below at 1920 (1730 px) given to this section by guess: neither it nor 04 kept space there at 1440"
+  ],
+  "contentTop": 0,
+  "contentHeight": 108,
+  "padTop": 0,
+  "padBottom": 1730
  },
  {
   "section": "02",
   "title": "Voorraadactie",
   "width": 1920,
-  "component": "kiv8Gf5Le",
-  "primary": "PIEOONdwV",
+  "component": "qHjSuAS6o",
+  "primary": "eTteCqRbH",
   "status": "patchable",
-  "liveHeight": 920,
-  "liveTop": 100,
-  "patches": 35,
+  "liveHeight": null,
+  "liveTop": null,
+  "patches": 0,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [],
-  "contentTop": 188,
-  "contentHeight": 600,
-  "padTop": 88,
-  "padBottom": 232
+  "notes": []
  },
  {
   "section": "03",
   "title": "Machines die het verschil maken",
   "width": 1920,
-  "component": "Awrl4_h54",
-  "primary": "WC4V_hkxc",
+  "component": "Td32THXEm",
+  "primary": "TsjyqRx6x",
   "status": "patchable",
-  "liveHeight": 818,
-  "liveTop": 1020,
-  "patches": 18,
+  "liveHeight": null,
+  "liveTop": null,
+  "patches": 0,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [],
-  "contentTop": 1228,
-  "contentHeight": 450,
-  "padTop": 208,
-  "padBottom": 160
+  "notes": []
  },
  {
   "section": "04",
   "title": "Duurzame oplossingen voor de bouwplaats",
   "width": 1920,
-  "component": "ZZYh5arVd",
-  "primary": "AweLUhyKs",
-  "status": "patchable",
+  "component": "LJaVBd4Jl",
+  "primary": "ym5yQIFp_",
+  "status": "partial",
   "liveHeight": 1690.38,
   "liveTop": 1838,
-  "patches": 31,
-  "extraLayers": [],
-  "blockers": [],
-  "blocked": [],
+  "patches": 7,
+  "extraLayers": [
+   "n-000449",
+   "n-000462",
+   "n-000475"
+  ],
+  "blockers": [
+   {
+    "root": "cmp-033",
+    "node": "n-000445",
+    "why": "moves out of n-000443 at target width",
+    "layers": [
+     "n-000445",
+     "n-000443"
+    ]
+   },
+   {
+    "root": "cmp-033",
+    "node": "n-000447",
+    "why": "moves out of n-000443 at target width",
+    "layers": [
+     "n-000447",
+     "n-000443"
+    ]
+   },
+   {
+    "root": "cmp-033",
+    "node": "n-000448",
+    "why": "kind changes: instance -> frame",
+    "layers": [
+     "n-000448"
+    ]
+   },
+   {
+    "root": "cmp-033",
+    "node": "n-000461",
+    "why": "kind changes: instance -> frame",
+    "layers": [
+     "n-000461"
+    ]
+   },
+   {
+    "root": "cmp-033",
+    "node": "n-000474",
+    "why": "kind changes: instance -> frame",
+    "layers": [
+     "n-000474"
+    ]
+   },
+   {
+    "root": "cmp-033",
+    "node": "n-000444",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000444"
+    ]
+   },
+   {
+    "root": "cmp-033",
+    "node": "n-000446",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000446"
+    ]
+   }
+  ],
+  "blocked": [
+   "n-000445",
+   "n-000443",
+   "n-000447",
+   "n-000448",
+   "n-000461",
+   "n-000474",
+   "n-000444",
+   "n-000446"
+  ],
   "notes": [
-   "n-000206: spacing differs per child at target width; gap set to the median spacer (120.67px)"
+   "n-000450: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+   "n-000463: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
+   "n-000476: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)"
   ],
   "contentTop": 1838,
   "contentHeight": 1690.38,
@@ -86,13 +149,16 @@
   "section": "05",
   "title": "Meer inzicht, meer controle",
   "width": 1920,
-  "component": "BnFcmpp_d",
-  "primary": "LxPmeShJ0",
+  "component": "kI89xUHb2",
+  "primary": "k_5yiQYhE",
   "status": "patchable",
   "liveHeight": 784,
   "liveTop": 3528.38,
-  "patches": 14,
-  "extraLayers": [],
+  "patches": 4,
+  "extraLayers": [
+   "n-000494",
+   "n-000500"
+  ],
   "blockers": [],
   "blocked": [],
   "notes": [],
@@ -105,71 +171,116 @@
   "section": "06",
   "title": "Wat vraagt uw bouwplaats vandaag?",
   "width": 1920,
-  "component": "Cb8O0mmq3",
-  "primary": "ycYA3E3yT",
-  "status": "patchable",
-  "liveHeight": 844,
+  "component": "NVR95G6Rr",
+  "primary": "rljRKQkgY",
+  "status": "partial",
+  "liveHeight": 1787.76,
   "liveTop": 4312.38,
-  "patches": 35,
+  "patches": 9,
   "extraLayers": [],
-  "blockers": [],
-  "blocked": [],
-  "notes": [
-   "n-000262: row frames follow the target horizontal line"
+  "blockers": [
+   {
+    "root": "cmp-036",
+    "node": "n-000525",
+    "why": "moves from outside this digest into n-000508 at target width",
+    "layers": [
+     "n-000525",
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000533",
+    "why": "moves from outside this digest into n-000508 at target width",
+    "layers": [
+     "n-000533",
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000541",
+    "why": "moves from outside this digest into n-000508 at target width",
+    "layers": [
+     "n-000541",
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000549",
+    "why": "moves from outside this digest into n-000508 at target width",
+    "layers": [
+     "n-000549",
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000508",
+    "why": "wrapper row frames group other children at target width",
+    "layers": [
+     "n-000508"
+    ]
+   }
   ],
+  "blocked": [
+   "n-000525",
+   "n-000508",
+   "n-000533",
+   "n-000541",
+   "n-000549"
+  ],
+  "notes": [],
   "contentTop": 4312.38,
   "contentHeight": 844,
   "padTop": 0,
-  "padBottom": 0
+  "padBottom": 943.76
  },
  {
   "section": "07",
   "title": "Samen vooruit. Kom werken bij Zeppelin Equipment",
   "width": 1920,
-  "component": "b4dkSZZ_4",
-  "primary": "lGXSX1exU",
+  "component": "OWl3mcIab",
+  "primary": "jUK08sgmA",
   "status": "patchable",
-  "liveHeight": 944,
-  "liveTop": 5156.38,
-  "patches": 8,
+  "liveHeight": null,
+  "liveTop": null,
+  "patches": 0,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [],
-  "contentTop": 5316.38,
-  "contentHeight": 624,
-  "padTop": 160,
-  "padBottom": 160
+  "notes": []
  },
  {
   "section": "08",
   "title": "Meer dan machines alleen",
   "width": 1920,
-  "component": "TyQejBWIa",
-  "primary": "VFkRyxX0G",
+  "component": "jp4YNwKle",
+  "primary": "ItWIJ01XL",
   "status": "patchable",
-  "liveHeight": 507.45,
-  "liveTop": 6100.38,
-  "patches": 7,
+  "liveHeight": 507.69,
+  "liveTop": 6100.14,
+  "patches": 3,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
   "notes": [],
-  "contentTop": 6100.38,
-  "contentHeight": 347.45,
-  "padTop": 0,
+  "contentTop": 6336.27,
+  "contentHeight": 111.56,
+  "padTop": 236.13,
   "padBottom": 160
  },
  {
   "section": "09",
   "title": "Uw Bouwplaats, onze oplossing",
   "width": 1920,
-  "component": "cf_EoLw3v",
-  "primary": "GHEDmPegX",
+  "component": "IXy0IZFQT",
+  "primary": "MqFsHo7Ws",
   "status": "patchable",
   "liveHeight": 629.56,
   "liveTop": 6607.83,
-  "patches": 13,
+  "patches": 8,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
@@ -183,17 +294,17 @@
   "section": "10",
   "title": "Zeppelin Equipment",
   "width": 1920,
-  "component": "puNKJaIRg",
-  "primary": "a3E_DHgNJ",
+  "component": "WPb3ESex_",
+  "primary": "Ozc_D4ntq",
   "status": "patchable",
   "liveHeight": 913.38,
   "liveTop": 7237.39,
-  "patches": 88,
+  "patches": 26,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
   "notes": [
-   "n-000530: row frames follow the target horizontal line"
+   "n-000792: row frames follow the target horizontal line"
   ],
   "contentTop": 7237.39,
   "contentHeight": 913.38,
@@ -202,79 +313,80 @@
  },
  {
   "section": "01",
-  "title": "Contact",
+  "title": "Zeppelin CAT",
   "width": 810,
-  "component": "sKSIT6s8X",
-  "primary": "QDhXnj8zX",
-  "status": "patchable",
-  "liveHeight": null,
-  "liveTop": null,
-  "patches": 4,
-  "extraLayers": [
-   "n-000006",
-   "n-000008",
-   "n-000018",
-   "n-000020",
-   "n-000026"
+  "component": "NTrZyPtmk",
+  "primary": "EBjk3yzzJ",
+  "status": "partial",
+  "liveHeight": 2037.92,
+  "liveTop": 0,
+  "patches": 7,
+  "extraLayers": [],
+  "blockers": [
+   {
+    "root": "clip-01",
+    "node": "n-000018",
+    "why": "kind changes: frame -> instance",
+    "layers": [
+     "n-000018"
+    ]
+   }
   ],
-  "blockers": [],
-  "blocked": [],
-  "notes": []
+  "blocked": [
+   "n-000018"
+  ],
+  "notes": [
+   "space below at 810 (1937.92 px) given to this section by guess: neither it nor 04 kept space there at 1440"
+  ],
+  "contentTop": 0,
+  "contentHeight": 100,
+  "padTop": 0,
+  "padBottom": 1937.92
  },
  {
   "section": "02",
   "title": "Voorraadactie",
   "width": 810,
-  "component": "kiv8Gf5Le",
-  "primary": "PIEOONdwV",
+  "component": "qHjSuAS6o",
+  "primary": "eTteCqRbH",
   "status": "patchable",
-  "liveHeight": 981.92,
-  "liveTop": 0,
-  "patches": 40,
+  "liveHeight": null,
+  "liveTop": null,
+  "patches": 0,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [],
-  "contentTop": 148,
-  "contentHeight": 640,
-  "padTop": 148,
-  "padBottom": 193.92
+  "notes": []
  },
  {
   "section": "03",
   "title": "Machines die het verschil maken",
   "width": 810,
-  "component": "Awrl4_h54",
-  "primary": "WC4V_hkxc",
+  "component": "Td32THXEm",
+  "primary": "TsjyqRx6x",
   "status": "patchable",
-  "liveHeight": 1056,
-  "liveTop": 981.92,
-  "patches": 27,
+  "liveHeight": null,
+  "liveTop": null,
+  "patches": 0,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [],
-  "contentTop": 1189.92,
-  "contentHeight": 768,
-  "padTop": 208,
-  "padBottom": 80
+  "notes": []
  },
  {
   "section": "04",
   "title": "Duurzame oplossingen voor de bouwplaats",
   "width": 810,
-  "component": "ZZYh5arVd",
-  "primary": "AweLUhyKs",
+  "component": "LJaVBd4Jl",
+  "primary": "ym5yQIFp_",
   "status": "patchable",
   "liveHeight": 1947.52,
   "liveTop": 2037.92,
-  "patches": 40,
+  "patches": 8,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [
-   "n-000206: spacing differs per child at target width; gap set to the median spacer (24px)"
-  ],
+  "notes": [],
   "contentTop": 2037.92,
   "contentHeight": 1947.52,
   "padTop": 0,
@@ -284,18 +396,16 @@
   "section": "05",
   "title": "Meer inzicht, meer controle",
   "width": 810,
-  "component": "BnFcmpp_d",
-  "primary": "LxPmeShJ0",
+  "component": "kI89xUHb2",
+  "primary": "k_5yiQYhE",
   "status": "patchable",
   "liveHeight": 888.47,
   "liveTop": 3985.44,
-  "patches": 17,
+  "patches": 4,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [
-   "n-000238: 1440 spacers hidden, target gap used"
-  ],
+  "notes": [],
   "contentTop": 3985.44,
   "contentHeight": 888.47,
   "padTop": 0,
@@ -305,78 +415,163 @@
   "section": "06",
   "title": "Wat vraagt uw bouwplaats vandaag?",
   "width": 810,
-  "component": "Cb8O0mmq3",
-  "primary": "ycYA3E3yT",
-  "status": "patchable",
-  "liveHeight": 616.23,
+  "component": "NVR95G6Rr",
+  "primary": "rljRKQkgY",
+  "status": "partial",
+  "liveHeight": 1521.94,
   "liveTop": 4873.91,
-  "patches": 42,
+  "patches": 9,
   "extraLayers": [],
-  "blockers": [],
-  "blocked": [],
-  "notes": [
-   "n-000252: row frames follow the target vertical line",
-   "n-000262: row frames follow the target horizontal line"
+  "blockers": [
+   {
+    "root": "cmp-036",
+    "node": "n-000517",
+    "why": "moves out of n-000508 at target width",
+    "layers": [
+     "n-000517",
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000520",
+    "why": "moves out of n-000508 at target width",
+    "layers": [
+     "n-000520",
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000508",
+    "why": "wrapper row frames differ and the children do not follow",
+    "layers": [
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000514",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000514"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000521",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000521"
+    ]
+   }
   ],
+  "blocked": [
+   "n-000517",
+   "n-000508",
+   "n-000520",
+   "n-000514",
+   "n-000521"
+  ],
+  "notes": [],
   "contentTop": 4873.91,
   "contentHeight": 616.23,
   "padTop": 0,
-  "padBottom": 0
+  "padBottom": 905.71
  },
  {
   "section": "07",
   "title": "Samen vooruit. Kom werken bij Zeppelin Equipment",
   "width": 810,
-  "component": "b4dkSZZ_4",
-  "primary": "lGXSX1exU",
+  "component": "OWl3mcIab",
+  "primary": "jUK08sgmA",
   "status": "patchable",
-  "liveHeight": 990.83,
-  "liveTop": 5490.14,
-  "patches": 11,
+  "liveHeight": null,
+  "liveTop": null,
+  "patches": 0,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [
-   "n-000307: 1440 spacers hidden, target gap used"
-  ],
-  "contentTop": 5570.14,
-  "contentHeight": 830.83,
-  "padTop": 80,
-  "padBottom": 80
+  "notes": []
  },
  {
   "section": "08",
   "title": "Meer dan machines alleen",
   "width": 810,
-  "component": "TyQejBWIa",
-  "primary": "VFkRyxX0G",
+  "component": "jp4YNwKle",
+  "primary": "ItWIJ01XL",
   "status": "patchable",
-  "liveHeight": 486.14,
-  "liveTop": 6480.97,
-  "patches": 8,
+  "liveHeight": 571.26,
+  "liveTop": 6395.85,
+  "patches": 3,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
   "notes": [],
-  "contentTop": 6480.97,
-  "contentHeight": 406.14,
-  "padTop": 0,
+  "contentTop": 6631.98,
+  "contentHeight": 255.13,
+  "padTop": 236.13,
   "padBottom": 80
  },
  {
   "section": "09",
   "title": "Uw Bouwplaats, onze oplossing",
   "width": 810,
-  "component": "cf_EoLw3v",
-  "primary": "GHEDmPegX",
-  "status": "patchable",
+  "component": "IXy0IZFQT",
+  "primary": "MqFsHo7Ws",
+  "status": "partial",
   "liveHeight": 475.81,
   "liveTop": 6967.11,
-  "patches": 14,
+  "patches": 9,
   "extraLayers": [],
-  "blockers": [],
-  "blocked": [],
-  "notes": [],
+  "blockers": [
+   {
+    "root": "cmp-037",
+    "node": "n-000600",
+    "why": "moves from n-000598 into n-000591 at target width",
+    "layers": [
+     "n-000600",
+     "n-000591"
+    ]
+   },
+   {
+    "root": "cmp-037",
+    "node": "n-000601",
+    "why": "moves from n-000598 into n-000591 at target width",
+    "layers": [
+     "n-000601",
+     "n-000591"
+    ]
+   },
+   {
+    "root": "cmp-037",
+    "node": "n-000602",
+    "why": "moves from n-000598 into n-000591 at target width",
+    "layers": [
+     "n-000602",
+     "n-000591"
+    ]
+   },
+   {
+    "root": "cmp-037",
+    "node": "n-000603",
+    "why": "moves from n-000598 into n-000591 at target width",
+    "layers": [
+     "n-000603",
+     "n-000591"
+    ]
+   }
+  ],
+  "blocked": [
+   "n-000600",
+   "n-000591",
+   "n-000601",
+   "n-000602",
+   "n-000603"
+  ],
+  "notes": [
+   "n-000591: 1440 spacers hidden, target gap used"
+  ],
   "contentTop": 6967.11,
   "contentHeight": 475.81,
   "padTop": 0,
@@ -386,26 +581,94 @@
   "section": "10",
   "title": "Zeppelin Equipment",
   "width": 810,
-  "component": "puNKJaIRg",
-  "primary": "a3E_DHgNJ",
-  "status": "patchable",
+  "component": "WPb3ESex_",
+  "primary": "Ozc_D4ntq",
+  "status": "partial",
   "liveHeight": 1018.69,
   "liveTop": 7442.92,
-  "patches": 72,
+  "patches": 47,
   "extraLayers": [
-   "n-000351",
-   "n-000381",
-   "n-000399",
-   "n-000412",
-   "n-000432",
-   "n-000454"
+   "n-000613",
+   "n-000643",
+   "n-000661",
+   "n-000674",
+   "n-000694",
+   "n-000716"
   ],
-  "blockers": [],
-  "blocked": [],
+  "blockers": [
+   {
+    "root": "clip-03",
+    "node": "n-000737",
+    "why": "moves out of n-000734 at target width",
+    "layers": [
+     "n-000737",
+     "n-000734"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000738",
+    "why": "moves out of n-000734 at target width",
+    "layers": [
+     "n-000738",
+     "n-000734"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000612",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000612"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000642",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000642"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000693",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000693"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000715",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000715"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000735",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000735"
+    ]
+   }
+  ],
+  "blocked": [
+   "n-000737",
+   "n-000734",
+   "n-000738",
+   "n-000612",
+   "n-000642",
+   "n-000693",
+   "n-000715",
+   "n-000735"
+  ],
   "notes": [
-   "n-000553: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
-   "n-000494: 1440 spacers hidden, target gap used",
-   "n-000530: row frames follow the target vertical line"
+   "n-000734: 1440 spacers hidden, target gap used",
+   "n-000756: 1440 spacers hidden, target gap used",
+   "n-000792: row frames follow the target vertical line"
   ],
   "contentTop": 7442.92,
   "contentHeight": 1018.69,
@@ -414,79 +677,89 @@
  },
  {
   "section": "01",
-  "title": "Contact",
+  "title": "Zeppelin CAT",
   "width": 390,
-  "component": "sKSIT6s8X",
-  "primary": "QDhXnj8zX",
-  "status": "patchable",
-  "liveHeight": null,
-  "liveTop": null,
-  "patches": 4,
-  "extraLayers": [
-   "n-000006",
-   "n-000008",
-   "n-000018",
-   "n-000020",
-   "n-000026"
+  "component": "NTrZyPtmk",
+  "primary": "EBjk3yzzJ",
+  "status": "partial",
+  "liveHeight": 2065.98,
+  "liveTop": 0,
+  "patches": 6,
+  "extraLayers": [],
+  "blockers": [
+   {
+    "root": "clip-01",
+    "node": "n-000018",
+    "why": "kind changes: frame -> instance",
+    "layers": [
+     "n-000018"
+    ]
+   },
+   {
+    "root": "clip-01",
+    "node": "n-000007",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000007"
+    ]
+   }
   ],
-  "blockers": [],
-  "blocked": [],
-  "notes": []
+  "blocked": [
+   "n-000018",
+   "n-000007"
+  ],
+  "notes": [
+   "space below at 390 (1965.98 px) given to this section by guess: neither it nor 04 kept space there at 1440"
+  ],
+  "contentTop": 0,
+  "contentHeight": 100,
+  "padTop": 0,
+  "padBottom": 1965.98
  },
  {
   "section": "02",
   "title": "Voorraadactie",
   "width": 390,
-  "component": "kiv8Gf5Le",
-  "primary": "PIEOONdwV",
+  "component": "qHjSuAS6o",
+  "primary": "eTteCqRbH",
   "status": "patchable",
-  "liveHeight": 1009.98,
-  "liveTop": 0,
-  "patches": 40,
+  "liveHeight": null,
+  "liveTop": null,
+  "patches": 0,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [],
-  "contentTop": 148,
-  "contentHeight": 640,
-  "padTop": 148,
-  "padBottom": 221.98
+  "notes": []
  },
  {
   "section": "03",
   "title": "Machines die het verschil maken",
   "width": 390,
-  "component": "Awrl4_h54",
-  "primary": "WC4V_hkxc",
+  "component": "Td32THXEm",
+  "primary": "TsjyqRx6x",
   "status": "patchable",
-  "liveHeight": 1056,
-  "liveTop": 1009.98,
-  "patches": 27,
+  "liveHeight": null,
+  "liveTop": null,
+  "patches": 0,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [],
-  "contentTop": 1217.98,
-  "contentHeight": 768,
-  "padTop": 208,
-  "padBottom": 80
+  "notes": []
  },
  {
   "section": "04",
   "title": "Duurzame oplossingen voor de bouwplaats",
   "width": 390,
-  "component": "ZZYh5arVd",
-  "primary": "AweLUhyKs",
+  "component": "LJaVBd4Jl",
+  "primary": "ym5yQIFp_",
   "status": "patchable",
   "liveHeight": 2441.38,
   "liveTop": 2065.98,
-  "patches": 39,
+  "patches": 8,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [
-   "n-000206: spacing differs per child at target width; gap set to the median spacer (24px)"
-  ],
+  "notes": [],
   "contentTop": 2065.98,
   "contentHeight": 2441.38,
   "padTop": 0,
@@ -496,18 +769,16 @@
   "section": "05",
   "title": "Meer inzicht, meer controle",
   "width": 390,
-  "component": "BnFcmpp_d",
-  "primary": "LxPmeShJ0",
+  "component": "kI89xUHb2",
+  "primary": "k_5yiQYhE",
   "status": "patchable",
   "liveHeight": 847.44,
   "liveTop": 4507.36,
-  "patches": 17,
+  "patches": 4,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [
-   "n-000238: 1440 spacers hidden, target gap used"
-  ],
+  "notes": [],
   "contentTop": 4507.36,
   "contentHeight": 847.44,
   "padTop": 0,
@@ -517,78 +788,163 @@
   "section": "06",
   "title": "Wat vraagt uw bouwplaats vandaag?",
   "width": 390,
-  "component": "Cb8O0mmq3",
-  "primary": "ycYA3E3yT",
-  "status": "patchable",
-  "liveHeight": 776.67,
+  "component": "NVR95G6Rr",
+  "primary": "rljRKQkgY",
+  "status": "partial",
+  "liveHeight": 1679.66,
   "liveTop": 5354.8,
-  "patches": 42,
+  "patches": 9,
   "extraLayers": [],
-  "blockers": [],
-  "blocked": [],
-  "notes": [
-   "n-000252: row frames follow the target vertical line",
-   "n-000262: row frames follow the target horizontal line"
+  "blockers": [
+   {
+    "root": "cmp-036",
+    "node": "n-000517",
+    "why": "moves out of n-000508 at target width",
+    "layers": [
+     "n-000517",
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000520",
+    "why": "moves out of n-000508 at target width",
+    "layers": [
+     "n-000520",
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000508",
+    "why": "wrapper row frames differ and the children do not follow",
+    "layers": [
+     "n-000508"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000514",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000514"
+    ]
+   },
+   {
+    "root": "cmp-036",
+    "node": "n-000521",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000521"
+    ]
+   }
   ],
+  "blocked": [
+   "n-000517",
+   "n-000508",
+   "n-000520",
+   "n-000514",
+   "n-000521"
+  ],
+  "notes": [],
   "contentTop": 5354.8,
   "contentHeight": 776.67,
   "padTop": 0,
-  "padBottom": 0
+  "padBottom": 902.99
  },
  {
   "section": "07",
   "title": "Samen vooruit. Kom werken bij Zeppelin Equipment",
   "width": 390,
-  "component": "b4dkSZZ_4",
-  "primary": "lGXSX1exU",
+  "component": "OWl3mcIab",
+  "primary": "jUK08sgmA",
   "status": "patchable",
-  "liveHeight": 964.7,
-  "liveTop": 6131.47,
-  "patches": 11,
+  "liveHeight": null,
+  "liveTop": null,
+  "patches": 0,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
-  "notes": [
-   "n-000307: 1440 spacers hidden, target gap used"
-  ],
-  "contentTop": 6211.47,
-  "contentHeight": 804.7,
-  "padTop": 80,
-  "padBottom": 80
+  "notes": []
  },
  {
   "section": "08",
   "title": "Meer dan machines alleen",
   "width": 390,
-  "component": "TyQejBWIa",
-  "primary": "VFkRyxX0G",
+  "component": "jp4YNwKle",
+  "primary": "ItWIJ01XL",
   "status": "patchable",
-  "liveHeight": 732.67,
-  "liveTop": 7096.17,
-  "patches": 8,
+  "liveHeight": 794.38,
+  "liveTop": 7034.46,
+  "patches": 3,
   "extraLayers": [],
   "blockers": [],
   "blocked": [],
   "notes": [],
-  "contentTop": 7096.17,
-  "contentHeight": 652.67,
-  "padTop": 0,
+  "contentTop": 7270.59,
+  "contentHeight": 478.25,
+  "padTop": 236.13,
   "padBottom": 80
  },
  {
   "section": "09",
   "title": "Uw Bouwplaats, onze oplossing",
   "width": 390,
-  "component": "cf_EoLw3v",
-  "primary": "GHEDmPegX",
-  "status": "patchable",
+  "component": "IXy0IZFQT",
+  "primary": "MqFsHo7Ws",
+  "status": "partial",
   "liveHeight": 531.77,
   "liveTop": 7828.84,
-  "patches": 14,
+  "patches": 8,
   "extraLayers": [],
-  "blockers": [],
-  "blocked": [],
-  "notes": [],
+  "blockers": [
+   {
+    "root": "cmp-037",
+    "node": "n-000600",
+    "why": "moves from n-000598 into n-000591 at target width",
+    "layers": [
+     "n-000600",
+     "n-000591"
+    ]
+   },
+   {
+    "root": "cmp-037",
+    "node": "n-000601",
+    "why": "moves from n-000598 into n-000591 at target width",
+    "layers": [
+     "n-000601",
+     "n-000591"
+    ]
+   },
+   {
+    "root": "cmp-037",
+    "node": "n-000602",
+    "why": "moves from n-000598 into n-000591 at target width",
+    "layers": [
+     "n-000602",
+     "n-000591"
+    ]
+   },
+   {
+    "root": "cmp-037",
+    "node": "n-000604",
+    "why": "moves from n-000603 into n-000591 at target width",
+    "layers": [
+     "n-000604",
+     "n-000591"
+    ]
+   }
+  ],
+  "blocked": [
+   "n-000600",
+   "n-000591",
+   "n-000601",
+   "n-000602",
+   "n-000604"
+  ],
+  "notes": [
+   "n-000591: 1440 spacers hidden, target gap used"
+  ],
   "contentTop": 7828.84,
   "contentHeight": 531.77,
   "padTop": 0,
@@ -598,26 +954,94 @@
   "section": "10",
   "title": "Zeppelin Equipment",
   "width": 390,
-  "component": "puNKJaIRg",
-  "primary": "a3E_DHgNJ",
-  "status": "patchable",
+  "component": "WPb3ESex_",
+  "primary": "Ozc_D4ntq",
+  "status": "partial",
   "liveHeight": 1284.38,
   "liveTop": 8360.61,
-  "patches": 78,
+  "patches": 53,
   "extraLayers": [
-   "n-000351",
-   "n-000381",
-   "n-000399",
-   "n-000412",
-   "n-000432",
-   "n-000454"
+   "n-000613",
+   "n-000643",
+   "n-000661",
+   "n-000674",
+   "n-000694",
+   "n-000716"
   ],
-  "blockers": [],
-  "blocked": [],
+  "blockers": [
+   {
+    "root": "clip-03",
+    "node": "n-000737",
+    "why": "moves out of n-000734 at target width",
+    "layers": [
+     "n-000737",
+     "n-000734"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000738",
+    "why": "moves out of n-000734 at target width",
+    "layers": [
+     "n-000738",
+     "n-000734"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000612",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000612"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000642",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000642"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000693",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000693"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000715",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000715"
+    ]
+   },
+   {
+    "root": "clip-03",
+    "node": "n-000735",
+    "why": "hidden at 1440, shown here, and no extra layer could be built for it",
+    "layers": [
+     "n-000735"
+    ]
+   }
+  ],
+  "blocked": [
+   "n-000737",
+   "n-000734",
+   "n-000738",
+   "n-000612",
+   "n-000642",
+   "n-000693",
+   "n-000715",
+   "n-000735"
+  ],
   "notes": [
-   "n-000553: wrapper folded at target width, as at 1440 (same size as its only child; the parent places the child)",
-   "n-000494: 1440 spacers hidden, target gap used",
-   "n-000530: row frames follow the target vertical line"
+   "n-000734: 1440 spacers hidden, target gap used",
+   "n-000756: 1440 spacers hidden, target gap used",
+   "n-000792: row frames follow the target vertical line"
   ],
   "contentTop": 8360.61,
   "contentHeight": 1284.38,

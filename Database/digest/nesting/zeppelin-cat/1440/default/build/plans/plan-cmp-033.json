@@ -1,0 +1,138 @@
+{
+ "digest": "cmp-033",
+ "componentRoot": "n-000438",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000438",
+   "tag": "section",
+   "kind": "frame",
+   "width": "1440px",
+   "height": "auto",
+   "notes": [
+    "children extend outside this box in the source (padding clamped to 0): keep overflow as effects.clipping says",
+    "children sit at different cross-axis offsets (perChildCrossOffset): wrap each child whose offset is not 0 in a frame that fills the cross axis; a positive offset is that frame's leading padding, a negative offset (the child is wider than this box) means the wrapper centres the child and keeps overflow visible"
+   ],
+   "padding": "0px 255px 160px 255px",
+   "layout": "stack",
+   "direction": "vertical",
+   "order": [
+    "n-000443",
+    "n-000448",
+    "n-000461",
+    "n-000474"
+   ],
+   "gap": "0px",
+   "distribution": "start",
+   "alignment": "start",
+   "name": "Section n-000438",
+   "spacers": [
+    {
+     "before": "n-000448",
+     "size": "80px"
+    }
+   ]
+  },
+  {
+   "id": "n-000439",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000440",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000441",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000442",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000443",
+   "tag": "div",
+   "kind": "frame",
+   "width": "930px",
+   "height": "auto",
+   "notes": [],
+   "padding": "0px 24px 0px 24px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000445",
+    "n-000447"
+   ],
+   "gap": "24px",
+   "distribution": "start",
+   "alignment": "center",
+   "name": "Row n-000443"
+  },
+  {
+   "id": "n-000444",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000445",
+   "tag": "h2",
+   "kind": "text",
+   "lines": 4,
+   "width": "429px",
+   "name": "Title n-000445"
+  },
+  {
+   "id": "n-000446",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000447",
+   "tag": "p",
+   "kind": "text",
+   "lines": 8,
+   "width": "429px",
+   "name": "Text n-000447"
+  },
+  {
+   "id": "n-000448",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Elektrische machinesElektrische machines verminderen lokale uitstoot en geluid z",
+   "width": "930px",
+   "height": "400px",
+   "name": "Card Elektrische machinesElektrische machines verminderen n-000448"
+  },
+  {
+   "id": "n-000461",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Batterijen en laadoplossingenMobiele energieopslag biedt flexibiliteit bij netco",
+   "width": "930px",
+   "height": "429.23px",
+   "name": "Card Batterijen en laadoplossingenMobiele energieopslag n-000461"
+  },
+  {
+   "id": "n-000474",
+   "tag": "div",
+   "kind": "instance",
+   "component": "card",
+   "label": "Advies en oplossingen voor elektrificatieElektrificatie vraagt om inzicht in ene",
+   "width": "930px",
+   "height": "360px",
+   "name": "Card Advies en oplossingen voor n-000474"
+  }
+ ]
+}

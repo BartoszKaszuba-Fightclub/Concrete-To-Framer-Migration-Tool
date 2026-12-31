@@ -1,0 +1,46 @@
+{
+ "organism": "cmp-008",
+ "width": 810,
+ "status": "patchable",
+ "patches": [
+  {
+   "node": "n-000130",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(2) > div > div > a:nth-of-type(2) > span",
+   "tag": "span",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "40px"
+   }
+  },
+  {
+   "node": "n-000131",
+   "selector": "html > body > div:nth-of-type(3) > main > section:nth-of-type(1) > div > div > div > div:nth-of-type(1) > div > div > div > div:nth-of-type(2) > div > div > a:nth-of-type(2) > span > svg",
+   "tag": "svg",
+   "set": {
+    "width": "1fr"
+   },
+   "from": {
+    "width": "20px"
+   }
+  }
+ ],
+ "blockers": [],
+ "shown": [],
+ "notes": [],
+ "live": {
+  "n-000129": [
+   40,
+   40
+  ],
+  "n-000130": [
+   40,
+   40
+  ],
+  "n-000131": [
+   20,
+   20
+  ]
+ }
+}

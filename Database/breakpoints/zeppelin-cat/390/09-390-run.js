@@ -8,12 +8,13 @@
 //   Keys "n-000123:text" patch the text label inside a button frame. Keys "name:Background" patch a layer that has no plan id, by its layer name.
 //   { $order: ["n-000069", "n-000070"] } puts the children of that layer in this order (a replica may reorder, never move to another parent).
 const FIX = {
-  "n-000338": { width: "342px", fontSize: "33px", lineHeight: "37.27px" },
-  "n-000340": { width: "342px" },
-  "n-000336": { height: "339.77px" },
-  "n-000342": { width: "153.28px" }
+  // seeded from 810
+  "n-000598": { visible: true, width: "1fr", padding: "0px 0px 0px 0px" },
+  "n-000603": { padding: "24px 0px 0px 0px", width: "1fr" },
+  "n-000600": { width: "1fr" },
+  "n-000604": { width: "1fr" }
 }
-const DATA = {"primary":"GHEDmPegX","width":"390px","left":"-3420px","name":"Phone","roots":[{"capture":"n-000329","plan":{"n-000329":{"k":"frame","o":["n-000332"]},"n-000330":{"k":"frame","o":[]},"n-000331":{"k":"leaf","o":[]},"n-000332":{"k":"frame","o":["n-000333"]},"n-000333":{"k":"frame","o":["n-000334"]},"n-000334":{"k":"frame","o":["n-000335"]},"n-000335":{"k":"frame","o":["n-000336","n-000345"]},"n-000336":{"k":"frame","o":["n-000338","n-000339","n-000340","n-000341"]},"n-000338":{"k":"text","o":[]},"n-000339":{"k":"leaf","o":[]},"n-000340":{"k":"text","o":[]},"n-000341":{"k":"frame","o":["n-000342"]},"n-000342":{"k":"frame","o":["n-000343"]},"n-000343":{"k":"frame","o":["n-000344"]},"n-000344":{"k":"text","o":[]},"n-000345":{"k":"leaf","o":[]}}}],"patch":{"n-000329":{"width":"390px","padding":"0px 0px 0px 0px"},"n-000330":{"width":"390px","height":"531.77px","left":"0px","top":"0px"},"n-000331":{"width":"292.5px","height":"531.77px","opacity":0.21,"left":"97.5px","top":"0px"},"n-000332":{"width":"1fr","padding":"80px 12px 80px 12px"},"n-000333":{"width":"1fr"},"n-000334":{"width":"1fr"},"n-000335":{"width":"1fr","padding":"0px 0px 32px 0px","stackDirection":"vertical"},"n-000336":{"width":"1fr"},"n-000338":{"fontSize":"37.27px","lineHeight":"37.27px"},"n-000339":{"width":"1fr"},"n-000341":{"width":"1fr","padding":"0px 0px 0px 0px"},"n-000342":{"width":"1fr"},"n-000343":{"width":"1fr","padding":"8px 114.36px 8px 114.36px"},"n-000345":{"visible":false}},"extra":[],"height":null,"primaryStack":{"padding":"0px 0px 0px 0px","height":"auto"},"owns":false,"shots":["n-000335","n-000336","n-000339"]}
+const DATA = {"primary":"MqFsHo7Ws","width":"390px","left":"-3420px","name":"Phone","roots":[{"capture":"n-000591","plan":{"n-000591":{"k":"frame","o":["n-000598","n-000607"]},"n-000592":{"k":"frame","o":[]},"n-000593":{"k":"leaf","o":[]},"n-000598":{"k":"frame","o":["n-000600","n-000601","n-000602","n-000603"]},"n-000600":{"k":"text","o":[]},"n-000601":{"k":"leaf","o":[]},"n-000602":{"k":"text","o":[]},"n-000603":{"k":"frame","o":["n-000604"]},"n-000604":{"k":"instance","o":[]},"n-000607":{"k":"leaf","o":[]}}}],"patch":{"n-000591":{"width":"390px","padding":"80px 24px 112px 24px"},"n-000592":{"width":"390px","height":"531.77px","left":"0px","top":"0px"},"n-000593":{"width":"292.5px","height":"531.77px","opacity":0.21,"left":"97.5px","top":"0px"},"n-000598":{"visible":false},"n-000600":{"fontSize":"37.27px","lineHeight":"37.27px"},"n-000601":{"width":"1fr"},"n-000604":{"width":"1fr"},"n-000607":{"visible":false}},"extra":[],"height":null,"primaryStack":{"padding":"0px 0px 0px 0px","height":"auto"},"owns":false,"shots":["n-000601","n-000604"]}
 const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
 // The capture id in a layer name: "n-000123 Title", "cmp-030 n-000041", "n-000252/row1", "n-000123-text".
