@@ -65,16 +65,25 @@ const sections = readdirSync(buildDir).filter((f) => /^\d+-.*\.md$/.test(f) && !
   const bnd = brief.match(/^Bounds: x ([\d.]+) to ([\d.]+), y ([\d.]+) to ([\d.]+)/m);
   return {
     num, title: (brief.match(/^# Brief \d+: (.*)$/m) || [])[1] || f,
+    overlay: /^Role: overlay\s*$/m.test(brief),
     bounds: bnd ? { x0: +bnd[1], x1: +bnd[2], y0: +bnd[3], y1: +bnd[4] } : null,
-    roots: [...line.matchAll(/((?:cmp|clip)-\d+) \(/g)].map((m) => m[1]),
+    // A root is a digest, "cmp-033 (file)", or one node: "n-000395 in clip-02" or "n-000133 (band-03.json)".
+    // A model writes the brief, so these are the wordings it has used; a new one stops the run below.
+    roots: [...line.matchAll(/\b(n-\d+) (?:in (?:clip digest |the )?clip-\d+|\((?:digests\/)?band-\d+\.json\))|\b((?:cmp|clip)-\d+)(?:\.json)? \(/g)].map((m) => m[1] || m[2]),
     component: (result.match(/^Component: .*\((\w+)\)$/m) || [])[1] || null,
     primary: (result.match(/^Primary variant: (\w+)/m) || [])[1] || null,
     // The 1440 worker placed the build roots absolute inside the section frame (its result file says so).
     absoluteRoots: (result.match(/^Plan:.*absolute.*$/gim) || []).some((l) => /build roots/i.test(l) || /^Plan: n-\d+, n-\d+/i.test(l)),
   };
 });
+// A section without a root has no height at any width: its neighbour would take its space as padding.
+const rootless = sections.filter((s) => !s.roots.length).map((s) => s.num);
+if (rootless.length) { console.error(`no build root read from the brief of section ${rootless.join(", ")}. "Build roots, in order:" needs "cmp-NNN (file)" or "n-NNNNNN in clip-NN".`); process.exit(2); }
 
 const planOf = (file) => JSON.parse(sh("node", [join(here, "layout-plan.mjs"), file])).plans;
+// The 1440 digest of a build root. A node root is not the clip digest that holds it (that is the whole
+// page body), so it gets a digest of its own.
+const baseDigest = (root) => root.startsWith("n-") ? adhocDigest(base, root, join(out, "adhoc", String(BASE))) : join(base, "digests", `${root}.json`);
 const lines = [], summary = [];
 const left = {};
 const MAX_SHOTS = 8; // blocks the check compares by name, besides the section root
@@ -96,7 +105,7 @@ const digestBySelector = (w) => {
 };
 // Layers that 1920, 810 or 390 shows and the 1440 build lacks. The run program builds them into the
 // 1440 primary with visible: false, and the replica shows them (bp-extra.mjs).
-const extra = extraLayers({ nest, slug, widths, sections: sections.filter((s) => s.roots.length), cacheDir: join(out, "adhoc") });
+const extra = extraLayers({ nest, slug, widths, sections, digestOf: baseDigest, cacheDir: join(out, "adhoc") });
 const baseLive = {};
 
 // The band of a section with several build roots. The 1440 build placed those roots absolute inside a
@@ -107,7 +116,7 @@ const structOf = {}; const structAt = (w) => (structOf[w] ||= JSON.parse(readFil
 const selAt = {}; const toW = (w, bid) => { if (w === 1440) return bid; const m = (selAt[w] ||= (() => { const o = {}; for (const [k, n] of Object.entries(structAt(w))) (o[n.selector] ||= []).push(k); return o; })())[baseNodes[bid] && baseNodes[bid].selector] || []; return m.length === 1 ? m[0] : null; };
 const contentBox = (s, w) => {
   const sc = extra[s.num] && extra[s.num].scope, N = structAt(w);
-  const ids = sc ? [sc] : s.roots.map((d) => JSON.parse(readFileSync(join(base, "digests", `${d}.json`), "utf8")).component.rootIds[0]);
+  const ids = sc ? [sc] : s.roots.map((d) => JSON.parse(readFileSync(baseDigest(d), "utf8")).component.rootIds[0]);
   const bx = ids.map((i) => toW(w, i)).filter((i) => i && N[i] && N[i].box && N[i].box.height > 0).map((i) => N[i].box);
   if (!bx.length) return null;
   const y = Math.min(...bx.map((b) => b.y)), x = Math.min(...bx.map((b) => b.x));
@@ -129,7 +138,7 @@ const band = (s, w) => {
   for (const s of sections) {
     const rows = [];
     for (const root of s.roots) {
-      const bDigest = join(base, "digests", `${root}.json`);
+      const bDigest = baseDigest(root);
       const d = JSON.parse(readFileSync(bDigest, "utf8"));
       const rid = d.component.rootIds[0], g = d.nodes[rid] && d.nodes[rid].geometry;
       const plan = Object.fromEntries(planOf(bDigest).filter((x) => x.kind !== "skip").map((x) => [x.id, { k: x.kind, o: x.order || [] }]));
@@ -167,7 +176,7 @@ for (const w of widths) {
   for (const s of sections) {
     const rows = [];
     for (const root of s.roots) {
-      const bDigest = join(base, "digests", `${root}.json`);
+      const bDigest = baseDigest(root);
       const bRootId = JSON.parse(readFileSync(bDigest, "utf8")).component.rootIds[0], bSel = baseNodes[bRootId] && baseNodes[bRootId].selector;
       // The target digest with the same root selector. Two digests of one root (one element found as two
       // components) are the same nodes: take the first. None (the element is not a component at this width,
@@ -267,6 +276,9 @@ function slotPads(items, w) {
   const inset = (s) => { const c0 = contentBox(s, 1440); return s.bounds && c0 ? Math.max(0, c0.y - s.bounds.y0) : 0; };
   const flow = [];
   for (const it of [...items].filter((i) => i.top != null && i.content != null).sort((a, b) => (a.s.bounds ? a.s.bounds.y0 : a.top) - (b.s.bounds ? b.s.bounds.y0 : b.top) || a.top - b.top)) {
+    // A fixed or sticky header lies on top of the page (Role: overlay) and takes no space in the flow, also
+    // when its box only touches the content under it. The section below then keeps the header's height.
+    if (it.s.overlay) { out[it.s.num] = { top: 0, bottom: 0, flow: false }; continue; }
     const prev = flow[flow.length - 1];
     // Two sections that overlap on the live page: the shorter one sits on top of the other, out of the flow.
     if (prev && it.top < prev.top + prev.content - 1) {

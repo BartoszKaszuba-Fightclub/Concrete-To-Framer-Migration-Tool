@@ -194,7 +194,7 @@ Create:
 Wait:
 - <component name>, owner brief <NN>, result <path to that brief's result file>
 - none, when this brief creates every component it places
-Build roots, in order: <digest id> (<file>), or the prompt `Build root` node in its clip digest
+Build roots, in order: <digest id> (<file>), or `n-NNNNNN in <clip id>` for a prompt `Build root` node in its clip digest
 Nested, do not build again: <digest ids, or none>
 Components: <copied from the prompt>
 Contains: <copied from the prompt>
