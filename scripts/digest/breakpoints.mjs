@@ -55,7 +55,7 @@ for (const w of [BASE, ...widths]) {
 }
 
 // 2. sections of the 1440 build
-const base = join(R("Database/digest/nesting"), slug, String(BASE), "default"), buildDir = join(base, "build");
+const base = join(R("Database/digest/nesting"), slug, String(BASE), "default"), buildDir = arg("build") || join(base, "build");
 if (!existsSync(buildDir)) { console.error(`missing ${buildDir}. Finish the 1440 build first.`); process.exit(2); }
 const sections = readdirSync(buildDir).filter((f) => /^\d+-.*\.md$/.test(f) && !f.endsWith(".result.md")).sort().map((f) => {
   const num = f.slice(0, 2), brief = readFileSync(join(buildDir, f), "utf8");
@@ -70,7 +70,7 @@ const sections = readdirSync(buildDir).filter((f) => /^\d+-.*\.md$/.test(f) && !
     // A root is a digest, "cmp-033 (file)", or one node: "n-000395 in clip-02" or "n-000133 (band-03.json)".
     // A model writes the brief, so these are the wordings it has used; a new one stops the run below.
     roots: [...line.matchAll(/\b(n-\d+) (?:in (?:clip digest |the )?clip-\d+|\((?:digests\/)?band-\d+\.json\))|\b((?:cmp|clip)-\d+)(?:\.json)? \(/g)].map((m) => m[1] || m[2]),
-    component: (result.match(/^Component: .*\((\w+)\)$/m) || [])[1] || null,
+    component: (result.match(/^Component:.*?\(([\w-]{9})\)/m) || [])[1] || null,
     primary: (result.match(/^Primary variant: (\w+)/m) || [])[1] || null,
     // The 1440 worker placed the build roots absolute inside the section frame (its result file says so).
     absoluteRoots: (result.match(/^Plan:.*absolute.*$/gim) || []).some((l) => /build roots/i.test(l) || /^Plan: n-\d+, n-\d+/i.test(l)),
@@ -192,7 +192,15 @@ for (const w of widths) {
       const p = JSON.parse(readFileSync(patchFile, "utf8"));
       const plan = Object.fromEntries(planOf(bDigest).filter((x) => x.kind !== "skip").map((x) => [x.id, { k: x.kind, o: x.order || [] }]));
       const t = JSON.parse(readFileSync(tDigest, "utf8"));
-      const rid = t.component.rootIds[0], g = t.nodes[rid] && t.nodes[rid].geometry;
+      const rid = t.component.rootIds[0];
+      let g = t.nodes[rid] && t.nodes[rid].geometry;
+      // A row with negative side margins (grids do this) is wider than its parent, by the same amount on both
+      // sides. Framer has no negative margin, so the root takes the row's box, and the side padding follows it.
+      const wide = g && Object.values(t.nodes).map((n) => n.parentId === rid && n.geometry).find((k) => k && k.width > g.width + 1 && k.x >= 0 && k.x + k.width <= w && Math.abs(2 * g.x + g.width - 2 * k.x - k.width) < 2);
+      if (wide) {
+        for (const q of p.patches) if (q.node === rid && q.set && q.set.width === `${g.width}px`) q.set.width = `${wide.width}px`;
+        g = { ...g, x: wide.x, width: wide.width };
+      }
       rows.push({ root, targetDigest: relative(out, tDigest), status: p.status, patches: p.patches, blockers: p.blockers, shown: p.shown || [], notes: p.notes || [], plan, baseRoot: JSON.parse(readFileSync(bDigest, "utf8")).component.rootIds[0], live: g && g.height > 0 ? { y: g.y, height: g.height, x: g.x, width: g.width } : null, liveBoxes: p.live || {} });
     }
     // Layers hidden at 1440 that show here must be an extra layer (or inside one), or they block.
@@ -400,8 +408,13 @@ const FIX = {
 const DATA = ${JSON.stringify(data)}
 const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
+// A result file may name the component itself as its primary variant. Its primary variant is meant then.
+const primaryOf = i => { const n = tree.get(i); return n && n.type === "ComponentNode" ? id((n.children || []).map(c => tree.get(id(c))).find(v => v && v.$isPrimary)) : i }
+DATA.primary = primaryOf(DATA.primary)
 // The capture id in a layer name: "n-000123 Title", "cmp-030 n-000041", "n-000252/row1", "n-000123-text".
-const capOf = name => { const m = /(?:^|\\s)(n-\\d+(?:\\/row\\d+)?)(?:([-\\s])(.*))?$/.exec(name || ""); return m ? { cap: m[1], sep: m[2], rest: m[3] } : null }
+// A builder may shorten a capture id in a layer name: "Card n-402" is the layer of n-000402.
+const sixDigits = cap => cap.replace(/^n-(\\d+)/, (_, d) => "n-" + d.padStart(6, "0"))
+const capOf = name => { const m = /(?:^|\\s)(n-\\d+(?:\\/row\\d+)?)(?:([-\\s])(.*))?$/.exec(name || ""); return m ? { cap: sixDigits(m[1]), sep: m[2], rest: m[3] } : null }
 // 0. Extra layers: what this width shows and the 1440 build lacks. Built once into the primary with
 // visible: false (Framer: content needed only in a replica goes into the primary, hidden).
 const extraBuilt = [], extraMissing = [], extraRefused = []
@@ -424,6 +437,8 @@ const extraBuilt = [], extraMissing = [], extraRefused = []
     if (have.has(e.id)) continue
     const anchor = e.anchor === "primary" ? tree.get(DATA.primary) : byCap(e.anchor)
     if (!anchor) { extraMissing.push(e.id); continue }
+    // A card's own layers belong to its component: Framer refuses a child in an instance.
+    if (anchor.type === "ComponentInstanceNode") { extraMissing.push(e.id + " (inside a component)"); continue }
     const kids = (anchor.children || []).map(c => tree.get(id(c))).filter(Boolean)
     // A background layer always sits behind the content, absolute, as the first child.
     const flow = !e.background && (anchor.layout === "stack" || anchor.layout === "grid") && !(kids.length && kids.every(c => c.position === "absolute"))
@@ -453,7 +468,7 @@ for (const n of tree.walk(DATA.primary)) {
   const m = capOf(n.name); if (!m) continue
   if (!m.sep) map[m.cap] = n.id
   else if (m.sep === " " && /^spacer$/i.test(m.rest)) spacerOf[m.cap] = n.id
-  else if (m.sep === " " && /^spacer (before )?n-\\d+$/i.test(m.rest)) spacerOf[m.rest.replace(/^spacer (before )?/i, "")] ||= n.id
+  else if (m.sep === " " && /^spacer (before )?n-\\d+$/i.test(m.rest)) spacerOf[sixDigits(m.rest.replace(/^spacer (before )?/i, ""))] ||= n.id
   else if (m.sep === " ") { if (map[m.cap]) (twins[m.cap] ||= []).push(n.id); else map[m.cap] = n.id }
   else if (m.rest === "text" || m.rest === "label") labelOf[m.cap] = n.id
 }
@@ -532,6 +547,15 @@ if (DATA.primaryStack && tree.get(DATA.primary).layout === "stack") put("$primar
 else if (DATA.owns && !DATA.height) refused.push({ key: "$primary", error: DATA.primaryStack ? "the primary is not a stack, so the space this section owns above or below (" + DATA.primaryStack.padding + ") is not set" : "the build roots overlap or have no live box, so no stack places them and the space this section owns above or below is not set" })
 for (const [k, v] of Object.entries(DATA.patch)) apply(k, v)
 for (const [k, v] of Object.entries(FIX)) apply(k, v)
+// A component in the section uses its own variant for this width, where the variant step made one. An
+// instance on another variant takes "<variant> <width>". This comes after the reset, which drops it.
+for (const n of tree.walk(DATA.primary)) {
+  if (n.type !== "ComponentInstanceNode" || n.id === DATA.primary) continue
+  const vs = (tree.get(n.component).children || []).map(c => tree.get(id(c))).filter(Boolean)
+  const cur = vs.find(v => v.id === tree.get(n.id)["$control__variant"])
+  const v = vs.find(x => x.name === (cur && !cur.$isPrimary ? cur.name + " " + DATA.name : DATA.name))
+  if (v) put("variant:" + n.name, REPLICA + n.id, { "$control__variant": v.id })
+}
 // 4. sweep: a child wider than its parent's inner width gets the fill width
 const px = v => /px$/.test(String(v)) ? parseFloat(v) : null
 const swept = []
