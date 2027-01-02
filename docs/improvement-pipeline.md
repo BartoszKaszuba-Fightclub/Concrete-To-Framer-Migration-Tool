@@ -21,7 +21,7 @@ Components come first, whole pages later. Animations and multi-page sites are ou
 | Who | Does | Never does |
 | --- | --- | --- |
 | Main agent | Picks the problem, predicts the result, writes the brief, reviews the work | Writes the code itself, or gives the score |
-| Haiku agents, high effort | Build what the brief asks for | Decide what stays |
+| Builder agents (Grok 4.7, high effort) | Build what the brief asks for | Decide what stays |
 | Review scripts | Measure and score | Accept a number that an agent typed |
 | Bartosz | Sees each change in a fixed form and says yes or no. Approves every change to the goal or the review | |
 
