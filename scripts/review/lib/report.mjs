@@ -222,7 +222,7 @@ function overlapLines(members, source) {
     if (it.kind === "text") return `"${short(it.text, 40)}"`;
     return it.name && !it.name.includes(">") ? `"${short(it.name, 40)}"` : describeItem(it);
   };
-  return members.slice(0, 3).map((c) => `${quoted(c.s)} overlaps ${quoted(c.with)}.`).join(" ");
+  return members.slice(0, 3).map((c) => `${quoted(c.s)} overlaps ${c.with == null ? "something the source does not have there" : quoted(c.with)}.`).join(" ");
 }
 
 // The line that says what the problem holds back: "Because of it 13 things cannot be seen: 8 outside the page, 5 covered."
