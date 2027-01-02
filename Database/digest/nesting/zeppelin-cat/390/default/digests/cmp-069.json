@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-069",
     "rootIds": [
-      "n-000411"
+      "n-000673"
     ],
     "type": "molecule"
   },
@@ -34,32 +34,32 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000412"
+        "n-000674"
       ],
-      "id": "n-000411",
+      "id": "n-000673",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000413",
-        "n-000414"
+        "n-000675",
+        "n-000676"
       ],
-      "id": "n-000412",
+      "id": "n-000674",
       "order": 0,
-      "parentId": "n-000411"
+      "parentId": "n-000673"
     },
     {
       "childIds": [],
-      "id": "n-000413",
+      "id": "n-000675",
       "order": 0,
-      "parentId": "n-000412"
+      "parentId": "n-000674"
     },
     {
       "childIds": [],
-      "id": "n-000414",
+      "id": "n-000676",
       "order": 1,
-      "parentId": "n-000412"
+      "parentId": "n-000674"
     }
   ],
   "idStability": "capture-local",
@@ -71,7 +71,7 @@
         "status": "value"
       },
       "label": "Service plannen",
-      "nodeId": "n-000411"
+      "nodeId": "n-000673"
     },
     {
       "destination": {
@@ -80,7 +80,7 @@
         "status": "value"
       },
       "label": "Rebuild",
-      "nodeId": "n-000411"
+      "nodeId": "n-000673"
     },
     {
       "destination": {
@@ -89,7 +89,7 @@
         "status": "value"
       },
       "label": "Rijwerk",
-      "nodeId": "n-000411"
+      "nodeId": "n-000673"
     },
     {
       "destination": {
@@ -98,7 +98,7 @@
         "status": "value"
       },
       "label": "Filters en vloeistoffen",
-      "nodeId": "n-000411"
+      "nodeId": "n-000673"
     },
     {
       "destination": {
@@ -107,7 +107,7 @@
         "status": "value"
       },
       "label": "Motor",
-      "nodeId": "n-000411"
+      "nodeId": "n-000673"
     },
     {
       "destination": {
@@ -116,7 +116,7 @@
         "status": "value"
       },
       "label": "Slangen en koppelingen",
-      "nodeId": "n-000411"
+      "nodeId": "n-000673"
     },
     {
       "destination": {
@@ -125,14 +125,14 @@
         "status": "value"
       },
       "label": "Onderhoud",
-      "nodeId": "n-000412"
+      "nodeId": "n-000674"
     }
   ],
   "nodes": {
-    "n-000411": {
+    "n-000673": {
       "assetIds": [],
       "children": [
-        "n-000412"
+        "n-000674"
       ],
       "effects": {
         "status": "empty"
@@ -144,7 +144,7 @@
         "x": 24,
         "y": 8555.61
       },
-      "id": "n-000411",
+      "id": "n-000673",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -166,7 +166,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000411",
+      "sourceId": "n-000673",
       "styles": {
         "border": {
           "colourRefs": {
@@ -350,18 +350,18 @@
         },
         "runs": [
           {
-            "nodeId": "n-000413",
+            "nodeId": "n-000675",
             "text": "Onderhoud",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000412": {
+    "n-000674": {
       "assetIds": [],
       "children": [
-        "n-000413",
-        "n-000414"
+        "n-000675",
+        "n-000676"
       ],
       "effects": {
         "status": "empty"
@@ -373,7 +373,7 @@
         "x": 24,
         "y": 8567.61
       },
-      "id": "n-000412",
+      "id": "n-000674",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -390,12 +390,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000411",
+      "parentId": "n-000673",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000412",
+      "sourceId": "n-000674",
       "styles": {
         "border": {
           "colourRefs": {
@@ -579,14 +579,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000413",
+            "nodeId": "n-000675",
             "text": "Onderhoud",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000413": {
+    "n-000675": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -599,7 +599,7 @@
         "x": 24,
         "y": 8567.61
       },
-      "id": "n-000413",
+      "id": "n-000675",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -616,12 +616,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000412",
+      "parentId": "n-000674",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000413",
+      "sourceId": "n-000675",
       "styles": {
         "border": {
           "colourRefs": {
@@ -805,14 +805,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000413",
+            "nodeId": "n-000675",
             "text": "Onderhoud",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000414": {
+    "n-000676": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -829,7 +829,7 @@
         "x": 356,
         "y": 8571.61
       },
-      "id": "n-000414",
+      "id": "n-000676",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -846,7 +846,7 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000412",
+      "parentId": "n-000674",
       "pseudos": {
         "elements": {
           "::before": {
@@ -899,7 +899,7 @@
         "status": "value"
       },
       "role": "node",
-      "sourceId": "n-000414",
+      "sourceId": "n-000676",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1090,70 +1090,70 @@
     "omitted": [
       {
         "reason": "display-none",
-        "sourceId": "n-000415"
+        "sourceId": "n-000677"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000416"
+        "sourceId": "n-000678"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000417"
+        "sourceId": "n-000679"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000418"
+        "sourceId": "n-000680"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000419"
+        "sourceId": "n-000681"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000420"
+        "sourceId": "n-000682"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000421"
+        "sourceId": "n-000683"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000422"
+        "sourceId": "n-000684"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000423"
+        "sourceId": "n-000685"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000424"
+        "sourceId": "n-000686"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000425"
+        "sourceId": "n-000687"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000426"
+        "sourceId": "n-000688"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000427"
+        "sourceId": "n-000689"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000428"
+        "sourceId": "n-000690"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000429"
+        "sourceId": "n-000691"
       }
     ],
     "roots": [
       {
-        "nodeId": "n-000411",
+        "nodeId": "n-000673",
         "sourceIds": [
-          "n-000411"
+          "n-000673"
         ]
       }
     ]
@@ -1287,7 +1287,7 @@
       "id": "typography.0003",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

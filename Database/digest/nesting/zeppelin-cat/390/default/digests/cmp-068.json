@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-068",
     "rootIds": [
-      "n-000398"
+      "n-000660"
     ],
     "type": "molecule"
   },
@@ -34,32 +34,32 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000399"
+        "n-000661"
       ],
-      "id": "n-000398",
+      "id": "n-000660",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000400",
-        "n-000401"
+        "n-000662",
+        "n-000663"
       ],
-      "id": "n-000399",
+      "id": "n-000661",
       "order": 0,
-      "parentId": "n-000398"
+      "parentId": "n-000660"
     },
     {
       "childIds": [],
-      "id": "n-000400",
+      "id": "n-000662",
       "order": 0,
-      "parentId": "n-000399"
+      "parentId": "n-000661"
     },
     {
       "childIds": [],
-      "id": "n-000401",
+      "id": "n-000663",
       "order": 1,
-      "parentId": "n-000399"
+      "parentId": "n-000661"
     }
   ],
   "idStability": "capture-local",
@@ -71,7 +71,7 @@
         "status": "value"
       },
       "label": "Batterij en laadoplossingen",
-      "nodeId": "n-000398"
+      "nodeId": "n-000660"
     },
     {
       "destination": {
@@ -80,7 +80,7 @@
         "status": "value"
       },
       "label": "Zline Energy System",
-      "nodeId": "n-000398"
+      "nodeId": "n-000660"
     },
     {
       "destination": {
@@ -89,7 +89,7 @@
         "status": "value"
       },
       "label": "Advies op elektrificatie",
-      "nodeId": "n-000398"
+      "nodeId": "n-000660"
     },
     {
       "destination": {
@@ -98,14 +98,14 @@
         "status": "value"
       },
       "label": "Duurzame oplossingen",
-      "nodeId": "n-000399"
+      "nodeId": "n-000661"
     }
   ],
   "nodes": {
-    "n-000398": {
+    "n-000660": {
       "assetIds": [],
       "children": [
-        "n-000399"
+        "n-000661"
       ],
       "effects": {
         "status": "empty"
@@ -117,7 +117,7 @@
         "x": 24,
         "y": 8506.61
       },
-      "id": "n-000398",
+      "id": "n-000660",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -139,7 +139,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000398",
+      "sourceId": "n-000660",
       "styles": {
         "border": {
           "colourRefs": {
@@ -323,18 +323,18 @@
         },
         "runs": [
           {
-            "nodeId": "n-000400",
+            "nodeId": "n-000662",
             "text": "Duurzame oplossingen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000399": {
+    "n-000661": {
       "assetIds": [],
       "children": [
-        "n-000400",
-        "n-000401"
+        "n-000662",
+        "n-000663"
       ],
       "effects": {
         "status": "empty"
@@ -346,7 +346,7 @@
         "x": 24,
         "y": 8518.61
       },
-      "id": "n-000399",
+      "id": "n-000661",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -363,12 +363,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000398",
+      "parentId": "n-000660",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000399",
+      "sourceId": "n-000661",
       "styles": {
         "border": {
           "colourRefs": {
@@ -552,14 +552,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000400",
+            "nodeId": "n-000662",
             "text": "Duurzame oplossingen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000400": {
+    "n-000662": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -572,7 +572,7 @@
         "x": 24,
         "y": 8518.61
       },
-      "id": "n-000400",
+      "id": "n-000662",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -589,12 +589,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000399",
+      "parentId": "n-000661",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000400",
+      "sourceId": "n-000662",
       "styles": {
         "border": {
           "colourRefs": {
@@ -778,14 +778,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000400",
+            "nodeId": "n-000662",
             "text": "Duurzame oplossingen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000401": {
+    "n-000663": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -802,7 +802,7 @@
         "x": 356,
         "y": 8522.61
       },
-      "id": "n-000401",
+      "id": "n-000663",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -819,7 +819,7 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000399",
+      "parentId": "n-000661",
       "pseudos": {
         "elements": {
           "::before": {
@@ -872,7 +872,7 @@
         "status": "value"
       },
       "role": "node",
-      "sourceId": "n-000401",
+      "sourceId": "n-000663",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1063,46 +1063,46 @@
     "omitted": [
       {
         "reason": "display-none",
-        "sourceId": "n-000402"
+        "sourceId": "n-000664"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000403"
+        "sourceId": "n-000665"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000404"
+        "sourceId": "n-000666"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000405"
+        "sourceId": "n-000667"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000406"
+        "sourceId": "n-000668"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000407"
+        "sourceId": "n-000669"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000408"
+        "sourceId": "n-000670"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000409"
+        "sourceId": "n-000671"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000410"
+        "sourceId": "n-000672"
       }
     ],
     "roots": [
       {
-        "nodeId": "n-000398",
+        "nodeId": "n-000660",
         "sourceIds": [
-          "n-000398"
+          "n-000660"
         ]
       }
     ]
@@ -1236,7 +1236,7 @@
       "id": "typography.0003",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]
