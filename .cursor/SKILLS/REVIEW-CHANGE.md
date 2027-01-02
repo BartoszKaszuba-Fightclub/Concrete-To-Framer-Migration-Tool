@@ -89,7 +89,7 @@ When a script changed, run it twice on the captures of both sites. The two outpu
 
 ## 5. Build twice per site
 
-- Build with `review-runs/PROMPTS.md`: its three prompts, word for word, in its order, with its model and effort, and the sections that `problem.mjs` printed. If the `Model` line in the record's `run.md` names another model, stop and name the difference in your report. When your change is in the prompts, edit that file and name it in `bet.md`.
+- Build with `review-runs/PROMPTS.md`: its three prompts, word for word, in its order, with its model and effort, and the sections that `problem.mjs` printed. When your builder model is not the one in the record's `run.md`, follow "Another builder model" below: never stop for that.
 - Those prompts replace `.cursor/SKILLS/ORCHESTRATION.md`. Its step 1 deletes the saved captures, and its step 4 deletes `/agent-preview`, which the review reads.
 - Each build gets a new, clean Framer branch in the project of the record, now "Enchanting Whoever". Another project can have other fonts and limits, which would look like a gain or a loss. Never write to Framer `main`. Publish the branch preview only.
 - A Framer session error: open the project again on the same branch and repeat the last program once. A second failure: this build does not count. Rename its folder to `<site>-<n>-failed`, and start it again on a new branch.
@@ -102,6 +102,17 @@ When a script changed, run it twice on the captures of both sites. The two outpu
 - An invalid review: fix the cause as `REVIEW-BUILD.md` step 3 says. Open a picture, or a part of it, at most 1600 px tall.
 
 Done when every site that `problem.mjs` printed has two valid reviews.
+
+## Another builder model
+
+The record was built by one model. A difference from it can come from the model and not from the change, and `compare.mjs` does not see the model. So compare your model with itself:
+
+1. Before you change a file, build the unchanged tool twice per site, into `<test folder>/control/<site>-<n>/`, and review each build.
+2. Make the change, build twice per site again, and review.
+3. A spot is repaired when it is wrong in both builds before and right in both after. Something broke when it is right in both before and wrong in both after. Anything else is luck: name it, do not count it.
+4. Keep the change when it repairs a spot and breaks nothing. Otherwise put its files back. Build minutes are reported and decide nothing.
+
+In this path do not run `compare.mjs`, `present.mjs` or `record.mjs`, and skip steps 3, 6 and 7 where they name those scripts: report the table of step 3 to the person, who decides.
 
 ## 6. Compare
 

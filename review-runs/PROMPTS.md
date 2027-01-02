@@ -2,7 +2,7 @@
 
 Every build of the record, and every build that is compared with it, starts from these three prompts, word for word. Fill in only the values between `< >`. A build made with another prompt tests the prompt, not your change.
 
-Each prompt goes to a new Haiku agent on high effort (Agent tool: `model: haiku`, `effort: high`).
+Each prompt goes to a new agent on **Grok 4.7 with high effort**. Another model is fine when the user asks for it. Builds are compared only with builds of the same model: when the saved builds were made by another model (the record of 27 December is Haiku's), first build the unchanged tool yourself, as `.cursor/SKILLS/REVIEW-CHANGE.md`, "Another builder model", says. The line about ToolSearch does not apply when the Framer tools are already there.
 
 ## Values
 
