@@ -1,0 +1,104 @@
+{
+ "digest": "cmp-043",
+ "componentRoot": "n-000137",
+ "generatedFrom": "measured geometry (border boxes)",
+ "plans": [
+  {
+   "id": "n-000136",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "unpainted component root"
+  },
+  {
+   "id": "n-000137",
+   "tag": "div",
+   "kind": "frame",
+   "width": "358.66px",
+   "height": "auto",
+   "notes": [],
+   "absoluteChildren": [
+    {
+     "id": "n-000138",
+     "left": "0px",
+     "top": "0px",
+     "width": "358.66px",
+     "height": "320px"
+    }
+   ],
+   "padding": "256px 24.01px 24px 24px",
+   "layout": "stack",
+   "direction": "horizontal",
+   "order": [
+    "n-000143",
+    "n-000147"
+   ],
+   "distribution": "space-between",
+   "alignment": "start",
+   "name": "Card n-000137",
+   "gap": "116.24px"
+  },
+  {
+   "id": "n-000138",
+   "tag": "img",
+   "kind": "leaf",
+   "width": "358.66px",
+   "height": "320px",
+   "name": "Photo n-000138"
+  },
+  {
+   "id": "n-000139",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000140",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "folded into parent"
+  },
+  {
+   "id": "n-000141",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "text column"
+  },
+  {
+   "id": "n-000142",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000143",
+   "tag": "h5",
+   "kind": "text",
+   "lines": 1,
+   "width": "155px",
+   "widthNote": "block text: text-align is not in the capture, read left, centre, or right from the screenshot crop",
+   "name": "Card title n-000143"
+  },
+  {
+   "id": "n-000145",
+   "tag": "p",
+   "kind": "skip",
+   "reason": "no visible box and nothing inside it"
+  },
+  {
+   "id": "n-000146",
+   "tag": "div",
+   "kind": "skip",
+   "reason": "pass-through wrapper"
+  },
+  {
+   "id": "n-000147",
+   "tag": "a",
+   "kind": "instance",
+   "component": "button",
+   "label": "",
+   "width": "40px",
+   "height": "40px",
+   "name": "Button n-000147"
+  }
+ ]
+}
