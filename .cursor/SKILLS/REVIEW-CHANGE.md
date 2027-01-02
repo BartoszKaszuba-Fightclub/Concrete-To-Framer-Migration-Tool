@@ -22,6 +22,8 @@ Also read, when the condition holds:
 - The change is in the section step, or in another step that writes `sections-prompt.md`: read `.cursor/SKILLS/SECTION-REVIEW.md`.
 - The change must make the tool faster: read `.cursor/SKILLS/SPEED-REVIEW.md`.
 
+**Lanes.** With `REVIEW_LANE=<name>` set, the scripts keep the benchmark and the problems in `review-runs/lanes/<name>/`. Read every `review-runs/REGISTER.md` and `review-runs/problems/` below as the files in that folder. Use it for a second loop with another builder model. Its verdicts never move the main benchmark.
+
 ## Rules for every step
 
 - Do not change `scripts/review/`, `Database/review/` or the goal in `docs/improvement-pipeline.md`. An agent that can change its own judge can raise its score without making the tool better.
