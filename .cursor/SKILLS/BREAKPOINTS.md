@@ -12,7 +12,7 @@ You run in two phases, "setup" and "close". The parent tells you which one. When
 ## Inputs
 
 - Slug (for example `home`), the page URL, the Framer project, and the Framer branch the task names. Never write to main or to the branch of another run.
-- The finished 1440 build: `Database/digest/nesting/<slug>/1440/default/build/`.
+- The finished 1440 build: `Database/digest/nesting/<slug>/1440/default/build/`. A build kept elsewhere: pass `--build <its folder>` to `breakpoints.mjs`, `bp-page.mjs` and `bp-check.mjs --page`.
 - `<out>`: the output folder the task names. Default `Database/breakpoints/<slug>`. Every file of the run is in `<out>`: `summary.md`, `state.json`, `fix-patterns.md`, `findings.md`, the page files (`page-run.js`, `page-result.json`, `page-measure.js`, `page-measure.json`, `page-check.json`, `page-W-framer.png`, `page-W-compare.png` and its parts, `page-W-NN-compare.png`), and the folders `1440/`, `1920/`, `810/` and `390/`.
 
 ## Phase "setup"
@@ -25,13 +25,14 @@ You run in two phases, "setup" and "close". The parent tells you which one. When
    - `needs-worker`: a build root has no element at that width to compare with.
    - `same`: the 1920 capture matches 1440, ignoring the root width and height. No Wide replica. The page uses Desktop at 1920.
 
-   A wrapper that is exactly the size of its only child is folded away, at 1440 and at the other widths alike, so a wrapper that only places its child at a narrower width is not a structure difference (`notes` in `NN.json` names it).
+   The narrow widths are planned with the 1440 build's own frames, row frames included, so a row that reads as one column on a phone is the same frames turned vertical.
 
    Layers that 1920, 810 or 390 shows and the 1440 build does not have (a menu button, a slider bar, a background band) are listed as `extraLayers` in `NN.json`. The run program builds them into the 1440 primary with `visible: false`, named after their capture id, and shows them on the replica. This is Framer's own way to give one width a layer the others do not have.
 2. Run `node scripts/digest/bp-state.mjs --out <out>`. It prints one line per row.
 3. Open the project on the run branch, as `BUILDER.md` "Framer" says.
-4. Prepare the page for the checks: run `node scripts/digest/bp-page.mjs --slug <slug> --branch <run branch id> --out <out>`, then run `<out>/page-run.js` with the Framer exec tool and save the result to `<out>/page-result.json`. It sets Desktop to 1920, adds Laptop (1440), Tablet (810) and Phone (390), and publishes the branch preview. A run program shows its replica on that page and publishes again, and `bp-check` measures it there (see `.cursor/SKILLS/SCREENSHOTS.md`). Without the breakpoints a run program returns `preview.error` and no row can be checked.
-5. Return to the parent the session handle, and one line per section: NN, name, script status at 1920, 810 and 390, and the model for its worker (see "Models"). Stop.
+4. Make the width variants, before any section program. Run `node scripts/digest/card-facts.mjs --slug <slug> --summary`. When a cell says `variant`, start one variant worker on the model of a section worker (without a subagent tool, do it yourself). It follows `.cursor/SKILLS/BUILDER/BUILDER.md` "Width variants" with the slug, the project, the branch, the session handle and `<out>`. Wait for it before the section workers start. The section run programs switch each component to the variant named after the width.
+5. Prepare the page for the checks: run `node scripts/digest/bp-page.mjs --slug <slug> --branch <run branch id> --out <out>`, then run `<out>/page-run.js` with the Framer exec tool and save the result to `<out>/page-result.json`. It sets Desktop to 1920, adds Laptop (1440), Tablet (810) and Phone (390), and publishes the branch preview. A run program shows its replica on that page and publishes again, and `bp-check` measures it there (see `.cursor/SKILLS/SCREENSHOTS.md`). Without the breakpoints a run program returns `preview.error` and no row can be checked.
+6. Return to the parent the session handle, and one line per section: NN, name, script status at 1920, 810 and 390, and the model for its worker (see "Models"). Stop.
 
 ## Workers
 
@@ -46,14 +47,7 @@ When you have no subagent tool, run `BREAKPOINT-WORKER.md` yourself, one section
 
 ## Models
 
-In Claude Code, choose the worker model per section:
-
-| Section | Model |
-| --- | --- |
-| Every row `patchable` or `same` in `summary.md` | haiku |
-| Any row `partial` or `needs-worker` in `summary.md` | sonnet |
-| A retry after 3 failed trials | the next stronger model: haiku to sonnet, sonnet to opus |
-| Coordinator phases | haiku |
+In Claude Code, every section worker and the variant worker run on haiku with high effort, and so do the coordinator phases. Only a retry after 3 failed trials takes the next stronger model (haiku to sonnet).
 
 In Cursor, every worker uses the model that built the site.
 
@@ -65,7 +59,7 @@ Start only after every worker has returned.
 2. Verify each `built` row. This check is independent of the worker: run the row's `NN-W-run.js` without changing it, save the result to `<out>/W/NN-W-verify.json`, then run `bp-check.mjs --slug <slug> --width W --section NN --out <out> --verify`. It writes `NN-W-verify-check.json` and `NN-W-verify-compare.png` and sets `verified` in `state.json`. Open the verify compare image (its parts, top to bottom, when `bp-check` printed them) and answer the visual check in `BREAKPOINT-WORKER.md`. A row that fails verification goes back to a worker once. If it fails again, close it as `needs-worker`. A `same` row is not verified: there is no replica.
 3. Put the variants on the page. This step needs no worker.
    1. Run `node scripts/digest/bp-page.mjs --slug <slug> --branch <run branch id> --out <out>`. The run branch is the one this task names, which may differ from the 1440 build's branch. It writes two programs from `state.json` and the build's result files: `<out>/page-run.js`, which writes, and `<out>/page-measure.js`, which only reads.
-   2. Run `page-run.js` with the Framer exec tool without changing it. It sets Desktop to 1920, adds Laptop (1440), Tablet (810) and Phone (390) when they are missing, sets their height, and the height of each section and its band frame on them, to auto, switches each section to Wide, Tablet or Phone for a `built` row, keeps Desktop at 1440 and for a `same` 1920 row, keeps Desktop for any other row, gives a too-wide layer such as the navigation the full breakpoint width, and publishes the branch preview. Save the whole result text to `<out>/page-result.json`.
+   2. Run `page-run.js` with the Framer exec tool without changing it. It sets Desktop to 1920, adds Laptop (1440), Tablet (810) and Phone (390) when they are missing, sets their height, and the height of each section and its band frame on them, to auto, switches each section to Wide for a `built` 1920 row, and to Tablet or Phone for every 810 or 390 row that has a replica, also a failed one (a failed narrow layout still reads better than the 1440 layout on a narrow screen), keeps Desktop for every other row, gives a too-wide layer such as the navigation the full breakpoint width, and publishes the branch preview. Save the whole result text to `<out>/page-result.json`.
    3. Run `page-measure.js` in a separate exec, without changing it. Save the whole result text to `<out>/page-measure.json`. It reads the variant and size attributes of each instance for the causes, and takes no screenshot. Never measure in the program that writes: Framer then returns the sizes from before the writes. `page-measure.js` changes nothing and may be run again at any time.
    4. Run `scripts/framer/place-canvas.js` with the Framer exec tool, as the whole `program`. The new Wide, Tablet, and Phone variants then sit with the other variants, below the pages.
 4. Check the assembled page. This step needs no worker.
@@ -85,13 +79,14 @@ Start only after every worker has returned.
 - The lines of `fix-patterns.md`, marked as candidates for the scripts. A person decides which ones become script rules.
 - Any script bug a worker returned, with its repro.
 - Child branches that were merged.
+- The width variants made, from `<out>/variants.md`.
 
 A row is `built` only when its last `bp-check` and its verify check printed PASS, and the visual check on both compare images is all yes. The check and compare files are the evidence. Anyone can repeat the check with the same `bp-check` command. A `same` row is done without those checks.
 
 ## Rules
 
 - Do not edit `scripts/`, `.cursor/SKILLS/`, or a worker's `FIX`. Do not fix a row yourself.
-- Do not call `tree.patch` outside a run program, `page-run.js`, or `scripts/framer/place-canvas.js`. Do not call `getRect` in a program that patches. Do not recapture 1440. Do not change the 1440 primary except to set Desktop to 1920 in `page-run.js`. The other exception is the hidden extra layers a run program adds to the primary.
+- Do not call `tree.patch` outside a run program, `page-run.js`, `scripts/framer/place-canvas.js`, or the variant worker's programs. Do not call `getRect` in a program that patches. Do not recapture 1440. Do not change the 1440 primary except to set Desktop to 1920 in `page-run.js`. The other exception is the hidden extra layers a run program adds to the primary.
 - Never delete a replica. The page links to each replica by its id.
 - Do not edit `state.json` or `fix-patterns.md` by hand. Use `bp-state.mjs`.
 - Read a Framer tool's schema before its first call.

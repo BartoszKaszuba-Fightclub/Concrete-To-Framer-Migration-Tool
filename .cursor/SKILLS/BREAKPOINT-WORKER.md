@@ -69,7 +69,7 @@ All changes go in the `FIX` object at the top of `NN-W-run.js`. Edit only `FIX`.
 | `"n-000123:text"` | The text label inside a button or link frame. |
 | `"name:Background"` | A layer without a plan id, by its exact layer name in the primary. |
 
-Values are Framer attributes, for example `width: "1fr"`, `width: "320px"`, `height: "auto"`, `padding: "24px 24px 24px 24px"`, `gap: "16px"`, `stackDirection: "vertical"`, `layout: "stack"`, `gridColumnCount: 1`, `fontSize: "32px"`, `lineHeight: "36.8px"`, `visible: false`, and `$order: ["n-000071", "n-000077"]` to reorder the children of that layer.
+Values are Framer attributes, for example `width: "1fr"`, `width: "320px"`, `height: "auto"`, `padding: "24px 24px 24px 24px"`, `gap: "16px"`, `stackDirection: "vertical"`, `stackWrapEnabled: true`, `layout: "stack"`, `gridColumnCount: 1`, `fontSize: "32px"`, `lineHeight: "36.8px"`, `visible: false`, and `$order: ["n-000071", "n-000077"]` to reorder the children of that layer.
 
 Start with the block that `bp-check` marks `FIX FIRST`. Read its hint, then this table:
 
@@ -80,6 +80,7 @@ Start with the block that `bp-check` marks `FIX FIRST`. Read its hint, then this
 | taller, width correct | Text wraps more: font size too big or text width too small. Or padding, gap or a fixed height too big. | Compare the text in the image. Set `fontSize` and `lineHeight` on the text layer, or `width: "1fr"` on it. Lower `padding` or `gap`. |
 | shorter, width correct | Padding, gap or a spacer too small, a fixed height too small, or a layer hidden. | Raise `gap` or `padding` by the difference, or set `height`. |
 | total passes, blocks fail | Errors cancel out. | Fix the blocks. A total pass alone is not a pass. |
+| one line where live wraps to two | A horizontal stack that does not wrap. | `stackWrapEnabled: true` and `width: "1fr"` on that frame. |
 | words broken into letters | A fill width inside a parent that hugs its content. | `width: "auto"` on that text, or `width: "1fr"` on its parent. |
 | a background band stops early or a dark band appears | An absolute background layer kept its 1440 size. | `"name:<layer>": { left: "0px", top: "0px", width: "100%", height: "100%" }`. |
 | blocks in the wrong order | The 1440 order differs from this width. | `$order` on the parent, with the plan ids in live order. |
@@ -98,7 +99,7 @@ When a fix works and would work on another section too, add it: `bp-state.mjs --
 - A trial is up to 2 cycles with one approach. If the row passes, stop: it is built.
 - After 2 failed cycles, start a new trial with a different approach.
 - At most 3 trials per row (6 cycles). Then close the row as `needs-worker` and go on.
-- Close the row as `needs-worker` at once when the fix needs a layer in another parent, or a new layer that is not in `extraLayers`. A replica cannot do that. Name the layer and what it needs in `--note`.
+- A replica cannot move a layer to another parent or add one that is not in `extraLayers`. Before you give up for that reason, get the live look with what it can do: turn a frame vertical or horizontal, let it wrap, reorder, hide, resize. Only when none of these gives the live look, close the row as `needs-worker` and name the layer and what it needs in `--note`.
 
 ## Layers that differ per width
 

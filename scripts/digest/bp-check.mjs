@@ -29,7 +29,7 @@ const out = arg("out") || join(repo, "Database/breakpoints", slug);
 // --page: check the page breakpoints instead of one row (see bp-page-check.mjs).
 if (slug && a.includes("--page")) {
   const { pageCheck } = await import("./bp-page-check.mjs");
-  process.exit(await pageCheck({ repo, slug, out, tol: Number(arg("tolerance", "4")), resultFile: arg("result"), measureFile: arg("measure") }));
+  process.exit(await pageCheck({ repo, slug, out, tol: Number(arg("tolerance", "4")), resultFile: arg("result"), measureFile: arg("measure"), buildDir: arg("build") }));
 }
 if (!slug || !width || !section) { console.error("need --slug, --width, --section (or --slug and --page)"); process.exit(2); }
 const wd = join(out, width);
