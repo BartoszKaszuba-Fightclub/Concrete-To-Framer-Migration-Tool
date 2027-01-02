@@ -1,6 +1,6 @@
 # Task: make the dark layers stay (problem `dark-layers`)
 
-On both websites a dark layer lies over a photo, so that white text on it can be read. Our builds lose it. Repair this with the review pipeline: follow `.cursor/SKILLS/REVIEW-CHANGE.md` and let the review scripts give every verdict.
+On both websites a dark layer lies over a photo, so that white text on it can be read. Our builds lose it. Repair this with the review pipeline: use the review scripts for every score. Never write or estimate one.
 
 Worktree: `.claude/worktrees/cursor-shadows` in the repository. Branch: `fix-dark-layers`. `main` is already merged into it.
 
@@ -13,20 +13,19 @@ Read `review-runs/problems/dark-layers/PROBLEM.md`, then `pass-5/BROKEN.md`.
 - Passes 1 to 3 helped and are on the branch.
 - Pass 5 had all 5 spots right in all 4 builds. It was put back only because Zeppelin Cat took 16 and 16 minutes, against 15 and 14. Nobody knows why it was slower.
 - Pass 5 also lost things: the title of towmotive section 09 was not centred (passes 4 and 5), and `BROKEN.md` lists more. Check these again.
-- Cause D has one pass left.
 
 ## What to do
 
-1. Start the pass: `node scripts/review/problem.mjs --name dark-layers --pass --cause D`.
-2. Fill in `bet.md`: the change of pass 5, tried once more on the merged tool.
-3. Bring the change back: `git apply docs/cursor-task-2027-01-02/pass-5-on-main.patch`.
-4. Build and compare as steps 5 and 6 of the skill say: 2 builds per site.
-5. After HELPS: commit on this branch, then do what "Next step" names (the full test, then "Present").
-6. After REVERT: do what the skill says. Then stop and report. If speed was the only reason, say so and give the times. Do not try a fourth pass and do not change how speed is judged.
+You build with **Grok 4.7 on high effort**. The saved builds are by Haiku, so you compare your builds only with your own: follow "Another builder model" in `.cursor/SKILLS/REVIEW-CHANGE.md`. Results go to `review-runs/problems/dark-layers/grok-1/`.
 
-## Builders
+1. Control: build the tool as it is now, twice per site, into `grok-1/control/<site>-<n>/`, and review each build. Do this before you change a file.
+2. Bring the change back: `git apply docs/cursor-task-2027-01-02/pass-5-on-main.patch`. Make the data again if the change needs it.
+3. Build twice per site into `grok-1/changed/<site>-<n>/`, and review.
+4. Compare the 5 spots, and what broke, in one table: right or wrong in each of the 8 builds.
+5. Keep the change when it repairs a spot and breaks nothing: commit it. Otherwise put its files back and keep the notes.
+6. Stop and report. The user decides what goes into `main`.
 
-`review-runs/PROMPTS.md` asks for a new **Claude Haiku 5.5** agent on high effort for each prompt. The older builds are made with it. **If you cannot start Haiku 5.5 agents, stop before you build and tell the user.** A different model makes the comparison worthless.
+Sections to build and review: Towmotive `04,06,09`, Zeppelin Cat `02,03`. Build with the three prompts of `review-runs/PROMPTS.md`. Do not run `compare.mjs`, `problem.mjs --pass`, `present.mjs` or `record.mjs`: they compare with the Haiku builds.
 
 ## Limits
 
