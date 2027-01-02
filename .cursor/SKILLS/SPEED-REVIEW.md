@@ -22,7 +22,7 @@ A rule that copies one site's classes, sizes or structure is out. A script may r
 
 ## Probe phases
 
-Each probe builds the representative template at 1440, on the saved captures. Builders are Haiku agents on high effort. Take the representative template from `sections-prompt.md`: count the templates in listed order, take the middle one, and with an even count the later of the two middle ones. Write its id in `bet.md` and in `clock.json` as `organism`.
+Each probe builds the representative template at 1440, on the saved captures. Builders are Grok 4.7 agents on high effort, and times are compared only between builds of the same model. Take the representative template from `sections-prompt.md`: count the templates in listed order, take the middle one, and with an even count the later of the two middle ones. Write its id in `bet.md` and in `clock.json` as `organism`.
 
 - **script**: no Framer. `clock.json` holds the script's wall time. `sections` may be empty.
 - **organisms**: builder setup, then one template worker for the representative template, as `.cursor/SKILLS/BUILDER/TEMPLATE.md` says. Stop before assemble.
@@ -46,7 +46,7 @@ Each probe writes `clock.json` in its run folder:
 ```json
 {
   "site": "towmotive", "width": 1440, "phase": "organisms", "organism": "06",
-  "model": "claude-haiku-5-5", "effort": "high",
+  "model": "<exact model id of the builder>", "effort": "high",
   "startedAt": "ISO time", "finishedAt": "ISO time", "wallMs": 0,
   "framerExecs": 0, "publishes": 0, "fixCycles": 0,
   "sections": [{ "id": "06", "liveH": 923, "framerH": 923, "text": "same", "fontPx": 56 }]
