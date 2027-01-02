@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-058",
     "rootIds": [
-      "n-000314"
+      "n-000576"
     ],
     "type": "molecule"
   },
@@ -34,49 +34,49 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000315",
-        "n-000319"
+        "n-000577",
+        "n-000581"
       ],
-      "id": "n-000314",
+      "id": "n-000576",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000317",
-        "n-000318"
+        "n-000579",
+        "n-000580"
       ],
-      "id": "n-000315",
+      "id": "n-000577",
       "order": 0,
-      "parentId": "n-000314"
+      "parentId": "n-000576"
     },
     {
       "childIds": [],
-      "id": "n-000317",
+      "id": "n-000579",
       "order": 0,
-      "parentId": "n-000315"
+      "parentId": "n-000577"
     },
     {
       "childIds": [],
-      "id": "n-000318",
+      "id": "n-000580",
       "order": 1,
-      "parentId": "n-000315"
+      "parentId": "n-000577"
     },
     {
       "childIds": [],
-      "id": "n-000319",
+      "id": "n-000581",
       "order": 1,
-      "parentId": "n-000314"
+      "parentId": "n-000576"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000314": {
+    "n-000576": {
       "assetIds": [],
       "children": [
-        "n-000315",
-        "n-000319"
+        "n-000577",
+        "n-000581"
       ],
       "effects": {
         "status": "empty"
@@ -88,7 +88,7 @@
         "x": 57,
         "y": 6480.97
       },
-      "id": "n-000314",
+      "id": "n-000576",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -110,7 +110,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000314",
+      "sourceId": "n-000576",
       "styles": {
         "border": {
           "colourRefs": {
@@ -294,18 +294,18 @@
         },
         "runs": [
           {
-            "nodeId": "n-000317",
+            "nodeId": "n-000579",
             "text": "Meer dan machines alleen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000315": {
+    "n-000577": {
       "assetIds": [],
       "children": [
-        "n-000317",
-        "n-000318"
+        "n-000579",
+        "n-000580"
       ],
       "effects": {
         "status": "empty"
@@ -317,7 +317,7 @@
         "x": 57,
         "y": 6480.97
       },
-      "id": "n-000315",
+      "id": "n-000577",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -334,12 +334,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000314",
+      "parentId": "n-000576",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000315",
+      "sourceId": "n-000577",
       "styles": {
         "border": {
           "colourRefs": {
@@ -523,14 +523,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000317",
+            "nodeId": "n-000579",
             "text": "Meer dan machines alleen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000317": {
+    "n-000579": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -543,7 +543,7 @@
         "x": 69,
         "y": 6480.97
       },
-      "id": "n-000317",
+      "id": "n-000579",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -560,12 +560,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000315",
+      "parentId": "n-000577",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000317",
+      "sourceId": "n-000579",
       "styles": {
         "border": {
           "colourRefs": {
@@ -749,14 +749,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000317",
+            "nodeId": "n-000579",
             "text": "Meer dan machines alleen",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000318": {
+    "n-000580": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -769,7 +769,7 @@
         "x": 69,
         "y": 6532.09
       },
-      "id": "n-000318",
+      "id": "n-000580",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -786,12 +786,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000315",
+      "parentId": "n-000577",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000318",
+      "sourceId": "n-000580",
       "styles": {
         "border": {
           "colourRefs": {
@@ -976,7 +976,7 @@
         "runs": []
       }
     },
-    "n-000319": {
+    "n-000581": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -989,7 +989,7 @@
         "x": 57,
         "y": 6591.98
       },
-      "id": "n-000319",
+      "id": "n-000581",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1006,12 +1006,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000314",
+      "parentId": "n-000576",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000319",
+      "sourceId": "n-000581",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1201,19 +1201,19 @@
     "folded": [
       {
         "childSourceIds": [
-          "n-000317",
-          "n-000318"
+          "n-000579",
+          "n-000580"
         ],
         "reason": "wrapper-without-effect",
-        "sourceId": "n-000316"
+        "sourceId": "n-000578"
       }
     ],
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000314",
+        "nodeId": "n-000576",
         "sourceIds": [
-          "n-000314"
+          "n-000576"
         ]
       }
     ]
@@ -1305,7 +1305,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

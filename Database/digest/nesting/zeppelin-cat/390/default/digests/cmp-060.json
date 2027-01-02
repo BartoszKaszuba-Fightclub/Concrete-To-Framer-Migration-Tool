@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-060",
     "rootIds": [
-      "n-000321"
+      "n-000583"
     ],
     "type": "molecule"
   },
@@ -34,41 +34,41 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000323"
+        "n-000585"
       ],
-      "id": "n-000321",
+      "id": "n-000583",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000324",
-        "n-000325"
+        "n-000586",
+        "n-000587"
       ],
-      "id": "n-000323",
+      "id": "n-000585",
       "order": 0,
-      "parentId": "n-000321"
+      "parentId": "n-000583"
     },
     {
       "childIds": [],
-      "id": "n-000324",
+      "id": "n-000586",
       "order": 0,
-      "parentId": "n-000323"
+      "parentId": "n-000585"
     },
     {
       "childIds": [],
-      "id": "n-000325",
+      "id": "n-000587",
       "order": 1,
-      "parentId": "n-000323"
+      "parentId": "n-000585"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000321": {
+    "n-000583": {
       "assetIds": [],
       "children": [
-        "n-000323"
+        "n-000585"
       ],
       "effects": {
         "status": "empty"
@@ -80,7 +80,7 @@
         "x": 12,
         "y": 7270.59
       },
-      "id": "n-000321",
+      "id": "n-000583",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -102,7 +102,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000321",
+      "sourceId": "n-000583",
       "styles": {
         "border": {
           "colourRefs": {
@@ -286,23 +286,23 @@
         },
         "runs": [
           {
-            "nodeId": "n-000324",
+            "nodeId": "n-000586",
             "text": "Onze dienstverlening stopt niet bij levering. ",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000325",
+            "nodeId": "n-000587",
             "text": "Wij ondersteunen klanten gedurende de volledige levenscyclus van hun materieel. Van advies bij aanschaf en inzet tot onderhoud, revisie en digitale ondersteuning.",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000323": {
+    "n-000585": {
       "assetIds": [],
       "children": [
-        "n-000324",
-        "n-000325"
+        "n-000586",
+        "n-000587"
       ],
       "effects": {
         "status": "empty"
@@ -314,7 +314,7 @@
         "x": 24,
         "y": 7270.59
       },
-      "id": "n-000323",
+      "id": "n-000585",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -331,12 +331,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000321",
+      "parentId": "n-000583",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000323",
+      "sourceId": "n-000585",
       "styles": {
         "border": {
           "colourRefs": {
@@ -520,19 +520,19 @@
         },
         "runs": [
           {
-            "nodeId": "n-000324",
+            "nodeId": "n-000586",
             "text": "Onze dienstverlening stopt niet bij levering. ",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000325",
+            "nodeId": "n-000587",
             "text": "Wij ondersteunen klanten gedurende de volledige levenscyclus van hun materieel. Van advies bij aanschaf en inzet tot onderhoud, revisie en digitale ondersteuning.",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000324": {
+    "n-000586": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -545,7 +545,7 @@
         "x": 24,
         "y": 7271.59
       },
-      "id": "n-000324",
+      "id": "n-000586",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -562,12 +562,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000323",
+      "parentId": "n-000585",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000324",
+      "sourceId": "n-000586",
       "styles": {
         "border": {
           "colourRefs": {
@@ -751,14 +751,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000324",
+            "nodeId": "n-000586",
             "text": "Onze dienstverlening stopt niet bij levering. ",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000325": {
+    "n-000587": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -771,7 +771,7 @@
         "x": 24,
         "y": 7299.48
       },
-      "id": "n-000325",
+      "id": "n-000587",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -788,12 +788,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000323",
+      "parentId": "n-000585",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000325",
+      "sourceId": "n-000587",
       "styles": {
         "border": {
           "colourRefs": {
@@ -977,7 +977,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000325",
+            "nodeId": "n-000587",
             "text": "Wij ondersteunen klanten gedurende de volledige levenscyclus van hun materieel. Van advies bij aanschaf en inzet tot onderhoud, revisie en digitale ondersteuning.",
             "typographyRef": "typography.0002"
           }
@@ -989,18 +989,18 @@
     "folded": [
       {
         "childSourceIds": [
-          "n-000323"
+          "n-000585"
         ],
         "reason": "wrapper-without-effect",
-        "sourceId": "n-000322"
+        "sourceId": "n-000584"
       }
     ],
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000321",
+        "nodeId": "n-000583",
         "sourceIds": [
-          "n-000321"
+          "n-000583"
         ]
       }
     ]
@@ -1062,7 +1062,7 @@
       "id": "typography.0001",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

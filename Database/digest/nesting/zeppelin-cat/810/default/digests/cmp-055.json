@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-055",
     "rootIds": [
-      "n-000279"
+      "n-000541"
     ],
     "type": "molecule"
   },
@@ -34,72 +34,72 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000280"
+        "n-000542"
       ],
-      "id": "n-000279",
+      "id": "n-000541",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000281"
+        "n-000543"
       ],
-      "id": "n-000280",
+      "id": "n-000542",
       "order": 0,
-      "parentId": "n-000279"
+      "parentId": "n-000541"
     },
     {
       "childIds": [
-        "n-000282",
-        "n-000285"
+        "n-000544",
+        "n-000547"
       ],
-      "id": "n-000281",
+      "id": "n-000543",
       "order": 0,
-      "parentId": "n-000280"
+      "parentId": "n-000542"
     },
     {
       "childIds": [
-        "n-000283",
-        "n-000284"
+        "n-000545",
+        "n-000546"
       ],
-      "id": "n-000282",
+      "id": "n-000544",
       "order": 0,
-      "parentId": "n-000281"
+      "parentId": "n-000543"
     },
     {
       "childIds": [],
-      "id": "n-000283",
+      "id": "n-000545",
       "order": 0,
-      "parentId": "n-000282"
+      "parentId": "n-000544"
     },
     {
       "childIds": [],
-      "id": "n-000284",
+      "id": "n-000546",
       "order": 1,
-      "parentId": "n-000282"
+      "parentId": "n-000544"
     },
     {
       "childIds": [
-        "n-000286"
+        "n-000548"
       ],
-      "id": "n-000285",
+      "id": "n-000547",
       "order": 1,
-      "parentId": "n-000281"
+      "parentId": "n-000543"
     },
     {
       "childIds": [],
-      "id": "n-000286",
+      "id": "n-000548",
       "order": 0,
-      "parentId": "n-000285"
+      "parentId": "n-000547"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000279": {
+    "n-000541": {
       "assetIds": [],
       "children": [
-        "n-000280"
+        "n-000542"
       ],
       "effects": {
         "status": "value",
@@ -115,7 +115,7 @@
         "x": 1306.31,
         "y": 5187.83
       },
-      "id": "n-000279",
+      "id": "n-000541",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -137,7 +137,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000279",
+      "sourceId": "n-000541",
       "styles": {
         "border": {
           "colourRefs": {
@@ -321,22 +321,22 @@
         },
         "runs": [
           {
-            "nodeId": "n-000284",
+            "nodeId": "n-000546",
             "text": "24/7 service & support",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000286",
+            "nodeId": "n-000548",
             "text": "Ondersteuning gericht op minimale stilstand en maximale beschikbaarheid van materieel.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000280": {
+    "n-000542": {
       "assetIds": [],
       "children": [
-        "n-000281"
+        "n-000543"
       ],
       "effects": {
         "status": "empty"
@@ -348,7 +348,7 @@
         "x": 1306.31,
         "y": 5187.83
       },
-      "id": "n-000280",
+      "id": "n-000542",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -365,12 +365,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000279",
+      "parentId": "n-000541",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000280",
+      "sourceId": "n-000542",
       "styles": {
         "border": {
           "colourRefs": {
@@ -554,23 +554,23 @@
         },
         "runs": [
           {
-            "nodeId": "n-000284",
+            "nodeId": "n-000546",
             "text": "24/7 service & support",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000286",
+            "nodeId": "n-000548",
             "text": "Ondersteuning gericht op minimale stilstand en maximale beschikbaarheid van materieel.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000281": {
+    "n-000543": {
       "assetIds": [],
       "children": [
-        "n-000282",
-        "n-000285"
+        "n-000544",
+        "n-000547"
       ],
       "effects": {
         "status": "empty"
@@ -582,7 +582,7 @@
         "x": 1306.31,
         "y": 5187.83
       },
-      "id": "n-000281",
+      "id": "n-000543",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -599,12 +599,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000280",
+      "parentId": "n-000542",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000281",
+      "sourceId": "n-000543",
       "styles": {
         "border": {
           "colourRefs": {
@@ -788,23 +788,23 @@
         },
         "runs": [
           {
-            "nodeId": "n-000284",
+            "nodeId": "n-000546",
             "text": "24/7 service & support",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000286",
+            "nodeId": "n-000548",
             "text": "Ondersteuning gericht op minimale stilstand en maximale beschikbaarheid van materieel.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000282": {
+    "n-000544": {
       "assetIds": [],
       "children": [
-        "n-000283",
-        "n-000284"
+        "n-000545",
+        "n-000546"
       ],
       "effects": {
         "status": "empty"
@@ -816,7 +816,7 @@
         "x": 1330.31,
         "y": 5211.83
       },
-      "id": "n-000282",
+      "id": "n-000544",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -833,12 +833,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000281",
+      "parentId": "n-000543",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000282",
+      "sourceId": "n-000544",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1020,14 +1020,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000284",
+            "nodeId": "n-000546",
             "text": "24/7 service & support",
             "typographyRef": "typography.0003"
           }
         ]
       }
     },
-    "n-000283": {
+    "n-000545": {
       "assetIds": [],
       "boundary": {
         "kind": "svg",
@@ -1055,7 +1055,7 @@
         "x": 1330.31,
         "y": 5211.83
       },
-      "id": "n-000283",
+      "id": "n-000545",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -1072,12 +1072,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000282",
+      "parentId": "n-000544",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000283",
+      "sourceId": "n-000545",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1262,7 +1262,7 @@
         "runs": []
       }
     },
-    "n-000284": {
+    "n-000546": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1275,7 +1275,7 @@
         "x": 1330.31,
         "y": 5275.83
       },
-      "id": "n-000284",
+      "id": "n-000546",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1292,12 +1292,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000282",
+      "parentId": "n-000544",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000284",
+      "sourceId": "n-000546",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1481,17 +1481,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000284",
+            "nodeId": "n-000546",
             "text": "24/7 service & support",
             "typographyRef": "typography.0003"
           }
         ]
       }
     },
-    "n-000285": {
+    "n-000547": {
       "assetIds": [],
       "children": [
-        "n-000286"
+        "n-000548"
       ],
       "effects": {
         "status": "empty"
@@ -1503,7 +1503,7 @@
         "x": 1330.31,
         "y": 5325.98
       },
-      "id": "n-000285",
+      "id": "n-000547",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -1520,12 +1520,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000281",
+      "parentId": "n-000543",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000285",
+      "sourceId": "n-000547",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1709,14 +1709,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000286",
+            "nodeId": "n-000548",
             "text": "Ondersteuning gericht op minimale stilstand en maximale beschikbaarheid van materieel.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000286": {
+    "n-000548": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1729,7 +1729,7 @@
         "x": 1330.31,
         "y": 5325.98
       },
-      "id": "n-000286",
+      "id": "n-000548",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1746,12 +1746,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000285",
+      "parentId": "n-000547",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000286",
+      "sourceId": "n-000548",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1935,7 +1935,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000286",
+            "nodeId": "n-000548",
             "text": "Ondersteuning gericht op minimale stilstand en maximale beschikbaarheid van materieel.",
             "typographyRef": "typography.0001"
           }
@@ -1948,9 +1948,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000279",
+        "nodeId": "n-000541",
         "sourceIds": [
-          "n-000279"
+          "n-000541"
         ]
       }
     ]
@@ -2033,7 +2033,7 @@
       "id": "colour.0005",
       "kind": "colour",
       "proposal": {
-        "name": "colour-0005",
+        "name": "color/rgba-0-0-0-0-176",
         "roles": [
           "border"
         ]
@@ -2123,7 +2123,7 @@
       "id": "typography.0004",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

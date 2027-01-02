@@ -12,7 +12,7 @@
         "status": "value",
         "value": "768"
       },
-      "nodeId": "n-000157",
+      "nodeId": "n-000419",
       "originalUrl": "https://www.zeppelin-cat.nl/cdn-cgi/image/width=768,fit=scale-down,quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/9417/7133/8386/BRM00761.webp",
       "usablePath": {
         "status": "value",
@@ -40,7 +40,7 @@
   "component": {
     "id": "cmp-041",
     "rootIds": [
-      "n-000152"
+      "n-000414"
     ],
     "type": "molecule"
   },
@@ -60,7 +60,7 @@
           "labels": [
             "Bekijk wielladers"
           ],
-          "nodeId": "n-000161",
+          "nodeId": "n-000423",
           "spacingRef": "spacing.0003"
         }
       ],
@@ -81,85 +81,85 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000153"
+        "n-000415"
       ],
-      "id": "n-000152",
+      "id": "n-000414",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000154",
-        "n-000158"
+        "n-000416",
+        "n-000420"
       ],
-      "id": "n-000153",
+      "id": "n-000415",
       "order": 0,
-      "parentId": "n-000152"
+      "parentId": "n-000414"
     },
     {
       "childIds": [
-        "n-000155",
-        "n-000156",
-        "n-000157"
+        "n-000417",
+        "n-000418",
+        "n-000419"
       ],
-      "id": "n-000154",
+      "id": "n-000416",
       "order": 0,
-      "parentId": "n-000153"
+      "parentId": "n-000415"
     },
     {
       "childIds": [],
-      "id": "n-000155",
+      "id": "n-000417",
       "order": 0,
-      "parentId": "n-000154"
+      "parentId": "n-000416"
     },
     {
       "childIds": [],
-      "id": "n-000156",
+      "id": "n-000418",
       "order": 1,
-      "parentId": "n-000154"
+      "parentId": "n-000416"
     },
     {
       "childIds": [],
-      "id": "n-000157",
+      "id": "n-000419",
       "order": 2,
-      "parentId": "n-000154"
+      "parentId": "n-000416"
     },
     {
       "childIds": [
-        "n-000159",
-        "n-000161"
+        "n-000421",
+        "n-000423"
       ],
-      "id": "n-000158",
+      "id": "n-000420",
       "order": 1,
-      "parentId": "n-000153"
+      "parentId": "n-000415"
     },
     {
       "childIds": [],
-      "id": "n-000159",
+      "id": "n-000421",
       "order": 0,
-      "parentId": "n-000158"
+      "parentId": "n-000420"
     },
     {
       "childIds": [
-        "n-000162"
+        "n-000424"
       ],
-      "id": "n-000161",
+      "id": "n-000423",
       "order": 1,
-      "parentId": "n-000158"
+      "parentId": "n-000420"
     },
     {
       "childIds": [
-        "n-000163"
+        "n-000425"
       ],
-      "id": "n-000162",
+      "id": "n-000424",
       "order": 0,
-      "parentId": "n-000161"
+      "parentId": "n-000423"
     },
     {
       "childIds": [],
-      "id": "n-000163",
+      "id": "n-000425",
       "order": 0,
-      "parentId": "n-000162"
+      "parentId": "n-000424"
     }
   ],
   "idStability": "capture-local",
@@ -171,14 +171,14 @@
         "status": "value"
       },
       "label": "Bekijk wielladers",
-      "nodeId": "n-000161"
+      "nodeId": "n-000423"
     }
   ],
   "nodes": {
-    "n-000152": {
+    "n-000414": {
       "assetIds": [],
       "children": [
-        "n-000153"
+        "n-000415"
       ],
       "effects": {
         "status": "empty"
@@ -190,7 +190,7 @@
         "x": 57,
         "y": 1453.92
       },
-      "id": "n-000152",
+      "id": "n-000414",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -212,7 +212,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000152",
+      "sourceId": "n-000414",
       "styles": {
         "border": {
           "colourRefs": {
@@ -396,23 +396,23 @@
         },
         "runs": [
           {
-            "nodeId": "n-000159",
+            "nodeId": "n-000421",
             "text": " Wielladers ",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000163",
+            "nodeId": "n-000425",
             "text": "Bekijk wielladers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000153": {
+    "n-000415": {
       "assetIds": [],
       "children": [
-        "n-000154",
-        "n-000158"
+        "n-000416",
+        "n-000420"
       ],
       "effects": {
         "clipping": {
@@ -428,7 +428,7 @@
         "x": 69,
         "y": 1453.92
       },
-      "id": "n-000153",
+      "id": "n-000415",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -445,12 +445,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000152",
+      "parentId": "n-000414",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000153",
+      "sourceId": "n-000415",
       "styles": {
         "border": {
           "colourRefs": {
@@ -634,24 +634,24 @@
         },
         "runs": [
           {
-            "nodeId": "n-000159",
+            "nodeId": "n-000421",
             "text": " Wielladers ",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000163",
+            "nodeId": "n-000425",
             "text": "Bekijk wielladers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000154": {
+    "n-000416": {
       "assetIds": [],
       "children": [
-        "n-000155",
-        "n-000156",
-        "n-000157"
+        "n-000417",
+        "n-000418",
+        "n-000419"
       ],
       "effects": {
         "status": "empty"
@@ -663,7 +663,7 @@
         "x": 69,
         "y": 1453.92
       },
-      "id": "n-000154",
+      "id": "n-000416",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -680,12 +680,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000153",
+      "parentId": "n-000415",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000154",
+      "sourceId": "n-000416",
       "styles": {
         "border": {
           "colourRefs": {
@@ -870,7 +870,7 @@
         "runs": []
       }
     },
-    "n-000155": {
+    "n-000417": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -883,7 +883,7 @@
         "x": 69,
         "y": 1453.92
       },
-      "id": "n-000155",
+      "id": "n-000417",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -900,12 +900,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000154",
+      "parentId": "n-000416",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000155",
+      "sourceId": "n-000417",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1090,7 +1090,7 @@
         "runs": []
       }
     },
-    "n-000156": {
+    "n-000418": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1103,7 +1103,7 @@
         "x": 69,
         "y": 1453.92
       },
-      "id": "n-000156",
+      "id": "n-000418",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -1120,12 +1120,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000154",
+      "parentId": "n-000416",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000156",
+      "sourceId": "n-000418",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1310,7 +1310,7 @@
         "runs": []
       }
     },
-    "n-000157": {
+    "n-000419": {
       "assetIds": [
         "asset.0001"
       ],
@@ -1329,7 +1329,7 @@
         "x": 69,
         "y": 1453.92
       },
-      "id": "n-000157",
+      "id": "n-000419",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1346,12 +1346,12 @@
           "value": "0"
         }
       },
-      "parentId": "n-000154",
+      "parentId": "n-000416",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000157",
+      "sourceId": "n-000419",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1536,11 +1536,11 @@
         "runs": []
       }
     },
-    "n-000158": {
+    "n-000420": {
       "assetIds": [],
       "children": [
-        "n-000159",
-        "n-000161"
+        "n-000421",
+        "n-000423"
       ],
       "effects": {
         "status": "empty"
@@ -1552,7 +1552,7 @@
         "x": 69,
         "y": 1453.92
       },
-      "id": "n-000158",
+      "id": "n-000420",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -1569,12 +1569,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000153",
+      "parentId": "n-000415",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000158",
+      "sourceId": "n-000420",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1756,19 +1756,19 @@
         },
         "runs": [
           {
-            "nodeId": "n-000159",
+            "nodeId": "n-000421",
             "text": " Wielladers ",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000163",
+            "nodeId": "n-000425",
             "text": "Bekijk wielladers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000159": {
+    "n-000421": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1781,7 +1781,7 @@
         "x": 85,
         "y": 1579.44
       },
-      "id": "n-000159",
+      "id": "n-000421",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1798,12 +1798,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000158",
+      "parentId": "n-000420",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000159",
+      "sourceId": "n-000421",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1987,17 +1987,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000159",
+            "nodeId": "n-000421",
             "text": " Wielladers ",
             "typographyRef": "typography.0003"
           }
         ]
       }
     },
-    "n-000161": {
+    "n-000423": {
       "assetIds": [],
       "children": [
-        "n-000162"
+        "n-000424"
       ],
       "effects": {
         "status": "empty"
@@ -2009,10 +2009,10 @@
         "x": 85,
         "y": 1631.92
       },
-      "id": "n-000161",
+      "id": "n-000423",
       "labelNodes": [
         {
-          "nodeId": "n-000163",
+          "nodeId": "n-000425",
           "text": {
             "status": "value",
             "value": "Bekijk wielladers"
@@ -2036,7 +2036,7 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000158",
+      "parentId": "n-000420",
       "pseudos": {
         "elements": {
           "::after": {
@@ -2089,7 +2089,7 @@
         "status": "value"
       },
       "role": "control",
-      "sourceId": "n-000161",
+      "sourceId": "n-000423",
       "styles": {
         "border": {
           "colourRefs": {
@@ -2273,17 +2273,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000163",
+            "nodeId": "n-000425",
             "text": "Bekijk wielladers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000162": {
+    "n-000424": {
       "assetIds": [],
       "children": [
-        "n-000163"
+        "n-000425"
       ],
       "effects": {
         "clipping": {
@@ -2299,7 +2299,7 @@
         "x": 85,
         "y": 1631.92
       },
-      "id": "n-000162",
+      "id": "n-000424",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -2316,12 +2316,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000161",
+      "parentId": "n-000423",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000162",
+      "sourceId": "n-000424",
       "styles": {
         "border": {
           "colourRefs": {
@@ -2503,14 +2503,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000163",
+            "nodeId": "n-000425",
             "text": "Bekijk wielladers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000163": {
+    "n-000425": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -2523,7 +2523,7 @@
         "x": 105,
         "y": 1639.92
       },
-      "id": "n-000163",
+      "id": "n-000425",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -2540,12 +2540,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000162",
+      "parentId": "n-000424",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000163",
+      "sourceId": "n-000425",
       "styles": {
         "border": {
           "colourRefs": {
@@ -2729,7 +2729,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000163",
+            "nodeId": "n-000425",
             "text": "Bekijk wielladers",
             "typographyRef": "typography.0001"
           }
@@ -2742,14 +2742,14 @@
     "omitted": [
       {
         "reason": "display-none",
-        "sourceId": "n-000160"
+        "sourceId": "n-000422"
       }
     ],
     "roots": [
       {
-        "nodeId": "n-000152",
+        "nodeId": "n-000414",
         "sourceIds": [
-          "n-000152"
+          "n-000414"
         ]
       }
     ]
@@ -2944,7 +2944,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
         "roles": [
           "typography"
         ]
@@ -2964,7 +2964,7 @@
       "id": "typography.0004",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

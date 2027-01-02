@@ -12,7 +12,7 @@
         "status": "value",
         "value": "768"
       },
-      "nodeId": "n-000169",
+      "nodeId": "n-000431",
       "originalUrl": "https://www.zeppelin-cat.nl/cdn-cgi/image/width=768,fit=scale-down,quality=75,format=auto/https://zeppelinequipment-concretecms-production.s3.eu-central-1.amazonaws.com/8017/7132/1280/DEF_Header_beeld.webp",
       "usablePath": {
         "status": "value",
@@ -40,7 +40,7 @@
   "component": {
     "id": "cmp-042",
     "rootIds": [
-      "n-000164"
+      "n-000426"
     ],
     "type": "molecule"
   },
@@ -60,7 +60,7 @@
           "labels": [
             "Bekijk bulldozers"
           ],
-          "nodeId": "n-000173",
+          "nodeId": "n-000435",
           "spacingRef": "spacing.0003"
         }
       ],
@@ -81,85 +81,85 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000165"
+        "n-000427"
       ],
-      "id": "n-000164",
+      "id": "n-000426",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000166",
-        "n-000170"
+        "n-000428",
+        "n-000432"
       ],
-      "id": "n-000165",
+      "id": "n-000427",
       "order": 0,
-      "parentId": "n-000164"
+      "parentId": "n-000426"
     },
     {
       "childIds": [
-        "n-000167",
-        "n-000168",
-        "n-000169"
+        "n-000429",
+        "n-000430",
+        "n-000431"
       ],
-      "id": "n-000166",
+      "id": "n-000428",
       "order": 0,
-      "parentId": "n-000165"
+      "parentId": "n-000427"
     },
     {
       "childIds": [],
-      "id": "n-000167",
+      "id": "n-000429",
       "order": 0,
-      "parentId": "n-000166"
+      "parentId": "n-000428"
     },
     {
       "childIds": [],
-      "id": "n-000168",
+      "id": "n-000430",
       "order": 1,
-      "parentId": "n-000166"
+      "parentId": "n-000428"
     },
     {
       "childIds": [],
-      "id": "n-000169",
+      "id": "n-000431",
       "order": 2,
-      "parentId": "n-000166"
+      "parentId": "n-000428"
     },
     {
       "childIds": [
-        "n-000171",
-        "n-000173"
+        "n-000433",
+        "n-000435"
       ],
-      "id": "n-000170",
+      "id": "n-000432",
       "order": 1,
-      "parentId": "n-000165"
+      "parentId": "n-000427"
     },
     {
       "childIds": [],
-      "id": "n-000171",
+      "id": "n-000433",
       "order": 0,
-      "parentId": "n-000170"
+      "parentId": "n-000432"
     },
     {
       "childIds": [
-        "n-000174"
+        "n-000436"
       ],
-      "id": "n-000173",
+      "id": "n-000435",
       "order": 1,
-      "parentId": "n-000170"
+      "parentId": "n-000432"
     },
     {
       "childIds": [
-        "n-000175"
+        "n-000437"
       ],
-      "id": "n-000174",
+      "id": "n-000436",
       "order": 0,
-      "parentId": "n-000173"
+      "parentId": "n-000435"
     },
     {
       "childIds": [],
-      "id": "n-000175",
+      "id": "n-000437",
       "order": 0,
-      "parentId": "n-000174"
+      "parentId": "n-000436"
     }
   ],
   "idStability": "capture-local",
@@ -171,14 +171,14 @@
         "status": "value"
       },
       "label": "Bekijk bulldozers",
-      "nodeId": "n-000173"
+      "nodeId": "n-000435"
     }
   ],
   "nodes": {
-    "n-000164": {
+    "n-000426": {
       "assetIds": [],
       "children": [
-        "n-000165"
+        "n-000427"
       ],
       "effects": {
         "status": "empty"
@@ -190,7 +190,7 @@
         "x": 57,
         "y": 1717.92
       },
-      "id": "n-000164",
+      "id": "n-000426",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -212,7 +212,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000164",
+      "sourceId": "n-000426",
       "styles": {
         "border": {
           "colourRefs": {
@@ -396,23 +396,23 @@
         },
         "runs": [
           {
-            "nodeId": "n-000171",
+            "nodeId": "n-000433",
             "text": " Bulldozers ",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000175",
+            "nodeId": "n-000437",
             "text": "Bekijk bulldozers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000165": {
+    "n-000427": {
       "assetIds": [],
       "children": [
-        "n-000166",
-        "n-000170"
+        "n-000428",
+        "n-000432"
       ],
       "effects": {
         "clipping": {
@@ -428,7 +428,7 @@
         "x": 69,
         "y": 1717.92
       },
-      "id": "n-000165",
+      "id": "n-000427",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -445,12 +445,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000164",
+      "parentId": "n-000426",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000165",
+      "sourceId": "n-000427",
       "styles": {
         "border": {
           "colourRefs": {
@@ -634,24 +634,24 @@
         },
         "runs": [
           {
-            "nodeId": "n-000171",
+            "nodeId": "n-000433",
             "text": " Bulldozers ",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000175",
+            "nodeId": "n-000437",
             "text": "Bekijk bulldozers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000166": {
+    "n-000428": {
       "assetIds": [],
       "children": [
-        "n-000167",
-        "n-000168",
-        "n-000169"
+        "n-000429",
+        "n-000430",
+        "n-000431"
       ],
       "effects": {
         "status": "empty"
@@ -663,7 +663,7 @@
         "x": 69,
         "y": 1717.92
       },
-      "id": "n-000166",
+      "id": "n-000428",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -680,12 +680,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000165",
+      "parentId": "n-000427",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000166",
+      "sourceId": "n-000428",
       "styles": {
         "border": {
           "colourRefs": {
@@ -870,7 +870,7 @@
         "runs": []
       }
     },
-    "n-000167": {
+    "n-000429": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -883,7 +883,7 @@
         "x": 69,
         "y": 1717.92
       },
-      "id": "n-000167",
+      "id": "n-000429",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -900,12 +900,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000166",
+      "parentId": "n-000428",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000167",
+      "sourceId": "n-000429",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1090,7 +1090,7 @@
         "runs": []
       }
     },
-    "n-000168": {
+    "n-000430": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1103,7 +1103,7 @@
         "x": 69,
         "y": 1717.92
       },
-      "id": "n-000168",
+      "id": "n-000430",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -1120,12 +1120,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000166",
+      "parentId": "n-000428",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000168",
+      "sourceId": "n-000430",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1310,7 +1310,7 @@
         "runs": []
       }
     },
-    "n-000169": {
+    "n-000431": {
       "assetIds": [
         "asset.0001"
       ],
@@ -1329,7 +1329,7 @@
         "x": 69,
         "y": 1717.92
       },
-      "id": "n-000169",
+      "id": "n-000431",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1346,12 +1346,12 @@
           "value": "0"
         }
       },
-      "parentId": "n-000166",
+      "parentId": "n-000428",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000169",
+      "sourceId": "n-000431",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1536,11 +1536,11 @@
         "runs": []
       }
     },
-    "n-000170": {
+    "n-000432": {
       "assetIds": [],
       "children": [
-        "n-000171",
-        "n-000173"
+        "n-000433",
+        "n-000435"
       ],
       "effects": {
         "status": "empty"
@@ -1552,7 +1552,7 @@
         "x": 69,
         "y": 1717.92
       },
-      "id": "n-000170",
+      "id": "n-000432",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -1569,12 +1569,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000165",
+      "parentId": "n-000427",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000170",
+      "sourceId": "n-000432",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1756,19 +1756,19 @@
         },
         "runs": [
           {
-            "nodeId": "n-000171",
+            "nodeId": "n-000433",
             "text": " Bulldozers ",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000175",
+            "nodeId": "n-000437",
             "text": "Bekijk bulldozers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000171": {
+    "n-000433": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1781,7 +1781,7 @@
         "x": 85,
         "y": 1843.44
       },
-      "id": "n-000171",
+      "id": "n-000433",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1798,12 +1798,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000170",
+      "parentId": "n-000432",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000171",
+      "sourceId": "n-000433",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1987,17 +1987,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000171",
+            "nodeId": "n-000433",
             "text": " Bulldozers ",
             "typographyRef": "typography.0003"
           }
         ]
       }
     },
-    "n-000173": {
+    "n-000435": {
       "assetIds": [],
       "children": [
-        "n-000174"
+        "n-000436"
       ],
       "effects": {
         "status": "empty"
@@ -2009,10 +2009,10 @@
         "x": 85,
         "y": 1895.92
       },
-      "id": "n-000173",
+      "id": "n-000435",
       "labelNodes": [
         {
-          "nodeId": "n-000175",
+          "nodeId": "n-000437",
           "text": {
             "status": "value",
             "value": "Bekijk bulldozers"
@@ -2036,7 +2036,7 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000170",
+      "parentId": "n-000432",
       "pseudos": {
         "elements": {
           "::after": {
@@ -2089,7 +2089,7 @@
         "status": "value"
       },
       "role": "control",
-      "sourceId": "n-000173",
+      "sourceId": "n-000435",
       "styles": {
         "border": {
           "colourRefs": {
@@ -2273,17 +2273,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000175",
+            "nodeId": "n-000437",
             "text": "Bekijk bulldozers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000174": {
+    "n-000436": {
       "assetIds": [],
       "children": [
-        "n-000175"
+        "n-000437"
       ],
       "effects": {
         "clipping": {
@@ -2299,7 +2299,7 @@
         "x": 85,
         "y": 1895.92
       },
-      "id": "n-000174",
+      "id": "n-000436",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -2316,12 +2316,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000173",
+      "parentId": "n-000435",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000174",
+      "sourceId": "n-000436",
       "styles": {
         "border": {
           "colourRefs": {
@@ -2503,14 +2503,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000175",
+            "nodeId": "n-000437",
             "text": "Bekijk bulldozers",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000175": {
+    "n-000437": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -2523,7 +2523,7 @@
         "x": 105,
         "y": 1903.92
       },
-      "id": "n-000175",
+      "id": "n-000437",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -2540,12 +2540,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000174",
+      "parentId": "n-000436",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000175",
+      "sourceId": "n-000437",
       "styles": {
         "border": {
           "colourRefs": {
@@ -2729,7 +2729,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000175",
+            "nodeId": "n-000437",
             "text": "Bekijk bulldozers",
             "typographyRef": "typography.0001"
           }
@@ -2742,14 +2742,14 @@
     "omitted": [
       {
         "reason": "display-none",
-        "sourceId": "n-000172"
+        "sourceId": "n-000434"
       }
     ],
     "roots": [
       {
-        "nodeId": "n-000164",
+        "nodeId": "n-000426",
         "sourceIds": [
-          "n-000164"
+          "n-000426"
         ]
       }
     ]
@@ -2944,7 +2944,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
         "roles": [
           "typography"
         ]
@@ -2964,7 +2964,7 @@
       "id": "typography.0004",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

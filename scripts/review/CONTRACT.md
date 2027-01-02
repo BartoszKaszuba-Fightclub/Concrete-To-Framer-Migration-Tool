@@ -117,6 +117,8 @@ The copy never needs the capture again: captures are deleted and renumbered.
 
 `meta`: `{ site, width, url, title, copyId, capturedAt, frozenAt, capture, boxesChecked, boxesSame, coverage, leftover }`. `copyId` is the first 8 hex digits of the SHA-256 of `page.html` plus `files.json`.
 
+A copy at another width (390, 810 or 1920) is made from a capture at that width. Such a capture has no `sections-prompt.md`: `sectionsAt` in `freeze.mjs` takes the sections of the 1440 capture and finds each one again by the elements it holds there. `meta.sectionsFrom` then names that capture. The self-test and the problem scripts use only the 1440 copies.
+
 ## Page data
 
 `collect({ ids })` returns `{ page, layers, items }`. `ids` is `[[nodeId, selector], ...]` on the source and `null` on a build.

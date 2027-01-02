@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-051",
     "rootIds": [
-      "n-000256"
+      "n-000518"
     ],
     "type": "molecule"
   },
@@ -34,26 +34,26 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000258"
+        "n-000520"
       ],
-      "id": "n-000256",
+      "id": "n-000518",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000258",
+      "id": "n-000520",
       "order": 0,
-      "parentId": "n-000256"
+      "parentId": "n-000518"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000256": {
+    "n-000518": {
       "assetIds": [],
       "children": [
-        "n-000258"
+        "n-000520"
       ],
       "effects": {
         "status": "empty"
@@ -65,7 +65,7 @@
         "x": 57,
         "y": 5080.16
       },
-      "id": "n-000256",
+      "id": "n-000518",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -87,7 +87,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000256",
+      "sourceId": "n-000518",
       "styles": {
         "border": {
           "colourRefs": {
@@ -271,14 +271,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000258",
+            "nodeId": "n-000520",
             "text": " Elke bouwplaats is anders. De juiste oplossing begint daarom met de juiste vragen. Kopen of huren? Nieuw of gebruikt? Elektrisch of conventioneel? Zeppelin Equipment denkt mee over inzet, planning en continuïteit. ",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000258": {
+    "n-000520": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -291,7 +291,7 @@
         "x": 69,
         "y": 5080.16
       },
-      "id": "n-000258",
+      "id": "n-000520",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -308,12 +308,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000256",
+      "parentId": "n-000518",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000258",
+      "sourceId": "n-000520",
       "styles": {
         "border": {
           "colourRefs": {
@@ -497,7 +497,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000258",
+            "nodeId": "n-000520",
             "text": " Elke bouwplaats is anders. De juiste oplossing begint daarom met de juiste vragen. Kopen of huren? Nieuw of gebruikt? Elektrisch of conventioneel? Zeppelin Equipment denkt mee over inzet, planning en continuïteit. ",
             "typographyRef": "typography.0001"
           }
@@ -509,18 +509,18 @@
     "folded": [
       {
         "childSourceIds": [
-          "n-000258"
+          "n-000520"
         ],
         "reason": "wrapper-without-effect",
-        "sourceId": "n-000257"
+        "sourceId": "n-000519"
       }
     ],
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000256",
+        "nodeId": "n-000518",
         "sourceIds": [
-          "n-000256"
+          "n-000518"
         ]
       }
     ]
@@ -582,7 +582,7 @@
       "id": "typography.0001",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

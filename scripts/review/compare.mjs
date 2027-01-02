@@ -29,6 +29,8 @@ import { nameOf } from "./lib/report.mjs";
 import { brokenFileText } from "./lib/broken.mjs";
 import {
   PLACES,
+  LANE,
+  RUNS,
   WRITE,
   beforeOf,
   buildsOf,
@@ -1380,10 +1382,10 @@ export const mainRef = (top) =>
 
 // True when the record block of the register is not the one of the common ancestor. Text outside the block is free.
 // An ancestor without the register has nothing to check.
-function recordChanged(top, base) {
-  const was = gitTry(top, ["show", `${base}:${REGISTER}`]);
+function recordChanged(top, base, register) {
+  const was = gitTry(top, ["show", `${base}:${register}`]);
   if (was === null) return false;
-  const now = existsSync(join(top, REGISTER)) ? readFileSync(join(top, REGISTER), "utf8") : "";
+  const now = existsSync(join(top, register)) ? readFileSync(join(top, register), "utf8") : "";
   const block = (text) => recordBlock(text.replace(/\r/g, ""));
   return block(now) === null || block(now) !== block(was);
 }
@@ -1416,7 +1418,9 @@ export function reviewGuard(cwd, recordDirs = []) {
     ...gitLines(gitTry(top, ["ls-files", "--others", "--exclude-standard", "--", ...guardPaths])),
     ...records.flatMap((r) => gitLines(gitTry(top, ["diff", "--name-only", "--no-renames", "--diff-filter=a", base, "--", r]))),
   ]);
-  if (recordChanged(top, base)) changed.add(REGISTER_FILE);
+  if (recordChanged(top, base, REGISTER)) changed.add(REGISTER_FILE);
+  // The register of a lane is guarded too, once it is on main.
+  if (LANE && recordChanged(top, base, `${RUNS}/REGISTER.md`)) changed.add(`${RUNS}/REGISTER.md (the record block)`);
   if (changed.size) return { status: "refused", files: [...changed].sort(cmp) };
   return { status: "ok" };
 }

@@ -7,7 +7,11 @@
 // Framer stack that reproduces the measured child positions: direction,
 // padding, gap, spacers, alignment, distribution, and width/height modes.
 //
-// Usage: node scripts/digest/layout-plan.mjs <digest.json> [--out plan.json]
+// Usage: node scripts/digest/layout-plan.mjs <digest.json> [--out plan.json] [--fixed kinds.json]
+//
+// --fixed is for a narrower width (responsive-patch.mjs), whose digest already has the frames of the
+// desktop plan. A Framer replica cannot add, drop or move layers, so nothing is folded then, and each
+// node named in the file keeps the kind the desktop plan gave it (a component name, or null: a frame).
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -20,6 +24,8 @@ if (!file) {
 }
 const outIdx = args.indexOf("--out");
 const outFile = outIdx >= 0 ? args[outIdx + 1] : null;
+const fixedIdx = args.indexOf("--fixed");
+const fixed = fixedIdx >= 0 ? JSON.parse(readFileSync(args[fixedIdx + 1], "utf8")) : null;
 
 const d = JSON.parse(readFileSync(file, "utf8"));
 const nodes = d.nodes;
@@ -90,6 +96,7 @@ function isTextLeaf(n) {
 // worker places an instance instead of rebuilding the children as loose layers.
 // Digest nodes store no classes, so the stop uses role, tag, and repeated cards.
 function componentKind(n) {
+  if (fixed && n.id in fixed) return fixed[n.id];
   const roots = (d.component && d.component.rootIds) || [];
   if (roots.includes(n.id)) return null;
   const classes = n.classes || [];
@@ -588,6 +595,7 @@ function computeDrawnPseudos(n) {
 
 // A wrapper that only repeats its child's box adds a layer a designer does not need.
 function isPassThrough(n) {
+  if (fixed) return false;
   const roots = (d.component && d.component.rootIds) || [];
   if (roots.includes(n.id)) return false;
   if (drawnPseudos(n).length) return false;
@@ -738,7 +746,7 @@ function planContainer(n) {
       && rs.every((r, i) => (i === rs.length - 1 ? r.items.length <= cols : r.items.length === cols))
       && rs.every((r) => Math.abs(box(r.items[0]).x - x0) <= EPS);
   })();
-  if (wrapping && !cleanGrid) return planRows(plan, n, P, pad, flow, rs);
+  if (wrapping && !cleanGrid) return fixed ? planWrap(plan, n, P, pad, flow, rs) : planRows(plan, n, P, pad, flow, rs);
   if (wrapping) {
     const cols = Math.max(...rs.map((r) => r.items.length));
     const first = rs[0].items;
@@ -771,7 +779,8 @@ function planContainer(n) {
   // Framer does not allow gap together with space-between, so drop the gap.
   const padStart = horizontal ? pad[3] : pad[0];
   const padEnd = horizontal ? pad[1] : pad[2];
-  if (items.length > 1 && uniform && base > EPS && Math.abs(padStart) <= EPS && Math.abs(padEnd) <= EPS && horizontal) {
+  // A row frame of a narrow plan (--fixed) can hug its content, where space-between would close the gap.
+  if (items.length > 1 && uniform && base > EPS && Math.abs(padStart) <= EPS && Math.abs(padEnd) <= EPS && horizontal && !(fixed && n.id.includes("/"))) {
     plan.distribution = "space-between";
     delete plan.gap;
   }
@@ -836,6 +845,19 @@ function planRows(plan, n, P, pad, flow, rs) {
     plan.rowFrames.push(row);
   });
   plan.notes.push("wrapping content: build each entry in rowFrames as a horizontal row frame inside this vertical stack");
+  return finish(plan, n, P, pad, flow);
+}
+
+// With --fixed the desktop frames are all there is: content that wraps into uneven lines becomes
+// a stack that wraps, not new row frames.
+function planWrap(plan, n, P, pad, flow, rs) {
+  const gaps = [
+    ...rs.flatMap((r) => r.items.slice(1).map((c, i) => box(c).x - (box(r.items[i]).x + box(r.items[i]).w))),
+    ...rs.slice(1).map((r, i) => r.top - rs[i].bottom),
+  ];
+  Object.assign(plan, { layout: "stack", direction: "horizontal", wrap: true, alignment: "start", distribution: "start" });
+  plan.gap = px(Math.max(0, Math.min(...gaps)));
+  plan.order = rs.flatMap((r) => r.items.map((c) => c.id));
   return finish(plan, n, P, pad, flow);
 }
 
@@ -1043,7 +1065,7 @@ function addPadding(parentPad, childPad) {
 
 // A single unpainted child that fills its parent only repeats that parent.
 // Fold it in and keep the child's padding, gap, and children on the parent.
-let folded = true;
+let folded = !fixed;
 while (folded) {
   folded = false;
   for (const parent of plans) {
@@ -1103,7 +1125,7 @@ function sharedCross(parent, ids) {
 // text can go: the text keeps its measured width, and the parent takes the
 // inset as padding. The drop stays only when every sibling can share one
 // cross-axis alignment.
-for (const parent of plans) {
+for (const parent of fixed ? [] : plans) {
   if (parent.kind !== "frame" || (parent.direction !== "horizontal" && parent.direction !== "vertical") || !parent.order) continue;
   const savedOrder = parent.order.slice();
   const savedPad = parent.padding;
@@ -1174,7 +1196,7 @@ function crossPlace(parent, id) {
 
 // A picture or empty frame whose only children are absolute takes no flow space.
 // Those children can sit on the parent at the same offsets.
-for (const parent of plans) {
+for (const parent of fixed ? [] : plans) {
   if (parent.kind !== "frame" || parent.direction !== "vertical" || !parent.order) continue;
   const next = [];
   for (const id of parent.order) {
@@ -1208,7 +1230,7 @@ for (const parent of plans) {
 // child's measured place. Extra height below the text is margin or leftover
 // stretch: on a vertical parent it becomes padding or stays in the parent box;
 // on a horizontal parent the siblings keep their own cross-axis place.
-for (const parent of plans) {
+for (const parent of fixed ? [] : plans) {
   if (parent.kind !== "frame" || !parent.order) continue;
   const next = [];
   let changed = false;
@@ -1307,7 +1329,7 @@ for (const parent of plans) {
 
 // The component is the painted card. An unpainted digest root around it is not a layer.
 let componentRoot = roots[0] || null;
-for (const rootId of roots) {
+for (const rootId of fixed ? [] : roots) {
   const root = planOf(rootId);
   if (!root || root.kind !== "frame" || painted(nodes[rootId])) continue;
   if (!root.order || root.order.length !== 1) continue;

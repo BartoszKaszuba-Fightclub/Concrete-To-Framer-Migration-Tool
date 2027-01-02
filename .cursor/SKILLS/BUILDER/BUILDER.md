@@ -100,7 +100,7 @@ A layer the site shows at one or more widths, or on hover, stays in its componen
 
 The brief says which buttons and cards share a component. Text, image, and logo that change between instances are properties. The label of a button is a property.
 
-A card or a button keeps the 1440 layout. Give it a Tablet or Phone variant only when that component's own layout changes at that width. Name the variant Tablet or Phone.
+A component keeps the 1440 layout. It gets a Wide, Tablet or Phone variant only when its own parts move at that width. Do not make these in the 1440 build: the breakpoint phase makes them first ("Width variants" below).
 
 Place every component on the canvas with `scripts/framer/place-canvas.js`, below the pages, so each variant sits beside the others.
 
@@ -129,6 +129,34 @@ Name every layer with the plan `name` (for example `Card title n-000268`, `Logo 
 No Framer program takes a screenshot (`tree.screenshot`, `api.screenshot`), and no agent uses a Playwright or browser MCP tool for a picture. Pictures and sizes come only from `scripts/framer/preview.mjs` on the published branch preview: `.cursor/SKILLS/SCREENSHOTS.md`. The exec tool puts every Framer screenshot into the agent's context, and an image with extreme dimensions ends the chat.
 
 Do not add the 1920, 810 or 390 breakpoint in this skill. The breakpoint phase (`.cursor/SKILLS/BREAKPOINTS.md`) adds them after assembly, on the same branch. It may also add layers that only 1920, 810 or 390 needs to a template's primary, with `visible: false` and named after their capture id. Leave such layers in place. Do not change routes. Do not edit main.
+
+## Width variants
+
+The breakpoint phase asks one worker for these, before any section layout. Input: slug, project, branch, session handle, `<out>`.
+
+1. Run `node scripts/digest/card-facts.mjs --slug <slug> --summary`. One row per component look on the live site. A cell that ends in `variant` needs a variant at that width. No other cell does.
+2. List the components on the branch with this program (read-only exec):
+
+   ```js
+   const { tree } = api
+   const id = k => typeof k === "string" ? k : k.id
+   const uses = tree.getNodesOfTypes("ComponentInstanceNode")
+   return tree.getNodesOfTypes("ComponentNode").map(c => {
+     const vs = (c.children || []).map(k => tree.get(id(k))).filter(Boolean)
+     const p = vs.find(v => v.$isPrimary) || vs[0]
+     const mine = uses.filter(i => i.component === c.id)
+     const texts = mine.slice(0, 2).map(i => Object.entries(tree.get(i.id)).filter(([k, v]) => k.startsWith("$control__") && k !== "$control__variant" && typeof v === "string" && !/^(http|data:)/.test(v)).map(([, v]) => v.slice(0, 40)).slice(0, 2).join(" / "))
+     return { component: c.id, name: c.name, primary: p.id, size: p.width + " x " + p.height, copies: mine.length, texts }
+   })
+   ```
+
+3. Match each component to a summary row by those texts and its 1440 size. Skip sections, templates, and a component with no row or no `variant` cell.
+4. Per matched component, run `node scripts/digest/card-facts.mjs --slug <slug> --signature <sig>`. Each cell is a part's place inside the card, `x,y width×height`, then text size/line height. `hidden` means the part is not shown.
+5. For each `variant` cell, make one variant named `Wide` (1920), `Tablet` (810) or `Phone` (390): `tree.createVariant(primaryId, "<component id>-<width>", { gesture: null, name: "Phone", left: "<past the last variant>px", width: "<card width>px" })`. Framer gives the variant its own id: read it from the result. A layer of a variant has the id `variantId + primaryLayerId`. Instances that show another variant of the component (another icon or colour) need a width variant of that one too: create it from that variant, named `<its name> <Wide|Tablet|Phone>`, for example `Key Phone`.
+6. Make the variant look like that width's column of the table: card size, padding, gap, stack direction, size and place of each part, text size and line height. A part that stretches with the card gets `1fr`, not a px width; this includes every layer of the primary with a fixed px width where the table shows that part get wider. A part placed absolute gets px `width`, `height`, `left` and `top` instead (Framer refuses `1fr` there). The table shows one card's words, and other cards have longer ones: a title or paragraph gets the room it has (`1fr`, or for an absolute layer the card width minus its left and right space), never the width of those words. Only a one-line button label gets `auto`. In a stack, also set `stackDistribution: "start"` and the `gap` that puts each part where the table has it, so the parts do not spread over the extra room. A part the table shows as `hidden` gets `visible: false`. Add no wrapper frame. Never change the primary.
+7. Read every value back, and `tree.errors` after each patch: Framer drops an invalid layout value and reports it only there. Compare each part with the table and fix what differs by more than 2 px.
+
+Write `<out>/variants.md`: per component, the variants made and each part that still differs. Return its path.
 
 ## Report
 
@@ -194,7 +222,7 @@ Create:
 Wait:
 - <component name>, owner brief <NN>, result <path to that brief's result file>
 - none, when this brief creates every component it places
-Build roots, in order: <digest id> (<file>), or the prompt `Build root` node in its clip digest
+Build roots, in order: <digest id> (<file>), or `n-NNNNNN in <clip id>` for a prompt `Build root` node in its clip digest
 Nested, do not build again: <digest ids, or none>
 Components: <copied from the prompt>
 Contains: <copied from the prompt>

@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-002",
     "rootIds": [
-      "n-000054"
+      "n-000316"
     ],
     "type": "button"
   },
@@ -38,9 +38,9 @@
       "occurrences": [
         {
           "labels": [
-            "Bekijk het aanbod"
+            "Bekijk de prijslijst"
           ],
-          "nodeId": "n-000054",
+          "nodeId": "n-000316",
           "spacingRef": "spacing.0001"
         }
       ],
@@ -61,25 +61,25 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000055"
+        "n-000317"
       ],
-      "id": "n-000054",
+      "id": "n-000316",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000056"
+        "n-000318"
       ],
-      "id": "n-000055",
+      "id": "n-000317",
       "order": 0,
-      "parentId": "n-000054"
+      "parentId": "n-000316"
     },
     {
       "childIds": [],
-      "id": "n-000056",
+      "id": "n-000318",
       "order": 0,
-      "parentId": "n-000055"
+      "parentId": "n-000317"
     }
   ],
   "idStability": "capture-local",
@@ -90,15 +90,15 @@
         "kind": "external",
         "status": "value"
       },
-      "label": "Bekijk het aanbod",
-      "nodeId": "n-000054"
+      "label": "Bekijk de prijslijst",
+      "nodeId": "n-000316"
     }
   ],
   "nodes": {
-    "n-000054": {
+    "n-000316": {
       "assetIds": [],
       "children": [
-        "n-000055"
+        "n-000317"
       ],
       "effects": {
         "status": "empty"
@@ -106,17 +106,17 @@
       "geometry": {
         "height": 46,
         "status": "value",
-        "width": 183.14,
+        "width": 183.25,
         "x": 85,
         "y": 726
       },
-      "id": "n-000054",
+      "id": "n-000316",
       "labelNodes": [
         {
-          "nodeId": "n-000056",
+          "nodeId": "n-000318",
           "text": {
             "status": "value",
-            "value": "Bekijk het aanbod"
+            "value": "Bekijk de prijslijst"
           },
           "typographyRef": "typography.0001"
         }
@@ -190,7 +190,7 @@
         "status": "value"
       },
       "role": "control",
-      "sourceId": "n-000054",
+      "sourceId": "n-000316",
       "styles": {
         "border": {
           "colourRefs": {
@@ -370,21 +370,21 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Bekijk het aanbod"
+          "value": "Bekijk de prijslijst"
         },
         "runs": [
           {
-            "nodeId": "n-000056",
-            "text": "Bekijk het aanbod",
+            "nodeId": "n-000318",
+            "text": "Bekijk de prijslijst",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000055": {
+    "n-000317": {
       "assetIds": [],
       "children": [
-        "n-000056"
+        "n-000318"
       ],
       "effects": {
         "clipping": {
@@ -396,11 +396,11 @@
       "geometry": {
         "height": 46,
         "status": "value",
-        "width": 183.14,
+        "width": 183.25,
         "x": 85,
         "y": 726
       },
-      "id": "n-000055",
+      "id": "n-000317",
       "layout": {
         "display": "inline-flex",
         "flexDirection": "row",
@@ -417,12 +417,12 @@
           "value": "1"
         }
       },
-      "parentId": "n-000054",
+      "parentId": "n-000316",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000055",
+      "sourceId": "n-000317",
       "styles": {
         "border": {
           "colourRefs": {
@@ -600,18 +600,18 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Bekijk het aanbod"
+          "value": "Bekijk de prijslijst"
         },
         "runs": [
           {
-            "nodeId": "n-000056",
-            "text": "Bekijk het aanbod",
+            "nodeId": "n-000318",
+            "text": "Bekijk de prijslijst",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000056": {
+    "n-000318": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -620,11 +620,11 @@
       "geometry": {
         "height": 30,
         "status": "value",
-        "width": 143.14,
+        "width": 143.25,
         "x": 105,
         "y": 734
       },
-      "id": "n-000056",
+      "id": "n-000318",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -641,12 +641,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000055",
+      "parentId": "n-000317",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000056",
+      "sourceId": "n-000318",
       "styles": {
         "border": {
           "colourRefs": {
@@ -826,12 +826,12 @@
       "text": {
         "exact": {
           "status": "value",
-          "value": "Bekijk het aanbod"
+          "value": "Bekijk de prijslijst"
         },
         "runs": [
           {
-            "nodeId": "n-000056",
-            "text": "Bekijk het aanbod",
+            "nodeId": "n-000318",
+            "text": "Bekijk de prijslijst",
             "typographyRef": "typography.0001"
           }
         ]
@@ -843,9 +843,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000054",
+        "nodeId": "n-000316",
         "sourceIds": [
-          "n-000054"
+          "n-000316"
         ]
       }
     ]

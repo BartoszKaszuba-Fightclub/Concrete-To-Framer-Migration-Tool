@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-067",
     "rootIds": [
-      "n-000452"
+      "n-000714"
     ],
     "type": "molecule"
   },
@@ -34,40 +34,40 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000453"
+        "n-000715"
       ],
-      "id": "n-000452",
+      "id": "n-000714",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000454"
+        "n-000716"
       ],
-      "id": "n-000453",
+      "id": "n-000715",
       "order": 0,
-      "parentId": "n-000452"
+      "parentId": "n-000714"
     },
     {
       "childIds": [
-        "n-000455",
-        "n-000456"
+        "n-000717",
+        "n-000718"
       ],
-      "id": "n-000454",
+      "id": "n-000716",
       "order": 0,
-      "parentId": "n-000453"
+      "parentId": "n-000715"
     },
     {
       "childIds": [],
-      "id": "n-000455",
+      "id": "n-000717",
       "order": 0,
-      "parentId": "n-000454"
+      "parentId": "n-000716"
     },
     {
       "childIds": [],
-      "id": "n-000456",
+      "id": "n-000718",
       "order": 1,
-      "parentId": "n-000454"
+      "parentId": "n-000716"
     }
   ],
   "idStability": "capture-local",
@@ -79,7 +79,7 @@
         "status": "value"
       },
       "label": "Werken bij",
-      "nodeId": "n-000453"
+      "nodeId": "n-000715"
     },
     {
       "destination": {
@@ -88,7 +88,7 @@
         "status": "value"
       },
       "label": "Over Zeppelin Equipment",
-      "nodeId": "n-000453"
+      "nodeId": "n-000715"
     },
     {
       "destination": {
@@ -97,7 +97,7 @@
         "status": "value"
       },
       "label": "Onze locaties",
-      "nodeId": "n-000453"
+      "nodeId": "n-000715"
     },
     {
       "destination": {
@@ -106,7 +106,7 @@
         "status": "value"
       },
       "label": "Blogs & Nieuws",
-      "nodeId": "n-000453"
+      "nodeId": "n-000715"
     },
     {
       "destination": {
@@ -115,14 +115,14 @@
         "status": "value"
       },
       "label": "Over ons",
-      "nodeId": "n-000454"
+      "nodeId": "n-000716"
     }
   ],
   "nodes": {
-    "n-000452": {
+    "n-000714": {
       "assetIds": [],
       "children": [
-        "n-000453"
+        "n-000715"
       ],
       "effects": {
         "status": "empty"
@@ -134,7 +134,7 @@
         "x": 57,
         "y": 7735.92
       },
-      "id": "n-000452",
+      "id": "n-000714",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -156,7 +156,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000452",
+      "sourceId": "n-000714",
       "styles": {
         "border": {
           "colourRefs": {
@@ -340,17 +340,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000455",
+            "nodeId": "n-000717",
             "text": "Over ons",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000453": {
+    "n-000715": {
       "assetIds": [],
       "children": [
-        "n-000454"
+        "n-000716"
       ],
       "effects": {
         "status": "empty"
@@ -362,7 +362,7 @@
         "x": 69,
         "y": 7735.92
       },
-      "id": "n-000453",
+      "id": "n-000715",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -379,12 +379,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000452",
+      "parentId": "n-000714",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000453",
+      "sourceId": "n-000715",
       "styles": {
         "border": {
           "colourRefs": {
@@ -568,18 +568,18 @@
         },
         "runs": [
           {
-            "nodeId": "n-000455",
+            "nodeId": "n-000717",
             "text": "Over ons",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000454": {
+    "n-000716": {
       "assetIds": [],
       "children": [
-        "n-000455",
-        "n-000456"
+        "n-000717",
+        "n-000718"
       ],
       "effects": {
         "status": "empty"
@@ -591,7 +591,7 @@
         "x": 69,
         "y": 7747.92
       },
-      "id": "n-000454",
+      "id": "n-000716",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -608,12 +608,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000453",
+      "parentId": "n-000715",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000454",
+      "sourceId": "n-000716",
       "styles": {
         "border": {
           "colourRefs": {
@@ -797,14 +797,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000455",
+            "nodeId": "n-000717",
             "text": "Over ons",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000455": {
+    "n-000717": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -817,7 +817,7 @@
         "x": 69,
         "y": 7747.92
       },
-      "id": "n-000455",
+      "id": "n-000717",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -834,12 +834,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000454",
+      "parentId": "n-000716",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000455",
+      "sourceId": "n-000717",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1023,14 +1023,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000455",
+            "nodeId": "n-000717",
             "text": "Over ons",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000456": {
+    "n-000718": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1047,7 +1047,7 @@
         "x": 731,
         "y": 7751.92
       },
-      "id": "n-000456",
+      "id": "n-000718",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1064,7 +1064,7 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000454",
+      "parentId": "n-000716",
       "pseudos": {
         "elements": {
           "::before": {
@@ -1117,7 +1117,7 @@
         "status": "value"
       },
       "role": "node",
-      "sourceId": "n-000456",
+      "sourceId": "n-000718",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1308,54 +1308,54 @@
     "omitted": [
       {
         "reason": "display-none",
-        "sourceId": "n-000457"
+        "sourceId": "n-000719"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000458"
+        "sourceId": "n-000720"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000459"
+        "sourceId": "n-000721"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000460"
+        "sourceId": "n-000722"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000461"
+        "sourceId": "n-000723"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000462"
+        "sourceId": "n-000724"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000463"
+        "sourceId": "n-000725"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000464"
+        "sourceId": "n-000726"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000465"
+        "sourceId": "n-000727"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000466"
+        "sourceId": "n-000728"
       },
       {
         "reason": "display-none",
-        "sourceId": "n-000467"
+        "sourceId": "n-000729"
       }
     ],
     "roots": [
       {
-        "nodeId": "n-000452",
+        "nodeId": "n-000714",
         "sourceIds": [
-          "n-000452"
+          "n-000714"
         ]
       }
     ]
@@ -1509,7 +1509,7 @@
       "id": "typography.0003",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

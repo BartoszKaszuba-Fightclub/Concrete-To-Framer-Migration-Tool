@@ -4,7 +4,10 @@
 // source.png and SITE.md. Nothing is written to the final folder unless every check passes.
 //
 //   node scripts/review/freeze.mjs --site <slug> [--width 1440] [--capture <dir>] [--snapshot <file>]
-//        [--out <dir>] [--again]
+//        [--sections-from <dir>] [--out <dir>] [--again]
+//
+// A capture without sections-prompt.md (another width than 1440) takes its sections from the capture of
+// --sections-from, by default Database/digest/nesting/<slug>/1440/default.
 //
 // Defaults: capture Database/digest/nesting/<slug>/<width>/default, snapshot
 // Database/snapshots/<slug>/<width>/default/snapshot.html, out Database/review/<slug>/<width>.
@@ -115,6 +118,55 @@ export function parseSections(md) {
       id: String(i + 1).padStart(2, "0"), type: "section", name: b.name, role: b.role,
       overlay: b.role.toLowerCase() === "overlay", box: [x0, y0, x1 - x0, y1 - y0], y0, y1,
     };
+  });
+}
+
+// The sections of a capture at another width. The section prompt is written once, for the 1440 capture. The page has
+// the same elements at every width, so each section is found again by the elements it holds there, by their selectors.
+// The space between two sections is split in the same share as in the 1440 capture.
+export function sectionsAt(sections, from, structure, width) {
+  const nodes = from.nodes;
+  const shown = (n) => !!n && n.box.width > 0 && n.box.height > 0;
+  const isFixed = (n) => {
+    for (let p = n; p; p = nodes[p.parentId]) if (p.render?.position === "fixed" || p.render?.position === "sticky") return true;
+    return false;
+  };
+  const here = new Map(Object.values(structure.nodes).map((n) => [n.selector, n]));
+  const top = (list) => Math.min(...list.map((n) => n.box.y));
+  const end = (list) => Math.max(...list.map((n) => n.box.y + n.box.height));
+
+  const found = sections.map((s) => {
+    const within = (n) => shown(n) && n.box.y >= s.y0 - 2 && n.box.y + n.box.height <= s.y1 + 2;
+    const inside = Object.values(nodes).filter((n) => within(n) && !within(nodes[n.parentId]));
+    const ofKind = inside.filter((n) => isFixed(n) === s.overlay);
+    let roots = ofKind.length || !s.overlay ? ofKind : inside;
+    const whole = roots.filter((n) => n.box.y <= s.y0 + 2 && n.box.y + n.box.height >= s.y1 - 2);
+    if (whole.length) roots = whole;
+    const there = roots.map((n) => here.get(n.selector)).filter(shown);
+    return there.length ? { s, was: [top(roots), end(roots)], is: [top(there), end(there)] } : { s };
+  });
+
+  const flow = found.filter((f) => !f.s.overlay && f.is).sort((a, b) => a.s.y0 - b.s.y0);
+  const edges = flow.map((f, i) => {
+    const prev = flow[i - 1];
+    const above = Math.max(0, f.was[0] - f.s.y0);
+    if (!prev) return f.s.y0 <= 0 ? 0 : Math.max(0, f.is[0] - above);
+    const below = Math.max(0, prev.s.y1 - prev.was[1]);
+    return prev.is[1] + (f.is[0] - prev.is[1]) * (below + above ? below / (below + above) : 0);
+  });
+  const last = flow[flow.length - 1];
+  if (last) edges.push(last.is[1] + Math.max(0, last.s.y1 - last.was[1]));
+
+  const round = (v) => Math.round(v * 100) / 100;
+  let floor = 0; // where a section that is hidden at this width lies
+  return found.map((f) => {
+    const k = flow.indexOf(f);
+    let y0 = floor;
+    let y1 = floor;
+    if (k >= 0) [y0, y1] = [round(edges[k]), round(edges[k + 1])];
+    else if (f.is) [y0, y1] = [round(Math.max(0, f.is[0])), round(f.is[1])];
+    if (!f.s.overlay) floor = y1;
+    return { ...f.s, box: [0, y0, width, round(y1 - y0)], y0, y1 };
   });
 }
 
@@ -391,8 +443,24 @@ async function analysePixels({ orig, left }) {
   return { origCount, leftCount, leftover };
 }
 
-async function build({ browser, site, width, capture, snapshot, partial, structure }) {
+// The sections of the capture: its own section prompt, or the one of the 1440 capture applied to this width.
+function sectionsOf({ capture, sectionsFrom, structure, width }) {
+  const own = join(capture, "sections-prompt.md");
+  if (existsSync(own)) return { sections: parseSections(readFileSync(own, "utf8")) };
+  const prompt = join(sectionsFrom, "sections-prompt.md");
+  if (!existsSync(prompt)) throw new Error(`No sections-prompt.md at ${rel(capture)} or ${rel(sectionsFrom)}.`);
+  const from = JSON.parse(readFileSync(join(sectionsFrom, "structure.json"), "utf8"));
+  const sections = sectionsAt(parseSections(readFileSync(prompt, "utf8")), from, structure, width);
+  return { sections, from: rel(sectionsFrom) };
+}
+
+// What the copy records as its capture. A path outside the repository means nothing to anybody else.
+const captureName = (capture) => (rel(capture).startsWith("..") ? "a capture outside the repository, not kept" : rel(capture));
+
+async function build({ browser, site, width, capture, snapshot, partial, structure, sectionsFrom }) {
   await recordFrozen({ browser, capture, snapshot, out: partial, width });
+  const info = join(partial, "frozen.json");
+  writeFileSync(info, JSON.stringify({ ...JSON.parse(readFileSync(info, "utf8")), capture: captureName(capture) }, null, 1) + "\n");
   const { page, stable } = await openFrozen(browser, partial);
   try {
     const cmp = await compareBoxes(page, structure);
@@ -413,7 +481,7 @@ async function build({ browser, site, width, capture, snapshot, partial, structu
       it.outside = !(node && members.has(node));
     }
 
-    const sections = parseSections(readFileSync(join(capture, "sections-prompt.md"), "utf8"));
+    const { sections, from: sectionsTaken } = sectionsOf({ capture, sectionsFrom, structure, width });
     const components = JSON.parse(readFileSync(join(capture, "components.json"), "utf8"));
     const frames = buildFrames({
       layers: got.layers, items: got.items, structure, records: components.records, sections,
@@ -444,7 +512,8 @@ async function build({ browser, site, width, capture, snapshot, partial, structu
       copyId: copyHash.digest("hex").slice(0, 8),
       capturedAt: capturedAt(readFileSync(snapshot, "utf8"), snapshot),
       frozenAt: new Date().toISOString(),
-      capture: rel(capture),
+      capture: captureName(capture),
+      ...(sectionsTaken ? { sectionsFrom: sectionsTaken } : {}),
       boxesChecked: cmp.checked,
       boxesSame: cmp.same,
       coverage: Math.round(coverage * 10000) / 10000,
@@ -477,6 +546,7 @@ async function main() {
   const capture = path(opts.capture ?? `Database/digest/nesting/${site}/${width}/default`);
   const snapshot = path(opts.snapshot ?? `Database/snapshots/${site}/${width}/default/snapshot.html`);
   const out = path(opts.out ?? `Database/review/${site}/${width}`);
+  const sectionsFrom = path(opts["sections-from"] ?? `Database/digest/nesting/${site}/1440/default`);
   const partial = `${out}.partial`;
   if (!existsSync(join(capture, "structure.json"))) fail(2, `No capture at ${rel(capture)} (structure.json is missing).`);
   if (!existsSync(snapshot)) fail(2, `No snapshot at ${rel(snapshot)}.`);
@@ -490,7 +560,7 @@ async function main() {
   const browser = await launch();
   try {
     const started = Date.now();
-    const { meta, boxes, pix } = await build({ browser, site, width, capture, snapshot, partial, structure });
+    const { meta, boxes, pix } = await build({ browser, site, width, capture, snapshot, partial, structure, sectionsFrom });
     const seconds = ((Date.now() - started) / 1000).toFixed(1);
     rmSync(out, { recursive: true, force: true });
     mkdirSync(dirname(out), { recursive: true });

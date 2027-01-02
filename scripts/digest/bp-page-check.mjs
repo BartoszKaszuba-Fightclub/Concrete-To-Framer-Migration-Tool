@@ -82,8 +82,8 @@ function findResult(raw, test) {
 }
 
 // 1440 height per section, from the Bounds line of its build brief.
-function heights1440(repo, slug) {
-  const dir = join(repo, "Database/digest/nesting", slug, "1440/default/build"), out = {};
+function heights1440(repo, slug, buildDir) {
+  const dir = buildDir || join(repo, "Database/digest/nesting", slug, "1440/default/build"), out = {};
   if (!existsSync(dir)) return out;
   for (const f of readdirSync(dir).filter((f) => /^\d+-.*\.md$/.test(f) && !f.endsWith(".result.md"))) {
     const m = readFileSync(join(dir, f), "utf8").match(/^Bounds: x [\d.]+ to [\d.]+, y ([\d.]+) to ([\d.]+)/m);
@@ -120,14 +120,14 @@ function liveSlots(out, w, nums) {
   return { all, flow };
 }
 
-export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile }) {
+export async function pageCheck({ repo, slug, out, tol, resultFile, measureFile, buildDir }) {
   const file = resultFile || join(out, "page-result.json");
   if (!existsSync(file)) { console.error(`missing ${file}. Save the result of page-run.js there.`); return 2; }
   const res = findResult(readFileSync(file, "utf8"), (o) => o.breakpoints && Array.isArray(o.sections));
   if (!res) { console.error(`no page result (an object with "breakpoints" and "sections") in ${file}`); return 2; }
   const state = JSON.parse(readFileSync(join(out, "state.json"), "utf8"));
   const widths = [1920, 1440, 810, 390].filter((w) => res.breakpoints[w] || res.breakpoints[String(w)]);
-  const h1440 = heights1440(repo, slug);
+  const h1440 = heights1440(repo, slug, buildDir);
   const fails = [], notes = [], perWidth = {}, records = [];
 
   // page-measure.json (optional): the variant and size attributes of each instance and band frame,

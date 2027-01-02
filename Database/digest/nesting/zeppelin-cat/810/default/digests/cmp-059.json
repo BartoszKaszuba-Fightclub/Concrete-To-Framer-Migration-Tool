@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-059",
     "rootIds": [
-      "n-000320"
+      "n-000582"
     ],
     "type": "molecule"
   },
@@ -34,65 +34,65 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000321",
-        "n-000326"
+        "n-000583",
+        "n-000588"
       ],
-      "id": "n-000320",
+      "id": "n-000582",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000323"
+        "n-000585"
       ],
-      "id": "n-000321",
+      "id": "n-000583",
       "order": 0,
-      "parentId": "n-000320"
+      "parentId": "n-000582"
     },
     {
       "childIds": [
-        "n-000324",
-        "n-000325"
+        "n-000586",
+        "n-000587"
       ],
-      "id": "n-000323",
+      "id": "n-000585",
       "order": 0,
-      "parentId": "n-000321"
+      "parentId": "n-000583"
     },
     {
       "childIds": [],
-      "id": "n-000324",
+      "id": "n-000586",
       "order": 0,
-      "parentId": "n-000323"
+      "parentId": "n-000585"
     },
     {
       "childIds": [],
-      "id": "n-000325",
+      "id": "n-000587",
       "order": 1,
-      "parentId": "n-000323"
+      "parentId": "n-000585"
     },
     {
       "childIds": [
-        "n-000328"
+        "n-000590"
       ],
-      "id": "n-000326",
+      "id": "n-000588",
       "order": 1,
-      "parentId": "n-000320"
+      "parentId": "n-000582"
     },
     {
       "childIds": [],
-      "id": "n-000328",
+      "id": "n-000590",
       "order": 0,
-      "parentId": "n-000326"
+      "parentId": "n-000588"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000320": {
+    "n-000582": {
       "assetIds": [],
       "children": [
-        "n-000321",
-        "n-000326"
+        "n-000583",
+        "n-000588"
       ],
       "effects": {
         "status": "empty"
@@ -104,7 +104,7 @@
         "x": 57,
         "y": 6631.98
       },
-      "id": "n-000320",
+      "id": "n-000582",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -126,7 +126,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000320",
+      "sourceId": "n-000582",
       "styles": {
         "border": {
           "colourRefs": {
@@ -310,27 +310,27 @@
         },
         "runs": [
           {
-            "nodeId": "n-000324",
+            "nodeId": "n-000586",
             "text": "Onze dienstverlening stopt niet bij levering. ",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000325",
+            "nodeId": "n-000587",
             "text": "Wij ondersteunen klanten gedurende de volledige levenscyclus van hun materieel. Van advies bij aanschaf en inzet tot onderhoud, revisie en digitale ondersteuning.",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000328",
+            "nodeId": "n-000590",
             "text": "Denk aan maatwerk engineering, rebuilds, condition monitoring en oplossingen voor elektrificatie en energiebeheer. Alles is gericht op maximale inzetbaarheid en minimale stilstand. Sinds 1926 zijn wij officieel dealer van Caterpillar en bouwen wij al decennialang aan een sterke en duurzame relatie tussen klanten en fabrikant.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000321": {
+    "n-000583": {
       "assetIds": [],
       "children": [
-        "n-000323"
+        "n-000585"
       ],
       "effects": {
         "status": "empty"
@@ -342,7 +342,7 @@
         "x": 57,
         "y": 6631.98
       },
-      "id": "n-000321",
+      "id": "n-000583",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -359,12 +359,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000320",
+      "parentId": "n-000582",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000321",
+      "sourceId": "n-000583",
       "styles": {
         "border": {
           "colourRefs": {
@@ -548,23 +548,23 @@
         },
         "runs": [
           {
-            "nodeId": "n-000324",
+            "nodeId": "n-000586",
             "text": "Onze dienstverlening stopt niet bij levering. ",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000325",
+            "nodeId": "n-000587",
             "text": "Wij ondersteunen klanten gedurende de volledige levenscyclus van hun materieel. Van advies bij aanschaf en inzet tot onderhoud, revisie en digitale ondersteuning.",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000323": {
+    "n-000585": {
       "assetIds": [],
       "children": [
-        "n-000324",
-        "n-000325"
+        "n-000586",
+        "n-000587"
       ],
       "effects": {
         "status": "empty"
@@ -576,7 +576,7 @@
         "x": 69,
         "y": 6631.98
       },
-      "id": "n-000323",
+      "id": "n-000585",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -593,12 +593,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000321",
+      "parentId": "n-000583",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000323",
+      "sourceId": "n-000585",
       "styles": {
         "border": {
           "colourRefs": {
@@ -782,19 +782,19 @@
         },
         "runs": [
           {
-            "nodeId": "n-000324",
+            "nodeId": "n-000586",
             "text": "Onze dienstverlening stopt niet bij levering. ",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000325",
+            "nodeId": "n-000587",
             "text": "Wij ondersteunen klanten gedurende de volledige levenscyclus van hun materieel. Van advies bij aanschaf en inzet tot onderhoud, revisie en digitale ondersteuning.",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000324": {
+    "n-000586": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -807,7 +807,7 @@
         "x": 69,
         "y": 6632.98
       },
-      "id": "n-000324",
+      "id": "n-000586",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -824,12 +824,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000323",
+      "parentId": "n-000585",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000324",
+      "sourceId": "n-000586",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1013,14 +1013,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000324",
+            "nodeId": "n-000586",
             "text": "Onze dienstverlening stopt niet bij levering. ",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000325": {
+    "n-000587": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1033,7 +1033,7 @@
         "x": 69,
         "y": 6632.98
       },
-      "id": "n-000325",
+      "id": "n-000587",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -1050,12 +1050,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000323",
+      "parentId": "n-000585",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000325",
+      "sourceId": "n-000587",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1239,17 +1239,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000325",
+            "nodeId": "n-000587",
             "text": "Wij ondersteunen klanten gedurende de volledige levenscyclus van hun materieel. Van advies bij aanschaf en inzet tot onderhoud, revisie en digitale ondersteuning.",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000326": {
+    "n-000588": {
       "assetIds": [],
       "children": [
-        "n-000328"
+        "n-000590"
       ],
       "effects": {
         "status": "empty"
@@ -1261,7 +1261,7 @@
         "x": 57,
         "y": 6747.66
       },
-      "id": "n-000326",
+      "id": "n-000588",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1278,12 +1278,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000320",
+      "parentId": "n-000582",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000326",
+      "sourceId": "n-000588",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1467,14 +1467,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000328",
+            "nodeId": "n-000590",
             "text": "Denk aan maatwerk engineering, rebuilds, condition monitoring en oplossingen voor elektrificatie en energiebeheer. Alles is gericht op maximale inzetbaarheid en minimale stilstand. Sinds 1926 zijn wij officieel dealer van Caterpillar en bouwen wij al decennialang aan een sterke en duurzame relatie tussen klanten en fabrikant.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000328": {
+    "n-000590": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1487,7 +1487,7 @@
         "x": 69,
         "y": 6747.66
       },
-      "id": "n-000328",
+      "id": "n-000590",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1504,12 +1504,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000326",
+      "parentId": "n-000588",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000328",
+      "sourceId": "n-000590",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1693,7 +1693,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000328",
+            "nodeId": "n-000590",
             "text": "Denk aan maatwerk engineering, rebuilds, condition monitoring en oplossingen voor elektrificatie en energiebeheer. Alles is gericht op maximale inzetbaarheid en minimale stilstand. Sinds 1926 zijn wij officieel dealer van Caterpillar en bouwen wij al decennialang aan een sterke en duurzame relatie tussen klanten en fabrikant.",
             "typographyRef": "typography.0001"
           }
@@ -1705,25 +1705,25 @@
     "folded": [
       {
         "childSourceIds": [
-          "n-000323"
+          "n-000585"
         ],
         "reason": "wrapper-without-effect",
-        "sourceId": "n-000322"
+        "sourceId": "n-000584"
       },
       {
         "childSourceIds": [
-          "n-000328"
+          "n-000590"
         ],
         "reason": "wrapper-without-effect",
-        "sourceId": "n-000327"
+        "sourceId": "n-000589"
       }
     ],
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000320",
+        "nodeId": "n-000582",
         "sourceIds": [
-          "n-000320"
+          "n-000582"
         ]
       }
     ]
@@ -1805,7 +1805,7 @@
       "id": "typography.0001",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

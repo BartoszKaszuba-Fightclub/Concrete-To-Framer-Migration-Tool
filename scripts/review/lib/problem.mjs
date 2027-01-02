@@ -17,11 +17,17 @@ import { evidenceOf, evidenceText } from "./evidence.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, "../../..");
 
-// Where the data is. A self-test passes its own folders as `places`; there is no flag or variable for it.
+// A lane has its own benchmark and its own problems, in review-runs/lanes/<name>/, so that a second agent (with another
+// builder model) can run the whole pipeline beside the main one. REVIEW_LANE names it. Without it, nothing changes.
+export const LANE = process.env.REVIEW_LANE ?? "";
+if (LANE && !/^[a-z][a-z0-9-]*$/.test(LANE)) throw new Error(`REVIEW_LANE "${LANE}" is not a lane name: use small letters, digits and "-".`);
+export const RUNS = LANE ? `review-runs/lanes/${LANE}` : "review-runs";
+
+// Where the data is. A self-test passes its own folders as `places`.
 export const PLACES = {
   repo: REPO,
-  problems: join(REPO, "review-runs", "problems"),
-  register: join(REPO, "review-runs", "REGISTER.md"),
+  problems: join(REPO, RUNS, "problems"),
+  register: join(REPO, RUNS, "REGISTER.md"),
   frozen: join(REPO, "Database", "review"),
   capture: join(REPO, "Database", "digest", "nesting"),
 };

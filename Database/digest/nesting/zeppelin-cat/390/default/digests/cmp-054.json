@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-054",
     "rootIds": [
-      "n-000271"
+      "n-000533"
     ],
     "type": "molecule"
   },
@@ -34,72 +34,72 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000272"
+        "n-000534"
       ],
-      "id": "n-000271",
+      "id": "n-000533",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [
-        "n-000273"
+        "n-000535"
       ],
-      "id": "n-000272",
+      "id": "n-000534",
       "order": 0,
-      "parentId": "n-000271"
+      "parentId": "n-000533"
     },
     {
       "childIds": [
-        "n-000274",
-        "n-000277"
+        "n-000536",
+        "n-000539"
       ],
-      "id": "n-000273",
+      "id": "n-000535",
       "order": 0,
-      "parentId": "n-000272"
+      "parentId": "n-000534"
     },
     {
       "childIds": [
-        "n-000275",
-        "n-000276"
+        "n-000537",
+        "n-000538"
       ],
-      "id": "n-000274",
+      "id": "n-000536",
       "order": 0,
-      "parentId": "n-000273"
+      "parentId": "n-000535"
     },
     {
       "childIds": [],
-      "id": "n-000275",
+      "id": "n-000537",
       "order": 0,
-      "parentId": "n-000274"
+      "parentId": "n-000536"
     },
     {
       "childIds": [],
-      "id": "n-000276",
+      "id": "n-000538",
       "order": 1,
-      "parentId": "n-000274"
+      "parentId": "n-000536"
     },
     {
       "childIds": [
-        "n-000278"
+        "n-000540"
       ],
-      "id": "n-000277",
+      "id": "n-000539",
       "order": 1,
-      "parentId": "n-000273"
+      "parentId": "n-000535"
     },
     {
       "childIds": [],
-      "id": "n-000278",
+      "id": "n-000540",
       "order": 0,
-      "parentId": "n-000277"
+      "parentId": "n-000539"
     }
   ],
   "idStability": "capture-local",
   "links": [],
   "nodes": {
-    "n-000271": {
+    "n-000533": {
       "assetIds": [],
       "children": [
-        "n-000272"
+        "n-000534"
       ],
       "effects": {
         "status": "value",
@@ -115,7 +115,7 @@
         "x": 349.33,
         "y": 5761.94
       },
-      "id": "n-000271",
+      "id": "n-000533",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -137,7 +137,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000271",
+      "sourceId": "n-000533",
       "styles": {
         "border": {
           "colourRefs": {
@@ -321,22 +321,22 @@
         },
         "runs": [
           {
-            "nodeId": "n-000276",
+            "nodeId": "n-000538",
             "text": "100 jaar ervaring",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000278",
+            "nodeId": "n-000540",
             "text": "Bewezen expertise binnen bouw-, infra- en industriële projecten, van voorbereiding tot uitvoering.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000272": {
+    "n-000534": {
       "assetIds": [],
       "children": [
-        "n-000273"
+        "n-000535"
       ],
       "effects": {
         "status": "empty"
@@ -348,7 +348,7 @@
         "x": 349.33,
         "y": 5761.94
       },
-      "id": "n-000272",
+      "id": "n-000534",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -365,12 +365,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000271",
+      "parentId": "n-000533",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000272",
+      "sourceId": "n-000534",
       "styles": {
         "border": {
           "colourRefs": {
@@ -554,23 +554,23 @@
         },
         "runs": [
           {
-            "nodeId": "n-000276",
+            "nodeId": "n-000538",
             "text": "100 jaar ervaring",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000278",
+            "nodeId": "n-000540",
             "text": "Bewezen expertise binnen bouw-, infra- en industriële projecten, van voorbereiding tot uitvoering.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000273": {
+    "n-000535": {
       "assetIds": [],
       "children": [
-        "n-000274",
-        "n-000277"
+        "n-000536",
+        "n-000539"
       ],
       "effects": {
         "status": "empty"
@@ -582,7 +582,7 @@
         "x": 349.33,
         "y": 5761.94
       },
-      "id": "n-000273",
+      "id": "n-000535",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -599,12 +599,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000272",
+      "parentId": "n-000534",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000273",
+      "sourceId": "n-000535",
       "styles": {
         "border": {
           "colourRefs": {
@@ -788,23 +788,23 @@
         },
         "runs": [
           {
-            "nodeId": "n-000276",
+            "nodeId": "n-000538",
             "text": "100 jaar ervaring",
             "typographyRef": "typography.0003"
           },
           {
-            "nodeId": "n-000278",
+            "nodeId": "n-000540",
             "text": "Bewezen expertise binnen bouw-, infra- en industriële projecten, van voorbereiding tot uitvoering.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000274": {
+    "n-000536": {
       "assetIds": [],
       "children": [
-        "n-000275",
-        "n-000276"
+        "n-000537",
+        "n-000538"
       ],
       "effects": {
         "status": "empty"
@@ -816,7 +816,7 @@
         "x": 373.33,
         "y": 5785.94
       },
-      "id": "n-000274",
+      "id": "n-000536",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -833,12 +833,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000273",
+      "parentId": "n-000535",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000274",
+      "sourceId": "n-000536",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1020,14 +1020,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000276",
+            "nodeId": "n-000538",
             "text": "100 jaar ervaring",
             "typographyRef": "typography.0003"
           }
         ]
       }
     },
-    "n-000275": {
+    "n-000537": {
       "assetIds": [],
       "boundary": {
         "kind": "svg",
@@ -1055,7 +1055,7 @@
         "x": 373.33,
         "y": 5785.94
       },
-      "id": "n-000275",
+      "id": "n-000537",
       "layout": {
         "display": "flex",
         "flexDirection": "row",
@@ -1072,12 +1072,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000274",
+      "parentId": "n-000536",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000275",
+      "sourceId": "n-000537",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1262,7 +1262,7 @@
         "runs": []
       }
     },
-    "n-000276": {
+    "n-000538": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1275,7 +1275,7 @@
         "x": 373.33,
         "y": 5849.94
       },
-      "id": "n-000276",
+      "id": "n-000538",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1292,12 +1292,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000274",
+      "parentId": "n-000536",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000276",
+      "sourceId": "n-000538",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1481,17 +1481,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000276",
+            "nodeId": "n-000538",
             "text": "100 jaar ervaring",
             "typographyRef": "typography.0003"
           }
         ]
       }
     },
-    "n-000277": {
+    "n-000539": {
       "assetIds": [],
       "children": [
-        "n-000278"
+        "n-000540"
       ],
       "effects": {
         "status": "empty"
@@ -1503,7 +1503,7 @@
         "x": 373.33,
         "y": 5893.78
       },
-      "id": "n-000277",
+      "id": "n-000539",
       "layout": {
         "display": "flex",
         "flexDirection": "column",
@@ -1520,12 +1520,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000273",
+      "parentId": "n-000535",
       "pseudos": {
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000277",
+      "sourceId": "n-000539",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1709,14 +1709,14 @@
         },
         "runs": [
           {
-            "nodeId": "n-000278",
+            "nodeId": "n-000540",
             "text": "Bewezen expertise binnen bouw-, infra- en industriële projecten, van voorbereiding tot uitvoering.",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000278": {
+    "n-000540": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -1729,7 +1729,7 @@
         "x": 373.33,
         "y": 5893.78
       },
-      "id": "n-000278",
+      "id": "n-000540",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -1746,12 +1746,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000277",
+      "parentId": "n-000539",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000278",
+      "sourceId": "n-000540",
       "styles": {
         "border": {
           "colourRefs": {
@@ -1935,7 +1935,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000278",
+            "nodeId": "n-000540",
             "text": "Bewezen expertise binnen bouw-, infra- en industriële projecten, van voorbereiding tot uitvoering.",
             "typographyRef": "typography.0001"
           }
@@ -1948,9 +1948,9 @@
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000271",
+        "nodeId": "n-000533",
         "sourceIds": [
-          "n-000271"
+          "n-000533"
         ]
       }
     ]
@@ -2033,7 +2033,7 @@
       "id": "colour.0005",
       "kind": "colour",
       "proposal": {
-        "name": "colour-0005",
+        "name": "color/rgba-0-0-0-0-176",
         "roles": [
           "border"
         ]
@@ -2123,7 +2123,7 @@
       "id": "typography.0004",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]

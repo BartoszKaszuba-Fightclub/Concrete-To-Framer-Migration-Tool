@@ -204,11 +204,12 @@ function layerNames(spec, out = []) {
   return out;
 }
 
-// sections: [{ num, roots: [digest ids] }]. Returns { [num]: { scope, extras: [...], uncovered: [...] , sectionBox: { <w>: {y, height} } } }.
-export function extraLayers({ nest, slug, widths, sections, cacheDir }) {
+// sections: [{ num, roots: [root ids] }]; digestOf(root) gives the root's 1440 digest file.
+// Returns { [num]: { scope, extras: [...], uncovered: [...] , sectionBox: { <w>: {y, height} } } }.
+export function extraLayers({ nest, slug, widths, sections, digestOf, cacheDir }) {
   const baseDir = nest(1440);
   const bs = load(join(baseDir, "structure.json")).nodes;
-  const rootOf = (d) => load(join(baseDir, "digests", `${d}.json`)).component.rootIds[0];
+  const rootOf = (d) => load(digestOf(d)).component.rootIds[0];
   const secRoots = Object.fromEntries(sections.map((s) => [s.num, s.roots.map(rootOf)]));
   const T = {}, bySel = {};
   for (const w of widths) { T[w] = load(join(nest(w), "structure.json")).nodes; bySel[w] = {}; for (const [k, n] of Object.entries(T[w])) (bySel[w][n.selector] ||= []).push(k); }
@@ -225,7 +226,7 @@ export function extraLayers({ nest, slug, widths, sections, cacheDir }) {
     const scope = sectionScope(bs, roots, others);
     // Layers the 1440 build has: every non-skip plan id of the section's digests.
     const built = new Set();
-    for (const d of s.roots) for (const p of planOf(join(baseDir, "digests", `${d}.json`))) if (p.kind !== "skip" && !p.synthetic) built.add(p.id);
+    for (const d of s.roots) for (const p of planOf(digestOf(d))) if (p.kind !== "skip" && !p.synthetic) built.add(p.id);
     const wrapsBuilt = new Set(); for (const b of built) for (const a of ancestors(b)) wrapsBuilt.add(a);
     const extras = {}, sectionBox = {};
     for (const w of widths) {

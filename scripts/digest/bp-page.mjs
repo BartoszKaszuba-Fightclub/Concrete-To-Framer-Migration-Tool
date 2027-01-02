@@ -57,7 +57,7 @@ const widths = [1920, 1440, 810, 390];
 const sections = [];
 for (const f of readdirSync(build).filter((f) => /^\d+-.*\.result\.md$/.test(f)).sort()) {
   const num = f.slice(0, 2), txt = readFileSync(join(build, f), "utf8");
-  const component = (txt.match(/^Component: .*\((\w+)\)$/m) || [])[1];
+  const component = (txt.match(/^Component:.*?\(([\w-]{9})\)/m) || [])[1];
   const primary = (txt.match(/^Primary variant: (\w+)/m) || [])[1];
   if (!component || !primary) { console.error(`section ${num}: no Component or Primary variant line, skipped`); continue; }
   const rows = {};
@@ -79,6 +79,9 @@ const program = `// Page breakpoints for ${slug}. Run with the Framer exec tool 
 const DATA = ${JSON.stringify(data)}
 const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
+// A result file may name the component itself as its primary variant. Its primary variant is meant then.
+const primaryOf = i => { const n = tree.get(i); return n && n.type === "ComponentNode" ? id((n.children || []).map(c => tree.get(id(c))).find(v => v && v.$isPrimary)) : i }
+for (const s of DATA.sections) { s.primary = primaryOf(s.primary); for (const r of Object.values(s.rows)) if (r.replica) r.replica = primaryOf(r.replica) }
 const active = tree.getActiveBranch()
 if (active.id !== DATA.branch) throw new Error("Active branch is " + active.id + ", run branch is " + DATA.branch + ". Nothing was written.")
 
@@ -146,7 +149,8 @@ for (const s of DATA.sections) {
     let variant = s.primary, why = "row " + ((s.rows[w] && s.rows[w].status) || "none")
     if (w === 1440) why = "Desktop"
     else if (s.rows[w] && s.rows[w].status === "same") why = "same as Desktop"
-    else if (s.rows[w] && s.rows[w].status === "built") { const r = replicaOf(s, w); if (r.id) { variant = r.id; why = r.note || "built" } else why = r.error }
+    // A narrow screen shows every layout that exists, also one that failed its check: the 1440 layout is cut off there.
+    else if (s.rows[w] && (s.rows[w].status === "built" || w < 1440)) { const r = replicaOf(s, w); if (r.id) { variant = r.id; why = r.note || s.rows[w].status } else why = r.error }
     try { tree.patch(node, { "$control__variant": variant, width: "100%" }) } catch (e) { errors.push(s.num + "-" + w + ": " + String(e && e.message || e)) }
     // The section and its band frame keep the fixed 1440 height otherwise (zeppelin-cat, 1 December:
     // 06 kept 1142px around a 617px replica). Hug the variant instead.
@@ -196,6 +200,9 @@ const measure = `// Page measure for ${slug}. Reads only: run it with the Framer
 const DATA = ${JSON.stringify(mdata)}
 const { tree } = api
 const id = n => typeof n === "string" ? n : n.id
+// A result file may name the component itself as its primary variant. Its primary variant is meant then.
+const primaryOf = i => { const n = tree.get(i); return n && n.type === "ComponentNode" ? id((n.children || []).map(c => tree.get(id(c))).find(v => v && v.$isPrimary)) : i }
+for (const s of DATA.sections) s.primary = primaryOf(s.primary)
 const active = tree.getActiveBranch()
 if (active.id !== DATA.branch) throw new Error("Active branch is " + active.id + ", run branch is " + DATA.branch + ". Nothing was measured.")
 const comps = new Set(DATA.sections.map(s => s.component))

@@ -20,7 +20,7 @@
   "component": {
     "id": "cmp-073",
     "rootIds": [
-      "n-000502"
+      "n-000764"
     ],
     "type": "molecule"
   },
@@ -34,32 +34,32 @@
   "hierarchy": [
     {
       "childIds": [
-        "n-000503",
-        "n-000505"
+        "n-000765",
+        "n-000767"
       ],
-      "id": "n-000502",
+      "id": "n-000764",
       "order": 0,
       "parentId": null
     },
     {
       "childIds": [],
-      "id": "n-000503",
+      "id": "n-000765",
       "order": 0,
-      "parentId": "n-000502"
+      "parentId": "n-000764"
     },
     {
       "childIds": [
-        "n-000506"
+        "n-000768"
       ],
-      "id": "n-000505",
+      "id": "n-000767",
       "order": 1,
-      "parentId": "n-000502"
+      "parentId": "n-000764"
     },
     {
       "childIds": [],
-      "id": "n-000506",
+      "id": "n-000768",
       "order": 0,
-      "parentId": "n-000505"
+      "parentId": "n-000767"
     }
   ],
   "idStability": "capture-local",
@@ -71,15 +71,15 @@
         "status": "value"
       },
       "label": "privacy voorwaarden",
-      "nodeId": "n-000506"
+      "nodeId": "n-000768"
     }
   ],
   "nodes": {
-    "n-000502": {
+    "n-000764": {
       "assetIds": [],
       "children": [
-        "n-000503",
-        "n-000505"
+        "n-000765",
+        "n-000767"
       ],
       "effects": {
         "status": "empty"
@@ -91,7 +91,7 @@
         "x": 24,
         "y": 9098.61
       },
-      "id": "n-000502",
+      "id": "n-000764",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -113,7 +113,7 @@
         "status": "empty"
       },
       "role": "node",
-      "sourceId": "n-000502",
+      "sourceId": "n-000764",
       "styles": {
         "border": {
           "colourRefs": {
@@ -297,24 +297,24 @@
         },
         "runs": [
           {
-            "nodeId": "n-000503",
+            "nodeId": "n-000765",
             "text": "Privacy",
             "typographyRef": "typography.0002"
           },
           {
-            "nodeId": "n-000505",
+            "nodeId": "n-000767",
             "text": "Door dit formulier te versturen gaat u akkoord met onze ",
             "typographyRef": "typography.0001"
           },
           {
-            "nodeId": "n-000506",
+            "nodeId": "n-000768",
             "text": "privacy voorwaarden",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000503": {
+    "n-000765": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -331,7 +331,7 @@
         "x": 23,
         "y": 9097.61
       },
-      "id": "n-000503",
+      "id": "n-000765",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -348,12 +348,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000502",
+      "parentId": "n-000764",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000503",
+      "sourceId": "n-000765",
       "styles": {
         "border": {
           "colourRefs": {
@@ -537,17 +537,17 @@
         },
         "runs": [
           {
-            "nodeId": "n-000503",
+            "nodeId": "n-000765",
             "text": "Privacy",
             "typographyRef": "typography.0002"
           }
         ]
       }
     },
-    "n-000505": {
+    "n-000767": {
       "assetIds": [],
       "children": [
-        "n-000506"
+        "n-000768"
       ],
       "effects": {
         "status": "empty"
@@ -559,7 +559,7 @@
         "x": 24,
         "y": 9098.61
       },
-      "id": "n-000505",
+      "id": "n-000767",
       "layout": {
         "display": "block",
         "flexDirection": "row",
@@ -576,12 +576,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000502",
+      "parentId": "n-000764",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000505",
+      "sourceId": "n-000767",
       "styles": {
         "border": {
           "colourRefs": {
@@ -765,19 +765,19 @@
         },
         "runs": [
           {
-            "nodeId": "n-000505",
+            "nodeId": "n-000767",
             "text": "Door dit formulier te versturen gaat u akkoord met onze ",
             "typographyRef": "typography.0001"
           },
           {
-            "nodeId": "n-000506",
+            "nodeId": "n-000768",
             "text": "privacy voorwaarden",
             "typographyRef": "typography.0001"
           }
         ]
       }
     },
-    "n-000506": {
+    "n-000768": {
       "assetIds": [],
       "children": [],
       "effects": {
@@ -790,7 +790,7 @@
         "x": 60.02,
         "y": 9121.3
       },
-      "id": "n-000506",
+      "id": "n-000768",
       "layout": {
         "display": "inline",
         "flexDirection": "row",
@@ -807,12 +807,12 @@
           "value": "auto"
         }
       },
-      "parentId": "n-000505",
+      "parentId": "n-000767",
       "pseudos": {
         "status": "empty"
       },
       "role": "label",
-      "sourceId": "n-000506",
+      "sourceId": "n-000768",
       "styles": {
         "border": {
           "colourRefs": {
@@ -996,7 +996,7 @@
         },
         "runs": [
           {
-            "nodeId": "n-000506",
+            "nodeId": "n-000768",
             "text": "privacy voorwaarden",
             "typographyRef": "typography.0001"
           }
@@ -1008,18 +1008,18 @@
     "folded": [
       {
         "childSourceIds": [
-          "n-000505"
+          "n-000767"
         ],
         "reason": "wrapper-without-effect",
-        "sourceId": "n-000504"
+        "sourceId": "n-000766"
       }
     ],
     "omitted": [],
     "roots": [
       {
-        "nodeId": "n-000502",
+        "nodeId": "n-000764",
         "sourceIds": [
-          "n-000502"
+          "n-000764"
         ]
       }
     ]
@@ -1122,7 +1122,7 @@
       "id": "typography.0002",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-18px-0em-none",
+        "name": "text/body/ztypevar-18px-400-18px-0em-none-2",
         "roles": [
           "typography"
         ]
@@ -1132,7 +1132,7 @@
       "id": "typography.0003",
       "kind": "typography",
       "proposal": {
-        "name": "text/body/ztypevar-18px-400-27-9px-0em-none-2",
+        "name": "text/body/ztypevar-18px-400-27-9px-0em-none",
         "roles": [
           "typography"
         ]
